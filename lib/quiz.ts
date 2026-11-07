@@ -1,4 +1,8 @@
-export type Topic = "SEO basics" | "GEO & AI" | "Content & trust";
+export type Topic =
+  | "SEO basics"
+  | "GEO & AI"
+  | "Content & trust"
+  | "Technical SEO";
 
 export type Question = {
   id: string;
@@ -7,7 +11,7 @@ export type Question = {
   options: [string, string, string, string];
   correct: number;
   explanation: string;
-  source: "seo" | "ai" | "geo";
+  source: keyof typeof sources;
 };
 
 export const sources = {
@@ -22,6 +26,46 @@ export const sources = {
   geo: {
     label: "Google: Generative AI search guidance",
     url: "https://developers.google.com/search/docs/fundamentals/ai-optimization-guide",
+  },
+  robots: {
+    label: "Google: Introduction to robots.txt",
+    url: "https://developers.google.com/search/docs/crawling-indexing/robots/intro",
+  },
+  noindex: {
+    label: "Google: Block indexing with noindex",
+    url: "https://developers.google.com/search/docs/crawling-indexing/block-indexing",
+  },
+  sitemap: {
+    label: "Google: Sitemaps overview",
+    url: "https://developers.google.com/search/docs/crawling-indexing/sitemaps/overview",
+  },
+  canonical: {
+    label: "Google: Specify a canonical URL",
+    url: "https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls",
+  },
+  redirects: {
+    label: "Google: Redirects and Search",
+    url: "https://developers.google.com/search/docs/crawling-indexing/301-redirects",
+  },
+  status: {
+    label: "Google: HTTP status codes and crawling",
+    url: "https://developers.google.com/crawling/docs/troubleshooting/http-status-codes",
+  },
+  mobile: {
+    label: "Google: Mobile-first indexing",
+    url: "https://developers.google.com/search/docs/crawling-indexing/mobile/mobile-sites-mobile-first-indexing",
+  },
+  vitals: {
+    label: "Google: Core Web Vitals",
+    url: "https://developers.google.com/search/docs/appearance/core-web-vitals",
+  },
+  links: {
+    label: "Google: Crawlable links",
+    url: "https://developers.google.com/search/docs/crawling-indexing/links-crawlable",
+  },
+  inspection: {
+    label: "Google Search Console: URL Inspection",
+    url: "https://support.google.com/webmasters/answer/9012289",
   },
 };
 
@@ -251,9 +295,164 @@ export const questions: Question[] = [
       "Start with helpful content and make it accessible. Strong fundamentals are a better starting point than shortcuts.",
     source: "ai",
   },
+  {
+    id: "robots-txt",
+    topic: "Technical SEO",
+    prompt: "What is the main purpose of a robots.txt file?",
+    options: [
+      "Guarantee that every page is indexed",
+      "Protect private pages with a password",
+      "Set the title shown in search results",
+      "Tell crawlers which URLs they may crawl",
+    ],
+    correct: 3,
+    explanation:
+      "A robots.txt file manages crawler access. Blocking crawling does not reliably prevent a URL from appearing in search, and robots.txt does not protect private information.",
+    source: "robots",
+  },
+  {
+    id: "noindex",
+    topic: "Technical SEO",
+    prompt: "How can you keep a public page out of Google’s index?",
+    options: [
+      "Add a noindex directive and allow Google to crawl the page",
+      "Only block the page in robots.txt",
+      "Remove the page from the main navigation",
+      "Give the page a longer URL",
+    ],
+    correct: 0,
+    explanation:
+      "A noindex directive tells Google not to index a page. Google must be able to crawl the page to see that directive, so do not block it in robots.txt.",
+    source: "noindex",
+  },
+  {
+    id: "xml-sitemap",
+    topic: "Technical SEO",
+    prompt: "How does an XML sitemap help search engines?",
+    options: [
+      "It guarantees first-page rankings",
+      "It lists important URLs to help search engines discover them",
+      "It replaces the need for internal links",
+      "It forces every listed page into the index",
+    ],
+    correct: 1,
+    explanation:
+      "A sitemap helps search engines discover important URLs and information about them. Submitting one does not guarantee crawling, indexing, or rankings.",
+    source: "sitemap",
+  },
+  {
+    id: "canonical-url",
+    topic: "Technical SEO",
+    prompt: 'What does a rel="canonical" tag tell Google?',
+    options: [
+      "The page must never be crawled",
+      "The page should redirect visitors immediately",
+      "Which URL you prefer for duplicate or very similar pages",
+      "Which keywords must rank first",
+    ],
+    correct: 2,
+    explanation:
+      "A canonical tag signals your preferred URL when pages contain duplicate or very similar content. It is a signal rather than a guarantee, and it does not redirect visitors.",
+    source: "canonical",
+  },
+  {
+    id: "permanent-redirect",
+    topic: "Technical SEO",
+    prompt: "A page permanently moves to a new URL. What should the old URL do?",
+    options: [
+      "Return a 200 response with an empty page",
+      "Block all crawlers in robots.txt",
+      "Keep showing outdated content indefinitely",
+      "Send a permanent server-side redirect, such as 301, to the new URL",
+    ],
+    correct: 3,
+    explanation:
+      "A permanent server-side redirect, such as 301 or 308, sends visitors to the new URL and signals to Google that the destination should become canonical.",
+    source: "redirects",
+  },
+  {
+    id: "missing-page",
+    topic: "Technical SEO",
+    prompt: "A page is gone with no suitable replacement. Which response is appropriate?",
+    options: [
+      "A 404 Not Found or 410 Gone status",
+      "A 200 OK status with a page-not-found message",
+      "A redirect to an unrelated product",
+      "A 503 Service Unavailable status forever",
+    ],
+    correct: 0,
+    explanation:
+      "Return 404 or 410 when content is gone and has no suitable replacement. An error message served with a 200 status can be treated as a soft 404.",
+    source: "status",
+  },
+  {
+    id: "mobile-first-indexing",
+    topic: "Technical SEO",
+    prompt: "What does mobile-first indexing mean?",
+    options: [
+      "Only mobile apps can appear in Google Search",
+      "Google uses the mobile version of a page’s content for indexing and ranking",
+      "Desktop visitors cannot access indexed pages",
+      "Mobile pages need completely different content from desktop pages",
+    ],
+    correct: 1,
+    explanation:
+      "Google uses a site’s mobile content for indexing and ranking. Make important content available on mobile and keep it equivalent to the desktop version.",
+    source: "mobile",
+  },
+  {
+    id: "core-web-vitals",
+    topic: "Technical SEO",
+    prompt: "What do Core Web Vitals measure?",
+    options: [
+      "Keyword frequency, backlinks, and word count",
+      "Ad spending, clicks, and sales",
+      "Loading performance, responsiveness, and visual stability",
+      "Domain age, page count, and social followers",
+    ],
+    correct: 2,
+    explanation:
+      "Core Web Vitals measure loading performance (LCP), responsiveness (INP), and visual stability (CLS). Improving these helps the page experience but does not guarantee high rankings.",
+    source: "vitals",
+  },
+  {
+    id: "crawlable-link",
+    topic: "Technical SEO",
+    prompt: "Which link format can Google generally crawl reliably?",
+    options: [
+      "A button with only a JavaScript click handler",
+      "A URL written inside an image",
+      "A span that looks like a link but has no destination",
+      "An HTML <a> element with an href pointing to a URL",
+    ],
+    correct: 3,
+    explanation:
+      "Use an anchor (<a>) with an href that points to a URL. Links inserted by JavaScript can also be crawlable when they use this markup.",
+    source: "links",
+  },
+  {
+    id: "url-inspection",
+    topic: "Technical SEO",
+    prompt: "Which tool helps you check how Google has indexed a specific URL?",
+    options: [
+      "The URL Inspection tool in Google Search Console",
+      "An advertising budget calculator",
+      "A social media scheduling tool",
+      "A domain name suggestion tool",
+    ],
+    correct: 0,
+    explanation:
+      "Search Console’s URL Inspection tool shows information about Google’s indexed version of a URL. Its separate live test can check current indexability, but a successful test does not guarantee indexing.",
+    source: "inspection",
+  },
 ];
 
-export const topics: Topic[] = ["SEO basics", "GEO & AI", "Content & trust"];
+export const topics: Topic[] = [
+  "SEO basics",
+  "GEO & AI",
+  "Content & trust",
+  "Technical SEO",
+];
 
 export const glossary = [
   {

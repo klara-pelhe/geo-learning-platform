@@ -1758,7 +1758,7 @@ button:not(:disabled),
     display: none;
   }
   .section-meta::after {
-    content: "15 questions";
+    content: attr(data-question-count);
     font-size: 9px;
     white-space: nowrap;
   }

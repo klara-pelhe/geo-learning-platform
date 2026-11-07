@@ -21,6 +21,7 @@ import {
   Lightbulb,
   LockKeyhole,
   Search,
+  Settings2,
   Sparkles,
   Sprout,
   Target,
@@ -328,9 +329,12 @@ export function LearningPlatform() {
                     <span /> Beginner
                   </Badge>
                 </div>
-                <span className="section-meta">
-                  <Clock3 size={14} /> 5–8 min{" "}
-                  <span className="meta-dot">·</span> 15 questions
+                <span
+                  className="section-meta"
+                  data-question-count={`${questions.length} questions`}
+                >
+                  <Clock3 size={14} /> 10–15 min{" "}
+                  <span className="meta-dot">·</span> {questions.length} questions
                 </span>
               </div>
               <div className="learning-grid">
@@ -343,7 +347,7 @@ export function LearningPlatform() {
                         </div>
                         <div className="eyebrow">FOUNDATIONS COMPLETE</div>
                         <h2>
-                          {correctCount >= 12
+                          {correctCount / questions.length >= 0.8
                             ? "You’re sending strong signals."
                             : "A little wiser. A step ahead."}
                         </h2>
@@ -354,7 +358,7 @@ export function LearningPlatform() {
                         <div className="result-score">
                           <strong>
                             {correctCount}
-                            <span> / 15</span>
+                            <span> / {questions.length}</span>
                           </strong>
                           <span>questions answered correctly</span>
                         </div>
@@ -390,12 +394,12 @@ export function LearningPlatform() {
                             <strong>
                               {String(progress.cursor + 1).padStart(2, "0")}
                             </strong>{" "}
-                            <span>/ 15</span>
+                            <span>/ {questions.length}</span>
                           </span>
                         </div>
                         <Progress
                           value={percentage}
-                          aria-label={`${answeredCount} of 15 questions answered`}
+                          aria-label={`${answeredCount} of ${questions.length} questions answered`}
                         />
                       </div>
                       <CardContent className="question-content">
@@ -404,6 +408,8 @@ export function LearningPlatform() {
                             <Search size={12} />
                           ) : question.topic === "GEO & AI" ? (
                             <Sparkles size={12} />
+                          ) : question.topic === "Technical SEO" ? (
+                            <Settings2 size={12} />
                           ) : (
                             <BookOpen size={12} />
                           )}
@@ -505,7 +511,7 @@ export function LearningPlatform() {
                               onClick={nextQuestion}
                               className="primary-action"
                             >
-                              {progress.cursor === 14
+                              {progress.cursor === questions.length - 1
                                 ? "See my results"
                                 : "Next question"}
                               <ArrowRight size={16} />
@@ -557,22 +563,30 @@ export function LearningPlatform() {
                           <Leaf size={16} />
                         </span>
                       </div>
-                      <p>Three small chapters. One solid start.</p>
+                      <p>Four small chapters. One solid start.</p>
                       <div className="path-steps">
                         {topics.map((topic, index) => {
-                          const firstIndex = index * 5;
-                          const done = progress.answers
-                            .slice(firstIndex, firstIndex + 5)
-                            .every((item) => item !== null);
+                          const group = questions
+                            .map((question, questionIndex) => ({
+                              ...question,
+                              questionIndex,
+                            }))
+                            .filter((question) => question.topic === topic);
+                          const done = group.every(
+                            (question) =>
+                              progress.answers[question.questionIndex] !== null,
+                          );
                           const active =
                             !progress.complete &&
-                            Math.floor(progress.cursor / 5) === index;
+                            question.topic === topic;
                           const Icon =
                             index === 0
                               ? Search
                               : index === 1
                                 ? Sparkles
-                                : Target;
+                                : index === 2
+                                  ? Target
+                                  : Settings2;
                           return (
                             <div
                               className={cn(
@@ -595,17 +609,21 @@ export function LearningPlatform() {
                                     ? "SEO essentials"
                                     : index === 1
                                       ? "GEO & AI discovery"
-                                      : "Content that earns trust"}
+                                      : index === 2
+                                        ? "Content that earns trust"
+                                        : "Technical SEO"}
                                 </span>
                                 <span className="step-detail">
                                   {index === 0
                                     ? "Get to know search"
                                     : index === 1
                                       ? "Meet the new way to be found"
-                                      : "Create something worth finding"}
+                                      : index === 2
+                                        ? "Create something worth finding"
+                                        : "Help search engines access your site"}
                                 </span>
                                 <span className="step-count">
-                                  <Icon size={11} /> 5 questions{" "}
+                                  <Icon size={11} /> {group.length} questions{" "}
                                   {active && <span>YOU’RE HERE</span>}
                                   {done && <span>COMPLETE</span>}
                                 </span>
@@ -616,7 +634,9 @@ export function LearningPlatform() {
                       </div>
                       <Separator />
                       <div className="path-summary">
-                        <span>{answeredCount} of 15 answered</span>
+                        <span>
+                          {answeredCount} of {questions.length} answered
+                        </span>
                         <strong>{percentage}%</strong>
                       </div>
                       <Progress
@@ -774,7 +794,7 @@ export function LearningPlatform() {
                 {[
                   {
                     label: "Questions explored",
-                    value: `${answeredCount} / 15`,
+                    value: `${answeredCount} / ${questions.length}`,
                     icon: BookOpen,
                   },
                   {
@@ -864,8 +884,8 @@ export function LearningPlatform() {
           </DialogHeader>
           <div className="guidance-steps">
             <p>
-              <strong>01. Follow your curiosity.</strong> Answer 15 short
-              questions. Pick one answer, then check it.
+              <strong>01. Follow your curiosity.</strong> Answer {questions.length}{" "}
+              short questions. Pick one answer, then check it.
             </p>
             <p>
               <strong>02. Learn a little each time.</strong> Every answer comes
@@ -886,8 +906,8 @@ export function LearningPlatform() {
           <DialogHeader>
             <DialogTitle>A fresh start?</DialogTitle>
             <DialogDescription>
-              This resets your 15 answers and current score in this browser so
-              you can try the foundations again.
+              This resets your {questions.length} answers and current score in
+              this browser so you can try the foundations again.
             </DialogDescription>
           </DialogHeader>
           <div className="restart-actions">

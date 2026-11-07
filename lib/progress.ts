@@ -4,18 +4,18 @@ import { useMemo, useSyncExternalStore } from "react";
 import { questions } from "@/lib/quiz";
 
 export type QuizProgress = {
-  version: 1;
+  version: 2;
   answers: (number | null)[];
   cursor: number;
   complete: boolean;
 };
-const key = "signal:foundations:v1";
+const key = "signal:foundations:v2";
 let memory: string | null = null;
 let storageUnavailable = false;
 
 export function freshProgress(): QuizProgress {
   return {
-    version: 1,
+    version: 2,
     answers: questions.map(() => null),
     cursor: 0,
     complete: false,
@@ -58,7 +58,7 @@ export function useQuizProgress() {
     try {
       const parsed = JSON.parse(raw);
       if (
-        parsed.version !== 1 ||
+        parsed.version !== 2 ||
         !Array.isArray(parsed.answers) ||
         parsed.answers.length !== questions.length ||
         !parsed.answers.every(
