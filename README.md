@@ -13,9 +13,9 @@ Open http://localhost:3000. No environment variables or external services are ne
 
 ## What’s included
 
-- 15 beginner questions, each with four choices and one correct answer.
+- 25 beginner questions, each with four choices and one correct answer, including 10 technical SEO questions.
 - Explanations and links to official Google Search documentation.
-- Three chapters: SEO basics, GEO & AI, and content & trust.
+- Four chapters: SEO basics, GEO & AI, content & trust, and technical SEO.
 - Per-topic scoring, answer review, and quiz restart.
 - A searchable glossary and a progress view.
 - Responsive layout and keyboard-accessible shadcn components.
@@ -25,7 +25,7 @@ Progress is local to the browser, without accounts or backend storage. Future le
 
 ## Extending the quiz
 
-Question content, glossary entries, and source URLs live in `lib/quiz.ts`. Each question has a stable ID, topic, four answer choices, a zero-based correct-answer index, and an explanation. If the question set changes, update the versioned storage key and validation in `lib/progress.ts` to avoid mixing old attempts with new content. Current chapters contain five questions each; chapter grouping is in `components/learning-platform.tsx`.
+Question content, glossary entries, and source URLs live in `lib/quiz.ts`. Each question has a stable ID, topic, four answer choices, a zero-based correct-answer index, and an explanation. If the question set changes, update the versioned storage key and validation in `lib/progress.ts` to avoid mixing old attempts with new content. The first three chapters contain five questions each; technical SEO contains ten. Chapter counts and progress are derived from question topics in `components/learning-platform.tsx`. The expanded quiz uses storage version 2; version 1 attempts start fresh.
 
 ## Checks
 

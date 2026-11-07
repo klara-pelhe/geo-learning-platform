@@ -30,29 +30,47 @@ test("complete a quiz, retain progress, review answers, and reset", async ({
   await page.getByRole("button", { name: "Previous", exact: true }).click();
   await expect(page.getByRole("status")).toContainText("One to remember");
   await page.getByRole("button", { name: "Next question" }).click();
-  const correctOptions = [0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2];
+  const correctOptions = [
+    0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2,
+    3, 0, 1, 2, 3, 0, 1, 2, 3, 0,
+  ];
   for (let index = 1; index < correctOptions.length; index++) {
+    if (index === 15 || index === 24) {
+      await expect(page.locator(".question-counter")).toContainText(`/ 25`);
+      await expect(page.locator(".topic-badge")).toContainText("Technical SEO");
+      await expect(page.locator(".path-step-active")).toContainText("10 questions");
+      await expect(page.locator(".path-step-done")).toHaveCount(3);
+    }
     await page.getByRole("radio").nth(correctOptions[index]).check();
     await page.getByRole("button", { name: "Check answer" }).click();
     await expect(page.getByRole("status")).toContainText("That’s right");
     await page
       .getByRole("button", {
-        name: index === 14 ? "See my results" : "Next question",
+        name: index === 24 ? "See my results" : "Next question",
       })
       .click();
   }
   await expect(
     page.getByRole("heading", { name: "You’re sending strong signals." }),
   ).toBeVisible();
-  await expect(page.locator(".result-score")).toContainText("14 / 15");
+  await expect(page.locator(".result-score")).toContainText("24 / 25");
+  await expect(page.locator(".path-step-done")).toHaveCount(4);
+  await expect(page.locator(".topic-breakdown")).toContainText("10 / 10 correct");
   await page.reload();
-  await expect(page.locator(".result-score")).toContainText("14 / 15");
+  await expect(page.locator(".result-score")).toContainText("24 / 25");
   await page.getByRole("button", { name: "Review your answers" }).click();
   await page
     .getByRole("button", { name: "1. What does SEO stand for?" })
     .click();
   await expect(page.locator(".review-answer").first()).toContainText(
     "Correct answer: Search Engine Optimization",
+  );
+  await page.getByRole("button", {
+    name: "25. Which tool helps you check how Google has indexed a specific URL?",
+  }).click();
+  await expect(page.locator(".review-answer").last()).toContainText("URL Inspection");
+  await expect(page.locator(".review-answer").last().getByRole("link")).toHaveAttribute(
+    "href", "https://support.google.com/webmasters/answer/9012289",
   );
   await page.getByRole("button", { name: "My progress", exact: true }).click();
   await expect(page.locator(".stats-grid")).toContainText("100%");
@@ -109,8 +127,8 @@ test("invalid saved progress recovers safely", async ({ page }) => {
   await page.goto("/");
   await page.evaluate(() =>
     localStorage.setItem(
-      "signal:foundations:v1",
-      '{"version":1,"answers":[999],"cursor":200,"complete":true}',
+      "signal:foundations:v2",
+      '{"version":2,"answers":[999],"cursor":200,"complete":true}',
     ),
   );
   await page.reload();
@@ -120,6 +138,22 @@ test("invalid saved progress recovers safely", async ({ page }) => {
   await expect(
     page.getByRole("button", { name: "Check answer" }),
   ).toBeDisabled();
+});
+
+test("old 15-question attempts start fresh for the expanded quiz", async ({ page }) => {
+  await page.addInitScript(() => {
+    localStorage.setItem("signal:foundations:v1", JSON.stringify({
+      version: 1,
+      answers: Array.from({ length: 15 }, () => 0),
+      cursor: 14,
+      complete: true,
+    }));
+  });
+  await page.goto("/");
+  await expect(page.getByRole("heading", { name: "What does SEO stand for?" })).toBeVisible();
+  await expect(page.locator(".question-counter")).toContainText("/ 25");
+  await expect(page.getByRole("button", { name: "Check answer" })).toBeDisabled();
+  await expect(page.locator(".path-summary")).toContainText("0 of 25 answered");
 });
 
 test("quiz remains usable when storage writes are blocked", async ({
