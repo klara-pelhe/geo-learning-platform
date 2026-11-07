@@ -8,7 +8,10 @@ export type QuizProgress = {
   answers: (number | null)[];
   cursor: number;
   complete: boolean;
+  timeLimit: number | null;
+  deadline: number | null;
 };
+export const TIMED_OUT = -1;
 const key = "signal:foundations:v2";
 let memory: string | null = null;
 let storageUnavailable = false;
@@ -19,6 +22,8 @@ export function freshProgress(): QuizProgress {
     answers: questions.map(() => null),
     cursor: 0,
     complete: false,
+    timeLimit: null,
+    deadline: null,
   };
 }
 
@@ -57,6 +62,9 @@ export function useQuizProgress() {
     if (!raw) return freshProgress();
     try {
       const parsed = JSON.parse(raw);
+      // Existing untimed attempts remain valid when timer settings are absent.
+      parsed.timeLimit ??= null;
+      parsed.deadline ??= null;
       if (
         parsed.version !== 2 ||
         !Array.isArray(parsed.answers) ||
@@ -65,13 +73,23 @@ export function useQuizProgress() {
           (answer: unknown) =>
             answer === null ||
             (Number.isInteger(answer) &&
-              Number(answer) >= 0 &&
+              Number(answer) >= TIMED_OUT &&
               Number(answer) < 4),
         ) ||
         !Number.isInteger(parsed.cursor) ||
         parsed.cursor < 0 ||
         parsed.cursor >= questions.length ||
         typeof parsed.complete !== "boolean" ||
+        (parsed.timeLimit !== null &&
+          (!Number.isInteger(parsed.timeLimit) ||
+            parsed.timeLimit < 1 ||
+            parsed.timeLimit > 15)) ||
+        (parsed.deadline !== null &&
+          (!Number.isSafeInteger(parsed.deadline) ||
+            parsed.deadline <= 0 ||
+            parsed.timeLimit === null ||
+            parsed.complete ||
+            parsed.answers[parsed.cursor] !== null)) ||
         (parsed.complete &&
           parsed.answers.some((answer: unknown) => answer === null))
       )
