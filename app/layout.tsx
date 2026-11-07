@@ -12,9 +12,10 @@ const lora = Lora({
 });
 
 export const metadata: Metadata = {
-  title: "Signal — Learn to be found",
+  title: "Happy Chameleon — Learn SEO, GEO & AI",
+  icons: { icon: "/happy-chameleon-green-pointed.png" },
   description:
-    "Build your SEO, GEO, and AI visibility knowledge, one simple question at a time. Start with our free beginner quiz.",
+    "A little curiosity. A happy learning journey from SEO to GEO. Build your AI visibility knowledge with our free beginner quiz.",
 };
 
 export default function RootLayout({

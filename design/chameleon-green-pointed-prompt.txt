@@ -1,0 +1,6 @@
+Tool: built-in ImageGen, reference-image edit, transparent background.
+Reference: the earlier rounded-crest green mascot from the local logo exploration.
+Output: public/happy-chameleon-green-pointed.png
+
+Final prompt:
+Please edit only the little green crest on top of this cartoon chameleon's head: make it a little larger and more pointed, with a simple triangular shape. Keep everything else the same, including the smiling face, eyes, body, colors, pose, style, canvas size, and transparent background.

@@ -1,4 +1,6 @@
-# Signal
+# Happy Chameleon
+
+Working name for the platform.
 
 A beginner learning space for SEO, GEO, and AI visibility, built with Next.js App Router, TypeScript, Tailwind CSS, and shadcn/ui (Base UI).
 

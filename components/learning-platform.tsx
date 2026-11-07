@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import {
   ArrowDown,
   ArrowLeft,
@@ -68,17 +69,17 @@ const navigation = [
   },
 ];
 
-function SignalMark({ small = false }: { small?: boolean }) {
+function ChameleonLogo({ small = false }: { small?: boolean }) {
   return (
-    <span
-      className={cn("signal-mark", small && "signal-mark-small")}
+    <Image
+      className={cn("chameleon-logo", small && "chameleon-logo-small")}
+      src="/happy-chameleon-green-pointed.png"
+      width={48}
+      height={48}
+      sizes={small ? "28px" : "(max-width: 760px) 38px, 56px"}
+      alt=""
       aria-hidden="true"
-    >
-      <span />
-      <span />
-      <span />
-      <span />
-    </span>
+    />
   );
 }
 
@@ -95,8 +96,8 @@ function DiscoveryArt() {
         <Search size={23} strokeWidth={1.6} />
       </div>
       <div className="discovered-card">
-        <span className="mini-signal">
-          <SignalMark small />
+        <span className="mini-brand">
+          <ChameleonLogo small />
         </span>
         <div>
           <span>Your next big idea</span>
@@ -201,14 +202,16 @@ export function LearningPlatform() {
         Skip to content
       </a>
       <aside className="sidebar">
-        <Link className="brand" href="/" aria-label="Signal home">
-          <SignalMark />
-          <span>
-            signal<span className="brand-period">.</span>
+        <Link className="brand" href="/" aria-label="Happy Chameleon home">
+          <ChameleonLogo />
+          <span className="brand-name">
+            Happy
+            <br />
+            Chameleon
           </span>
         </Link>
         <div className="sidebar-tagline">
-          A little learning. A lot of possibility.
+          A little curiosity. A happy learning journey from SEO to GEO.
         </div>
         <div className="nav-label">YOUR WORKSPACE</div>
         <nav aria-label="Main navigation">
@@ -285,7 +288,7 @@ export function LearningPlatform() {
           <section className="hero">
             <div className="hero-copy">
               <div className="eyebrow">
-                <span /> THE SIGNAL LEARNING SPACE
+                <span /> THE HAPPY CHAMELEON LEARNING SPACE
               </div>
               <h1>
                 {view === "glossary" ? (
@@ -302,9 +305,9 @@ export function LearningPlatform() {
                   </>
                 ) : (
                   <>
-                    Small steps.
+                    Adapt like a chameleon.
                     <br />
-                    <em>Stronger signals.</em>
+                    <em>From SEO to GEO.</em>
                   </>
                 )}
               </h1>
@@ -313,7 +316,7 @@ export function LearningPlatform() {
                   ? "A little clarity goes a long way. Get to know the language of search and AI."
                   : view === "progress"
                     ? "Every question is a step forward. Here’s what you’ve learned along the way."
-                    : "Understand search. Get to know AI. Build the knowledge to help great ideas get found."}
+                    : "A little curiosity. A happy learning journey from SEO to GEO."}
               </p>
             </div>
             <DiscoveryArt />
@@ -878,8 +881,8 @@ export function LearningPlatform() {
             </span>
             <DialogTitle>A little guidance to get you going.</DialogTitle>
             <DialogDescription>
-              Signal is your starting point for understanding SEO, GEO, and AI
-              visibility. No experience needed.
+              Happy Chameleon is your starting point for understanding SEO, GEO,
+              and AI visibility. No experience needed.
             </DialogDescription>
           </DialogHeader>
           <div className="guidance-steps">

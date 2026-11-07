@@ -128,7 +128,7 @@
   }
 }
 
-/* Signal's quiet, botanical learning space. */
+/* Happy Chameleon's quiet, botanical learning space. */
 body {
   margin: 0;
   font-size: 14px;
@@ -172,57 +172,48 @@ button:not(:disabled),
   inset: 0 auto 0 0;
   z-index: 20;
   width: 242px;
-  padding: 39px 23px 20px;
+  padding: 24px 23px 20px;
   background: #f1f3ec;
   border-right: 1px solid #e3e7dc;
   display: flex;
   flex-direction: column;
 }
 .brand {
+  position: relative;
+  margin-left: -6px;
   display: inline-flex;
-  align-items: center;
-  gap: 11px;
+  align-items: flex-end;
+  gap: 0;
   width: fit-content;
+  min-height: 40px;
   color: #294d36;
   font-size: 35px;
   font-weight: 650;
   letter-spacing: -1.8px;
   line-height: 1;
 }
-.brand-period {
-  color: #8ea47a;
+.brand-name {
+  margin-bottom: 1.5px;
+  font-size: 23px;
+  letter-spacing: -0.8px;
+  line-height: 0.85;
 }
-.signal-mark {
-  position: relative;
-  width: 31px;
-  height: 33px;
-  display: inline-flex;
-  align-items: end;
-  justify-content: center;
-  gap: 3px;
-  transform: rotate(-8deg);
+.chameleon-logo {
+  display: block;
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
 }
-.signal-mark > span {
-  width: 5px;
-  border-radius: 4px;
-  background: #3e6648;
-  height: 14px;
-}
-.signal-mark > span:nth-child(2) {
-  height: 24px;
-  background: #739568;
-}
-.signal-mark > span:nth-child(3) {
-  height: 32px;
-  background: #3e6648;
-}
-.signal-mark > span:nth-child(4) {
-  height: 21px;
-  background: #a5b58d;
+.brand > .chameleon-logo {
+  width: 56px;
+  height: 56px;
+  margin-right: -7px;
 }
 .sidebar-tagline {
   color: #838a7b;
   font-size: 10px;
+  line-height: 1.6;
   margin: 16px 0 49px;
   letter-spacing: -0.15px;
 }
@@ -511,7 +502,7 @@ button:not(:disabled),
   padding: 15px 13px;
   transform: rotate(-5deg);
 }
-.mini-signal {
+.mini-brand {
   width: 32px;
   height: 32px;
   background: #f0f4e9;
@@ -519,8 +510,9 @@ button:not(:disabled),
   display: grid;
   place-items: center;
 }
-.signal-mark-small {
-  transform: scale(0.55) rotate(-8deg);
+.chameleon-logo-small {
+  width: 28px;
+  height: 24px;
 }
 .discovered-card > div > span {
   display: block;
@@ -1584,13 +1576,21 @@ button:not(:disabled),
     backdrop-filter: blur(12px);
   }
   .brand {
+    margin-left: -4px;
     font-size: 28px;
-    gap: 7px;
+    gap: 0;
     flex-shrink: 0;
+    min-height: 28px;
   }
-  .brand > .signal-mark {
-    transform: scale(0.8) rotate(-8deg);
-    width: 27px;
+  .brand-name {
+    margin-bottom: 2px;
+    font-size: 18px;
+    line-height: 0.8;
+  }
+  .brand > .chameleon-logo {
+    width: 38px;
+    height: 38px;
+    margin-right: -4px;
   }
   .sidebar-tagline,
   .nav-label,
