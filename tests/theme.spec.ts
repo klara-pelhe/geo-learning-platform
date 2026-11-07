@@ -1,0 +1,68 @@
+import { expect, test } from "@playwright/test";
+
+test("theme follows the system, supports the keyboard, and remembers a choice", async ({
+  page,
+}, testInfo) => {
+  const errors: string[] = [];
+  page.on("pageerror", (error) => errors.push(error.message));
+  await page.emulateMedia({ colorScheme: "light" });
+  await page.goto("/");
+  const themeSwitch = page.getByRole("switch", { name: "Dark mode" });
+  await expect(themeSwitch).not.toBeChecked();
+
+  await page.emulateMedia({ colorScheme: "dark" });
+  await expect(themeSwitch).toBeChecked();
+  await expect(page.locator("html")).toHaveClass(/dark/);
+  await page.getByRole("radio").first().check();
+  await page.getByRole("button", { name: "Check answer" }).click();
+  await expect(page.getByRole("status")).toContainText("That’s right");
+  await page.evaluate(() => {
+    if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
+    window.scrollTo(0, 0);
+  });
+  await page.screenshot({ path: testInfo.outputPath("dark-quiz.png"), fullPage: true, animations: "disabled" });
+
+  await themeSwitch.focus();
+  await page.keyboard.press("Space");
+  await expect(themeSwitch).not.toBeChecked();
+  await expect(page.locator("html")).toHaveClass(/light/);
+  await page.reload();
+  await expect(themeSwitch).not.toBeChecked();
+  await expect(page.getByRole("status")).toContainText("That’s right");
+  await page.screenshot({ path: testInfo.outputPath("light-quiz.png"), fullPage: true, animations: "disabled" });
+
+  await themeSwitch.click();
+  await expect(themeSwitch).toBeChecked();
+  await page.reload();
+  await expect(themeSwitch).toBeChecked();
+  await page.emulateMedia({ colorScheme: "light" });
+  await expect(themeSwitch).toBeChecked();
+  await page.getByRole("button", { name: "Glossary", exact: true }).click();
+  await page.getByRole("textbox", { name: "Search glossary" }).fill("structured data");
+  await expect(page.locator(".glossary-card")).toHaveCount(1);
+  await page.screenshot({ path: testInfo.outputPath("dark-glossary.png"), fullPage: true, animations: "disabled" });
+  await page.getByRole("button", { name: "My progress", exact: true }).click();
+  await page.getByRole("button", { name: "Reset quiz progress" }).click();
+  await expect(page.getByRole("dialog")).toBeVisible();
+  await page.screenshot({ path: testInfo.outputPath("dark-dialog.png"), fullPage: true, animations: "disabled" });
+  await page.getByRole("button", { name: "Keep my progress" }).click();
+
+  expect(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth)).toBe(false);
+  expect(errors).toEqual([]);
+});
+
+test("theme switches immediately without transitions", async ({ page }) => {
+  await page.emulateMedia({ colorScheme: "light" });
+  await page.goto("/");
+  const themeSwitch = page.getByRole("switch", { name: "Dark mode" });
+  await themeSwitch.click();
+  await expect(themeSwitch).toBeChecked();
+  const duration = await page.locator(".quiz-card").evaluate(
+    (element) => parseFloat(getComputedStyle(element).transitionDuration),
+  );
+  expect(duration).toBeLessThan(0.001);
+  const thumbDuration = await page.locator('[data-slot="switch-thumb"]').evaluate(
+    (element) => parseFloat(getComputedStyle(element).transitionDuration),
+  );
+  expect(thumbDuration).toBe(0);
+});

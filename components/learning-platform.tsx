@@ -43,6 +43,7 @@ import {
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Separator } from "@/components/ui/separator";
+import { ThemeSwitcher } from "@/components/theme-switcher";
 import {
   Accordion,
   AccordionContent,
@@ -278,7 +279,10 @@ export function LearningPlatform() {
             <span>{navigation.find((item) => item.id === view)?.label}</span>
           </div>
           <div className="topbar-right">
-            <span className="live-dot" /> Your growth starts here{" "}
+            <span className="growth-note">
+              <span className="live-dot" /> Your growth starts here
+            </span>
+            <ThemeSwitcher />
             <span className="profile-icon">
               <Sprout size={18} />
             </span>
