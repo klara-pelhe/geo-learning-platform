@@ -185,3 +185,186 @@ test("quiz fits small and medium screens", async ({ page }) => {
     ).toBe(false);
   }
 });
+
+test("timed questions expire, lock answers, and wait between questions", async ({
+  page,
+}, testInfo) => {
+  const now = new Date();
+  await page.clock.install({ time: now });
+  await page.clock.pauseAt(new Date(now.getTime() + 1_000));
+  await page.emulateMedia({ colorScheme: "dark" });
+  await page.goto("/");
+  await expect(page.locator("html")).toHaveClass(/dark/);
+  await expect(
+    page.getByRole("button", { name: "Without timer", exact: true }),
+  ).toHaveAttribute("aria-pressed", "true");
+  await page.getByRole("button", { name: "With timer", exact: true }).click();
+  await expect(page.getByLabel("Seconds per answer")).toHaveValue("15");
+  await expect(
+    page.getByLabel("Seconds per answer").locator("option"),
+  ).toHaveCount(15);
+  await page.screenshot({
+    path: testInfo.outputPath("dark-timer-settings.png"),
+    fullPage: true,
+    animations: "disabled",
+  });
+  await expect(
+    page.getByRole("heading", { name: "What does SEO stand for?" }),
+  ).toHaveCount(0);
+  // Time does not run until the learner starts the question.
+  await page.clock.runFor(15_000);
+  await expect(page.getByRole("status")).toHaveCount(0);
+  await page.getByRole("button", { name: "Start question" }).click();
+  await expect(page.getByRole("timer")).toContainText("15s remaining");
+  await page.getByRole("radio").first().check();
+  await page.clock.runFor(14_000);
+  await expect(page.getByRole("timer")).toContainText("1s remaining");
+  await page.screenshot({
+    path: testInfo.outputPath("dark-timer-active.png"),
+    fullPage: true,
+    animations: "disabled",
+  });
+  await page.clock.runFor(1_000);
+  await expect(page.getByRole("status")).toContainText("Time’s up");
+  await expect(page.getByRole("status")).toContainText(
+    "Correct answer: Search Engine Optimization",
+  );
+  await expect(page.getByRole("radio").first()).toBeDisabled();
+  await expect(page.getByRole("button", { name: "Check answer" })).toHaveCount(
+    0,
+  );
+  await page.clock.runFor(20_000);
+  await expect(page.getByRole("status")).toContainText("Time’s up");
+  await page.getByRole("button", { name: "Next question" }).click();
+  await expect(
+    page.getByRole("heading", { name: "Ready for question 2?" }),
+  ).toBeVisible();
+  await page.getByRole("button", { name: "Start question" }).click();
+  await expect(page.getByRole("timer")).toContainText("15s remaining");
+  await expect(
+    page.getByRole("button", { name: "Previous", exact: true }),
+  ).toBeDisabled();
+  await page.getByRole("radio").nth(1).check();
+  await page.getByRole("button", { name: "Check answer" }).click();
+  await page.clock.runFor(17_000);
+  await expect(page.getByRole("status")).toContainText("That’s right");
+  await expect(page.getByRole("timer")).toHaveCount(0);
+  await page.getByRole("button", { name: "Previous", exact: true }).click();
+  await expect(page.getByRole("status")).toContainText("Time’s up");
+});
+
+test("shorter timers retain their deadlines through reloads and navigation", async ({
+  page,
+}) => {
+  await page.clock.install();
+  await page.goto("/");
+  await page.getByRole("button", { name: "With timer", exact: true }).click();
+  await page.getByLabel("Seconds per answer").selectOption("5");
+  await page.getByRole("button", { name: "Start question" }).click();
+  await page.clock.runFor(2_000);
+  await page.reload();
+  await expect(page.getByRole("timer")).toContainText("3s remaining");
+  await page.getByRole("button", { name: "Glossary", exact: true }).click();
+  await page.clock.runFor(3_000);
+  await page
+    .getByRole("button", { name: "Learning path", exact: true })
+    .click();
+  await expect(page.getByRole("status")).toContainText("Time’s up");
+  await page.reload();
+  await expect(page.getByRole("status")).toContainText("Time’s up");
+  await page.getByRole("button", { name: "Next question" }).click();
+  await page.getByRole("button", { name: "Start question" }).click();
+  await expect(page.getByRole("timer")).toContainText("5s remaining");
+});
+
+test("a saved expired deadline locks immediately after reopening the quiz", async ({
+  page,
+}) => {
+  await page.addInitScript(() => {
+    localStorage.setItem(
+      "signal:foundations:v2",
+      JSON.stringify({
+        version: 2,
+        answers: Array(25).fill(null),
+        cursor: 0,
+        complete: false,
+        timeLimit: 1,
+        deadline: Date.now() - 1_000,
+      }),
+    );
+  });
+  await page.goto("/");
+  await expect(page.getByRole("status")).toContainText("Time’s up");
+  await expect(page.getByRole("radio").first()).toBeDisabled();
+});
+
+test("timeouts count in results and review, and restarting allows untimed play", async ({
+  page,
+}) => {
+  await page.clock.install();
+  await page.goto("/");
+  await page.evaluate(() =>
+    localStorage.setItem(
+      "signal:foundations:v2",
+      JSON.stringify({
+        version: 2,
+        answers: Array.from({ length: 25 }, (_, index) =>
+          index === 24 ? null : index % 4,
+        ),
+        cursor: 24,
+        complete: false,
+        timeLimit: 1,
+        deadline: null,
+      }),
+    ),
+  );
+  await page.reload();
+  await page.getByRole("button", { name: "Start question" }).click();
+  await page.clock.runFor(1_000);
+  await expect(page.getByRole("status")).toContainText("Time’s up");
+  await page.getByRole("button", { name: "See my results" }).click();
+  await expect(page.locator(".result-score")).toContainText("24 / 25");
+  await expect(page.locator(".path-step-done")).toHaveCount(4);
+  await page
+    .getByRole("button", {
+      name: "25. Which tool helps you check how Google has indexed a specific URL?",
+    })
+    .click();
+  await expect(page.locator(".review-answer").last()).toContainText(
+    "Your answer: Time ran out",
+  );
+  await expect(page.locator(".review-answer").last()).toContainText(
+    "Correct answer: The URL Inspection tool",
+  );
+  await page.reload();
+  await expect(page.locator(".result-score")).toContainText("24 / 25");
+  await page.getByRole("button", { name: "Try the quiz again" }).click();
+  await page.getByRole("button", { name: "Start fresh" }).click();
+  await expect(page.getByLabel("Seconds per answer")).toHaveValue("1");
+  await page
+    .getByRole("button", { name: "Without timer", exact: true })
+    .click();
+  await page.reload();
+  await page.clock.runFor(20_000);
+  await expect(
+    page.getByRole("heading", { name: "What does SEO stand for?" }),
+  ).toBeVisible();
+  await expect(page.getByRole("timer")).toHaveCount(0);
+  await expect(page.getByRole("status")).toHaveCount(0);
+  await page.getByRole("radio").first().check();
+  await page.getByRole("button", { name: "Check answer" }).click();
+  await expect(page.getByRole("status")).toContainText("That’s right");
+});
+
+test("timer choices fit small and medium screens", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "With timer", exact: true }).click();
+  for (const width of [320, 768, 1024, 1280]) {
+    await page.setViewportSize({ width, height: 900 });
+    expect(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth > window.innerWidth,
+      ),
+    ).toBe(false);
+  }
+});

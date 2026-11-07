@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import {
@@ -56,6 +56,7 @@ import {
   freshProgress,
   saveProgress,
   useQuizProgress,
+  TIMED_OUT,
   type QuizProgress,
 } from "@/lib/progress";
 
@@ -147,6 +148,36 @@ function TopicBreakdown({ progress }: { progress: QuizProgress }) {
   );
 }
 
+function QuestionCountdown({
+  deadline,
+  limit,
+}: {
+  deadline: number;
+  limit: number;
+}) {
+  const [remaining, setRemaining] = useState(() =>
+    Math.max(0, Math.ceil((deadline - Date.now()) / 1000)),
+  );
+  useEffect(() => {
+    const interval = window.setInterval(() => {
+      setRemaining(Math.max(0, Math.ceil((deadline - Date.now()) / 1000)));
+    }, 100);
+    return () => window.clearInterval(interval);
+  }, [deadline]);
+
+  return (
+    <div className={cn("question-timer", remaining <= 3 && "timer-urgent")}>
+      <span role="timer" aria-live="off">
+        <Clock3 size={15} aria-hidden="true" /> {remaining}s remaining
+      </span>
+      <Progress
+        value={(remaining / limit) * 100}
+        aria-label="Answer time remaining"
+      />
+    </div>
+  );
+}
+
 export function LearningPlatform() {
   const progress = useQuizProgress();
   const [view, setView] = useState<View>("learn");
@@ -167,22 +198,60 @@ export function LearningPlatform() {
   const submitted = recorded !== null;
   const answer = submitted ? String(recorded) : selected;
   const isCorrect = recorded === question.correct;
+  const timedOut = recorded === TIMED_OUT;
+  const waitingToStart =
+    progress.timeLimit !== null && !submitted && progress.deadline === null;
+  const canChangeMode = answeredCount === 0 && progress.deadline === null;
   const source = sources[question.source];
+
+  useEffect(() => {
+    if (progress.deadline === null) return;
+    function expire() {
+      if (Date.now() < progress.deadline!) return;
+      const answers = [...progress.answers];
+      answers[progress.cursor] = TIMED_OUT;
+      saveProgress({ ...progress, answers, deadline: null });
+    }
+    const timeout = window.setTimeout(
+      expire,
+      Math.max(0, progress.deadline - Date.now()),
+    );
+    // A background tab may throttle timers; reconcile as soon as it is revisited.
+    document.addEventListener("visibilitychange", expire);
+    window.addEventListener("focus", expire);
+    return () => {
+      window.clearTimeout(timeout);
+      document.removeEventListener("visibilitychange", expire);
+      window.removeEventListener("focus", expire);
+    };
+  }, [progress]);
 
   function changeView(next: View) {
     setView(next);
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
   function moveTo(index: number) {
-    saveProgress({ ...progress, cursor: index });
+    saveProgress({ ...progress, cursor: index, deadline: null });
     setSelected(null);
     requestAnimationFrame(() => questionHeading.current?.focus());
   }
   function checkAnswer() {
-    if (selected === null || submitted) return;
+    if (selected === null || submitted || waitingToStart) return;
     const answers = [...progress.answers];
-    answers[progress.cursor] = Number(selected);
-    saveProgress({ ...progress, answers });
+    answers[progress.cursor] =
+      progress.deadline !== null && Date.now() >= progress.deadline
+        ? TIMED_OUT
+        : Number(selected);
+    saveProgress({ ...progress, answers, deadline: null });
+  }
+  function startQuestion() {
+    if (progress.timeLimit === null || !waitingToStart) return;
+    setSelected(null);
+    saveProgress({
+      ...progress,
+      deadline: Date.now() + progress.timeLimit * 1000,
+    });
+    requestAnimationFrame(() => questionHeading.current?.focus());
   }
   function nextQuestion() {
     if (progress.cursor === questions.length - 1)
@@ -190,7 +259,7 @@ export function LearningPlatform() {
     else moveTo(progress.cursor + 1);
   }
   function restart() {
-    saveProgress(freshProgress());
+    saveProgress({ ...freshProgress(), timeLimit: progress.timeLimit });
     setSelected(null);
     setView("learn");
     setRestartOpen(false);
@@ -341,7 +410,8 @@ export function LearningPlatform() {
                   data-question-count={`${questions.length} questions`}
                 >
                   <Clock3 size={14} /> 10–15 min{" "}
-                  <span className="meta-dot">·</span> {questions.length} questions
+                  <span className="meta-dot">·</span> {questions.length}{" "}
+                  questions
                 </span>
               </div>
               <div className="learning-grid">
@@ -410,140 +480,272 @@ export function LearningPlatform() {
                         />
                       </div>
                       <CardContent className="question-content">
-                        <Badge variant="outline" className="topic-badge">
-                          {question.topic === "SEO basics" ? (
-                            <Search size={12} />
-                          ) : question.topic === "GEO & AI" ? (
-                            <Sparkles size={12} />
-                          ) : question.topic === "Technical SEO" ? (
-                            <Settings2 size={12} />
-                          ) : (
-                            <BookOpen size={12} />
-                          )}
-                          {question.topic}
-                        </Badge>
-                        <h3 ref={questionHeading} tabIndex={-1}>
-                          {question.prompt}
-                        </h3>
-                        <p className="question-hint">
-                          A small question to build a big foundation. Choose one
-                          answer.
-                        </p>
-                        <RadioGroup
-                          aria-label={question.prompt}
-                          value={answer ?? ""}
-                          onValueChange={(value) => setSelected(String(value))}
-                          disabled={submitted}
-                          className="answer-options"
-                        >
-                          {question.options.map((option, index) => (
-                            <label
-                              key={`${question.id}-${index}`}
-                              className={cn(
-                                "answer-option",
-                                answer === String(index) && "option-selected",
-                                submitted &&
-                                  index === question.correct &&
-                                  "option-correct",
-                                submitted &&
-                                  recorded === index &&
-                                  !isCorrect &&
-                                  "option-wrong",
-                                submitted && "option-submitted",
-                              )}
-                            >
-                              <span className="answer-letter">
-                                {String.fromCharCode(65 + index)}
-                              </span>
-                              <span className="answer-text">{option}</span>
-                              {submitted && index === question.correct ? (
-                                <Check
-                                  className="answer-feedback-icon"
-                                  size={19}
-                                />
-                              ) : submitted && recorded === index ? (
-                                <X className="answer-feedback-icon" size={19} />
-                              ) : (
-                                <RadioGroupItem
-                                  value={String(index)}
-                                  aria-label={option}
-                                />
-                              )}
-                            </label>
-                          ))}
-                        </RadioGroup>
-                        {submitted && (
-                          <div
-                            className={cn(
-                              "answer-explanation",
-                              !isCorrect && "explanation-incorrect",
-                            )}
-                            role="status"
-                          >
-                            <span className="explanation-icon">
-                              {isCorrect ? (
-                                <Check size={17} />
-                              ) : (
-                                <Lightbulb size={17} />
-                              )}
-                            </span>
-                            <div>
-                              <strong>
-                                {isCorrect
-                                  ? "That’s right. A strong start!"
-                                  : "One to remember. You’re here to learn."}
-                              </strong>
-                              <p>{question.explanation}</p>
-                              <a
-                                href={source.url}
-                                target="_blank"
-                                rel="noreferrer"
+                        <div className="quiz-mode">
+                          {canChangeMode ? (
+                            <>
+                              <span
+                                className="quiz-mode-label"
+                                id="quiz-mode-label"
                               >
-                                {source.label} <ExternalLink size={11} />
-                              </a>
-                            </div>
-                          </div>
-                        )}
-                        <div className="question-actions">
-                          <Button
-                            variant="ghost"
-                            disabled={progress.cursor === 0}
-                            onClick={() => moveTo(progress.cursor - 1)}
-                            className="back-button"
-                          >
-                            <ArrowLeft size={15} /> Previous
-                          </Button>
-                          {submitted ? (
-                            <Button
-                              onClick={nextQuestion}
-                              className="primary-action"
-                            >
-                              {progress.cursor === questions.length - 1
-                                ? "See my results"
-                                : "Next question"}
-                              <ArrowRight size={16} />
-                            </Button>
+                                Choose your pace
+                              </span>
+                              <div
+                                className="quiz-mode-options"
+                                role="group"
+                                aria-labelledby="quiz-mode-label"
+                              >
+                                <Button
+                                  variant="outline"
+                                  aria-pressed={progress.timeLimit === null}
+                                  onClick={() => {
+                                    setSelected(null);
+                                    saveProgress({
+                                      ...progress,
+                                      timeLimit: null,
+                                    });
+                                  }}
+                                >
+                                  Without timer
+                                </Button>
+                                <Button
+                                  variant="outline"
+                                  aria-pressed={progress.timeLimit !== null}
+                                  onClick={() => {
+                                    setSelected(null);
+                                    saveProgress({
+                                      ...progress,
+                                      timeLimit: 15,
+                                    });
+                                  }}
+                                >
+                                  <Clock3 size={14} /> With timer
+                                </Button>
+                                {progress.timeLimit !== null && (
+                                  <label className="timer-limit">
+                                    Seconds per answer
+                                    <select
+                                      value={progress.timeLimit}
+                                      onChange={(event) =>
+                                        saveProgress({
+                                          ...progress,
+                                          timeLimit: Number(event.target.value),
+                                        })
+                                      }
+                                    >
+                                      {Array.from(
+                                        { length: 15 },
+                                        (_, index) => 15 - index,
+                                      ).map((seconds) => (
+                                        <option key={seconds} value={seconds}>
+                                          {seconds}s
+                                        </option>
+                                      ))}
+                                    </select>
+                                  </label>
+                                )}
+                              </div>
+                            </>
                           ) : (
-                            <Button
-                              disabled={selected === null}
-                              onClick={checkAnswer}
-                              className="primary-action"
-                            >
-                              Check answer <ArrowRight size={16} />
-                            </Button>
+                            <p className="quiz-mode-summary">
+                              {progress.timeLimit === null
+                                ? "Without timer · Learn at your own pace"
+                                : `With timer · ${progress.timeLimit}s per answer`}
+                              <span>Restart the quiz to change your pace.</span>
+                            </p>
                           )}
                         </div>
+                        {waitingToStart ? (
+                          <div className="timer-ready">
+                            <Clock3 size={25} aria-hidden="true" />
+                            <h3>Ready for question {progress.cursor + 1}?</h3>
+                            <p>
+                              You’ll have {progress.timeLimit} seconds to choose
+                              and check your answer. When time runs out, we’ll
+                              reveal the explanation. Take your time reading it.
+                            </p>
+                            <Button
+                              className="primary-action"
+                              onClick={startQuestion}
+                            >
+                              Start question <ArrowRight size={16} />
+                            </Button>
+                            {progress.cursor > 0 && (
+                              <Button
+                                variant="ghost"
+                                className="back-button"
+                                onClick={() => moveTo(progress.cursor - 1)}
+                              >
+                                <ArrowLeft size={15} /> Previous
+                              </Button>
+                            )}
+                          </div>
+                        ) : (
+                          <>
+                            {progress.deadline !== null &&
+                              progress.timeLimit !== null && (
+                                <QuestionCountdown
+                                  key={progress.deadline}
+                                  deadline={progress.deadline}
+                                  limit={progress.timeLimit}
+                                />
+                              )}
+                            <Badge variant="outline" className="topic-badge">
+                              {question.topic === "SEO basics" ? (
+                                <Search size={12} />
+                              ) : question.topic === "GEO & AI" ? (
+                                <Sparkles size={12} />
+                              ) : question.topic === "Technical SEO" ? (
+                                <Settings2 size={12} />
+                              ) : (
+                                <BookOpen size={12} />
+                              )}
+                              {question.topic}
+                            </Badge>
+                            <h3 ref={questionHeading} tabIndex={-1}>
+                              {question.prompt}
+                            </h3>
+                            <p className="question-hint">
+                              A small question to build a big foundation. Choose
+                              one answer.
+                            </p>
+                            <RadioGroup
+                              aria-label={question.prompt}
+                              value={answer ?? ""}
+                              onValueChange={(value) =>
+                                setSelected(String(value))
+                              }
+                              disabled={submitted}
+                              className="answer-options"
+                            >
+                              {question.options.map((option, index) => (
+                                <label
+                                  key={`${question.id}-${index}`}
+                                  className={cn(
+                                    "answer-option",
+                                    answer === String(index) &&
+                                      "option-selected",
+                                    submitted &&
+                                      index === question.correct &&
+                                      "option-correct",
+                                    submitted &&
+                                      recorded === index &&
+                                      !isCorrect &&
+                                      "option-wrong",
+                                    submitted && "option-submitted",
+                                  )}
+                                >
+                                  <span className="answer-letter">
+                                    {String.fromCharCode(65 + index)}
+                                  </span>
+                                  <span className="answer-text">{option}</span>
+                                  {submitted && index === question.correct ? (
+                                    <Check
+                                      className="answer-feedback-icon"
+                                      size={19}
+                                    />
+                                  ) : submitted && recorded === index ? (
+                                    <X
+                                      className="answer-feedback-icon"
+                                      size={19}
+                                    />
+                                  ) : (
+                                    <RadioGroupItem
+                                      value={String(index)}
+                                      aria-label={option}
+                                    />
+                                  )}
+                                </label>
+                              ))}
+                            </RadioGroup>
+                            {submitted && (
+                              <div
+                                className={cn(
+                                  "answer-explanation",
+                                  !isCorrect && "explanation-incorrect",
+                                )}
+                                role="status"
+                              >
+                                <span className="explanation-icon">
+                                  {isCorrect ? (
+                                    <Check size={17} />
+                                  ) : (
+                                    <Lightbulb size={17} />
+                                  )}
+                                </span>
+                                <div>
+                                  <strong>
+                                    {timedOut
+                                      ? "Time’s up. Let’s learn from this one."
+                                      : isCorrect
+                                        ? "That’s right. A strong start!"
+                                        : "One to remember. You’re here to learn."}
+                                  </strong>
+                                  {timedOut && (
+                                    <p>
+                                      Correct answer:{" "}
+                                      {question.options[question.correct]}
+                                    </p>
+                                  )}
+                                  <p>{question.explanation}</p>
+                                  <a
+                                    href={source.url}
+                                    target="_blank"
+                                    rel="noreferrer"
+                                  >
+                                    {source.label} <ExternalLink size={11} />
+                                  </a>
+                                </div>
+                              </div>
+                            )}
+                            <div className="question-actions">
+                              <Button
+                                variant="ghost"
+                                disabled={
+                                  progress.cursor === 0 ||
+                                  progress.deadline !== null
+                                }
+                                onClick={() => moveTo(progress.cursor - 1)}
+                                className="back-button"
+                              >
+                                <ArrowLeft size={15} /> Previous
+                              </Button>
+                              {submitted ? (
+                                <Button
+                                  onClick={nextQuestion}
+                                  className="primary-action"
+                                >
+                                  {progress.cursor === questions.length - 1
+                                    ? "See my results"
+                                    : "Next question"}
+                                  <ArrowRight size={16} />
+                                </Button>
+                              ) : (
+                                <Button
+                                  disabled={selected === null}
+                                  onClick={checkAnswer}
+                                  className="primary-action"
+                                >
+                                  Check answer <ArrowRight size={16} />
+                                </Button>
+                              )}
+                            </div>
+                          </>
+                        )}
                       </CardContent>
                       <div className="quiz-card-footer">
                         <span>
-                          <LockKeyhole size={12} /> No timer. No pressure. Just
-                          progress.
+                          <LockKeyhole size={12} />{" "}
+                          {progress.timeLimit === null
+                            ? "No timer. No pressure. Just progress."
+                            : `${progress.timeLimit}s per answer. Time to learn between questions.`}
                         </span>
                         <span className="save-status">
                           <CheckCheck size={14} />{" "}
                           {answeredCount
                             ? "Progress saved"
-                            : "Go at your own pace"}
+                            : progress.timeLimit === null
+                              ? "Go at your own pace"
+                              : "Ready when you are"}
                         </span>
                       </div>
                     </Card>
@@ -584,8 +786,7 @@ export function LearningPlatform() {
                               progress.answers[question.questionIndex] !== null,
                           );
                           const active =
-                            !progress.complete &&
-                            question.topic === topic;
+                            !progress.complete && question.topic === topic;
                           const Icon =
                             index === 0
                               ? Search
@@ -707,7 +908,9 @@ export function LearningPlatform() {
                               <p>
                                 Your answer:{" "}
                                 <strong>
-                                  {item.options[progress.answers[index]!]}
+                                  {progress.answers[index] === TIMED_OUT
+                                    ? "Time ran out"
+                                    : item.options[progress.answers[index]!]}
                                 </strong>
                               </p>
                               {progress.answers[index] !== item.correct && (
@@ -836,7 +1039,9 @@ export function LearningPlatform() {
                   <p>
                     {progress.complete
                       ? "Review your answers or try again to strengthen what you’ve learned."
-                      : "There’s no rush. Pick up your quiz right where you left off."}
+                      : progress.deadline !== null
+                        ? "Your question timer is still running. Return to the quiz to answer or review the explanation."
+                        : "Pick up your quiz right where you left off."}
                   </p>
                   <TopicBreakdown progress={progress} />
                   <Button
@@ -891,16 +1096,19 @@ export function LearningPlatform() {
           </DialogHeader>
           <div className="guidance-steps">
             <p>
-              <strong>01. Follow your curiosity.</strong> Answer {questions.length}{" "}
-              short questions. Pick one answer, then check it.
+              <strong>01. Follow your curiosity.</strong> Answer{" "}
+              {questions.length} short questions. Pick one answer, then check
+              it.
             </p>
             <p>
               <strong>02. Learn a little each time.</strong> Every answer comes
               with an explanation and a source to explore.
             </p>
             <p>
-              <strong>03. Make it your own pace.</strong> Your answers are saved
-              in this browser. Come back whenever you’re ready.
+              <strong>03. Make it your own pace.</strong> Choose no timer or
+              1–15 seconds per answer before starting. Timed questions keep
+              counting if you leave or reload. Your answers are saved in this
+              browser.
             </p>
           </div>
           <Button className="primary-action" onClick={() => setHelpOpen(false)}>

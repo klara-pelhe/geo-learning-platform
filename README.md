@@ -19,6 +19,7 @@ Open http://localhost:3000. No environment variables or external services are ne
 - Explanations and links to official Google Search documentation.
 - Four chapters: SEO basics, GEO & AI, content & trust, and technical SEO.
 - Per-topic scoring, answer review, and quiz restart.
+- Optional timed mode with 1–15 seconds per answer (15 by default), or an untimed quiz. Choose a pace before answering; restart to change it. Each timed question starts on request, locks when time expires, and leaves its explanation available without a time limit. Active deadlines survive reloads and navigation; timeouts count as incorrect answers and appear in review.
 - A searchable glossary and a progress view.
 - Responsive layout and keyboard-accessible shadcn components.
 - Versioned browser-local progress with validation and an in-memory fallback when storage is unavailable.
@@ -39,3 +40,4 @@ npx playwright test
 ```
 
 Browser tests expect the dev server at http://localhost:3000. They cover completion and scoring, incorrect-answer feedback, persisted answers, review, reset confirmation, glossary filtering, keyboard interaction, invalid saved state, and mobile overflow.
+Timer tests also cover expiration, early submissions, persisted deadlines, timed results and review, and returning to untimed mode.
