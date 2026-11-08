@@ -1,3 +1,4 @@
+import "./tests/register-markdown.mjs";
 import { defineConfig, devices } from "@playwright/test";
 
 export default defineConfig({
