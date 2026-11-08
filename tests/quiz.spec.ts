@@ -186,7 +186,7 @@ test("quiz fits small and medium screens", async ({ page }) => {
   }
 });
 
-test("timed questions expire, lock answers, and wait between questions", async ({
+test("timed questions expire, lock answers, and start immediately on Next question", async ({
   page,
 }, testInfo) => {
   const now = new Date();
@@ -202,7 +202,7 @@ test("timed questions expire, lock answers, and wait between questions", async (
   await expect(page.getByLabel("Seconds per answer")).toHaveValue("15");
   await expect(
     page.getByLabel("Seconds per answer").locator("option"),
-  ).toHaveCount(15);
+  ).toHaveText(["10s", "15s", "20s"]);
   await page.screenshot({
     path: testInfo.outputPath("dark-timer-settings.png"),
     fullPage: true,
@@ -237,9 +237,9 @@ test("timed questions expire, lock answers, and wait between questions", async (
   await expect(page.getByRole("status")).toContainText("Time’s up");
   await page.getByRole("button", { name: "Next question" }).click();
   await expect(
-    page.getByRole("heading", { name: "Ready for question 2?" }),
+    page.getByRole("heading", { name: "What is the main goal of SEO?" }),
   ).toBeVisible();
-  await page.getByRole("button", { name: "Start question" }).click();
+  await expect(page.getByRole("button", { name: "Start question" })).toHaveCount(0);
   await expect(page.getByRole("timer")).toContainText("15s remaining");
   await expect(
     page.getByRole("button", { name: "Previous", exact: true }),
@@ -253,28 +253,54 @@ test("timed questions expire, lock answers, and wait between questions", async (
   await expect(page.getByRole("status")).toContainText("Time’s up");
 });
 
-test("shorter timers retain their deadlines through reloads and navigation", async ({
-  page,
-}) => {
+for (const seconds of [10, 20]) {
+  test(`${seconds}-second timers retain their deadlines through reloads and navigation`, async ({
+    page,
+  }) => {
+    await page.clock.install();
+    await page.goto("/");
+    await page.getByRole("button", { name: "With timer", exact: true }).click();
+    await page.getByLabel("Seconds per answer").selectOption(String(seconds));
+    await page.getByRole("button", { name: "Start question" }).click();
+    await page.clock.runFor(2_000);
+    await page.reload();
+    await expect(page.getByRole("timer")).toContainText(`${seconds - 2}s remaining`);
+    await page.getByRole("button", { name: "Glossary", exact: true }).click();
+    await page.clock.runFor((seconds - 2) * 1_000);
+    await page
+      .getByRole("button", { name: "Learning path", exact: true })
+      .click();
+    await expect(page.getByRole("status")).toContainText("Time’s up");
+    await page.reload();
+    await expect(page.getByRole("status")).toContainText("Time’s up");
+    await page.getByRole("button", { name: "Next question" }).click();
+    await expect(page.getByRole("button", { name: "Start question" })).toHaveCount(0);
+    await expect(page.getByRole("timer")).toContainText(`${seconds}s remaining`);
+    await page.clock.runFor(1_000);
+    await expect(page.getByRole("timer")).toContainText(`${seconds - 1}s remaining`);
+  });
+}
+
+test("older timer settings keep saved answers and active deadlines", async ({ page }) => {
   await page.clock.install();
   await page.goto("/");
-  await page.getByRole("button", { name: "With timer", exact: true }).click();
-  await page.getByLabel("Seconds per answer").selectOption("5");
-  await page.getByRole("button", { name: "Start question" }).click();
-  await page.clock.runFor(2_000);
+  await page.evaluate(() =>
+    localStorage.setItem("signal:foundations:v2", JSON.stringify({
+      version: 2,
+      answers: Array.from({ length: 25 }, (_, index) => index === 0 ? 0 : null),
+      cursor: 1,
+      complete: false,
+      timeLimit: 5,
+      deadline: Date.now() + 3_000,
+    })),
+  );
   await page.reload();
   await expect(page.getByRole("timer")).toContainText("3s remaining");
-  await page.getByRole("button", { name: "Glossary", exact: true }).click();
+  await expect(page.locator(".path-summary")).toContainText("1 of 25 answered");
   await page.clock.runFor(3_000);
-  await page
-    .getByRole("button", { name: "Learning path", exact: true })
-    .click();
-  await expect(page.getByRole("status")).toContainText("Time’s up");
-  await page.reload();
   await expect(page.getByRole("status")).toContainText("Time’s up");
   await page.getByRole("button", { name: "Next question" }).click();
-  await page.getByRole("button", { name: "Start question" }).click();
-  await expect(page.getByRole("timer")).toContainText("5s remaining");
+  await expect(page.getByRole("timer")).toContainText("10s remaining");
 });
 
 test("a saved expired deadline locks immediately after reopening the quiz", async ({
@@ -288,7 +314,7 @@ test("a saved expired deadline locks immediately after reopening the quiz", asyn
         answers: Array(25).fill(null),
         cursor: 0,
         complete: false,
-        timeLimit: 1,
+        timeLimit: 10,
         deadline: Date.now() - 1_000,
       }),
     );
@@ -313,14 +339,14 @@ test("timeouts count in results and review, and restarting allows untimed play",
         ),
         cursor: 24,
         complete: false,
-        timeLimit: 1,
+        timeLimit: 10,
         deadline: null,
       }),
     ),
   );
   await page.reload();
   await page.getByRole("button", { name: "Start question" }).click();
-  await page.clock.runFor(1_000);
+  await page.clock.runFor(10_000);
   await expect(page.getByRole("status")).toContainText("Time’s up");
   await page.getByRole("button", { name: "See my results" }).click();
   await expect(page.locator(".result-score")).toContainText("24 / 25");
@@ -340,7 +366,7 @@ test("timeouts count in results and review, and restarting allows untimed play",
   await expect(page.locator(".result-score")).toContainText("24 / 25");
   await page.getByRole("button", { name: "Try the quiz again" }).click();
   await page.getByRole("button", { name: "Start fresh" }).click();
-  await expect(page.getByLabel("Seconds per answer")).toHaveValue("1");
+  await expect(page.getByLabel("Seconds per answer")).toHaveValue("10");
   await page
     .getByRole("button", { name: "Without timer", exact: true })
     .click();

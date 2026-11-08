@@ -57,6 +57,7 @@ import {
   saveProgress,
   useQuizProgress,
   TIMED_OUT,
+  TIMER_LIMITS,
   type QuizProgress,
 } from "@/lib/progress";
 
@@ -231,7 +232,14 @@ export function LearningPlatform() {
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
   function moveTo(index: number) {
-    saveProgress({ ...progress, cursor: index, deadline: null });
+    saveProgress({
+      ...progress,
+      cursor: index,
+      deadline:
+        progress.timeLimit !== null && progress.answers[index] === null
+          ? Date.now() + progress.timeLimit * 1000
+          : null,
+    });
     setSelected(null);
     requestAnimationFrame(() => questionHeading.current?.focus());
   }
@@ -532,10 +540,7 @@ export function LearningPlatform() {
                                         })
                                       }
                                     >
-                                      {Array.from(
-                                        { length: 15 },
-                                        (_, index) => 15 - index,
-                                      ).map((seconds) => (
+                                      {TIMER_LIMITS.map((seconds) => (
                                         <option key={seconds} value={seconds}>
                                           {seconds}s
                                         </option>
