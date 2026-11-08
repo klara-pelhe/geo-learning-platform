@@ -1,396 +1,665 @@
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
+import {
+  getQuestions,
+  glossary,
+  levels,
+  questions,
+  topics,
+  type Level,
+} from "../lib/quiz";
+import {
+  chooseQuestionIds,
+  getModeTopics,
+  getSessionQuestions,
+  quizModes,
+  type QuizMode,
+} from "../lib/quiz-session";
 
-test("complete a quiz, retain progress, review answers, and reset", async ({
+const storageKey = "signal:quiz:v4";
+function attempt(level: Level, mode: QuizMode = "mixed", overrides = {}) {
+  const ids = chooseQuestionIds(level, mode, {});
+  return {
+    version: 4,
+    level,
+    mode,
+    sessionId: `test-${level}-${mode}`,
+    questionIds: ids,
+    answers: ids.map(() => null),
+    seen: {},
+    cursor: 0,
+    complete: false,
+    timeLimit: null,
+    deadline: null,
+    ...overrides,
+  };
+}
+async function seed(page: Page, level: Level, attempts: object) {
+  await page.addInitScript(
+    ({ key, state }) => {
+      if (!localStorage.getItem(key))
+        localStorage.setItem(key, JSON.stringify(state));
+    },
+    { key: storageKey, state: { version: 4, level, attempts } },
+  );
+}
+async function start(
+  page: Page,
+  level: Level = "beginner",
+  mode: QuizMode = "mixed",
+) {
+  await page.goto("/");
+  await page
+    .getByRole("button", {
+      name: `${levels.find((item) => item.id === level)!.label} level`,
+      exact: true,
+    })
+    .click();
+  await page
+    .getByRole("button", {
+      name: quizModes.find((item) => item.id === mode)!.label,
+      exact: true,
+    })
+    .click();
+  await page
+    .getByRole("button", { name: "Start 30-question quiz", exact: true })
+    .click();
+}
+async function saved(page: Page) {
+  return page.evaluate(
+    (key) => JSON.parse(localStorage.getItem(key)!),
+    storageKey,
+  );
+}
+async function currentQuestion(page: Page) {
+  const state = await saved(page);
+  const progress = state.attempts[state.level];
+  return getQuestions(state.level).find(
+    (question) => question.id === progress.questionIds[progress.cursor],
+  )!;
+}
+
+test("300 Markdown questions, 100 per level and 20 per cluster", () => {
+  expect(questions).toHaveLength(300);
+  expect(new Set(questions.map((question) => question.id)).size).toBe(300);
+  expect(new Set(questions.map((question) => question.prompt)).size).toBe(300);
+  for (const level of levels) {
+    const bank = getQuestions(level.id);
+    expect(bank).toHaveLength(100);
+    for (const topic of topics)
+      expect(bank.filter((question) => question.topic === topic)).toHaveLength(
+        20,
+      );
+    for (const question of bank) {
+      expect(new Set(question.options).size).toBe(4);
+      expect(question.correct).toBeGreaterThanOrEqual(0);
+      expect(question.correct).toBeLessThan(4);
+      expect(question.explanation.length).toBeGreaterThan(30);
+      expect(question.source.url).toMatch(/^https:\/\//);
+    }
+  }
+});
+
+test("session sampling is fixed at 30, balanced by focus, and covers unseen questions before repeats", () => {
+  for (const level of levels) {
+    for (const mode of quizModes) {
+      const seen: Record<string, number> = {};
+      const allowed = getModeTopics(mode.id);
+      const poolSize = getQuestions(level.id).filter((question) =>
+        allowed.includes(question.topic),
+      ).length;
+      for (let session = 0; session < Math.floor(poolSize / 30); session++) {
+        const ids = chooseQuestionIds(level.id, mode.id, seen);
+        expect(ids).toHaveLength(30);
+        expect(new Set(ids).size).toBe(30);
+        expect(ids.every((id) => seen[id] === undefined)).toBe(true);
+        const chosen = getSessionQuestions({
+          level: level.id,
+          questionIds: ids,
+        });
+        for (const topic of allowed)
+          expect(
+            chosen.filter((question) => question.topic === topic),
+          ).toHaveLength(30 / allowed.length);
+        expect(
+          chosen.every((question) => allowed.includes(question.topic)),
+        ).toBe(true);
+        ids.forEach((id) => (seen[id] = 0));
+      }
+      expect(Object.keys(seen)).toHaveLength(Math.floor(poolSize / 30) * 30);
+      const remainder = poolSize - Object.keys(seen).length;
+      const last = chooseQuestionIds(level.id, mode.id, seen);
+      expect(last.filter((id) => seen[id] === undefined)).toHaveLength(
+        remainder,
+      );
+      expect(chooseQuestionIds(level.id, mode.id, seen)).toHaveLength(30);
+    }
+  }
+});
+
+test("setup offers only SEO, GEO, Mixed and a fixed 30-question quiz", async ({
   page,
 }, testInfo) => {
-  const errors: string[] = [];
-  page.on("pageerror", (error) => errors.push(error.message));
   await page.goto("/");
   await expect(
-    page.getByRole("heading", { name: "What does SEO stand for?" }),
-  ).toBeVisible();
+    page.getByRole("group", { name: "Quiz topic" }).getByRole("button"),
+  ).toHaveCount(3);
+  await expect(
+    page.getByRole("button", { name: "Mixed", exact: true }),
+  ).toHaveAttribute("aria-pressed", "true");
+  await expect(page.getByRole("combobox")).toHaveCount(0);
+  await expect(page.getByRole("radio")).toHaveCount(0);
+  await expect(page.locator(".level-picker-heading")).toContainText(
+    "100 questions in this level",
+  );
+  await page.screenshot({
+    path: testInfo.outputPath("quiz-setup.png"),
+    fullPage: true,
+  });
+});
+
+for (const mode of quizModes) {
+  test(`${mode.label} sessions contain only the selected focus and persist their question order`, async ({
+    page,
+  }) => {
+    await start(page, "intermediate", mode.id);
+    const state = await saved(page);
+    const session = state.attempts.intermediate;
+    expect(session.questionIds).toHaveLength(30);
+    expect(session.mode).toBe(mode.id);
+    expect(
+      getSessionQuestions(session).every((question) =>
+        getModeTopics(mode.id).includes(question.topic),
+      ),
+    ).toBe(true);
+    await expect(page.locator(".question-counter")).toContainText("/ 30");
+    await page.reload();
+    expect((await saved(page)).attempts.intermediate.questionIds).toEqual(
+      session.questionIds,
+    );
+    await expect(
+      page.getByRole("heading", {
+        name: getSessionQuestions(session)[0].prompt,
+        exact: true,
+      }),
+    ).toBeVisible();
+  });
+}
+
+test("complete exactly 30 questions, review results, and start an unseen session while keeping bank coverage", async ({
+  page,
+}) => {
+  test.setTimeout(90_000);
+  const errors: string[] = [];
+  page.on("pageerror", (error) => errors.push(error.message));
+  await start(page);
+  const firstState = await saved(page);
+  const session = firstState.attempts.beginner;
+  const selected = getSessionQuestions(session);
   await expect(
     page.getByRole("button", { name: "Check answer" }),
   ).toBeDisabled();
-  await page.screenshot({
-    path: testInfo.outputPath("foundations.png"),
-    fullPage: true,
-  });
-  await page.getByRole("radio").nth(1).check();
-  await page.getByRole("button", { name: "Check answer" }).click();
-  await expect(page.getByRole("status")).toContainText("One to remember");
-  await expect(page.getByRole("status")).toContainText(
-    "Search Engine Optimization",
-  );
-  await page.getByRole("button", { name: "Next question" }).click();
-  await page.reload();
-  await expect(
-    page.getByRole("heading", { name: "What is the main goal of SEO?" }),
-  ).toBeVisible();
-  await page.getByRole("button", { name: "Previous", exact: true }).click();
-  await expect(page.getByRole("status")).toContainText("One to remember");
-  await page.getByRole("button", { name: "Next question" }).click();
-  const correctOptions = [
-    0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2,
-    3, 0, 1, 2, 3, 0, 1, 2, 3, 0,
-  ];
-  for (let index = 1; index < correctOptions.length; index++) {
-    if (index === 15 || index === 24) {
-      await expect(page.locator(".question-counter")).toContainText(`/ 25`);
-      await expect(page.locator(".topic-badge")).toContainText("Technical SEO");
-      await expect(page.locator(".path-step-active")).toContainText("10 questions");
-      await expect(page.locator(".path-step-done")).toHaveCount(3);
-    }
-    await page.getByRole("radio").nth(correctOptions[index]).check();
+  for (let index = 0; index < 30; index++) {
+    const choice =
+      index === 0 ? (selected[index].correct + 1) % 4 : selected[index].correct;
+    await page.getByRole("radio").nth(choice).check();
     await page.getByRole("button", { name: "Check answer" }).click();
-    await expect(page.getByRole("status")).toContainText("That’s right");
+    await expect(page.getByRole("status")).toContainText(
+      index === 0 ? "One to remember" : "That’s right",
+    );
+    if (index === 0) {
+      await page.getByRole("button", { name: "Next question" }).click();
+      await page.reload();
+      await page.getByRole("button", { name: "Previous", exact: true }).click();
+      await expect(page.getByRole("status")).toContainText("One to remember");
+    }
     await page
       .getByRole("button", {
-        name: index === 24 ? "See my results" : "Next question",
+        name: index === 29 ? "See my results" : "Next question",
+        exact: true,
       })
       .click();
   }
-  await expect(
-    page.getByRole("heading", { name: "You’re sending strong signals." }),
-  ).toBeVisible();
-  await expect(page.locator(".result-score")).toContainText("24 / 25");
-  await expect(page.locator(".path-step-done")).toHaveCount(4);
-  await expect(page.locator(".topic-breakdown")).toContainText("10 / 10 correct");
+  await expect(page.locator(".result-score")).toContainText("29 / 30");
+  await expect(page.locator(".path-summary")).toContainText(
+    "30 of 100 explored",
+  );
   await page.reload();
-  await expect(page.locator(".result-score")).toContainText("24 / 25");
+  await expect(page.locator(".result-score")).toContainText("29 / 30");
   await page.getByRole("button", { name: "Review your answers" }).click();
   await page
-    .getByRole("button", { name: "1. What does SEO stand for?" })
+    .getByRole("button", { name: `1. ${selected[0].prompt}`, exact: true })
     .click();
   await expect(page.locator(".review-answer").first()).toContainText(
-    "Correct answer: Search Engine Optimization",
+    `Correct answer: ${selected[0].options[selected[0].correct]}`,
   );
-  await page.getByRole("button", {
-    name: "25. Which tool helps you check how Google has indexed a specific URL?",
-  }).click();
-  await expect(page.locator(".review-answer").last()).toContainText("URL Inspection");
-  await expect(page.locator(".review-answer").last().getByRole("link")).toHaveAttribute(
-    "href", "https://support.google.com/webmasters/answer/9012289",
+  await expect(
+    page.locator(".review-answer").first().getByRole("link"),
+  ).toHaveAttribute("href", selected[0].source.url);
+  await expect(
+    page.locator(".review-card [data-slot=accordion-item]"),
+  ).toHaveCount(30);
+  await page
+    .getByRole("button", { name: "Start another quiz", exact: true })
+    .click();
+  await page
+    .getByRole("button", { name: "Keep this quiz", exact: true })
+    .click();
+  await expect(page.locator(".result-score")).toContainText("29 / 30");
+  await page
+    .getByRole("button", { name: "Start another quiz", exact: true })
+    .click();
+  await page
+    .getByRole("button", { name: "Choose quiz topic", exact: true })
+    .click();
+  await expect(page.locator(".path-summary")).toContainText(
+    "30 of 100 explored",
   );
-  await page.getByRole("button", { name: "My progress", exact: true }).click();
-  await expect(page.locator(".stats-grid")).toContainText("100%");
-  await page.getByRole("button", { name: "Reset quiz progress" }).click();
-  await page.getByRole("button", { name: "Keep my progress" }).click();
-  await expect(page.locator(".stats-grid")).toContainText("100%");
-  await page.getByRole("button", { name: "Reset quiz progress" }).click();
-  await page.getByRole("button", { name: "Start fresh" }).click();
-  await expect(
-    page.getByRole("heading", { name: "What does SEO stand for?" }),
-  ).toBeVisible();
-  await expect(
-    page.getByRole("button", { name: "Check answer" }),
-  ).toBeDisabled();
+  await page
+    .getByRole("button", { name: "Start 30-question quiz", exact: true })
+    .click();
+  const next = (await saved(page)).attempts.beginner;
+  expect(
+    next.questionIds.every((id: string) => !session.questionIds.includes(id)),
+  ).toBe(true);
+  expect(Object.keys(next.seen)).toHaveLength(30);
+  await expect(page.locator(".question-counter")).toContainText("01 / 30");
   expect(errors).toEqual([]);
 });
 
-test("glossary search, keyboard selection, and narrow layout work", async ({
+test("level switching keeps independent session, answers, focus, and bank coverage", async ({
   page,
-}, testInfo) => {
+}) => {
+  await start(page, "beginner", "seo");
+  const question = await currentQuestion(page);
+  await page.getByRole("radio").nth(question.correct).check();
+  await page.getByRole("button", { name: "Check answer" }).click();
+  await page.getByRole("button", { name: "Next question" }).click();
+  const original = (await saved(page)).attempts.beginner;
+  await page.getByRole("button", { name: "Expert level", exact: true }).click();
+  await expect(
+    page.getByRole("button", { name: "Start 30-question quiz", exact: true }),
+  ).toBeVisible();
+  await page.getByRole("button", { name: "GEO", exact: true }).click();
+  await page
+    .getByRole("button", { name: "Start 30-question quiz", exact: true })
+    .click();
+  await page.reload();
+  await expect(
+    page.getByRole("button", { name: "Expert level", exact: true }),
+  ).toHaveAttribute("aria-pressed", "true");
+  await page
+    .getByRole("button", { name: "Beginner level", exact: true })
+    .click();
+  expect((await saved(page)).attempts.beginner).toEqual(original);
+  await expect(page.locator(".question-counter")).toContainText("02 / 30");
+  await page.getByRole("button", { name: "Previous", exact: true }).click();
+  await expect(page.getByRole("status")).toContainText("That’s right");
+});
+
+test("v3 100-question coverage migrates to the expanded bank without creating an oversized session", async ({
+  page,
+}) => {
+  await page.addInitScript(() => {
+    localStorage.setItem(
+      "signal:quiz:v3",
+      JSON.stringify({
+        version: 3,
+        level: "expert",
+        attempts: {
+          expert: {
+            version: 3,
+            level: "expert",
+            answers: Array.from({ length: 100 }, (_, index) =>
+              index < 12 ? index % 4 : null,
+            ),
+            cursor: 12,
+            complete: false,
+            timeLimit: null,
+            deadline: null,
+          },
+        },
+      }),
+    );
+  });
   await page.goto("/");
+  await expect(page.locator(".path-summary")).toContainText(
+    "12 of 100 explored",
+  );
+  await expect(
+    page.getByRole("button", { name: "Start 30-question quiz", exact: true }),
+  ).toBeVisible();
+  await page
+    .getByRole("button", { name: "Start 30-question quiz", exact: true })
+    .click();
+  const session = (await saved(page)).attempts.expert;
+  expect(session.questionIds).toHaveLength(30);
+  expect(Object.keys(session.seen)).toHaveLength(12);
+});
+
+test("invalid session IDs and sizes recover to setup while valid bank coverage and other levels survive", async ({
+  page,
+}) => {
+  const id = getQuestions("beginner")[0].id;
+  const validExpert = attempt("expert", "geo");
+  await seed(page, "beginner", {
+    beginner: attempt("beginner", "seo", {
+      questionIds: ["nonexistent"],
+      answers: [999],
+      seen: { [id]: 0 },
+    }),
+    expert: validExpert,
+  });
+  await page.goto("/");
+  await expect(
+    page.getByRole("button", { name: "Start 30-question quiz", exact: true }),
+  ).toBeVisible();
+  await expect(page.locator(".path-summary")).toContainText(
+    "1 of 100 explored",
+  );
+  await page.getByRole("button", { name: "Expert level", exact: true }).click();
+  await expect(
+    page.getByRole("heading", {
+      name: getSessionQuestions(validExpert)[0].prompt,
+      exact: true,
+    }),
+  ).toBeVisible();
+});
+
+test("blocked storage supports sessions and answering in memory", async ({
+  page,
+}) => {
+  await page.addInitScript(() => {
+    Storage.prototype.setItem = () => {
+      throw new DOMException("Full", "QuotaExceededError");
+    };
+  });
+  await start(page, "beginner", "seo");
+  await page.getByRole("radio").first().check();
+  await page.getByRole("button", { name: "Check answer" }).click();
+  await expect(page.getByRole("status")).toBeVisible();
+  await page.getByRole("button", { name: "Expert level", exact: true }).click();
+  await page
+    .getByRole("button", { name: "Beginner level", exact: true })
+    .click();
+  await expect(page.getByRole("status")).toBeVisible();
+  await expect(page.locator(".path-summary")).toContainText(
+    "1 of 100 explored",
+  );
+});
+
+test("timers start immediately and persist across reloads and glossary navigation", async ({
+  page,
+}) => {
+  await page.clock.install();
+  await page.goto("/");
+  await page.getByRole("button", { name: "GEO", exact: true }).click();
+  await page.getByRole("button", { name: "With timer", exact: true }).click();
+  await page.getByLabel("Seconds per answer").selectOption("20");
+  await page.clock.runFor(10_000);
+  await expect(page.getByRole("timer")).toHaveCount(0);
+  await page
+    .getByRole("button", { name: "Start 30-question quiz", exact: true })
+    .click();
+  await expect(page.getByRole("timer")).toContainText("20s remaining");
+  await expect(
+    page.getByRole("button", { name: "Change quiz", exact: true }),
+  ).toBeDisabled();
+  await expect(
+    page.getByRole("button", { name: "Expert level", exact: true }),
+  ).toBeDisabled();
+  await page.clock.runFor(2_000);
+  await page.reload();
+  await expect(page.getByRole("timer")).toContainText("18s remaining");
+  await page.getByRole("button", { name: "Glossary", exact: true }).click();
+  await page.clock.runFor(18_000);
+  await page
+    .getByRole("button", { name: "Learning path", exact: true })
+    .click();
+  await expect(page.getByRole("status")).toContainText("Time’s up");
+  await expect(
+    page.getByRole("button", { name: "Change quiz", exact: true }),
+  ).toBeEnabled();
+  await expect(page.locator(".path-summary")).toContainText(
+    "1 of 100 explored",
+  );
+});
+
+test("expired saved deadline locks immediately and timeout counts in 30-question results", async ({
+  page,
+}) => {
+  await page.clock.install();
+  const base = attempt("expert", "seo");
+  const selected = getSessionQuestions(base);
+  await seed(page, "expert", {
+    expert: {
+      ...base,
+      answers: selected.map((question, index) =>
+        index === 29 ? null : question.correct,
+      ),
+      cursor: 29,
+      timeLimit: 1,
+      deadline: Date.now() - 1000,
+    },
+  });
+  await page.goto("/");
+  await expect(page.getByRole("status")).toContainText("Time’s up");
+  await page
+    .getByRole("button", { name: "See my results", exact: true })
+    .click();
+  await expect(page.locator(".result-score")).toContainText("29 / 30");
+  await page
+    .getByRole("button", { name: `30. ${selected[29].prompt}`, exact: true })
+    .click();
+  await expect(page.locator(".review-answer").last()).toContainText(
+    "Your answer: Time ran out",
+  );
+  await expect(page.locator(".topic-breakdown")).toContainText("SEO");
+  await expect(page.locator(".topic-breakdown")).not.toContainText("NaN");
+});
+
+test("glossary search and keyboard topic and answer choices work", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "SEO", exact: true }).focus();
+  await page.keyboard.press("Space");
+  await expect(
+    page.getByRole("button", { name: "SEO", exact: true }),
+  ).toHaveAttribute("aria-pressed", "true");
+  await page
+    .getByRole("button", { name: "Start 30-question quiz", exact: true })
+    .click();
   const first = page.getByRole("radio").first();
   await first.focus();
   await page.keyboard.press("Space");
   await expect(first).toBeChecked();
-  await expect(
-    page.getByRole("button", { name: "Check answer" }),
-  ).toBeEnabled();
   await page.getByRole("button", { name: "Glossary", exact: true }).click();
   await page
     .getByRole("textbox", { name: "Search glossary" })
     .fill("structured data");
   await expect(page.locator(".glossary-card")).toHaveCount(1);
-  await expect(page.locator(".glossary-card")).toContainText("Structured data");
   await page
     .getByRole("textbox", { name: "Search glossary" })
-    .fill("unfindable-term");
+    .fill("unfindable");
   await expect(
     page.getByRole("heading", { name: "No terms found" }),
   ).toBeVisible();
   await page.getByRole("button", { name: "Clear search" }).click();
-  await expect(page.locator(".glossary-card")).toHaveCount(12);
-  await page.screenshot({
-    path: testInfo.outputPath("glossary.png"),
-    fullPage: true,
-  });
-  const overflow = await page.evaluate(
-    () => document.documentElement.scrollWidth > window.innerWidth,
-  );
-  expect(overflow).toBe(false);
+  await expect(page.locator(".glossary-card")).toHaveCount(glossary.length);
 });
 
-test("invalid saved progress recovers safely", async ({ page }) => {
-  await page.goto("/");
-  await page.evaluate(() =>
-    localStorage.setItem(
-      "signal:foundations:v2",
-      '{"version":2,"answers":[999],"cursor":200,"complete":true}',
-    ),
-  );
-  await page.reload();
-  await expect(
-    page.getByRole("heading", { name: "What does SEO stand for?" }),
-  ).toBeVisible();
-  await expect(
-    page.getByRole("button", { name: "Check answer" }),
-  ).toBeDisabled();
-});
-
-test("old 15-question attempts start fresh for the expanded quiz", async ({ page }) => {
-  await page.addInitScript(() => {
-    localStorage.setItem("signal:foundations:v1", JSON.stringify({
-      version: 1,
-      answers: Array.from({ length: 15 }, () => 0),
-      cursor: 14,
-      complete: true,
-    }));
-  });
-  await page.goto("/");
-  await expect(page.getByRole("heading", { name: "What does SEO stand for?" })).toBeVisible();
-  await expect(page.locator(".question-counter")).toContainText("/ 25");
-  await expect(page.getByRole("button", { name: "Check answer" })).toBeDisabled();
-  await expect(page.locator(".path-summary")).toContainText("0 of 25 answered");
-});
-
-test("quiz remains usable when storage writes are blocked", async ({
+test("setup, sessions, and results fit small and medium screens", async ({
   page,
 }) => {
-  await page.addInitScript(() => {
-    Storage.prototype.setItem = () => {
-      throw new DOMException("Storage is full", "QuotaExceededError");
-    };
-  });
   await page.goto("/");
-  await page.getByRole("radio").first().check();
-  await page.getByRole("button", { name: "Check answer" }).click();
-  await expect(page.getByRole("status")).toContainText("That’s right");
-  await page.getByRole("button", { name: "Next question" }).click();
-  await expect(
-    page.getByRole("heading", { name: "What is the main goal of SEO?" }),
-  ).toBeVisible();
-});
-
-test("quiz fits small and medium screens", async ({ page }) => {
-  await page.goto("/");
-  for (const width of [320, 768, 1024, 1280]) {
-    await page.setViewportSize({ width, height: 900 });
-    expect(
-      await page.evaluate(
-        () => document.documentElement.scrollWidth > window.innerWidth,
-      ),
-    ).toBe(false);
+  for (const level of levels) {
+    await page
+      .getByRole("button", { name: `${level.label} level`, exact: true })
+      .click();
+    for (const width of [320, 768, 1024, 1280]) {
+      await page.setViewportSize({ width, height: 900 });
+      expect(
+        await page.evaluate(
+          () => document.documentElement.scrollWidth > innerWidth,
+        ),
+      ).toBe(false);
+    }
+    await page
+      .getByRole("button", { name: "Start 30-question quiz", exact: true })
+      .click();
+    for (const width of [320, 768, 1024, 1280]) {
+      await page.setViewportSize({ width, height: 900 });
+      expect(
+        await page.evaluate(
+          () => document.documentElement.scrollWidth > innerWidth,
+        ),
+      ).toBe(false);
+    }
   }
 });
 
-test("timed questions expire, lock answers, and start immediately on Next question", async ({
-  page,
-}, testInfo) => {
-  const now = new Date();
-  await page.clock.install({ time: now });
-  await page.clock.pauseAt(new Date(now.getTime() + 1_000));
-  await page.emulateMedia({ colorScheme: "dark" });
+test("timer choices are exactly 15, 20, and 30 seconds", async ({ page }) => {
   await page.goto("/");
-  await expect(page.locator("html")).toHaveClass(/dark/);
-  await expect(
-    page.getByRole("button", { name: "Without timer", exact: true }),
-  ).toHaveAttribute("aria-pressed", "true");
   await page.getByRole("button", { name: "With timer", exact: true }).click();
-  await expect(page.getByLabel("Seconds per answer")).toHaveValue("15");
   await expect(
     page.getByLabel("Seconds per answer").locator("option"),
-  ).toHaveText(["10s", "15s", "20s"]);
-  await page.screenshot({
-    path: testInfo.outputPath("dark-timer-settings.png"),
-    fullPage: true,
-    animations: "disabled",
-  });
-  await expect(
-    page.getByRole("heading", { name: "What does SEO stand for?" }),
-  ).toHaveCount(0);
-  // Time does not run until the learner starts the question.
-  await page.clock.runFor(15_000);
-  await expect(page.getByRole("status")).toHaveCount(0);
-  await page.getByRole("button", { name: "Start question" }).click();
-  await expect(page.getByRole("timer")).toContainText("15s remaining");
-  await page.getByRole("radio").first().check();
-  await page.clock.runFor(14_000);
-  await expect(page.getByRole("timer")).toContainText("1s remaining");
-  await page.screenshot({
-    path: testInfo.outputPath("dark-timer-active.png"),
-    fullPage: true,
-    animations: "disabled",
-  });
-  await page.clock.runFor(1_000);
-  await expect(page.getByRole("status")).toContainText("Time’s up");
-  await expect(page.getByRole("status")).toContainText(
-    "Correct answer: Search Engine Optimization",
-  );
-  await expect(page.getByRole("radio").first()).toBeDisabled();
-  await expect(page.getByRole("button", { name: "Check answer" })).toHaveCount(
-    0,
-  );
-  await page.clock.runFor(20_000);
-  await expect(page.getByRole("status")).toContainText("Time’s up");
-  await page.getByRole("button", { name: "Next question" }).click();
-  await expect(
-    page.getByRole("heading", { name: "What is the main goal of SEO?" }),
-  ).toBeVisible();
-  await expect(page.getByRole("button", { name: "Start question" })).toHaveCount(0);
-  await expect(page.getByRole("timer")).toContainText("15s remaining");
-  await expect(
-    page.getByRole("button", { name: "Previous", exact: true }),
-  ).toBeDisabled();
-  await page.getByRole("radio").nth(1).check();
-  await page.getByRole("button", { name: "Check answer" }).click();
-  await page.clock.runFor(17_000);
-  await expect(page.getByRole("status")).toContainText("That’s right");
-  await expect(page.getByRole("timer")).toHaveCount(0);
-  await page.getByRole("button", { name: "Previous", exact: true }).click();
-  await expect(page.getByRole("status")).toContainText("Time’s up");
+  ).toHaveText(["15s", "20s", "30s"]);
 });
 
-for (const seconds of [10, 20]) {
-  test(`${seconds}-second timers retain their deadlines through reloads and navigation`, async ({
+test("Next question starts its timer without a readiness screen", async ({
+  page,
+}) => {
+  await page.clock.install();
+  const base = attempt("beginner", "geo");
+  const selected = getSessionQuestions(base);
+  await seed(page, "beginner", {
+    beginner: {
+      ...base,
+      answers: selected.map((question, index) =>
+        index === 0 ? question.correct : null,
+      ),
+      timeLimit: 15,
+    },
+  });
+  await page.goto("/");
+  await page
+    .getByRole("button", { name: "Next question", exact: true })
+    .click();
+  await expect(
+    page.getByRole("heading", { name: selected[1].prompt, exact: true }),
+  ).toBeVisible();
+  await expect(page.getByRole("timer")).toContainText("15s remaining");
+  await expect(
+    page.getByRole("button", { name: "Start question", exact: true }),
+  ).toHaveCount(0);
+});
+
+for (const seconds of [15, 20, 30]) {
+  test(`${seconds}-second choice controls every question without extra starts`, async ({
     page,
   }) => {
     await page.clock.install();
     await page.goto("/");
     await page.getByRole("button", { name: "With timer", exact: true }).click();
     await page.getByLabel("Seconds per answer").selectOption(String(seconds));
-    await page.getByRole("button", { name: "Start question" }).click();
-    await page.clock.runFor(2_000);
-    await page.reload();
-    await expect(page.getByRole("timer")).toContainText(`${seconds - 2}s remaining`);
-    await page.getByRole("button", { name: "Glossary", exact: true }).click();
-    await page.clock.runFor((seconds - 2) * 1_000);
     await page
-      .getByRole("button", { name: "Learning path", exact: true })
+      .getByRole("button", { name: "Start 30-question quiz", exact: true })
       .click();
+    const first = await currentQuestion(page);
+    await expect(
+      page.getByRole("heading", { name: first.prompt, exact: true }),
+    ).toBeVisible();
+    await expect(page.getByRole("timer")).toContainText(
+      `${seconds}s remaining`,
+    );
+    await page.clock.runFor((seconds - 1) * 1000);
+    await expect(page.getByRole("timer")).toContainText("1s remaining");
+    await page.clock.runFor(1000);
     await expect(page.getByRole("status")).toContainText("Time’s up");
-    await page.reload();
+    await page.clock.runFor(60_000);
     await expect(page.getByRole("status")).toContainText("Time’s up");
-    await page.getByRole("button", { name: "Next question" }).click();
-    await expect(page.getByRole("button", { name: "Start question" })).toHaveCount(0);
-    await expect(page.getByRole("timer")).toContainText(`${seconds}s remaining`);
-    await page.clock.runFor(1_000);
-    await expect(page.getByRole("timer")).toContainText(`${seconds - 1}s remaining`);
+    await page
+      .getByRole("button", { name: "Next question", exact: true })
+      .click();
+    const next = await currentQuestion(page);
+    await expect(
+      page.getByRole("heading", { name: next.prompt, exact: true }),
+    ).toBeVisible();
+    await expect(page.getByRole("timer")).toContainText(
+      `${seconds}s remaining`,
+    );
+    await expect(
+      page.getByRole("heading", { name: /Ready for question/ }),
+    ).toHaveCount(0);
+    await expect(
+      page.getByRole("button", { name: "Start question", exact: true }),
+    ).toHaveCount(0);
+    await page.getByRole("radio").nth(next.correct).check();
+    await page
+      .getByRole("button", { name: "Check answer", exact: true })
+      .click();
+    await page.clock.runFor((seconds + 1) * 1000);
+    await expect(page.getByRole("status")).toContainText("That’s right");
+    await expect(page.getByRole("timer")).toHaveCount(0);
+    await page.getByRole("button", { name: "Previous", exact: true }).click();
+    await expect(page.getByRole("status")).toContainText("Time’s up");
+    await expect(page.getByRole("timer")).toHaveCount(0);
   });
 }
 
-test("older timer settings keep saved answers and active deadlines", async ({ page }) => {
-  await page.clock.install();
-  await page.goto("/");
-  await page.evaluate(() =>
-    localStorage.setItem("signal:foundations:v2", JSON.stringify({
-      version: 2,
-      answers: Array.from({ length: 25 }, (_, index) => index === 0 ? 0 : null),
-      cursor: 1,
-      complete: false,
-      timeLimit: 5,
-      deadline: Date.now() + 3_000,
-    })),
-  );
-  await page.reload();
-  await expect(page.getByRole("timer")).toContainText("3s remaining");
-  await expect(page.locator(".path-summary")).toContainText("1 of 25 answered");
-  await page.clock.runFor(3_000);
-  await expect(page.getByRole("status")).toContainText("Time’s up");
-  await page.getByRole("button", { name: "Next question" }).click();
-  await expect(page.getByRole("timer")).toContainText("10s remaining");
-});
-
-test("a saved expired deadline locks immediately after reopening the quiz", async ({
+test("old paused attempts resume directly with a supported duration and keep answers", async ({
   page,
 }) => {
-  await page.addInitScript(() => {
-    localStorage.setItem(
-      "signal:foundations:v2",
-      JSON.stringify({
-        version: 2,
-        answers: Array(25).fill(null),
-        cursor: 0,
-        complete: false,
-        timeLimit: 10,
-        deadline: Date.now() - 1_000,
-      }),
-    );
+  await page.clock.install();
+  const base = attempt("beginner", "geo");
+  await seed(page, "beginner", { beginner: { ...base, timeLimit: 5 } });
+  await page.goto("/");
+  await expect(
+    page.getByRole("heading", {
+      name: getSessionQuestions(base)[0].prompt,
+      exact: true,
+    }),
+  ).toBeVisible();
+  await expect(page.getByRole("timer")).toContainText("15s remaining");
+  expect((await saved(page)).attempts.beginner.questionIds).toEqual(
+    base.questionIds,
+  );
+  await expect(
+    page.getByRole("button", { name: "Start question", exact: true }),
+  ).toHaveCount(0);
+});
+
+test("edited question revisions reset the affected quiz and keep unchanged coverage", async ({
+  page,
+}) => {
+  const base = attempt("beginner", "mixed");
+  const first = getQuestions("beginner").find(
+    (question) => question.id === base.questionIds[0],
+  )!;
+  const other = getQuestions("beginner").find(
+    (question) => question.id === base.questionIds[1],
+  )!;
+  const revisions = Object.fromEntries(
+    getQuestions("beginner").map((question) => [
+      question.id,
+      question.revision,
+    ]),
+  );
+  await seed(page, "beginner", {
+    beginner: {
+      ...base,
+      seen: { [first.id]: first.correct, [other.id]: other.correct },
+      questionRevisions: { ...revisions, [first.id]: "old-content" },
+    },
+    expert: attempt("expert", "geo"),
   });
   await page.goto("/");
-  await expect(page.getByRole("status")).toContainText("Time’s up");
-  await expect(page.getByRole("radio").first()).toBeDisabled();
-});
-
-test("timeouts count in results and review, and restarting allows untimed play", async ({
-  page,
-}) => {
-  await page.clock.install();
-  await page.goto("/");
-  await page.evaluate(() =>
-    localStorage.setItem(
-      "signal:foundations:v2",
-      JSON.stringify({
-        version: 2,
-        answers: Array.from({ length: 25 }, (_, index) =>
-          index === 24 ? null : index % 4,
-        ),
-        cursor: 24,
-        complete: false,
-        timeLimit: 10,
-        deadline: null,
-      }),
-    ),
-  );
-  await page.reload();
-  await page.getByRole("button", { name: "Start question" }).click();
-  await page.clock.runFor(10_000);
-  await expect(page.getByRole("status")).toContainText("Time’s up");
-  await page.getByRole("button", { name: "See my results" }).click();
-  await expect(page.locator(".result-score")).toContainText("24 / 25");
-  await expect(page.locator(".path-step-done")).toHaveCount(4);
-  await page
-    .getByRole("button", {
-      name: "25. Which tool helps you check how Google has indexed a specific URL?",
-    })
-    .click();
-  await expect(page.locator(".review-answer").last()).toContainText(
-    "Your answer: Time ran out",
-  );
-  await expect(page.locator(".review-answer").last()).toContainText(
-    "Correct answer: The URL Inspection tool",
-  );
-  await page.reload();
-  await expect(page.locator(".result-score")).toContainText("24 / 25");
-  await page.getByRole("button", { name: "Try the quiz again" }).click();
-  await page.getByRole("button", { name: "Start fresh" }).click();
-  await expect(page.getByLabel("Seconds per answer")).toHaveValue("10");
-  await page
-    .getByRole("button", { name: "Without timer", exact: true })
-    .click();
-  await page.reload();
-  await page.clock.runFor(20_000);
   await expect(
-    page.getByRole("heading", { name: "What does SEO stand for?" }),
+    page.getByRole("button", { name: "Start 30-question quiz", exact: true }),
   ).toBeVisible();
-  await expect(page.getByRole("timer")).toHaveCount(0);
-  await expect(page.getByRole("status")).toHaveCount(0);
-  await page.getByRole("radio").first().check();
-  await page.getByRole("button", { name: "Check answer" }).click();
-  await expect(page.getByRole("status")).toContainText("That’s right");
-});
-
-test("timer choices fit small and medium screens", async ({ page }) => {
-  await page.goto("/");
-  await page.getByRole("button", { name: "With timer", exact: true }).click();
-  for (const width of [320, 768, 1024, 1280]) {
-    await page.setViewportSize({ width, height: 900 });
-    expect(
-      await page.evaluate(
-        () => document.documentElement.scrollWidth > window.innerWidth,
-      ),
-    ).toBe(false);
-  }
+  await expect(page.locator(".path-summary")).toContainText(
+    "1 of 100 explored",
+  );
+  await page.getByRole("button", { name: "Expert level", exact: true }).click();
+  await expect(page.locator(".question-counter")).toContainText("/ 30");
 });

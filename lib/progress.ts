@@ -1,33 +1,72 @@
 "use client";
 
 import { useMemo, useSyncExternalStore } from "react";
-import { questions } from "@/lib/quiz";
+import { getQuestions, levels, type Level } from "@/lib/quiz";
+import {
+  chooseQuestionIds,
+  getModeTopics,
+  quizModes,
+  SESSION_LENGTH,
+  TIMER_LIMITS,
+  type QuizMode,
+} from "@/lib/quiz-session";
 
 export type QuizProgress = {
-  version: 2;
+  version: 4;
+  level: Level;
+  sessionId: string | null;
+  mode: QuizMode;
+  questionIds: string[];
   answers: (number | null)[];
+  seen: Record<string, number>;
+  questionRevisions?: Record<string, string>;
   cursor: number;
   complete: boolean;
   timeLimit: number | null;
   deadline: number | null;
 };
+type LearningProgress = {
+  version: 4;
+  level: Level;
+  attempts: Record<Level, QuizProgress>;
+};
 export const TIMED_OUT = -1;
-export const TIMER_LIMITS = [10, 15, 20] as const;
-const key = "signal:foundations:v2";
+const key = "signal:quiz:v4";
 let memory: string | null = null;
 let storageUnavailable = false;
 
-export function freshProgress(): QuizProgress {
+export function freshProgress(level: Level = "beginner"): QuizProgress {
   return {
-    version: 2,
-    answers: questions.map(() => null),
+    version: 4,
+    level,
+    sessionId: null,
+    mode: "mixed",
+    questionIds: [],
+    answers: [],
+    seen: {},
+    questionRevisions: currentRevisions(level),
     cursor: 0,
     complete: false,
     timeLimit: null,
     deadline: null,
   };
 }
-
+function currentRevisions(level: Level): Record<string, string> {
+  return Object.fromEntries(
+    getQuestions(level).map((question) => [question.id, question.revision]),
+  );
+}
+function freshLearning(): LearningProgress {
+  return {
+    version: 4,
+    level: "beginner",
+    attempts: {
+      beginner: freshProgress("beginner"),
+      intermediate: freshProgress("intermediate"),
+      expert: freshProgress("expert"),
+    },
+  };
+}
 function subscribe(callback: () => void) {
   window.addEventListener("storage", callback);
   window.addEventListener("signal-progress", callback);
@@ -36,74 +75,242 @@ function subscribe(callback: () => void) {
     window.removeEventListener("signal-progress", callback);
   };
 }
-
 function snapshot() {
   if (storageUnavailable) return memory;
   try {
-    return window.localStorage.getItem(key);
+    return (
+      window.localStorage.getItem(key) ??
+      window.localStorage.getItem("signal:quiz:v3")
+    );
   } catch {
     return memory;
   }
 }
-
-export function saveProgress(progress: QuizProgress) {
-  memory = JSON.stringify(progress);
+function validAnswer(value: unknown): value is number {
+  return (
+    Number.isInteger(value) && Number(value) >= TIMED_OUT && Number(value) < 4
+  );
+}
+function recoverSeen(
+  value: unknown,
+  level: Level,
+  revisions?: Record<string, string>,
+): Record<string, number> {
+  if (!value || typeof value !== "object" || Array.isArray(value)) return {};
+  const bank = new Map(
+    getQuestions(level).map((question) => [question.id, question]),
+  );
+  return Object.fromEntries(
+    Object.entries(value).filter(
+      ([id, answer]) =>
+        bank.has(id) &&
+        validAnswer(answer) &&
+        (!revisions || revisions[id] === bank.get(id)!.revision),
+    ),
+  );
+}
+function validAttempt(value: unknown, level: Level): value is QuizProgress {
+  if (!value || typeof value !== "object") return false;
+  const p = value as QuizProgress;
+  if (
+    p.version !== 4 ||
+    p.level !== level ||
+    !quizModes.some((mode) => mode.id === p.mode)
+  )
+    return false;
+  if (!Array.isArray(p.questionIds) || !Array.isArray(p.answers)) return false;
+  const allowedTopics = getModeTopics(p.mode);
+  const allowedIds = new Set(
+    getQuestions(level)
+      .filter((question) => allowedTopics.includes(question.topic))
+      .map((question) => question.id),
+  );
+  const revisions = currentRevisions(level);
+  const idle = p.sessionId === null;
+  return (
+    (idle ||
+      (typeof p.sessionId === "string" &&
+        p.sessionId.length > 0 &&
+        p.sessionId.length < 100)) &&
+    p.questionIds.length === (idle ? 0 : SESSION_LENGTH) &&
+    new Set(p.questionIds).size === p.questionIds.length &&
+    p.questionIds.every((id) => allowedIds.has(id)) &&
+    (!p.questionRevisions ||
+      p.questionIds.every(
+        (id) => p.questionRevisions![id] === revisions[id],
+      )) &&
+    p.answers.length === p.questionIds.length &&
+    p.answers.every((answer) => answer === null || validAnswer(answer)) &&
+    Number.isInteger(p.cursor) &&
+    p.cursor >= 0 &&
+    p.cursor < Math.max(1, p.answers.length) &&
+    typeof p.complete === "boolean" &&
+    (!idle || !p.complete) &&
+    (p.timeLimit === null ||
+      TIMER_LIMITS.some((limit) => limit === p.timeLimit)) &&
+    (p.deadline === null ||
+      (!idle &&
+        Number.isSafeInteger(p.deadline) &&
+        p.deadline > 0 &&
+        p.timeLimit !== null &&
+        !p.complete &&
+        p.answers[p.cursor] === null)) &&
+    (!p.complete || p.answers.every((answer) => answer !== null))
+  );
+}
+function readProgress(raw: string | null): LearningProgress {
+  const state = freshLearning();
+  if (!raw) return state;
+  try {
+    const parsed = JSON.parse(raw);
+    if (parsed?.version !== 3 && parsed?.version !== 4) return state;
+    if (levels.some((level) => level.id === parsed.level))
+      state.level = parsed.level;
+    for (const { id } of levels) {
+      let saved = parsed.attempts?.[id];
+      // Preserve older attempts with obsolete short limits, without extending a running deadline.
+      if (
+        saved &&
+        Number.isInteger(saved.timeLimit) &&
+        saved.timeLimit >= 1 &&
+        saved.timeLimit < 15
+      )
+        saved = { ...saved, timeLimit: 15 };
+      if (parsed.version === 3) {
+        // The first 100 entries retain the original bank order and stable IDs.
+        if (
+          saved?.version === 3 &&
+          saved.level === id &&
+          Array.isArray(saved.answers) &&
+          saved.answers.length === 100
+        ) {
+          getQuestions(id)
+            .slice(0, 100)
+            .forEach((question, index) => {
+              if (validAnswer(saved.answers[index]))
+                state.attempts[id].seen[question.id] = saved.answers[index];
+            });
+        }
+      } else {
+        const seen = recoverSeen(saved?.seen, id, saved?.questionRevisions);
+        state.attempts[id] = validAttempt(saved, id)
+          ? { ...saved, seen }
+          : { ...freshProgress(id), seen };
+      }
+    }
+  } catch {
+    /* Recover corrupt attempts without losing other levels. */
+  }
+  return state;
+}
+function writeProgress(state: LearningProgress) {
+  memory = JSON.stringify(state);
   try {
     window.localStorage.setItem(key, memory);
   } catch {
-    // Quota or privacy restrictions can block writes while reads still work.
     storageUnavailable = true;
   }
   window.dispatchEvent(new Event("signal-progress"));
 }
-
-export function useQuizProgress() {
+export function saveProgress(progress: QuizProgress) {
+  const state = readProgress(snapshot());
+  const seen = { ...progress.seen };
+  progress.answers.forEach((answer, index) => {
+    if (answer !== null) seen[progress.questionIds[index]] = answer;
+  });
+  state.attempts[progress.level] = {
+    ...progress,
+    seen,
+    questionRevisions: currentRevisions(progress.level),
+  };
+  writeProgress(state);
+}
+export function beginSession(
+  level: Level,
+  mode: QuizMode,
+  timeLimit: number | null = null,
+) {
+  const state = readProgress(snapshot());
+  const previous = state.attempts[level];
+  if (
+    state.level !== level ||
+    previous.sessionId !== null ||
+    (timeLimit !== null && !TIMER_LIMITS.some((limit) => limit === timeLimit))
+  )
+    return;
+  const questionIds = chooseQuestionIds(level, mode, previous.seen);
+  state.attempts[level] = {
+    ...freshProgress(level),
+    sessionId: crypto.randomUUID(),
+    mode,
+    questionIds,
+    answers: questionIds.map(() => null),
+    seen: previous.seen,
+    timeLimit,
+    deadline: timeLimit === null ? null : Date.now() + timeLimit * 1000,
+  };
+  writeProgress(state);
+}
+export function clearSession(level: Level) {
+  const state = readProgress(snapshot());
+  const previous = state.attempts[level];
+  if (previous.deadline !== null) return;
+  state.attempts[level] = {
+    ...freshProgress(level),
+    seen: previous.seen,
+    timeLimit: previous.timeLimit,
+    mode: previous.mode,
+  };
+  writeProgress(state);
+}
+export function startTimedQuestion(level: Level) {
+  const state = readProgress(snapshot());
+  const progress = state.attempts[level];
+  if (
+    state.level !== level ||
+    progress.sessionId === null ||
+    progress.timeLimit === null ||
+    progress.deadline !== null ||
+    progress.complete ||
+    progress.answers[progress.cursor] !== null
+  )
+    return;
+  state.attempts[level] = {
+    ...progress,
+    deadline: Date.now() + progress.timeLimit * 1000,
+  };
+  writeProgress(state);
+}
+export function selectLevel(level: Level) {
+  const state = readProgress(snapshot());
+  if (state.attempts[state.level].deadline !== null) return;
+  state.level = level;
+  writeProgress(state);
+}
+export function moveToQuestion(level: Level, index: number) {
+  const state = readProgress(snapshot());
+  const progress = state.attempts[level];
+  if (
+    state.level !== level ||
+    progress.sessionId === null ||
+    progress.deadline !== null ||
+    !Number.isInteger(index) ||
+    index < 0 ||
+    index >= progress.questionIds.length
+  )
+    return;
+  state.attempts[level] = {
+    ...progress,
+    cursor: index,
+    complete: false,
+    deadline:
+      progress.timeLimit !== null && progress.answers[index] === null
+        ? Date.now() + progress.timeLimit * 1000
+        : null,
+  };
+  writeProgress(state);
+}
+export function useLearningProgress() {
   const raw = useSyncExternalStore(subscribe, snapshot, () => null);
-  return useMemo(() => {
-    if (!raw) return freshProgress();
-    try {
-      const parsed = JSON.parse(raw);
-      // Existing untimed attempts remain valid when timer settings are absent.
-      parsed.timeLimit ??= null;
-      parsed.deadline ??= null;
-      if (
-        parsed.version !== 2 ||
-        !Array.isArray(parsed.answers) ||
-        parsed.answers.length !== questions.length ||
-        !parsed.answers.every(
-          (answer: unknown) =>
-            answer === null ||
-            (Number.isInteger(answer) &&
-              Number(answer) >= TIMED_OUT &&
-              Number(answer) < 4),
-        ) ||
-        !Number.isInteger(parsed.cursor) ||
-        parsed.cursor < 0 ||
-        parsed.cursor >= questions.length ||
-        typeof parsed.complete !== "boolean" ||
-        (parsed.timeLimit !== null &&
-          (!Number.isInteger(parsed.timeLimit) ||
-            parsed.timeLimit < 1 ||
-            parsed.timeLimit > TIMER_LIMITS[TIMER_LIMITS.length - 1])) ||
-        (parsed.deadline !== null &&
-          (!Number.isSafeInteger(parsed.deadline) ||
-            parsed.deadline <= 0 ||
-            parsed.timeLimit === null ||
-            parsed.complete ||
-            parsed.answers[parsed.cursor] !== null)) ||
-        (parsed.complete &&
-          parsed.answers.some((answer: unknown) => answer === null))
-      )
-        return freshProgress();
-      // Keep saved answers and active deadlines when upgrading older timer settings.
-      if (parsed.timeLimit !== null) {
-        parsed.timeLimit = TIMER_LIMITS.find(
-          (seconds) => seconds >= parsed.timeLimit,
-        );
-      }
-      return parsed as QuizProgress;
-    } catch {
-      return freshProgress();
-    }
-  }, [raw]);
+  return useMemo(() => readProgress(raw), [raw]);
 }

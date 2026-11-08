@@ -51,15 +51,31 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { cn } from "@/lib/utils";
-import { glossary, questions, sources, topics } from "@/lib/quiz";
 import {
-  freshProgress,
+  clusters,
+  getQuestions,
+  glossary,
+  levels,
+  topics,
+  type Level,
+} from "@/lib/quiz";
+import {
+  beginSession,
+  clearSession,
   saveProgress,
-  useQuizProgress,
+  startTimedQuestion,
+  moveToQuestion,
+  useLearningProgress,
+  selectLevel,
   TIMED_OUT,
-  TIMER_LIMITS,
   type QuizProgress,
 } from "@/lib/progress";
+import {
+  getSessionQuestions,
+  quizModes,
+  TIMER_LIMITS,
+  type QuizMode,
+} from "@/lib/quiz-session";
 
 type View = "learn" | "glossary" | "progress";
 const navigation = [
@@ -120,31 +136,47 @@ function DiscoveryArt() {
   );
 }
 
-function TopicBreakdown({ progress }: { progress: QuizProgress }) {
+function TopicBreakdown({
+  progress,
+  bank = false,
+}: {
+  progress: QuizProgress;
+  bank?: boolean;
+}) {
+  const questions = bank
+    ? getQuestions(progress.level)
+    : getSessionQuestions(progress);
+  const answers = bank
+    ? questions.map((question) => progress.seen[question.id] ?? null)
+    : progress.answers;
   return (
     <div className="topic-breakdown">
-      {topics.map((topic) => {
-        const group = questions
-          .map((question, index) => ({ ...question, index }))
-          .filter((question) => question.topic === topic);
-        const correct = group.filter(
-          (question) => progress.answers[question.index] === question.correct,
-        ).length;
-        return (
-          <div key={topic}>
-            <div className="between">
-              <span>{topic}</span>
-              <span>
-                {correct} / {group.length} correct
-              </span>
+      {topics
+        .filter((topic) =>
+          questions.some((question) => question.topic === topic),
+        )
+        .map((topic) => {
+          const group = questions
+            .map((question, index) => ({ ...question, index }))
+            .filter((question) => question.topic === topic);
+          const correct = group.filter(
+            (question) => answers[question.index] === question.correct,
+          ).length;
+          return (
+            <div key={topic}>
+              <div className="between">
+                <span>{topic}</span>
+                <span>
+                  {correct} / {group.length} correct
+                </span>
+              </div>
+              <Progress
+                value={(correct / group.length) * 100}
+                aria-label={`${topic}: ${correct} of ${group.length} correct`}
+              />
             </div>
-            <Progress
-              value={(correct / group.length) * 100}
-              aria-label={`${topic}: ${correct} of ${group.length} correct`}
-            />
-          </div>
-        );
-      })}
+          );
+        })}
     </div>
   );
 }
@@ -179,8 +211,130 @@ function QuestionCountdown({
   );
 }
 
+function QuizSetup({
+  level,
+  initialMode,
+  initialTimeLimit,
+}: {
+  level: Level;
+  initialMode: QuizMode;
+  initialTimeLimit: number | null;
+}) {
+  const [mode, setMode] = useState<QuizMode>(initialMode);
+  const [timeLimit, setTimeLimit] = useState<number | null>(initialTimeLimit);
+  return (
+    <Card className="quiz-card setup-card">
+      <CardContent>
+        <Badge variant="secondary">30 questions per quiz</Badge>
+        <h2>A little learning, one quiz at a time.</h2>
+        <p>
+          Choose your focus. Each quiz draws 30 questions from this level’s
+          {getQuestions(level).length}-question bank, with unanswered questions
+          first.
+        </p>
+        <div
+          role="group"
+          aria-label="Quiz topic"
+          className="quiz-topic-options"
+        >
+          {quizModes.map((item) => (
+            <button
+              key={item.id}
+              type="button"
+              aria-label={item.label}
+              aria-pressed={mode === item.id}
+              onClick={() => setMode(item.id)}
+              className={cn(
+                "quiz-topic-option",
+                mode === item.id && "quiz-topic-selected",
+              )}
+            >
+              <span className="between">
+                <strong>{item.label}</strong>
+                {mode === item.id && <Check size={17} />}
+              </span>
+              <span>{item.description}</span>
+            </button>
+          ))}
+        </div>
+        <div className="quiz-mode setup-pace">
+          <span className="quiz-mode-label" id="setup-pace-label">
+            Choose your pace
+          </span>
+          <div
+            className="quiz-mode-options"
+            role="group"
+            aria-labelledby="setup-pace-label"
+          >
+            <Button
+              variant="outline"
+              aria-pressed={timeLimit === null}
+              onClick={() => setTimeLimit(null)}
+            >
+              Without timer
+            </Button>
+            <Button
+              variant="outline"
+              aria-pressed={timeLimit !== null}
+              onClick={() => setTimeLimit(timeLimit ?? 15)}
+            >
+              <Clock3 size={14} /> With timer
+            </Button>
+            {timeLimit !== null && (
+              <label className="timer-limit">
+                Seconds per answer
+                <select
+                  value={timeLimit}
+                  onChange={(event) => setTimeLimit(Number(event.target.value))}
+                >
+                  {TIMER_LIMITS.map((seconds) => (
+                    <option key={seconds} value={seconds}>
+                      {seconds}s
+                    </option>
+                  ))}
+                </select>
+              </label>
+            )}
+          </div>
+        </div>
+        <Button
+          className="primary-action"
+          onClick={() => beginSession(level, mode, timeLimit)}
+        >
+          Start 30-question quiz <ArrowRight size={16} />
+        </Button>
+        <p className="setup-note">
+          One question at a time. Your progress is saved as you go.
+        </p>
+      </CardContent>
+    </Card>
+  );
+}
+
 export function LearningPlatform() {
-  const progress = useQuizProgress();
+  const learning = useLearningProgress();
+  return (
+    <LevelWorkspace
+      key={`${learning.level}:${learning.attempts[learning.level].sessionId ?? "setup"}`}
+      learning={learning}
+    />
+  );
+}
+
+function LevelWorkspace({
+  learning,
+}: {
+  learning: ReturnType<typeof useLearningProgress>;
+}) {
+  const progress = learning.attempts[learning.level];
+  const bankQuestions = getQuestions(progress.level);
+  const questions = getSessionQuestions(progress);
+  const bankAnswered = Object.keys(progress.seen).length;
+  const bankPercentage = Math.round(
+    (bankAnswered / bankQuestions.length) * 100,
+  );
+  const modeLabel = quizModes.find((mode) => mode.id === progress.mode)!.label;
+  const level = levels.find((item) => item.id === progress.level)!;
   const [view, setView] = useState<View>("learn");
   const [selected, setSelected] = useState<string | null>(null);
   const [query, setQuery] = useState("");
@@ -193,17 +347,28 @@ export function LearningPlatform() {
   const correctCount = progress.answers.filter(
     (answer, index) => answer === questions[index].correct,
   ).length;
-  const percentage = Math.round((answeredCount / questions.length) * 100);
-  const question = questions[progress.cursor];
-  const recorded = progress.answers[progress.cursor];
+  const percentage = Math.round(
+    (answeredCount / (questions.length || 1)) * 100,
+  );
+  const question = questions[progress.cursor] ?? bankQuestions[0];
+  const recorded = progress.answers[progress.cursor] ?? null;
   const submitted = recorded !== null;
   const answer = submitted ? String(recorded) : selected;
   const isCorrect = recorded === question.correct;
   const timedOut = recorded === TIMED_OUT;
-  const waitingToStart =
-    progress.timeLimit !== null && !submitted && progress.deadline === null;
-  const canChangeMode = answeredCount === 0 && progress.deadline === null;
-  const source = sources[question.source];
+  const source = question.source;
+
+  useEffect(() => {
+    // Resume attempts saved by the old per-question start screen automatically.
+    if (
+      progress.sessionId !== null &&
+      !progress.complete &&
+      progress.timeLimit !== null &&
+      progress.deadline === null &&
+      !submitted
+    )
+      startTimedQuestion(progress.level);
+  }, [progress, submitted]);
 
   useEffect(() => {
     if (progress.deadline === null) return;
@@ -232,19 +397,13 @@ export function LearningPlatform() {
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
   function moveTo(index: number) {
-    saveProgress({
-      ...progress,
-      cursor: index,
-      deadline:
-        progress.timeLimit !== null && progress.answers[index] === null
-          ? Date.now() + progress.timeLimit * 1000
-          : null,
-    });
+    if (progress.deadline !== null) return;
+    moveToQuestion(progress.level, index);
     setSelected(null);
     requestAnimationFrame(() => questionHeading.current?.focus());
   }
   function checkAnswer() {
-    if (selected === null || submitted || waitingToStart) return;
+    if (selected === null || submitted) return;
     const answers = [...progress.answers];
     answers[progress.cursor] =
       progress.deadline !== null && Date.now() >= progress.deadline
@@ -252,22 +411,15 @@ export function LearningPlatform() {
         : Number(selected);
     saveProgress({ ...progress, answers, deadline: null });
   }
-  function startQuestion() {
-    if (progress.timeLimit === null || !waitingToStart) return;
-    setSelected(null);
-    saveProgress({
-      ...progress,
-      deadline: Date.now() + progress.timeLimit * 1000,
-    });
-    requestAnimationFrame(() => questionHeading.current?.focus());
-  }
   function nextQuestion() {
-    if (progress.cursor === questions.length - 1)
+    if (answeredCount === questions.length)
       saveProgress({ ...progress, complete: true });
+    else if (progress.cursor === questions.length - 1)
+      moveTo(progress.answers.findIndex((answer) => answer === null));
     else moveTo(progress.cursor + 1);
   }
   function restart() {
-    saveProgress({ ...freshProgress(), timeLimit: progress.timeLimit });
+    clearSession(progress.level);
     setSelected(null);
     setView("learn");
     setRestartOpen(false);
@@ -313,15 +465,17 @@ export function LearningPlatform() {
             <span>YOUR CURRENT LEVEL</span>
             <Sprout size={15} />
           </div>
-          <div className="level-title">Just getting started</div>
-          <p>Every expert begins with the basics.</p>
+          <div className="level-title">{level.label}</div>
+          <p>{level.description}</p>
           <Progress
-            value={percentage}
-            aria-label={`Foundations ${percentage}% complete`}
+            value={bankPercentage}
+            aria-label={`${level.label} bank ${bankPercentage}% explored`}
           />
           <div className="between level-caption">
-            <span>Foundations</span>
-            <span>{percentage}%</span>
+            <span>Bank explored</span>
+            <span>
+              {bankAnswered} / {bankQuestions.length}
+            </span>
           </div>
         </div>
         <div className="sidebar-bottom">
@@ -403,42 +557,126 @@ export function LearningPlatform() {
             <DiscoveryArt />
           </section>
 
+          {view !== "glossary" && (
+            <section className="level-picker" aria-label="Choose your level">
+              <div className="level-picker-heading">
+                <h2>Choose your next challenge</h2>
+                <span>
+                  {bankQuestions.length} questions in this level · 30 per quiz
+                </span>
+              </div>
+              <div className="level-options">
+                {levels.map((item, index) => {
+                  const attempt = learning.attempts[item.id];
+                  const count = Object.keys(attempt.seen).length;
+                  return (
+                    <button
+                      key={item.id}
+                      type="button"
+                      className={cn(
+                        "level-option",
+                        item.id === level.id && "level-option-active",
+                      )}
+                      aria-label={`${item.label} level`}
+                      aria-pressed={item.id === level.id}
+                      disabled={progress.deadline !== null}
+                      onClick={() => selectLevel(item.id)}
+                    >
+                      <span className="level-option-top">
+                        <span>LEVEL 0{index + 1}</span>
+                        {item.id === level.id ? (
+                          <Check size={16} />
+                        ) : (
+                          <ArrowUpRight size={16} />
+                        )}
+                      </span>
+                      <strong>{item.label}</strong>
+                      <span className="level-description">
+                        {item.description}
+                      </span>
+                      <span className="level-option-progress">
+                        {count} / {getQuestions(item.id).length} explored
+                      </span>
+                      <Progress
+                        value={(count / getQuestions(item.id).length) * 100}
+                        aria-label={`${item.label} progress`}
+                      />
+                    </button>
+                  );
+                })}
+              </div>
+              {progress.deadline !== null && (
+                <p className="level-lock-note">
+                  Finish this timed question before switching levels or quizzes.
+                </p>
+              )}
+            </section>
+          )}
+
           {view === "learn" && (
             <>
               <div className="section-heading">
                 <div>
-                  <span className="section-number">01</span>
-                  <h2>The foundations</h2>
+                  <span className="section-number">
+                    0{levels.indexOf(level) + 1}
+                  </span>
+                  <h2>{level.title}</h2>
                   <Badge variant="secondary" className="beginner-badge">
-                    <span /> Beginner
+                    <span /> {level.label}
                   </Badge>
                 </div>
                 <span
                   className="section-meta"
-                  data-question-count={`${questions.length} questions`}
+                  data-question-count={
+                    progress.sessionId
+                      ? `${questions.length} questions`
+                      : "30 per quiz"
+                  }
                 >
-                  <Clock3 size={14} /> 10–15 min{" "}
-                  <span className="meta-dot">·</span> {questions.length}{" "}
-                  questions
+                  <Clock3 size={14} />{" "}
+                  {progress.sessionId
+                    ? `${modeLabel} quiz · ${questions.length} questions`
+                    : "Choose SEO, GEO, or Mixed"}
                 </span>
               </div>
+              {progress.sessionId !== null && (
+                <div className="session-summary">
+                  <span>{modeLabel} · 30 questions in this quiz</span>
+                  <Button
+                    variant="ghost"
+                    disabled={progress.deadline !== null}
+                    onClick={() => setRestartOpen(true)}
+                  >
+                    Change quiz
+                  </Button>
+                </div>
+              )}
               <div className="learning-grid">
                 <div className="quiz-column">
-                  {progress.complete ? (
+                  {progress.sessionId === null ? (
+                    <QuizSetup
+                      level={progress.level}
+                      initialMode={progress.mode}
+                      initialTimeLimit={progress.timeLimit}
+                    />
+                  ) : progress.complete ? (
                     <Card className="quiz-card results-card">
                       <CardContent>
                         <div className="result-symbol">
                           <Trophy size={29} strokeWidth={1.5} />
                         </div>
-                        <div className="eyebrow">FOUNDATIONS COMPLETE</div>
+                        <div className="eyebrow">
+                          {level.label.toUpperCase()} ·{" "}
+                          {modeLabel.toUpperCase()} QUIZ COMPLETE
+                        </div>
                         <h2>
                           {correctCount / questions.length >= 0.8
                             ? "You’re sending strong signals."
                             : "A little wiser. A step ahead."}
                         </h2>
                         <p>
-                          You’ve taken your first step toward understanding
-                          search and AI visibility.
+                          You’ve completed this 30-question quiz. Keep exploring
+                          the bank in another short session.
                         </p>
                         <div className="result-score">
                           <strong>
@@ -462,7 +700,7 @@ export function LearningPlatform() {
                           variant="ghost"
                           onClick={() => setRestartOpen(true)}
                         >
-                          Try the quiz again
+                          Start another quiz
                         </Button>
                       </CardContent>
                     </Card>
@@ -471,8 +709,8 @@ export function LearningPlatform() {
                       <div className="quiz-card-top">
                         <div className="between">
                           <span>
-                            <span className="quiz-status-dot" /> FOUNDATIONS
-                            QUIZ
+                            <span className="quiz-status-dot" />{" "}
+                            {level.label.toUpperCase()} QUIZ
                           </span>
                           <span className="question-counter">
                             Question{" "}
@@ -489,253 +727,166 @@ export function LearningPlatform() {
                       </div>
                       <CardContent className="question-content">
                         <div className="quiz-mode">
-                          {canChangeMode ? (
-                            <>
-                              <span
-                                className="quiz-mode-label"
-                                id="quiz-mode-label"
-                              >
-                                Choose your pace
-                              </span>
-                              <div
-                                className="quiz-mode-options"
-                                role="group"
-                                aria-labelledby="quiz-mode-label"
-                              >
-                                <Button
-                                  variant="outline"
-                                  aria-pressed={progress.timeLimit === null}
-                                  onClick={() => {
-                                    setSelected(null);
-                                    saveProgress({
-                                      ...progress,
-                                      timeLimit: null,
-                                    });
-                                  }}
-                                >
-                                  Without timer
-                                </Button>
-                                <Button
-                                  variant="outline"
-                                  aria-pressed={progress.timeLimit !== null}
-                                  onClick={() => {
-                                    setSelected(null);
-                                    saveProgress({
-                                      ...progress,
-                                      timeLimit: 15,
-                                    });
-                                  }}
-                                >
-                                  <Clock3 size={14} /> With timer
-                                </Button>
-                                {progress.timeLimit !== null && (
-                                  <label className="timer-limit">
-                                    Seconds per answer
-                                    <select
-                                      value={progress.timeLimit}
-                                      onChange={(event) =>
-                                        saveProgress({
-                                          ...progress,
-                                          timeLimit: Number(event.target.value),
-                                        })
-                                      }
-                                    >
-                                      {TIMER_LIMITS.map((seconds) => (
-                                        <option key={seconds} value={seconds}>
-                                          {seconds}s
-                                        </option>
-                                      ))}
-                                    </select>
-                                  </label>
-                                )}
-                              </div>
-                            </>
-                          ) : (
-                            <p className="quiz-mode-summary">
-                              {progress.timeLimit === null
-                                ? "Without timer · Learn at your own pace"
-                                : `With timer · ${progress.timeLimit}s per answer`}
-                              <span>Restart the quiz to change your pace.</span>
-                            </p>
-                          )}
+                          <p className="quiz-mode-summary">
+                            {progress.timeLimit === null
+                              ? "Without timer · Learn at your own pace"
+                              : `With timer · ${progress.timeLimit}s per answer`}
+                            <span>Change quiz to choose another pace.</span>
+                          </p>
                         </div>
-                        {waitingToStart ? (
-                          <div className="timer-ready">
-                            <Clock3 size={25} aria-hidden="true" />
-                            <h3>Ready for question {progress.cursor + 1}?</h3>
-                            <p>
-                              You’ll have {progress.timeLimit} seconds to choose
-                              and check your answer. When time runs out, we’ll
-                              reveal the explanation. Take your time reading it.
-                            </p>
-                            <Button
-                              className="primary-action"
-                              onClick={startQuestion}
-                            >
-                              Start question <ArrowRight size={16} />
-                            </Button>
-                            {progress.cursor > 0 && (
-                              <Button
-                                variant="ghost"
-                                className="back-button"
-                                onClick={() => moveTo(progress.cursor - 1)}
+                        <>
+                          {progress.deadline !== null &&
+                            progress.timeLimit !== null && (
+                              <QuestionCountdown
+                                key={progress.deadline}
+                                deadline={progress.deadline}
+                                limit={progress.timeLimit}
+                              />
+                            )}
+                          <Badge variant="outline" className="topic-badge">
+                            {question.topic === "SEO · Content" ? (
+                              <Search size={12} />
+                            ) : question.topic === "GEO" ? (
+                              <Sparkles size={12} />
+                            ) : question.topic === "SEO · Technical" ? (
+                              <Settings2 size={12} />
+                            ) : (
+                              <BookOpen size={12} />
+                            )}
+                            {question.topic}
+                          </Badge>
+                          <h3 ref={questionHeading} tabIndex={-1}>
+                            {question.prompt}
+                          </h3>
+                          <p className="question-hint">
+                            {
+                              clusters.find(
+                                (cluster) => cluster.id === question.topic,
+                              )?.description
+                            }
+                            . Choose one answer.
+                          </p>
+                          <RadioGroup
+                            aria-label={question.prompt}
+                            value={answer ?? ""}
+                            onValueChange={(value) =>
+                              setSelected(String(value))
+                            }
+                            disabled={submitted}
+                            className="answer-options"
+                          >
+                            {question.options.map((option, index) => (
+                              <label
+                                key={`${question.id}-${index}`}
+                                className={cn(
+                                  "answer-option",
+                                  answer === String(index) && "option-selected",
+                                  submitted &&
+                                    index === question.correct &&
+                                    "option-correct",
+                                  submitted &&
+                                    recorded === index &&
+                                    !isCorrect &&
+                                    "option-wrong",
+                                  submitted && "option-submitted",
+                                )}
                               >
-                                <ArrowLeft size={15} /> Previous
+                                <span className="answer-letter">
+                                  {String.fromCharCode(65 + index)}
+                                </span>
+                                <span className="answer-text">{option}</span>
+                                {submitted && index === question.correct ? (
+                                  <Check
+                                    className="answer-feedback-icon"
+                                    size={19}
+                                  />
+                                ) : submitted && recorded === index ? (
+                                  <X
+                                    className="answer-feedback-icon"
+                                    size={19}
+                                  />
+                                ) : (
+                                  <RadioGroupItem
+                                    value={String(index)}
+                                    aria-label={option}
+                                  />
+                                )}
+                              </label>
+                            ))}
+                          </RadioGroup>
+                          {submitted && (
+                            <div
+                              className={cn(
+                                "answer-explanation",
+                                !isCorrect && "explanation-incorrect",
+                              )}
+                              role="status"
+                            >
+                              <span className="explanation-icon">
+                                {isCorrect ? (
+                                  <Check size={17} />
+                                ) : (
+                                  <Lightbulb size={17} />
+                                )}
+                              </span>
+                              <div>
+                                <strong>
+                                  {timedOut
+                                    ? "Time’s up. Let’s learn from this one."
+                                    : isCorrect
+                                      ? "That’s right. A strong start!"
+                                      : "One to remember. You’re here to learn."}
+                                </strong>
+                                {timedOut && (
+                                  <p>
+                                    Correct answer:{" "}
+                                    {question.options[question.correct]}
+                                  </p>
+                                )}
+                                <p>{question.explanation}</p>
+                                <a
+                                  href={source.url}
+                                  target="_blank"
+                                  rel="noreferrer"
+                                >
+                                  {source.label} <ExternalLink size={11} />
+                                </a>
+                              </div>
+                            </div>
+                          )}
+                          <div className="question-actions">
+                            <Button
+                              variant="ghost"
+                              disabled={
+                                progress.cursor === 0 ||
+                                progress.deadline !== null
+                              }
+                              onClick={() => moveTo(progress.cursor - 1)}
+                              className="back-button"
+                            >
+                              <ArrowLeft size={15} /> Previous
+                            </Button>
+                            {submitted ? (
+                              <Button
+                                onClick={nextQuestion}
+                                className="primary-action"
+                              >
+                                {answeredCount === questions.length
+                                  ? "See my results"
+                                  : "Next question"}
+                                <ArrowRight size={16} />
+                              </Button>
+                            ) : (
+                              <Button
+                                disabled={selected === null}
+                                onClick={checkAnswer}
+                                className="primary-action"
+                              >
+                                Check answer <ArrowRight size={16} />
                               </Button>
                             )}
                           </div>
-                        ) : (
-                          <>
-                            {progress.deadline !== null &&
-                              progress.timeLimit !== null && (
-                                <QuestionCountdown
-                                  key={progress.deadline}
-                                  deadline={progress.deadline}
-                                  limit={progress.timeLimit}
-                                />
-                              )}
-                            <Badge variant="outline" className="topic-badge">
-                              {question.topic === "SEO basics" ? (
-                                <Search size={12} />
-                              ) : question.topic === "GEO & AI" ? (
-                                <Sparkles size={12} />
-                              ) : question.topic === "Technical SEO" ? (
-                                <Settings2 size={12} />
-                              ) : (
-                                <BookOpen size={12} />
-                              )}
-                              {question.topic}
-                            </Badge>
-                            <h3 ref={questionHeading} tabIndex={-1}>
-                              {question.prompt}
-                            </h3>
-                            <p className="question-hint">
-                              A small question to build a big foundation. Choose
-                              one answer.
-                            </p>
-                            <RadioGroup
-                              aria-label={question.prompt}
-                              value={answer ?? ""}
-                              onValueChange={(value) =>
-                                setSelected(String(value))
-                              }
-                              disabled={submitted}
-                              className="answer-options"
-                            >
-                              {question.options.map((option, index) => (
-                                <label
-                                  key={`${question.id}-${index}`}
-                                  className={cn(
-                                    "answer-option",
-                                    answer === String(index) &&
-                                      "option-selected",
-                                    submitted &&
-                                      index === question.correct &&
-                                      "option-correct",
-                                    submitted &&
-                                      recorded === index &&
-                                      !isCorrect &&
-                                      "option-wrong",
-                                    submitted && "option-submitted",
-                                  )}
-                                >
-                                  <span className="answer-letter">
-                                    {String.fromCharCode(65 + index)}
-                                  </span>
-                                  <span className="answer-text">{option}</span>
-                                  {submitted && index === question.correct ? (
-                                    <Check
-                                      className="answer-feedback-icon"
-                                      size={19}
-                                    />
-                                  ) : submitted && recorded === index ? (
-                                    <X
-                                      className="answer-feedback-icon"
-                                      size={19}
-                                    />
-                                  ) : (
-                                    <RadioGroupItem
-                                      value={String(index)}
-                                      aria-label={option}
-                                    />
-                                  )}
-                                </label>
-                              ))}
-                            </RadioGroup>
-                            {submitted && (
-                              <div
-                                className={cn(
-                                  "answer-explanation",
-                                  !isCorrect && "explanation-incorrect",
-                                )}
-                                role="status"
-                              >
-                                <span className="explanation-icon">
-                                  {isCorrect ? (
-                                    <Check size={17} />
-                                  ) : (
-                                    <Lightbulb size={17} />
-                                  )}
-                                </span>
-                                <div>
-                                  <strong>
-                                    {timedOut
-                                      ? "Time’s up. Let’s learn from this one."
-                                      : isCorrect
-                                        ? "That’s right. A strong start!"
-                                        : "One to remember. You’re here to learn."}
-                                  </strong>
-                                  {timedOut && (
-                                    <p>
-                                      Correct answer:{" "}
-                                      {question.options[question.correct]}
-                                    </p>
-                                  )}
-                                  <p>{question.explanation}</p>
-                                  <a
-                                    href={source.url}
-                                    target="_blank"
-                                    rel="noreferrer"
-                                  >
-                                    {source.label} <ExternalLink size={11} />
-                                  </a>
-                                </div>
-                              </div>
-                            )}
-                            <div className="question-actions">
-                              <Button
-                                variant="ghost"
-                                disabled={
-                                  progress.cursor === 0 ||
-                                  progress.deadline !== null
-                                }
-                                onClick={() => moveTo(progress.cursor - 1)}
-                                className="back-button"
-                              >
-                                <ArrowLeft size={15} /> Previous
-                              </Button>
-                              {submitted ? (
-                                <Button
-                                  onClick={nextQuestion}
-                                  className="primary-action"
-                                >
-                                  {progress.cursor === questions.length - 1
-                                    ? "See my results"
-                                    : "Next question"}
-                                  <ArrowRight size={16} />
-                                </Button>
-                              ) : (
-                                <Button
-                                  disabled={selected === null}
-                                  onClick={checkAnswer}
-                                  className="primary-action"
-                                >
-                                  Check answer <ArrowRight size={16} />
-                                </Button>
-                              )}
-                            </div>
-                          </>
-                        )}
+                        </>
                       </CardContent>
                       <div className="quiz-card-footer">
                         <span>
@@ -760,10 +911,15 @@ export function LearningPlatform() {
                       <Lightbulb size={19} strokeWidth={1.6} />
                     </span>
                     <div>
-                      <strong>Curiosity is your only prerequisite.</strong>
+                      <strong>
+                        {level.id === "beginner"
+                          ? "Curiosity is your only prerequisite."
+                          : "Build on what you know."}
+                      </strong>
                       <p>
-                        New to all of this? You’re in exactly the right place.
-                        Learn as you go.
+                        Every cluster connects back to GEO and AI visibility.
+                        Each quiz is 30 questions. Keep building your knowledge
+                        one session at a time.
                       </p>
                     </div>
                   </div>
@@ -777,10 +933,13 @@ export function LearningPlatform() {
                           <Leaf size={16} />
                         </span>
                       </div>
-                      <p>Four small chapters. One solid start.</p>
+                      <p>
+                        Your {bankQuestions.length}-question bank. Explore it
+                        across short quizzes.
+                      </p>
                       <div className="path-steps">
                         {topics.map((topic, index) => {
-                          const group = questions
+                          const group = bankQuestions
                             .map((question, questionIndex) => ({
                               ...question,
                               questionIndex,
@@ -788,20 +947,22 @@ export function LearningPlatform() {
                             .filter((question) => question.topic === topic);
                           const done = group.every(
                             (question) =>
-                              progress.answers[question.questionIndex] !== null,
+                              progress.seen[question.id] !== undefined,
                           );
                           const active =
-                            !progress.complete && question.topic === topic;
-                          const Icon =
-                            index === 0
-                              ? Search
-                              : index === 1
-                                ? Sparkles
-                                : index === 2
-                                  ? Target
-                                  : Settings2;
+                            progress.sessionId !== null &&
+                            !progress.complete &&
+                            question.topic === topic;
+                          const Icon = [
+                            Search,
+                            Settings2,
+                            Target,
+                            Sparkles,
+                            ChartNoAxesColumnIncreasing,
+                          ][index];
                           return (
                             <div
+                              aria-current={active ? "step" : undefined}
                               className={cn(
                                 "path-step",
                                 active && "path-step-active",
@@ -816,31 +977,24 @@ export function LearningPlatform() {
                                   String(index + 1).padStart(2, "0")
                                 )}
                               </span>
-                              <div>
-                                <span className="step-topic">
-                                  {index === 0
-                                    ? "SEO essentials"
-                                    : index === 1
-                                      ? "GEO & AI discovery"
-                                      : index === 2
-                                        ? "Content that earns trust"
-                                        : "Technical SEO"}
-                                </span>
+                              <span className="step-content">
+                                <span className="step-topic">{topic}</span>
                                 <span className="step-detail">
-                                  {index === 0
-                                    ? "Get to know search"
-                                    : index === 1
-                                      ? "Meet the new way to be found"
-                                      : index === 2
-                                        ? "Create something worth finding"
-                                        : "Help search engines access your site"}
+                                  {clusters[index].description}
                                 </span>
                                 <span className="step-count">
-                                  <Icon size={11} /> {group.length} questions{" "}
+                                  <Icon size={11} />{" "}
+                                  {
+                                    group.filter(
+                                      (item) =>
+                                        progress.seen[item.id] !== undefined,
+                                    ).length
+                                  }
+                                  /{group.length} answered{" "}
                                   {active && <span>YOU’RE HERE</span>}
                                   {done && <span>COMPLETE</span>}
                                 </span>
-                              </div>
+                              </span>
                             </div>
                           );
                         })}
@@ -848,13 +1002,13 @@ export function LearningPlatform() {
                       <Separator />
                       <div className="path-summary">
                         <span>
-                          {answeredCount} of {questions.length} answered
+                          {bankAnswered} of {bankQuestions.length} explored
                         </span>
-                        <strong>{percentage}%</strong>
+                        <strong>{bankPercentage}%</strong>
                       </div>
                       <Progress
-                        value={percentage}
-                        aria-label={`Learning path ${percentage}% complete`}
+                        value={bankPercentage}
+                        aria-label={`Question bank ${bankPercentage}% explored`}
                       />
                     </CardContent>
                   </Card>
@@ -863,16 +1017,35 @@ export function LearningPlatform() {
                       <span className="next-card-icon">
                         <GraduationCap size={23} strokeWidth={1.6} />
                       </span>
-                      <Badge variant="outline">ON THE HORIZON</Badge>
-                      <h3>A foundation to grow on.</h3>
+                      <Badge variant="outline">YOUR NEXT STEP</Badge>
+                      <h3>
+                        {level.id === "expert"
+                          ? "Keep your knowledge sharp."
+                          : "Ready to go deeper?"}
+                      </h3>
                       <p>
-                        Deeper lessons. New challenges.
-                        <br />
-                        Your next level is taking shape.
+                        {level.id === "expert"
+                          ? "Revisit a cluster or review your answers to strengthen your judgment."
+                          : "Your next level is ready. Each level keeps its own progress."}
                       </p>
-                      <span className="coming-soon">
-                        <LockKeyhole size={12} /> More levels coming soon
-                      </span>
+                      <Button
+                        variant="outline"
+                        disabled={progress.deadline !== null}
+                        onClick={() =>
+                          level.id === "expert"
+                            ? setRestartOpen(true)
+                            : selectLevel(
+                                level.id === "beginner"
+                                  ? "intermediate"
+                                  : "expert",
+                              )
+                        }
+                      >
+                        {level.id === "expert"
+                          ? "Set up another quiz"
+                          : `Explore ${level.id === "beginner" ? "intermediate" : "expert"}`}{" "}
+                        <ArrowRight size={14} />
+                      </Button>
                     </CardContent>
                   </Card>
                 </aside>
@@ -926,7 +1099,7 @@ export function LearningPlatform() {
                               )}
                               <p>{item.explanation}</p>
                               <a
-                                href={sources[item.source].url}
+                                href={item.source.url}
                                 target="_blank"
                                 rel="noreferrer"
                               >
@@ -949,7 +1122,7 @@ export function LearningPlatform() {
                 <div>
                   <BookOpen size={20} />
                   <h2>A handy little glossary</h2>
-                  <Badge variant="secondary">12 terms</Badge>
+                  <Badge variant="secondary">{glossary.length} terms</Badge>
                 </div>
               </div>
               <div className="glossary-search">
@@ -988,7 +1161,10 @@ export function LearningPlatform() {
                 <div className="empty-state">
                   <Search size={28} />
                   <h3>No terms found</h3>
-                  <p>Try a different word, or explore all 12 terms.</p>
+                  <p>
+                    Try a different word, or explore all {glossary.length}{" "}
+                    terms.
+                  </p>
                   <Button variant="outline" onClick={() => setQuery("")}>
                     Clear search
                   </Button>
@@ -1009,17 +1185,22 @@ export function LearningPlatform() {
                 {[
                   {
                     label: "Questions explored",
-                    value: `${answeredCount} / ${questions.length}`,
+                    value: `${bankAnswered} / ${bankQuestions.length}`,
                     icon: BookOpen,
                   },
                   {
-                    label: "Correct answers",
-                    value: String(correctCount),
+                    label: "Latest correct answers",
+                    value: String(
+                      bankQuestions.filter(
+                        (question) =>
+                          progress.seen[question.id] === question.correct,
+                      ).length,
+                    ),
                     icon: CheckCheck,
                   },
                   {
-                    label: "Foundations complete",
-                    value: `${percentage}%`,
+                    label: `${level.label} bank explored`,
+                    value: `${bankPercentage}%`,
                     icon: Target,
                   },
                 ].map(({ label, value, icon: Icon }) => (
@@ -1036,7 +1217,7 @@ export function LearningPlatform() {
                 <CardContent>
                   <h3>
                     {progress.complete
-                      ? "Your foundation is in place."
+                      ? "Your quiz is complete."
                       : answeredCount
                         ? "Keep your momentum going."
                         : "Your first step is waiting."}
@@ -1046,9 +1227,11 @@ export function LearningPlatform() {
                       ? "Review your answers or try again to strengthen what you’ve learned."
                       : progress.deadline !== null
                         ? "Your question timer is still running. Return to the quiz to answer or review the explanation."
-                        : "Pick up your quiz right where you left off."}
+                        : progress.sessionId
+                          ? "Pick up your quiz right where you left off."
+                          : "Choose SEO, GEO, or Mixed for your next 30-question quiz."}
                   </p>
-                  <TopicBreakdown progress={progress} />
+                  <TopicBreakdown progress={progress} bank />
                   <Button
                     className="primary-action"
                     onClick={() => changeView("learn")}
@@ -1057,7 +1240,7 @@ export function LearningPlatform() {
                       ? "View my results"
                       : answeredCount
                         ? "Continue learning"
-                        : "Explore the foundations"}
+                        : "Explore this level"}
                     <ArrowRight size={16} />
                   </Button>
                   {answeredCount > 0 && (
@@ -1065,7 +1248,7 @@ export function LearningPlatform() {
                       variant="ghost"
                       onClick={() => setRestartOpen(true)}
                     >
-                      Reset quiz progress
+                      Set up another quiz
                     </Button>
                   )}
                   <span className="local-storage-note">
@@ -1096,22 +1279,24 @@ export function LearningPlatform() {
             <DialogTitle>A little guidance to get you going.</DialogTitle>
             <DialogDescription>
               Happy Chameleon is your starting point for understanding SEO, GEO,
-              and AI visibility. No experience needed.
+              AEO, and AI visibility. Start at beginner, intermediate, or
+              expert.
             </DialogDescription>
           </DialogHeader>
           <div className="guidance-steps">
             <p>
-              <strong>01. Follow your curiosity.</strong> Answer{" "}
-              {questions.length} short questions. Pick one answer, then check
-              it.
+              <strong>01. Follow your curiosity.</strong> Each level has a
+              {bankQuestions.length}-question bank. Choose SEO, GEO, or Mixed
+              for a 30-question quiz.
             </p>
             <p>
               <strong>02. Learn a little each time.</strong> Every answer comes
               with an explanation and a source to explore.
             </p>
             <p>
-              <strong>03. Make it your own pace.</strong> Choose no timer or
-              1–15 seconds per answer before starting. Timed questions keep
+              <strong>03. Make it your own pace.</strong> Choose no timer or 15,
+              20, or 30 seconds per answer before starting. Each timed question
+              starts automatically when it appears. Timed questions keep
               counting if you leave or reload. Your answers are saved in this
               browser.
             </p>
@@ -1124,18 +1309,19 @@ export function LearningPlatform() {
       <Dialog open={restartOpen} onOpenChange={setRestartOpen}>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>A fresh start?</DialogTitle>
+            <DialogTitle>Set up another quiz?</DialogTitle>
             <DialogDescription>
-              This resets your {questions.length} answers and current score in
-              this browser so you can try the foundations again.
+              This replaces the current quiz with a new setup. Your bank
+              coverage and progress in other levels are kept. Unanswered
+              questions are prioritised in the next quiz.
             </DialogDescription>
           </DialogHeader>
           <div className="restart-actions">
             <Button variant="outline" onClick={() => setRestartOpen(false)}>
-              Keep my progress
+              Keep this quiz
             </Button>
             <Button onClick={restart}>
-              Start fresh <ArrowRight size={15} />
+              Choose quiz topic <ArrowRight size={15} />
             </Button>
           </div>
         </DialogContent>
