@@ -19,7 +19,7 @@ Open http://localhost:3000. No environment variables or external services are ne
 - Explanations and links to official Google Search documentation.
 - Four chapters: SEO basics, GEO & AI, content & trust, and technical SEO.
 - Per-topic scoring, answer review, and quiz restart.
-- Optional timed mode with 1–15 seconds per answer (15 by default), or an untimed quiz. Choose a pace before answering; restart to change it. Each timed question starts on request, locks when time expires, and leaves its explanation available without a time limit. Active deadlines survive reloads and navigation; timeouts count as incorrect answers and appear in review.
+- Optional timed mode with 10, 15, or 20 seconds per answer (15 by default), or an untimed quiz. Choose a pace before answering; restart to change it. Start the first timed question when ready; after that, Next question opens the next question and starts its timer immediately. Answers lock when time expires, and explanations stay available without a time limit. Active deadlines survive reloads and navigation; timeouts count as incorrect answers and appear in review. Older saved timer settings round up to the next available duration without losing answers or changing an active deadline.
 - A searchable glossary and a progress view.
 - Responsive layout and keyboard-accessible shadcn components.
 - Versioned browser-local progress with validation and an in-memory fallback when storage is unavailable.

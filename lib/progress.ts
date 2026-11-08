@@ -12,6 +12,7 @@ export type QuizProgress = {
   deadline: number | null;
 };
 export const TIMED_OUT = -1;
+export const TIMER_LIMITS = [10, 15, 20] as const;
 const key = "signal:foundations:v2";
 let memory: string | null = null;
 let storageUnavailable = false;
@@ -83,7 +84,7 @@ export function useQuizProgress() {
         (parsed.timeLimit !== null &&
           (!Number.isInteger(parsed.timeLimit) ||
             parsed.timeLimit < 1 ||
-            parsed.timeLimit > 15)) ||
+            parsed.timeLimit > TIMER_LIMITS[TIMER_LIMITS.length - 1])) ||
         (parsed.deadline !== null &&
           (!Number.isSafeInteger(parsed.deadline) ||
             parsed.deadline <= 0 ||
@@ -94,6 +95,12 @@ export function useQuizProgress() {
           parsed.answers.some((answer: unknown) => answer === null))
       )
         return freshProgress();
+      // Keep saved answers and active deadlines when upgrading older timer settings.
+      if (parsed.timeLimit !== null) {
+        parsed.timeLimit = TIMER_LIMITS.find(
+          (seconds) => seconds >= parsed.timeLimit,
+        );
+      }
       return parsed as QuizProgress;
     } catch {
       return freshProgress();
