@@ -39,7 +39,7 @@ Beginner questions build vocabulary and foundations; intermediate questions appl
 - Start another quiz through confirmation. This replaces the active quiz and its review; bank coverage and other levels remain saved.
 - Track unique questions explored across the full published bank. Latest answers determine the bank's per-topic correct counts.
 - Choose an untimed quiz or 15, 20, or 30 seconds per answer in quiz setup. Starting the quiz starts the first timer; clicking Next question starts the next unanswered question immediately, without a readiness prompt; explanations have no time limit. Active deadlines survive reloads and glossary navigation. Level and quiz changes are blocked while a question is running. Timeouts count as incorrect and appear in review.
-- Search a 24-term glossary, use light or dark mode, and navigate with keyboard controls on responsive layouts.
+- Search a glossary covering major terms used in the published quiz questions, answers, and explanations, use light or dark mode, and navigate with keyboard controls on responsive layouts.
 
 Progress is local to the browser without accounts or backend storage. Version 4 uses `signal:quiz:v4`. Existing version 3 answers migrate to bank coverage using the original 100 questions' stable IDs; the old oversized attempt is replaced by quiz setup. Invalid sessions recover to setup while valid coverage and other levels survive. In-memory fallback supports the current session when storage writes are blocked.
 
