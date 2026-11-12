@@ -25,6 +25,10 @@ Two reliable studies disagree about AI search. What should you compare first?
 
 The studies may ask different questions or use different methods. Check those differences before combining their findings.
 
+### Want to learn more
+
+Check that both studies measured the same outcome. Compare the platforms, prompt samples, dates, and counting rules before comparing their conclusions. Results from different conditions can both be credible. If the designs still differ substantially, report each finding with its own scope.
+
 ## expert-evidence-moat
 
 - Status: published
@@ -45,6 +49,10 @@ Which research would give a GEO site useful evidence that other sites don't have
 ### Explanation
 
 Original research can answer questions that generic summaries cannot. Explain how it was collected and what it can show.
+
+### Want to learn more
+
+A study over time can show how answers change across runs and releases. Publish the prompt selection, observation schedule, and counting rules so others can assess the evidence. State where the sample is narrow or incomplete. The study is most useful when it answers a question your audience actually needs resolved.
 
 ## expert-editorial-tradeoff
 
@@ -67,6 +75,10 @@ A short product verdict leaves out an exception that matters to companies with s
 
 A shorter answer is not better if it changes the advice. Keep details that could change the user's decision.
 
+### Want to learn more
+
+Put the exception in the same passage as the verdict. A buyer with mandatory data retention rules needs to know whether the product meets them before considering other benefits. State which users the verdict applies to and name the requirement that changes it. Read the verdict by itself to check that the limitation is still clear.
+
 ## expert-sponsored-evidence
 
 - Status: published
@@ -87,6 +99,10 @@ A vendor pays for a well-designed AI visibility study. What should you check and
 ### Explanation
 
 Both the research method and the funding matter. Neither alone tells you whether the findings are reliable.
+
+### Want to learn more
+
+Check the sample, metric definitions, and treatment of unfavorable results. Find out whether the sponsor influenced the design, analysis, or publication. Disclose the funding and relevant involvement beside your use of the finding. Describe the evidence with the same limits you would apply to an unsponsored study.
 
 ## expert-source-drift
 
@@ -109,6 +125,10 @@ A report you cite has updated its numbers. What should you recheck in your GEO a
 
 A source can change while its URL stays the same. Recheck claims that depend on its findings.
 
+### Want to learn more
+
+Identify every claim that used the previous version of the source. Compare the numbers, definitions, and sample in the update. Revise the analysis if a changed figure affects the conclusion. Cite the edition and date that support the current wording.
+
 ## expert-testimonial-scope
 
 - Status: published
@@ -129,6 +149,10 @@ Five customers say visits from AI answers brought strong results. What can you c
 ### Explanation
 
 Customer stories show what happened in those cases. They do not show what every customer should expect.
+
+### Want to learn more
+
+Treat each testimonial as evidence of what that customer reported. Check whether the stories describe similar customers, acquisition paths, and time periods. Without a broader comparison, the accounts cannot establish a typical result. Use them to form hypotheses you can test against a wider set of observations.
 
 ## expert-expertise-scale
 
@@ -151,6 +175,10 @@ A site plans 1,000 AI-assisted expert articles each month. What quality check ma
 
 Publishing more pages does not remove the need for accurate facts, relevant knowledge, and useful original work.
 
+### Want to learn more
+
+Set a review standard that applies to every article. Verify whether each page serves a real reader need and supports its claims with appropriate evidence. Give higher-risk topics additional expert review and a way to correct errors. Publish at a pace that the review process can support.
+
 ## expert-causal-wording
 
 - Status: published
@@ -171,6 +199,10 @@ Citations rose after a site added tables with evidence. The team tracked only th
 ### Explanation
 
 The team saw more citations after the edit. A comparison group could help show whether the tables drove the increase.
+
+### Want to learn more
+
+The before-and-after pattern establishes when citations changed. Other events during the same period could also explain the increase. Report the observed gain and describe how the pages were selected and measured. A stronger design would track comparable unchanged pages during the same period.
 
 ## expert-topic-architecture
 
@@ -193,6 +225,10 @@ A GEO guide splits one answer across several pages with little information on ea
 
 Organize content around what readers need to learn, not around producing the most pages.
 
+### Want to learn more
+
+Map the pages to the questions they actually answer. Combine fragments when readers need them together to reach one conclusion. Keep separate pages for distinct tasks that require substantial detail. Use [the technical SEO guide’s internal linking and canonical checks](https://klarapelhe.rs/en/technical-seo-for-ai-search) when reviewing how the revised pages fit together.
+
 ## expert-risk-weighted
 
 - Status: published
@@ -213,6 +249,10 @@ AI cites both basic tips and financial claims from your site. How should you dec
 ### Explanation
 
 The possible harm of a mistake should guide how deeply a claim is checked and who reviews it.
+
+### Want to learn more
+
+Prioritize claims by the likely consequences of an error. Financial guidance may need more qualified review and more frequent checks than a basic formatting tip. Check how prominently each claim appears and how often it changes. Record who owns the review and when the source was last verified.
 
 ## expert-independence
 
@@ -235,6 +275,10 @@ Ten articles repeat a statistic from the same press release. Is that ten separat
 
 All ten articles repeat the same source. To check the number, start with the original evidence.
 
+### Want to learn more
+
+Trace the statistic in each article back to its origin. If they all quote one press release, the figure still rests on the same underlying evidence. Look for work that collected or validated the data independently. Count repetition as distribution of the claim when you assess its reach.
+
 ## expert-benchmark-leak
 
 - Status: published
@@ -255,6 +299,10 @@ A vendor edits pages using the same questions it plans to test them on. What lim
 ### Explanation
 
 A result on questions used during editing may not hold for other questions. Test new examples before making broad claims.
+
+### Want to learn more
+
+The team saw the evaluation prompts while deciding what to change. The pages may be closely tuned to wording or cases in that set. Evaluate them on fresh questions chosen for the same customer needs. Compare gains on the familiar and unseen sets to understand how broadly the changes helped.
 
 ## expert-unsupported-feature
 
@@ -277,6 +325,10 @@ AI combines two product descriptions and invents a feature. What page edit could
 
 Clear product boundaries reduce confusing source text. They cannot guarantee that an external AI will never make a mistake.
 
+### Want to learn more
+
+Tie each feature to the exact product, plan, or version that supports it. Use product names in specifications and table rows where a passage may be read on its own. State feature availability where it affects a comparison. Retest the prompt after the source pages consistently identify the products.
+
 ## expert-data-release
 
 - Status: published
@@ -297,6 +349,10 @@ You want people to find your customer research through AI search. What should yo
 ### Explanation
 
 Publish only data approved for public use. Crawler instructions do not protect confidential customer information.
+
+### Want to learn more
+
+Publish approved findings at a level of detail that protects participants. Explain how the sample was collected, what was measured, and which groups it represents. Check whether small groups or combined details could expose individuals. Keep the raw records under the appropriate access controls.
 
 ## expert-taxonomy
 
@@ -319,6 +375,10 @@ A GEO report uses 'visibility' to mean mentions, citations, and leads. What shou
 
 These measures describe different events. Clear names prevent a report from changing the meaning of its claims.
 
+### Want to learn more
+
+Define a mention as a named appearance and a citation as a qualifying source reference. Define leads using your own qualification and attribution rules. Use the exact measure when making a claim about performance. This makes it possible to see whether a change affects exposure, linked evidence, or outcomes.
+
 ## expert-version-conflict
 
 - Status: published
@@ -339,6 +399,10 @@ AI cites both old and new product specifications. What should the source pages m
 ### Explanation
 
 Old specifications can still be useful if readers know which version they describe and where to find the latest one.
+
+### Want to learn more
+
+Label each specification page with its product version and date. Point readers from older pages to the current specifications. Keep historical versions accessible when customers still need them. Check that comparison pages and downloadable files identify the same versions.
 
 ## expert-translation-evidence
 
@@ -361,6 +425,10 @@ You translate a GEO report that uses a survey from another country. What should 
 
 Translation changes the language, not who took part in the study. Keep the survey's actual audience clear.
 
+### Want to learn more
+
+Name the country, respondents, and survey period near the translated result. Explain when the original population differs from the audience reading the translation. Adapt examples where local context changes how the evidence applies. Use locally relevant evidence for claims about the new market.
+
 ## expert-editorial-metrics
 
 - Status: published
@@ -381,6 +449,10 @@ A GEO team is rewarded only for getting citations. What else should it track?
 ### Explanation
 
 A citation target alone can reward attention over truth. Check whether the content remains accurate and helpful.
+
+### Want to learn more
+
+Pair citation counts with checks of how accurately a source was used. Track whether the answer helps the intended reader and whether important errors get corrected. Sample both favorable and unfavorable appearances using a consistent method. These measures can show whether visibility gains are accompanied by better information.
 
 ## expert-thin-original
 
@@ -403,6 +475,10 @@ A brand collects new benchmark data that answers no customer question. Is being 
 
 Being new does not automatically make research valuable. It should help the intended audience understand or decide something.
 
+### Want to learn more
+
+Ask what decision the benchmark helps a customer make. Check whether its tasks resemble situations the audience actually faces. If the design misses those needs, revise the benchmark or explain its narrower value. Original evidence becomes useful when readers can apply it to a meaningful question.
+
 ## expert-claims-governance
 
 - Status: published
@@ -423,6 +499,10 @@ How can a team keep a set of help articles accurate when AI answers often cite t
 ### Explanation
 
 Facts need someone responsible for checking them and a clear way to correct important changes.
+
+### Want to learn more
+
+Assign an owner to each cited article and its key claims. Record primary sources, verification dates, and triggers for review. Give teams a clear route for reporting and correcting errors. Prioritize frequent checks for claims that change quickly or affect important decisions.
 
 ## expert-eligibility-stack
 
@@ -445,6 +525,10 @@ Google has indexed your report, but the report blocks search previews. What need
 
 For Google's AI source links, indexing alone is not enough. The page must also be eligible to show a search snippet.
 
+### Want to learn more
+
+For a page to appear as a supporting link in Google’s AI features, it must be indexed and eligible to show a snippet. A page-wide preview restriction can block snippet eligibility while the page remains indexed. Review the active preview directives and the reason they were added. Confirm the resulting configuration before checking visibility again.
+
 ## expert-canonical-signals
 
 - Status: published
@@ -465,6 +549,10 @@ Redirects, sitemap entries, and canonical tags each point to different versions 
 ### Explanation
 
 Use consistent signals for the version you want search systems to treat as the main page.
+
+### Want to learn more
+
+Choose a preferred URL that serves the complete report. Point redirects and duplicate-page canonicals to that URL. Update sitemap entries and internal links to agree with it. The [technical SEO checklist](https://klarapelhe.rs/en/technical-seo-for-ai-search) explains how inconsistent canonical signals can undermine a site’s preference.
 
 ## expert-noindex-security
 
@@ -487,6 +575,10 @@ Anyone with the link can open a confidential report, even though it uses noindex
 
 Noindex affects indexing, not who can read a page. Private information needs access controls.
 
+### Want to learn more
+
+Require authentication and grant access only to approved users. Check that the underlying download and related copies are protected too. Noindex governs how a compliant search engine treats a resource it can read. Test access from a signed-out session after the change.
+
 ## expert-render-parity
 
 - Status: published
@@ -507,6 +599,10 @@ The HTML your server sends gives different facts from the page users see after J
 ### Explanation
 
 Different clients may see different stages of a page. Important facts should agree across those stages.
+
+### Want to learn more
+
+Find where the server-rendered facts and the client update get their data. Use a common authoritative value so both versions describe the same product or study. Compare the initial response and rendered DOM during release checks. The [technical SEO guide](https://klarapelhe.rs/en/technical-seo-for-ai-search) includes rendering checks for AI search.
 
 ## expert-googlebot-extended
 
@@ -529,6 +625,10 @@ A team blocks Google-Extended to keep its site out of Google's AI search results
 
 Google documents different controls for Search and for some other AI uses. Choose the control for the activity you mean to manage.
 
+### Want to learn more
+
+Googlebot is the crawler to review for Google Search, including its AI features. Google-Extended governs separate uses described in Google’s publisher documentation. Identify whether the goal concerns search visibility, model uses, or both. Apply the documented controls for each goal and confirm their scope.
+
 ## expert-nosnippet-vs-section
 
 - Status: published
@@ -549,6 +649,10 @@ You want to hide one paragraph from Google's search previews while keeping the r
 ### Explanation
 
 Use data-nosnippet on a supported element to exclude part of a page from previews. The nosnippet rule applies to the whole page and can affect eligibility for AI source links. The original page stays publicly readable.
+
+### Want to learn more
+
+Use data-nosnippet around the specific paragraph on a supported element. This leaves the rest of the page available for previews under the applicable rules. A page-level nosnippet directive restricts previews for the whole page. Verify the rendered markup to check which text the section rule covers.
 
 ## expert-migration
 
@@ -571,6 +675,10 @@ After a site move, old links from AI answers no longer reach your research. What
 
 Existing source links still need to reach the right information. Test the old URLs, not just the new site.
 
+### Want to learn more
+
+Make a map from each old cited URL to the most relevant new page. Add direct permanent redirects where a matching resource exists. Test the final response and confirm that readers still reach the cited evidence. Use the [technical SEO checklist](https://klarapelhe.rs/en/technical-seo-for-ai-search) to check that new canonicals and internal links support the migration.
+
 ## expert-waf-cache
 
 - Status: published
@@ -591,6 +699,10 @@ Your browser gets 200 OK, but a verified crawler keeps getting a cached 403 Forb
 ### Explanation
 
 One successful browser visit does not prove a crawler receives the same response. Check the actual requests and rules.
+
+### Want to learn more
+
+Compare the browser and verified crawler requests across the security and caching layers. Check which rule produced the 403 and whether an edge cache reused it. Correct the configuration that is denying intended access and invalidate the stale response where applicable. Retest the exact URL and inspect the status and content.
 
 ## expert-orphan-canonical
 
@@ -613,6 +725,10 @@ Your menus link to copies of a report, and nothing links to your preferred URL. 
 
 Help crawlers discover the same page that your canonical and other preferred-URL signals point to.
 
+### Want to learn more
+
+Make the preferred report URL discoverable from related pages and menus. Point duplicate-page canonicals to it and list it in the sitemap if appropriate. Inspect where existing links resolve, including links created by templates. Consistent linking helps crawlers reach the URL you want them to evaluate.
+
 ## expert-initial-directive
 
 - Status: published
@@ -633,6 +749,10 @@ You want Google to index a page, but the server sends noindex and JavaScript rem
 ### Explanation
 
 Google may stop before running the script. Fix the initial response rather than relying on a later change.
+
+### Want to learn more
+
+Remove noindex from the initial response for pages intended to be indexed. Check both HTML and HTTP headers, since either can carry the directive. A crawler may act on the initial rule before client-side code runs. Retest the live URL and monitor the indexed view after recrawling.
 
 ## expert-pdf-header
 
@@ -655,6 +775,10 @@ A PDF sends an X-Robots-Tag header with noindex. The web page that links to the 
 
 A response header applies to the resource that sends it. Check the PDF and landing page separately.
 
+### Want to learn more
+
+The X-Robots-Tag directive applies to the response that carries it. In this case it governs the PDF resource. The referring page has its own response and indexing directives. Inspect both final URLs when they are served or redirected through different infrastructure.
+
 ## expert-most-restrictive
 
 - Status: published
@@ -675,6 +799,10 @@ A page gives Google two preview rules, max-snippet:50 and nosnippet. Which one t
 ### Explanation
 
 When Google's preview instructions conflict, the more restrictive instruction applies. Here, that is nosnippet.
+
+### Want to learn more
+
+Google applies the more restrictive instruction when applicable preview rules conflict. Nosnippet prevents a text preview, so max-snippet adds no allowance here. Check rules in both meta tags and response headers. Remove the unintended restriction at its source and verify the final response.
 
 ## expert-live-indexed-gap
 
@@ -697,6 +825,10 @@ The live URL test shows your fix, but Google still has the old page in its index
 
 The live test confirms the fix is visible now. Check the indexed version separately to see when Google picks it up.
 
+### Want to learn more
+
+State that the live test shows the corrected content or directive. Record that the indexed view still reflects an older observation. Save the check dates so the two findings can be compared later. Confirm adoption after Google processes a fresh crawl.
+
 ## expert-canonical-not-redaction
 
 - Status: published
@@ -717,6 +849,10 @@ A page contains sensitive text. Does a canonical tag pointing to a copy without 
 ### Explanation
 
 A canonical tag suggests a preferred copy. It does not hide, remove, or protect the original content.
+
+### Want to learn more
+
+A canonical tag signals which copy the publisher prefers for search. Someone with the original URL can still request its content if access is public. Remove the sensitive text from the original or restrict access to it. Check copies and downloads that may contain the same material.
 
 ## expert-mobile-lazy
 
@@ -739,6 +875,10 @@ A report's key findings appear on mobile only after a tap. What should you test?
 
 Important content should be available without actions the crawler may not perform.
 
+### Want to learn more
+
+Open the mobile version without tapping the control. Inspect whether the key findings are present in the initial or rendered content. Google generally relies on mobile content for indexing and may not interact with the page. Put essential findings where they can load without a tap.
+
 ## expert-status-content
 
 - Status: published
@@ -759,6 +899,10 @@ A research URL returns 200 OK but shows an error where the report should be. Why
 ### Explanation
 
 Check what the response actually contains, not just its status code.
+
+### Want to learn more
+
+A successful status code describes the HTTP response. Inspect the returned content to confirm that the report actually loaded. A template can return 200 while rendering an error, empty state, or unrelated content. Test both the status and the key text in release checks.
 
 ## expert-schema-fidelity
 
@@ -781,6 +925,10 @@ Your GEO page's structured data (JSON-LD) passes a syntax check. What else shoul
 
 Valid code is only one check. Structured data must accurately describe content and follow the relevant rules.
 
+### Want to learn more
+
+A syntax check confirms that the structured data can be parsed. Compare the values with current facts and the visible page. Check the specific feature’s eligibility rules and required properties. If the page changes through JavaScript, inspect the final structured data too.
+
 ## expert-log-attribution
 
 - Status: published
@@ -801,6 +949,10 @@ A server log shows a bot's name in the request's user-agent field. What can you 
 ### Explanation
 
 A user-agent name can be copied. Check identity separately, and do not treat a request as proof of citation or training.
+
+### Want to learn more
+
+The user-agent field shows the name the request supplied. Verify the requester using the provider’s published method when available. Inspect the response separately to see what was served. Use other evidence for claims about later indexing, citation, or training.
 
 ## expert-rollback
 
@@ -823,6 +975,10 @@ A release accidentally adds noindex to every research page. What should you do f
 
 Fix the template or response rule causing the problem. Then check the pages it affected.
 
+### Want to learn more
+
+Remove the unintended noindex from the template, header, or deployment rule that added it. Verify the response for a sample of affected URLs. Monitor indexing after Google can process the corrected pages. Add a release check that catches the directive before future deployments.
+
 ## expert-control-matrix
 
 - Status: published
@@ -843,6 +999,10 @@ You're documenting rules for AI crawlers. What should you record about each rule
 ### Explanation
 
 Different controls affect different services and activities. Record exactly what each rule is meant to do and whether it works.
+
+### Want to learn more
+
+Record the service, crawler, activity, and URLs each rule covers. Include the documented behavior and the result of a real verification check. Note the owner and date so changes can be traced later. The [technical SEO guide’s crawler checks](https://klarapelhe.rs/en/technical-seo-for-ai-search) provide context for documenting controls by service.
 
 ## expert-extraction-fidelity
 
@@ -865,6 +1025,10 @@ A short quote from your GEO answer changes its meaning. What should you do?
 
 The answer should remain true when quoted. Keep any detail that changes how the conclusion should be understood.
 
+### Want to learn more
+
+Keep the condition in the sentence or passage that gives the conclusion. For example, put the supported plan next to the feature claim. Read that passage alone and check whether its scope is still accurate. Move any decision-changing exception closer if the shorter version changes the meaning.
+
 ## expert-causal-summary
 
 - Status: published
@@ -885,6 +1049,10 @@ Sales and AI mentions rose together. A summary says 'GEO increased sales.' What 
 ### Explanation
 
 Two trends moving together do not prove one caused the other. State the observation and what remains unknown.
+
+### Want to learn more
+
+Report when and by how much sales and mentions rose. Identify other changes during the same period, such as pricing, distribution, or campaigns. Explain which visits and leads the team can attribute from its data. Use a stronger comparison before estimating GEO’s contribution.
 
 ## expert-overlapping-intents
 
@@ -907,6 +1075,10 @@ A page explains what citation rate means and how to judge whether a particular r
 
 Understanding a measure and judging the strength of a result are related but different tasks.
 
+### Want to learn more
+
+Give readers a short definition of citation rate. Put the formula and a worked example in a calculation section. Use a separate reliability section for sample size, coverage, and counting rules. Clear headings let readers find the part they need for their task.
+
 ## expert-implied-universal
 
 - Status: published
@@ -927,6 +1099,10 @@ A tool claims it supports AI search, but it tracks only one platform in one coun
 ### Explanation
 
 Keep important coverage limits next to the feature claim so a short summary does not imply broader support.
+
+### Want to learn more
+
+Name the supported platform and country next to the feature. Specify any account, language, or format constraints that affect coverage. Use the same wording in comparison tables and product summaries. This lets buyers compare coverage on the same basis.
 
 ## expert-number-qualifier
 
@@ -949,6 +1125,10 @@ A study's best result on a single test question was 60%. Which summary describes
 
 The 60% describes the best result on one question. You'd need the other results to calculate an average.
 
+### Want to learn more
+
+Label 60% as the maximum observed result for one test question. Include the number of questions tested and how the result was counted. Report an average or overall rate only when you have the values needed for that calculation. Keep the word maximum next to the figure wherever it is quoted.
+
 ## expert-citation-chain
 
 - Status: published
@@ -969,6 +1149,10 @@ An answer relies on a summary that cites another summary. How should you check t
 ### Explanation
 
 Each summary can lose context. Follow the claim back to the original evidence.
+
+### Want to learn more
+
+Follow the citations until you find the original evidence. Check how it defines the result and the population it covers. Compare each summary to see where a qualifier or limit disappeared. Cite the original study when it directly supports the revised claim.
 
 ## expert-negative-scope
 
@@ -991,6 +1175,10 @@ A guide says, 'There's no evidence this GEO tactic works.' What should the guide
 
 Not finding evidence in one review is different from proving that a tactic can never have an effect.
 
+### Want to learn more
+
+State which sources, dates, and studies the review covered. Describe what kind of evidence would support the tactic and what the search found. Report whether the available tests were too small or addressed a different outcome. That scope tells readers how strongly to interpret the absence of evidence.
+
 ## expert-recommendation-rule
 
 - Status: published
@@ -1011,6 +1199,10 @@ Two products suit different buyers. How should an AI answer help someone choose 
 ### Explanation
 
 A helpful answer explains why a product fits some needs and where another option may be better.
+
+### Want to learn more
+
+Identify the constraints that divide the buyers, such as budget or required integrations. Compare the products against the same criteria and show the evidence behind each verdict. Name the tradeoff that would cause a buyer to choose differently. Keep those conditions alongside the recommendation.
 
 ## expert-method-summary
 
@@ -1033,6 +1225,10 @@ You're summarizing a GEO study for executives. Which details about how you ran t
 
 Readers still need enough detail to understand what the result measures and how far it applies.
 
+### Want to learn more
+
+Keep the outcome definition, test population, and sample size in the summary. Describe the platform and period when they affect the result. Include the limitation most likely to change an executive’s interpretation. Link to the full method for anyone who needs to verify the details.
+
 ## expert-table-denominators
 
 - Status: published
@@ -1053,6 +1249,10 @@ An AI visibility table mixes citation percentages and link counts in one unlabel
 ### Explanation
 
 A count of links is not a percentage of answers. Label the unit and the total used to calculate each rate.
+
+### Want to learn more
+
+Use one column for the number of linked sources and another for the percentage of qualifying answers. Label the denominator in the heading or a nearby note. Include the raw answer count when rows use different sample sizes. Use [semantic table headers](https://klarapelhe.rs/en/semantic-html-for-ai-search) so the relationship remains clear when readers navigate by cell.
 
 ## expert-temporal-answer
 
@@ -1075,6 +1275,10 @@ An AI feature rolls out on different dates for different account types. What sho
 
 State who can actually use the feature and when that information was checked.
 
+### Want to learn more
+
+Identify the account types that currently have access. Put the rollout date and limits beside each group when they differ. State when you checked the information and link to the official release details. Update the passage once the availability changes.
+
 ## expert-source-correction
 
 - Status: published
@@ -1095,6 +1299,10 @@ AI misquotes an accurate source page. What can the publisher reasonably do?
 ### Explanation
 
 You can improve your source and report errors. You cannot fully control what every external AI system writes.
+
+### Want to learn more
+
+Save the exact misquote and the cited passage. Check whether ambiguous wording or separated qualifiers may have contributed. Improve the source where a clearer version would help readers. Use the platform’s feedback route and track whether the answer changes.
 
 ## expert-ranking-factor
 
@@ -1117,6 +1325,10 @@ A way of formatting answers worked in a small internal AEO test. How should a gu
 
 A small test can support a useful observation without proving a rule for every site or platform.
 
+### Want to learn more
+
+Report the format tested, the prompts, and the observed change. State the sample size and the conditions used in the test. Recheck the result on different questions or pages before broadening the claim. Phrase recommendations at the level the evidence supports.
+
 ## expert-heading-fidelity
 
 - Status: published
@@ -1137,6 +1349,10 @@ A guide promises to 'block all AI,' but its steps affect one crawler. What shoul
 ### Explanation
 
 The title should not promise broader protection than the steps provide.
+
+### Want to learn more
+
+Name the specific crawler or service in the heading. Describe what its documented control governs and which URLs the steps affect. Keep the limits in the opening explanation where readers see them before acting. The [technical SEO guide](https://klarapelhe.rs/en/technical-seo-for-ai-search) gives context for distinguishing crawler rules by platform.
 
 ## expert-contradictory-units
 
@@ -1159,6 +1375,10 @@ An AI product answer says 10 GB, but the source says 10 GiB. What needs fixing?
 
 Matching numbers are not enough if the units differ. Keep technical quantities accurate and consistent.
 
+### Want to learn more
+
+Keep GiB if the source gives the quantity in gibibytes. A gibibyte is based on powers of two, while a gigabyte uses powers of ten. Convert the value as well as the label if you present it in GB. Check tables and summaries so they use the same quantity consistently.
+
 ## expert-structured-caveat
 
 - Status: published
@@ -1179,6 +1399,10 @@ A comparison table names a winner, but an important drawback appears much farthe
 ### Explanation
 
 Keep information that could rule out a product close to the recommendation it qualifies.
+
+### Want to learn more
+
+Add the decision-changing drawback to the same row as the recommendation. Label it clearly and state which buyers it affects. Use the surrounding text for evidence or a more detailed explanation. The [semantic HTML guide](https://klarapelhe.rs/en/semantic-html-for-ai-search) explains how table headers help preserve the relationship between cells.
 
 ## expert-observational-answer
 
@@ -1201,6 +1425,10 @@ The AI visibility score fell after you changed the test questions. What should y
 
 A changed test set can change the score. Check comparable questions before claiming performance fell.
 
+### Want to learn more
+
+Run the comparison using the original prompts or a comparable subset from both sets. Check whether platform, locale, and scoring rules also changed. Report results by prompt group to see which groups drove the change. Keep the new score as a separate series if the two designs cannot be aligned.
+
 ## expert-source-relevance
 
 - Status: published
@@ -1221,6 +1449,10 @@ An answer cites official documentation for a different product. What is the prob
 ### Explanation
 
 A source must be both credible and relevant to the statement being made.
+
+### Want to learn more
+
+Check whether the documentation covers the exact product, version, and setting named in the answer. Find the passage that should support the claim. A trusted publisher can still be irrelevant to that specific assertion. Replace the reference or adjust the claim to match the evidence.
 
 ## expert-procedure-audit
 
@@ -1243,6 +1475,10 @@ A GEO checklist says 'verify indexing.' What should it tell people about doing t
 
 Tell readers where to check the index, how to recognize a successful result, and which conclusions the check supports.
 
+### Want to learn more
+
+Name the inspection tool and the exact URL to check. Explain how to recognize whether the URL is indexed and which canonical Google selected. Use the live view to diagnose current access or rendering issues. The [technical SEO guide](https://klarapelhe.rs/en/technical-seo-for-ai-search) puts those inspection results into context.
+
 ## expert-extractability-limit
 
 - Status: published
@@ -1263,6 +1499,10 @@ A team wants to cut all the conditions and exceptions from its answers so AI can
 ### Explanation
 
 Clear writing should make an answer easier to understand without making it less true.
+
+### Want to learn more
+
+Simplify the sentence structure and keep qualifiers that change the conclusion. Move essential exceptions into the same passage as the answer. Give detailed background its own space when it helps readers verify the claim. Test a short excerpt to see whether it still conveys the correct meaning.
 
 ## expert-search-training
 
@@ -1285,6 +1525,10 @@ A platform lets publishers control search crawling and model-training crawling s
 
 Searching for a page and using data to train a model are different activities. Their controls may be different too.
 
+### Want to learn more
+
+Decide what the organization wants to permit for each use. Identify the documented crawler or control for search and for model development. Check which paths each decision covers and review the rule after policy changes. The [technical SEO checklist](https://klarapelhe.rs/en/technical-seo-for-ai-search) shows how to audit controls across multiple services.
+
 ## expert-source-disagreement
 
 - Status: published
@@ -1305,6 +1549,10 @@ Two AI-cited sources disagree, but the answer gives only one view. What should y
 ### Explanation
 
 Several source links do not guarantee a fair summary. Check how the answer handles important differences in the evidence.
+
+### Want to learn more
+
+Open both sources and check the relevant passages. Determine whether they conflict or describe different populations, time periods, or product versions. If the disagreement could change the reader’s decision, make that visible in the summary. Record which claim the answer chose and how well the evidence supports it.
 
 ## expert-attribution-boundary
 
@@ -1327,6 +1575,10 @@ AI recommends a brand using an outside review, not the brand's site. What does t
 
 GEO analysis should look at the sources actually used, including pages the brand does not own.
 
+### Want to learn more
+
+Open the independent review and identify the passage the answer uses. Check whether its evidence supports the recommendation and applies to the current product. Record it as an external source that contributes to the brand’s representation. Compare it with owned facts when you investigate any discrepancies.
+
 ## expert-market-fit
 
 - Status: published
@@ -1347,6 +1599,10 @@ AI often cites a brand when defining terms, but rarely recommends it to buyers. 
 ### Explanation
 
 Judge visibility against the user's task. Explaining a term and recommending a purchase are different outcomes.
+
+### Want to learn more
+
+Group prompts by purpose before you interpret the results. Definition questions can show where the brand supplies useful background. Buying questions reveal where the brand is considered for a specific need. Investigate missing comparisons, product evidence, or fit criteria if buyer recommendations are the goal.
 
 ## expert-causal-path
 
@@ -1369,6 +1625,10 @@ A page gets less visibility in AI search than you expected. What steps should yo
 
 Check access, indexing where required, whether the system finds the page, whether it cites the page accurately, and what users do next.
 
+### Want to learn more
+
+Start at the earliest stage you can verify, such as whether a crawler can access the page. Check indexing where the service requires it, then look for evidence of retrieval, citation, and accurate representation. Use analytics to observe any resulting visits separately. The [technical SEO guide](https://klarapelhe.rs/en/technical-seo-for-ai-search) describes the path from discovery to source selection.
+
 ## expert-platform-specific
 
 - Status: published
@@ -1389,6 +1649,10 @@ A team assumes a rule for Google's AI features applies to every AI assistant. Wh
 ### Explanation
 
 A rule for one platform does not automatically apply to another platform.
+
+### Want to learn more
+
+Apply the rule to the Google feature it documents. For another service, check which crawler, index, and publisher settings it uses where documented. Record what can be verified and which behavior remains unknown. Compare observed outcomes under each platform’s own conditions.
 
 ## expert-feedback-loop
 
@@ -1411,6 +1675,10 @@ A GEO team uses its own test questions to decide every page edit. What's the ris
 
 The team may learn to fit its own test rather than serve a wider range of customer questions.
 
+### Want to learn more
+
+Keep part of the prompt set hidden from the team making edits. Choose those prompts to represent the same customer needs in different wording or situations. Compare results on the prompts used for editing and the fresh set. A gain limited to familiar prompts suggests the score may overstate the improvement.
+
 ## expert-adversarial
 
 - Status: published
@@ -1431,6 +1699,10 @@ False claims from a rival appear in AI answers. What is a credible response?
 ### Explanation
 
 Respond with facts people can check and legitimate correction requests. You cannot control every outside source.
+
+### Want to learn more
+
+Save the answer, prompt, date, and cited sources so you can reproduce the issue. Verify the disputed claim against primary evidence. Publish a clear factual correction and use the platform’s reporting channel where available. Monitor whether the same error persists after the correction.
 
 ## expert-citation-concentration
 
@@ -1453,6 +1725,10 @@ One old report accounts for most of your AI citations. What should you review fi
 
 A heavily cited report needs maintenance. Depending on one source may also hide gaps in useful topic coverage.
 
+### Want to learn more
+
+Identify the share of citations that point to the report and the prompts that produce them. Verify that its data and methods still support the cited claims. Compare the topics it covers with other important customer questions. Maintain the report while investigating gaps that deserve evidence of their own.
+
 ## expert-retrieval-vs-memory
 
 - Status: published
@@ -1473,6 +1749,10 @@ AI states a correct brand fact without a citation. Does that prove where it got 
 ### Explanation
 
 Correct wording does not tell you whether AI used training data, a live page, or some other information path.
+
+### Want to learn more
+
+Save the prompt and answer along with any visible source information. A correct claim could come from model knowledge, supplied context, or retrieved material. The text alone cannot distinguish those paths. The [guide to retrieval-augmented generation](https://klarapelhe.rs/en/what-is-rag-and-how-does-it-work) explains one way systems can bring source material into a response.
 
 ## expert-facts-vs-framing
 
@@ -1495,6 +1775,10 @@ AI gets the product facts right but recommends it to people it won't help. What 
 
 Correct details can still produce a poor recommendation if the audience or use case is wrong.
 
+### Want to learn more
+
+Inspect the use case and audience described in the recommendation. Compare those with the product’s actual fit, prerequisites, and exclusions. Check whether owned or independent sources make the same assumptions. Put any decision-changing fit criteria near the product description and retest the affected prompts.
+
 ## expert-investment
 
 - Status: published
@@ -1515,6 +1799,10 @@ Which proposal for GEO spending sets realistic expectations?
 ### Explanation
 
 A sound plan explains what might improve, what it costs, and how the team will evaluate the result.
+
+### Want to learn more
+
+Tie the proposal to a customer task and a business outcome you can observe. Specify the changes, costs, and timeframe for learning whether they help. Set a baseline and a comparison where feasible. Use the expected benefit and uncertainty to decide whether to expand the investment.
 
 ## expert-evidence-budget
 
@@ -1537,6 +1825,10 @@ A small team cannot track every AI platform and topic. What should it do?
 
 A limited audit can still help if its priorities and missing coverage are clear.
 
+### Want to learn more
+
+Rank topics by the importance of the customer decisions they represent. Choose platforms and markets that matter to those customers. Keep a stable core of prompts and document which areas remain outside the audit. Spend the next round of effort where the missing evidence could change a decision.
+
 ## expert-stale-copy
 
 - Status: published
@@ -1557,6 +1849,10 @@ AI cites an outside copy of a report you have corrected. What can you realistica
 ### Explanation
 
 Other websites and AI systems may update at different times. Correct your source and pursue appropriate updates elsewhere.
+
+### Want to learn more
+
+Make the corrected figure and update date easy to find on the original report. Identify external copies that repeat the old value. Send the relevant publishers a specific correction with the supporting evidence. Track which cited copies have adopted it and which still show the old value.
 
 ## expert-trust-distribution
 
@@ -1579,6 +1875,10 @@ Your product pages and independent reviews disagree about the product. What shou
 
 The problem may be a real product limit or an unsupported claim. Check the evidence before changing the messaging.
 
+### Want to learn more
+
+Compare the claims against current specifications, product tests, and review dates. Check whether the sources refer to different versions or use conditions. Fix inaccurate statements wherever you control them and document genuine limitations. Keep credible independent observations in view when deciding what readers need to know.
+
 ## expert-recommendation-quality
 
 - Status: published
@@ -1599,6 +1899,10 @@ A broader product description gets the brand mentioned more often, but sends peo
 ### Explanation
 
 More mentions are not always better. Check whether the answer still helps the right people choose correctly.
+
+### Want to learn more
+
+Measure how often the product appears and how often it fits the question. Check whether the broader description removed an important requirement or audience constraint. Use feedback or conversion quality to assess the practical consequence where data is available. Keep the product description specific enough to guide the right buyers.
 
 ## expert-bot-evidence
 
@@ -1621,6 +1925,10 @@ A tool claims its score proves an AI model trained on your site. What evidence w
 
 A visit to a page or a source link in an answer does not by itself prove the page was used for training.
 
+### Want to learn more
+
+A server log can establish that a verified crawler requested a resource. A citation can establish that an answer linked to a source. A training claim would need separate evidence of how the content entered and was used in the training process. Evaluate any tool’s score against the evidence it actually collects.
+
 ## expert-governance
 
 - Status: published
@@ -1641,6 +1949,10 @@ A GEO tactic could bring more mentions but encourage false product claims. What 
 ### Explanation
 
 A visibility gain is not worth making information less truthful or recommendations less useful.
+
+### Want to learn more
+
+Check the proposed tactic against the evidence behind the product’s claims. Evaluate whether a reader acting on the resulting recommendation would be well served. Set accuracy and user fit as criteria alongside visibility. Track corrections if tests reveal misleading descriptions.
 
 ## expert-cross-channel
 
@@ -1663,6 +1975,10 @@ You get press coverage and update your GEO content at the same time. How should 
 
 Several channels may contribute to a result. Do not assign all credit to one without supporting evidence.
 
+### Want to learn more
+
+Record when the press coverage and content edits appeared. Compare the topics and sources involved in the new answers. Report the overlapping timing as a limit on attribution. Use staggered changes or a credible comparison if you need to estimate the contribution of each effort.
+
 ## expert-durability
 
 - Status: published
@@ -1683,6 +1999,10 @@ What GEO skill stays useful when AI answer formats change?
 ### Explanation
 
 Useful information and careful measurement remain valuable even when interfaces and ranking behavior change.
+
+### Want to learn more
+
+Maintain accurate, accessible facts that address durable customer questions. Check that readers and relevant crawlers can reach the evidence. Keep stable measurement rules and record changes in platforms or test conditions. This lets the team evaluate new formats using a consistent foundation.
 
 ## expert-uncertainty
 
@@ -1705,6 +2025,10 @@ Two audits find a 50% AI mention rate. One checks 10 answers and the other check
 
 Larger samples can reduce random error. They do not fix a biased test design or prove what caused the result.
 
+### Want to learn more
+
+Both samples produce the same point estimate. With sound sampling and similar conditions, 1,000 observations usually give a more precise estimate than 10. A confidence interval can communicate the resulting range of plausible rates. Check for selection bias and dependence between runs before interpreting that precision.
+
 ## expert-pseudoreplication
 
 - Status: published
@@ -1725,6 +2049,10 @@ You run the same five AI questions 100 times each. What does repeating them tell
 ### Explanation
 
 Repeated runs reveal variation for those questions. They do not expand the range of customer needs you tested.
+
+### Want to learn more
+
+The test includes five distinct questions with repeated runs for each. Those repeats help estimate variability within the questions. Covering more customer situations requires selecting additional questions. Report both the number of distinct prompts and the number of runs.
 
 ## expert-simpson
 
@@ -1747,6 +2075,10 @@ AI mention rate rises in every country you track, but the overall rate falls. Wh
 
 The mix of tests can change an overall rate. Check each country's results and its share of the total.
 
+### Want to learn more
+
+The overall rate weights each country by its share of the observations. If more tests come from a country with a lower rate, the combined rate can fall while every country improves. Show the country rates and sample sizes for both periods. Use fixed weights to compare periods when you want to hold the market mix constant.
+
 ## expert-did
 
 - Status: published
@@ -1767,6 +2099,10 @@ After a GEO edit, the citation rate for the edited topic goes from 20% to 35%. A
 ### Explanation
 
 The edited topic rose by 15 percentage points. The unchanged topic rose by 10. The difference is 5 points. How much of that gain you can credit to the edit depends on whether the topics are a fair comparison.
+
+### Want to learn more
+
+The edited topic gained 15 percentage points. The comparison topic gained 10 percentage points. Subtract the comparison gain from the edited gain to get 5 percentage points. Attributing that difference to the edit requires a credible comparison, including similar trends without the change.
 
 ## expert-control-assumption
 
@@ -1789,6 +2125,10 @@ You compare edited pages with unchanged pages. What should be true of their tren
 
 A comparison group helps only if it is a reasonable guide to what might have happened without your change.
 
+### Want to learn more
+
+The unchanged group should approximate what would have happened to the edited group without the intervention. Compare both groups’ trends before the change as one diagnostic. Check for concurrent events that affect one group differently. Similar past trends support the comparison while leaving uncertainty about the unobserved outcome.
+
 ## expert-multiple-testing
 
 - Status: published
@@ -1809,6 +2149,10 @@ A team tests 100 GEO edits and reports only the biggest gain. Why could that res
 ### Explanation
 
 Trying many things makes a lucky result easier to find. Set clear success rules and check the finding again on new data.
+
+### Want to learn more
+
+With many tests, some gains can look large just by chance. Choosing the strongest result after seeing all the outcomes can exaggerate the expected gain. Report how many tests you ran and how you selected the result. Check it again on fresh data using a predefined outcome.
 
 ## expert-holdout
 
@@ -1831,6 +2175,10 @@ Why include fresh test questions that the team never saw while editing the pages
 
 New test questions help show whether gains extend beyond the examples used to guide the edits.
 
+### Want to learn more
+
+Choose fresh prompts that represent the audience before the edits begin. Keep them out of the editing process until evaluation. Compare their results with those for the questions the team already saw. A gain on the holdout gives better evidence that the edits help beyond the original examples.
+
 ## expert-nonresponse
 
 - Status: published
@@ -1851,6 +2199,10 @@ AI tests fail most often on complex comparison questions. How could leaving out 
 ### Explanation
 
 Failures can leave out important question types. Report them and consider how they change what the results represent.
+
+### Want to learn more
+
+Complex comparisons are underrepresented if their failures are excluded. The rate among returned answers can then overstate performance on the original mix. Report failed attempts by question type and compare the mix before and after exclusions. Use a sensitivity check if the missing outcomes could change the decision.
 
 ## expert-model-change
 
@@ -1873,6 +2225,10 @@ An AI platform changes models during your GEO test. What should you do?
 
 A different model can change answers independently of your edit. Separate that change from your own work where possible.
 
+### Want to learn more
+
+Record the model or release boundary and mark runs on either side. Check whether your comparison group shows a similar shift at the same time. Where possible, compare runs made under the same model and settings. Report uncertainty about the edit when the platform change overlaps the test.
+
 ## expert-weighted
 
 - Status: published
@@ -1893,6 +2249,10 @@ Core questions have a 20% mention rate and count for 80% of the score. Other que
 ### Explanation
 
 Multiply each mention rate by the weight of its group. Core questions contribute 16 percentage points (0.8 times 20%). The others contribute 16 more (0.2 times 80%). The total is 32%.
+
+### Want to learn more
+
+Multiply the 20% core rate by its 80% weight to get a contribution of 16 percentage points. The 80% rate for other questions has a 20% weight, so it also contributes 16 points. The combined rate is 32%. Record the weights so later results can be compared on the same basis.
 
 ## expert-denominator-drift
 
@@ -1915,6 +2275,10 @@ A dashboard used to divide by answers with citations. It now divides by all vali
 
 Changing what you divide by changes the measure. It can create an apparent trend without a real performance change.
 
+### Want to learn more
+
+List exactly which answers were eligible under each calculation. Recompute earlier rates with the current rule if the raw observations are available. If they are unavailable, mark the definition change on the timeline. Compare values only where the metric has a common basis.
+
 ## expert-classifier
 
 - Status: published
@@ -1935,6 +2299,10 @@ A tool mistakes a common word for your brand name. What should you check to see 
 ### Explanation
 
 Precision measures the share of the tool's matches that are correct. Recall measures the share of real mentions the tool found.
+
+### Want to learn more
+
+Create a reviewed sample of matches and answers the tool did not flag. Mark false matches and real mentions the tool missed. Use those judgments to estimate precision and recall for the task. Include ambiguous uses of the common word to see where the tool breaks down.
 
 ## expert-precision
 
@@ -1957,6 +2325,10 @@ A tool says 40 claims are backed by their sources. You check them and find that 
 
 Divide 30 correct judgments by 40 claims the tool marked as supported. That's 75% precision.
 
+### Want to learn more
+
+Precision uses the claims the tool marked as supported as its denominator. Of those 40 judgments, 30 were correct and 10 were false positives. Dividing 30 by 40 gives 75%. To measure missed supported claims, review claims the tool did not flag as well.
+
 ## expert-recall
 
 - Status: published
@@ -1977,6 +2349,10 @@ A reviewer finds 50 real brand mentions. A tool finds 40 of those. What percenta
 ### Explanation
 
 Divide the 40 mentions the tool found by the 50 real mentions. That's 80% recall.
+
+### Want to learn more
+
+Recall measures the share of all real mentions the tool found. The human review identified 50, and the tool found 40 of them. Dividing 40 by 50 gives 80%, with 10 real mentions missed. Check which kinds of mentions were missed before adjusting the tool.
 
 ## expert-share-expansion
 
@@ -1999,6 +2375,10 @@ Your brand's share of mentions drops after you double the list of competitors yo
 
 A share can fall when the tracked competitor set grows, even if your brand appears just as often.
 
+### Want to learn more
+
+Compare the brand’s raw mention count and the size of the tracked total. Adding competitors can enlarge the denominator even if your own mentions are steady. Recalculate both periods against a fixed competitor set to compare the original measure. Show expanded coverage separately when it helps explain the market.
+
 ## expert-business-attribution
 
 - Status: published
@@ -2019,6 +2399,10 @@ Leads and AI mentions rise, but you don't know where some website visits came fr
 ### Explanation
 
 Report what you observed. Do not fill gaps in tracking with guesses about which channel caused a lead.
+
+### Want to learn more
+
+Report the observed changes in leads and AI mentions with their dates and definitions. Identify which visits or leads have an observable AI source and how many remain unattributed. A shared trend can justify further analysis of the relationship. The [AI Dictionary’s entry on attribution gaps](https://klarapelhe.rs/en/ai-dictionary) explains why some influence remains hard to observe.
 
 ## expert-null-result
 
@@ -2041,6 +2425,10 @@ A small GEO test finds no clear improvement. What can you conclude?
 
 A small or inconclusive test does not prove an effect is impossible. Consider what the test was able to measure.
 
+### Want to learn more
+
+State the effect the test was designed to detect and the result it produced. Check whether the sample and variability gave the test enough precision for that goal. Report the range of effects still compatible with the evidence where you can. Use that uncertainty to decide whether another test is worth running.
+
 ## expert-paired
 
 - Status: published
@@ -2061,6 +2449,10 @@ Before and after an edit, you run the same AI questions under the same condition
 ### Explanation
 
 Matching the same situations helps reveal changes without confusing them with changes in the test mix.
+
+### Want to learn more
+
+Match each before run to the same prompt and settings after the edit. Calculate the change within each matched pair before summarizing across pairs. Record unmatched runs and failures explicitly. This keeps changes in the prompt mix from driving the comparison.
 
 ## expert-metric-gaming
 
@@ -2083,6 +2475,10 @@ Your score rises after you add many test questions that name your brand. What sh
 
 Naming the brand in the question makes mentions more likely. That does not by itself show better discovery by new customers.
 
+### Want to learn more
+
+Recalculate the score using the original set of questions. Compare branded and unbranded prompts under the same counting rule. Check whether the apparent gain disappears when the test mix stays fixed. Keep the expanded series labeled so it is clear what it measures.
+
 ## expert-decision
 
 - Status: published
@@ -2103,3 +2499,7 @@ A GEO test suggests a small gain in citations, but the estimate is uncertain and
 ### Explanation
 
 Base the decision on the likely benefit, its uncertainty, business value, and what further testing would cost.
+
+### Want to learn more
+
+Estimate what a small citation gain would be worth for the intended audience and business goal. Compare that value and the uncertainty with the cost of rolling out the change. Consider a limited follow-up focused on the visits or leads you care about. Expand when the expected benefit justifies the investment.
