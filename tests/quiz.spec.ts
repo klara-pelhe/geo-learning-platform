@@ -158,6 +158,49 @@ test("setup offers only SEO, GEO, Mixed and a fixed 30-question quiz", async ({
   });
 });
 
+test("quiz modal isolates the question and keeps the selection when closed and resumed", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 480 });
+  await start(page);
+  const dialog = page.getByRole("dialog", { name: "Beginner Mixed quiz" });
+  const learnMore = dialog.getByRole("heading", { name: "Want to learn more?" });
+  const heading = dialog.getByRole("heading", {
+    name: (await currentQuestion(page)).prompt,
+  });
+  await expect(dialog).toHaveAttribute("aria-modal", "true");
+  await expect(learnMore).toHaveCount(0);
+  await expect(heading).toBeFocused();
+  await expect(
+    page.getByRole("navigation", { name: "Main navigation" }),
+  ).toHaveCount(0);
+  await page.mouse.click(2, 2);
+  await expect(dialog).toBeVisible();
+
+  const firstAnswer = dialog.getByRole("radio").first();
+  await firstAnswer.check();
+  await page.keyboard.press("Escape");
+  await expect(dialog).toBeHidden();
+  const resume = page.getByRole("button", { name: "Resume quiz" });
+  await expect(resume).toBeFocused();
+  await resume.click();
+  await expect(heading).toBeFocused();
+  await expect(firstAnswer).toBeChecked();
+  await dialog.getByRole("button", { name: "Check answer" }).click();
+  await expect(dialog.getByRole("status")).toBeVisible();
+  await expect(learnMore).toBeInViewport();
+  await dialog.getByRole("button", { name: "Next question" }).click();
+  await expect(
+    dialog.getByRole("heading", { name: (await currentQuestion(page)).prompt }),
+  ).toBeFocused();
+  await expect(dialog.locator(".question-content")).toHaveJSProperty(
+    "scrollTop",
+    0,
+  );
+  await dialog.getByRole("button", { name: "Close quiz" }).click();
+  await expect(resume).toBeFocused();
+});
+
 for (const mode of quizModes) {
   test(`${mode.label} sessions contain only the selected focus and persist their question order`, async ({
     page,
@@ -240,6 +283,10 @@ test("complete exactly 30 questions, review results, and start an unseen session
       })
       .click();
   }
+  await expect(page.getByRole("dialog")).toBeHidden();
+  await expect(
+    page.getByRole("heading", { name: "You’re sending strong signals." }),
+  ).toBeFocused();
   await expect(page.locator(".result-score")).toContainText("29 / 30");
   await expect(page.locator(".path-summary")).toContainText(
     "30 of 100 explored",
@@ -296,6 +343,7 @@ test("level switching keeps independent session, answers, focus, and bank covera
   await page.getByRole("button", { name: "Check answer" }).click();
   await page.getByRole("button", { name: "Next question" }).click();
   const original = (await saved(page)).attempts.beginner;
+  await page.getByRole("button", { name: "Close quiz" }).click();
   await page.getByRole("button", { name: "Expert level", exact: true }).click();
   await expect(
     page.getByRole("button", { name: "Start 30-question quiz", exact: true }),
@@ -305,6 +353,7 @@ test("level switching keeps independent session, answers, focus, and bank covera
     .getByRole("button", { name: "Start 30-question quiz", exact: true })
     .click();
   await page.reload();
+  await page.getByRole("button", { name: "Close quiz" }).click();
   await expect(
     page.getByRole("button", { name: "Expert level", exact: true }),
   ).toHaveAttribute("aria-pressed", "true");
@@ -398,6 +447,7 @@ test("blocked storage supports sessions and answering in memory", async ({
   await page.getByRole("radio").first().check();
   await page.getByRole("button", { name: "Check answer" }).click();
   await expect(page.getByRole("status")).toBeVisible();
+  await page.getByRole("button", { name: "Close quiz" }).click();
   await page.getByRole("button", { name: "Expert level", exact: true }).click();
   await page
     .getByRole("button", { name: "Beginner level", exact: true })
@@ -422,6 +472,7 @@ test("timers start immediately and persist across reloads and glossary navigatio
     .getByRole("button", { name: "Start 30-question quiz", exact: true })
     .click();
   await expect(page.getByRole("timer")).toContainText("20s remaining");
+  await page.getByRole("button", { name: "Close quiz" }).click();
   await expect(
     page.getByRole("button", { name: "Change quiz", exact: true }),
   ).toBeDisabled();
@@ -431,15 +482,18 @@ test("timers start immediately and persist across reloads and glossary navigatio
   await page.clock.runFor(2_000);
   await page.reload();
   await expect(page.getByRole("timer")).toContainText("18s remaining");
+  await page.getByRole("button", { name: "Close quiz" }).click();
   await page.getByRole("button", { name: "Glossary", exact: true }).click();
   await page.clock.runFor(18_000);
   await page
     .getByRole("button", { name: "Learning path", exact: true })
     .click();
+  await page.getByRole("button", { name: "Resume quiz" }).click();
   await expect(page.getByRole("status")).toContainText("Time’s up");
   await expect(
     page.getByRole("heading", { name: "Want to learn more?" }),
   ).toBeVisible();
+  await page.getByRole("button", { name: "Close quiz" }).click();
   await expect(
     page.getByRole("button", { name: "Change quiz", exact: true }),
   ).toBeEnabled();
@@ -500,6 +554,7 @@ test("glossary search and keyboard topic and answer choices work", async ({
   await first.focus();
   await page.keyboard.press("Space");
   await expect(first).toBeChecked();
+  await page.getByRole("button", { name: "Close quiz" }).click();
   await page.getByRole("button", { name: "Glossary", exact: true }).click();
   await page
     .getByRole("textbox", { name: "Search glossary" })
@@ -542,6 +597,7 @@ test("setup, sessions, and results fit small and medium screens", async ({
         ),
       ).toBe(false);
     }
+    await page.getByRole("button", { name: "Close quiz" }).click();
   }
 });
 
