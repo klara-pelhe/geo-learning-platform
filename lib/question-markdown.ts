@@ -1,8 +1,9 @@
 import { topics, type Level, type Question } from "./quiz-schema.ts";
 
 type Entry = { id: string; line: number; lines: string[] };
+type QuestionContent = Omit<Question, "revision" | "learnMore">;
 
-export function questionRevision(question: Omit<Question, "revision">): string {
+export function questionRevision(question: QuestionContent): string {
   const text = JSON.stringify(question);
   let hash = 2166136261;
   for (let index = 0; index < text.length; index++) {
@@ -64,9 +65,13 @@ export function parseQuestionMarkdown(
       const heading = /^###\s+(.+?)\s*$/.exec(line);
       if (heading) {
         section = heading[1].toLowerCase();
-        if (!["question", "answers", "explanation"].includes(section))
+        if (
+          !["question", "answers", "explanation", "want to learn more"].includes(
+            section,
+          )
+        )
           fail(
-            `Unknown section "${heading[1]}". Use Question, Answers, or Explanation.`,
+            `Unknown section "${heading[1]}". Use Question, Answers, Explanation, or Want to learn more.`,
           );
         if (sections.has(section))
           fail(`The ${heading[1]} section appears twice.`);
@@ -92,6 +97,7 @@ export function parseQuestionMarkdown(
       fail(`Topic must be one of: ${topics.join(", ")}.`);
     const prompt = (sections.get("question") ?? []).join("\n").trim();
     const explanation = (sections.get("explanation") ?? []).join("\n").trim();
+    const learnMore = sections.get("want to learn more")?.join("\n").trim();
     if (!prompt) fail("Add question text under ### Question.");
     if (!explanation) fail("Add an explanation under ### Explanation.");
     const answers = (sections.get("answers") ?? []).filter((line) =>
@@ -125,7 +131,7 @@ export function parseQuestionMarkdown(
     } catch {
       fail("Source contains an invalid URL.");
     }
-    const question: Omit<Question, "revision"> = {
+    const question: QuestionContent = {
       id: entry.id,
       level,
       topic: topic as Question["topic"],
@@ -135,7 +141,12 @@ export function parseQuestionMarkdown(
       explanation,
       source: { label: reference[1], url: reference[2] },
     };
-    published.push({ ...question, revision: questionRevision(question) });
+    // Supplemental reading can change without invalidating saved answers.
+    published.push({
+      ...question,
+      ...(learnMore ? { learnMore } : {}),
+      revision: questionRevision(question),
+    });
   }
   return published;
 }

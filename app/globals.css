@@ -859,13 +859,22 @@ button:not(:disabled),
   color: var(--text-accent);
 }
 .answer-explanation a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.answer-explanation .explanation-source {
   font-size: 9px;
   display: inline-flex;
   align-items: center;
   gap: 4px;
   margin-top: 9px;
-  text-decoration: underline;
-  text-underline-offset: 3px;
+}
+.answer-learn-more {
+  margin-top: 10px;
+}
+.answer-learn-more h4 {
+  font-size: 13px;
+  font-weight: 650;
 }
 .explanation-incorrect {
   background: var(--warning-surface);
@@ -2119,8 +2128,11 @@ button:not(:disabled),
 .answer-explanation p {
   font-size: 12px;
 }
-.answer-explanation a {
+.answer-explanation .explanation-source {
   font-size: 10px;
+}
+.answer-explanation .answer-learn-more p {
+  font-size: 14px;
 }
 .glossary-card p {
   font-size: 12px;

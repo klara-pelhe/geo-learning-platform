@@ -94,6 +94,7 @@ test("300 Markdown questions, 100 per level and 20 per cluster", () => {
       expect(question.correct).toBeGreaterThanOrEqual(0);
       expect(question.correct).toBeLessThan(4);
       expect(question.explanation.length).toBeGreaterThan(30);
+      expect(question.learnMore).toBeTruthy();
       expect(question.source.url).toMatch(/^https:\/\//);
     }
   }
@@ -176,11 +177,17 @@ for (const mode of quizModes) {
     expect((await saved(page)).attempts.intermediate.questionIds).toEqual(
       session.questionIds,
     );
+    const firstQuestion = getSessionQuestions(session)[0];
     await expect(
       page.getByRole("heading", {
-        name: getSessionQuestions(session)[0].prompt,
+        name: firstQuestion.prompt,
         exact: true,
       }),
+    ).toBeVisible();
+    await page.getByRole("radio").nth(firstQuestion.correct).check();
+    await page.getByRole("button", { name: "Check answer" }).click();
+    await expect(
+      page.getByRole("heading", { name: "Want to learn more?" }),
     ).toBeVisible();
   });
 }
@@ -198,6 +205,10 @@ test("complete exactly 30 questions, review results, and start an unseen session
   await expect(
     page.getByRole("button", { name: "Check answer" }),
   ).toBeDisabled();
+  const learnMoreHeading = page.getByRole("heading", {
+    name: "Want to learn more?",
+  });
+  await expect(learnMoreHeading).toHaveCount(0);
   for (let index = 0; index < 30; index++) {
     const choice =
       index === 0 ? (selected[index].correct + 1) % 4 : selected[index].correct;
@@ -206,11 +217,21 @@ test("complete exactly 30 questions, review results, and start an unseen session
     await expect(page.getByRole("status")).toContainText(
       index === 0 ? "One to remember" : "That’s right",
     );
+    await expect(learnMoreHeading).toBeVisible();
+    const linkedArticle = selected[index].learnMore?.match(
+      /\[([^\]]+)\]\((https:\/\/klarapelhe\.rs\/[^)]+)\)/,
+    );
+    if (linkedArticle) {
+      await expect(
+        page.getByRole("status").getByRole("link", { name: linkedArticle[1] }),
+      ).toHaveAttribute("href", linkedArticle[2]);
+    }
     if (index === 0) {
       await page.getByRole("button", { name: "Next question" }).click();
       await page.reload();
       await page.getByRole("button", { name: "Previous", exact: true }).click();
       await expect(page.getByRole("status")).toContainText("One to remember");
+      await expect(learnMoreHeading).toBeVisible();
     }
     await page
       .getByRole("button", {
@@ -417,6 +438,9 @@ test("timers start immediately and persist across reloads and glossary navigatio
     .click();
   await expect(page.getByRole("status")).toContainText("Time’s up");
   await expect(
+    page.getByRole("heading", { name: "Want to learn more?" }),
+  ).toBeVisible();
+  await expect(
     page.getByRole("button", { name: "Change quiz", exact: true }),
   ).toBeEnabled();
   await expect(page.locator(".path-summary")).toContainText(
@@ -443,6 +467,9 @@ test("expired saved deadline locks immediately and timeout counts in 30-question
   });
   await page.goto("/");
   await expect(page.getByRole("status")).toContainText("Time’s up");
+  await expect(
+    page.getByRole("heading", { name: "Want to learn more?" }),
+  ).toBeVisible();
   await page
     .getByRole("button", { name: "See my results", exact: true })
     .click();

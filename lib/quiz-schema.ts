@@ -62,6 +62,7 @@ export type Question = {
   options: [string, string, string, string];
   correct: number;
   explanation: string;
+  learnMore?: string;
   source: { label: string; url: string };
   revision: string;
 };

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import {
@@ -78,6 +78,34 @@ import {
 } from "@/lib/quiz-session";
 
 type View = "learn" | "glossary" | "progress";
+
+function LearnMore({ text }: { text: string }) {
+  const content: ReactNode[] = [];
+  let offset = 0;
+
+  const links = text.matchAll(/\[([^\]\n]+)\]\((https?:\/\/[^\s)]+)\)/g);
+  for (const match of links) {
+    const [markdown, label, url] = match;
+    content.push(text.slice(offset, match.index));
+    content.push(
+      <a key={match.index} href={url} target="_blank" rel="noreferrer">
+        {label}
+      </a>,
+    );
+    offset = match.index + markdown.length;
+  }
+
+  return (
+    <div className="answer-learn-more">
+      <h4>Want to learn more?</h4>
+      <p>
+        {content}
+        {text.slice(offset)}
+      </p>
+    </div>
+  );
+}
+
 const navigation = [
   { id: "learn" as const, label: "Learning path", icon: Compass },
   { id: "glossary" as const, label: "Glossary", icon: BookOpen },
@@ -843,8 +871,13 @@ function LevelWorkspace({
                                     {question.options[question.correct]}
                                   </p>
                                 )}
-                                <p>{question.explanation}</p>
+                                {question.learnMore ? (
+                                  <LearnMore text={question.learnMore} />
+                                ) : (
+                                  <p>{question.explanation}</p>
+                                )}
                                 <a
+                                  className="explanation-source"
                                   href={source.url}
                                   target="_blank"
                                   rel="noreferrer"

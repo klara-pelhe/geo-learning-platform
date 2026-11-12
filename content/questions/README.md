@@ -16,6 +16,8 @@ There must be four answer choices, with exactly one marked `[x]`. The other thre
 
 Sources are normal Markdown links. You can edit both the label and URL or use a new source without changing code.
 
+To add a longer explanation after a submitted answer, add an optional `### Want to learn more` section after `### Explanation`. Write four or five short sentences. Use inline Markdown links such as `[AI Dictionary](https://klarapelhe.rs/en/ai-dictionary)` when they fit the explanation. Edits to this section preserve saved quiz answers.
+
 ## Add or draft a question
 
 Copy this block into the matching level file. Use a unique ID beginning with `beginner-`, `intermediate-`, or `expert-` to match that file.
