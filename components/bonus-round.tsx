@@ -1,0 +1,151 @@
+"use client";
+
+import { useRef, useState } from "react";
+import { ArrowRight, Check, Lightbulb, Sparkles, X } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import {
+  Dialog,
+  DialogClose,
+  DialogContent,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
+import { Progress } from "@/components/ui/progress";
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
+import { bonusCases } from "@/lib/bonus-cases";
+import { submitBonusAnswer, type QuizProgress } from "@/lib/progress";
+import { cn } from "@/lib/utils";
+
+export function BonusRound({ progress }: { progress: QuizProgress }) {
+  const { title, setup, decisions } = bonusCases[progress.level];
+  const answers = progress.bonusAnswers ?? [];
+  const index = answers.length;
+  const decision = decisions[index];
+  const previous = decisions[index - 1];
+  const score = answers.filter((answer, i) => answer === decisions[i].correct).length;
+  const result = `Bonus complete · ${score} of ${decisions.length}`;
+  const [selection, setSelection] = useState<{ index: number; value: string }>();
+  const selected = selection?.index === index ? selection.value : "";
+  const heading = useRef<HTMLHeadingElement>(null);
+  const body = useRef<HTMLDivElement>(null);
+
+  function lockAnswer() {
+    if (selected === "" || progress.sessionId === null) return;
+    submitBonusAnswer(progress.level, progress.sessionId, index, Number(selected));
+    requestAnimationFrame(() => {
+      body.current?.scrollTo(0, 0);
+      heading.current?.focus({ preventScroll: true });
+    });
+  }
+
+  return (
+    <section className="bonus-card" aria-label="Optional bonus">
+      <div className="bonus-label"><Sparkles size={15} aria-hidden="true" /> Optional bonus</div>
+      <h3>{title}</h3>
+      <p>{decision ? `${decisions.length} scenario questions` : result}</p>
+      <Dialog disablePointerDismissal>
+        <DialogTrigger render={<Button variant="outline" />}>
+          {decision ? (index ? "Resume bonus case" : "Play bonus case") : "Review bonus feedback"}
+          <ArrowRight size={16} aria-hidden="true" />
+        </DialogTrigger>
+        <DialogContent
+          className="quiz-dialog"
+          overlayClassName="quiz-dialog-overlay"
+          initialFocus={heading}
+          showCloseButton={false}
+        >
+          <div className="quiz-card-top">
+            <div className="quiz-dialog-heading">
+              <DialogTitle>{title}</DialogTitle>
+              <DialogClose render={<Button variant="ghost" />}>
+                Close bonus <X aria-hidden="true" />
+              </DialogClose>
+            </div>
+            <div className="quiz-dialog-progress">
+              <span className="question-counter">
+                {decision ? `Decision ${index + 1} of ${decisions.length}` : "Case feedback"}
+              </span>
+              <Progress
+                value={100 * index / decisions.length}
+                aria-label={`${index} of ${decisions.length} bonus questions answered`}
+              />
+            </div>
+          </div>
+          <div ref={body} className="question-content bonus-content">
+            {decision ? (
+              <>
+                <p>{setup}</p>
+                {decision.clue && (
+                  <div className="bonus-clue">
+                    {previous && (
+                      <p>Your previous choice was <strong>{previous.options[answers[index - 1]]}</strong></p>
+                    )}
+                    <h4>New clue</h4>
+                    {decision.deviceBreakdown ? (
+                      <table>
+                        <caption>{decision.clue}</caption>
+                        <thead>
+                          <tr><th scope="col">Device</th><th scope="col">Impressions</th><th scope="col">Clicks</th></tr>
+                        </thead>
+                        <tbody>
+                          {decision.deviceBreakdown.map(([device, impressions, clicks]) => (
+                            <tr key={device}><th scope="row">{device}</th><td>{impressions}</td><td>{clicks}</td></tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    ) : <p>{decision.clue}</p>}
+                  </div>
+                )}
+                <h3 ref={heading} tabIndex={-1}>{decision.prompt}</h3>
+                <RadioGroup
+                  key={index}
+                  aria-label={decision.prompt}
+                  className="answer-options"
+                  value={selected}
+                  onValueChange={(value) => setSelection({ index, value: String(value) })}
+                >
+                  {decision.options.map((option, i) => (
+                    <label key={option} className={cn("answer-option", selected === String(i) && "option-selected")}>
+                      <span className="answer-letter" aria-hidden="true">{String.fromCharCode(65 + i)}</span>
+                      <span className="answer-text">{option}</span>
+                      <RadioGroupItem value={String(i)} aria-label={option} />
+                    </label>
+                  ))}
+                </RadioGroup>
+                <div className="question-actions">
+                  <Button className="primary-action" disabled={selected === ""} onClick={lockAnswer}>
+                    {index + 1 === decisions.length ? "See case feedback" : "Lock in answer"}
+                    <ArrowRight size={16} aria-hidden="true" />
+                  </Button>
+                </div>
+              </>
+            ) : (
+              <>
+                <h3 ref={heading} tabIndex={-1}>{result}</h3>
+                {decisions.map((item, i) => {
+                  const correct = answers[i] === item.correct;
+                  const Icon = correct ? Check : Lightbulb;
+                  return (
+                    <div key={item.prompt} className={cn("answer-explanation", !correct && "explanation-incorrect")}>
+                      <Icon size={17} className="explanation-icon" aria-hidden="true" />
+                      <div>
+                        <strong>Decision {i + 1} · {correct ? "Correct" : "Incorrect"}</strong>
+                        <p>{item.prompt}</p>
+                        {!correct && <p>Your choice was {item.options[answers[i]]}</p>}
+                        <p><b>Best answer:</b> {item.options[item.correct]}</p>
+                        <p>{item.explanation}</p>
+                      </div>
+                    </div>
+                  );
+                })}
+                <div className="question-actions">
+                  <DialogClose render={<Button className="primary-action" />}>Back to results</DialogClose>
+                </div>
+              </>
+            )}
+          </div>
+        </DialogContent>
+      </Dialog>
+    </section>
+  );
+}

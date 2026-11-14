@@ -45,6 +45,7 @@ import {
 import { Input } from "@/components/ui/input";
 import { Separator } from "@/components/ui/separator";
 import { ThemeSwitcher } from "@/components/theme-switcher";
+import { BonusRound } from "@/components/bonus-round";
 import {
   Accordion,
   AccordionContent,
@@ -728,6 +729,7 @@ function LevelWorkspace({
                           <span>questions answered correctly</span>
                         </div>
                         <TopicBreakdown progress={progress} />
+                        <BonusRound progress={progress} />
                         <Button
                           className="primary-action"
                           onClick={() =>
