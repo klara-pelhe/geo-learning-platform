@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import { bonusCases } from "../lib/bonus-cases";
 import {
   getQuestions,
   glossary,
@@ -76,6 +77,57 @@ async function currentQuestion(page: Page) {
   return getQuestions(state.level).find(
     (question) => question.id === progress.questionIds[progress.cursor],
   )!;
+}
+
+for (const { id: level } of levels) {
+  test(`${level} bonus reveals clues, resumes, and keeps a separate score`, async ({ page }) => {
+    const base = attempt(level);
+    const regularAnswers = getSessionQuestions(base).map((question) => question.correct);
+    await seed(page, level, {
+      [level]: { ...base, answers: regularAnswers, complete: true },
+    });
+    await page.goto("/");
+
+    const bonus = bonusCases[level];
+    expect(bonus.decisions).toHaveLength(5);
+    const modal = page.getByRole("dialog", { name: bonus.title });
+    await expect(modal).toHaveCount(0);
+    await expect(page.locator(".result-score")).toContainText("30 / 30");
+    await page.getByRole("button", { name: "Play bonus case" }).click();
+    await expect(modal.getByText("New clue")).toHaveCount(0);
+    await expect(modal.getByRole("button", { name: "Lock in answer" })).toBeDisabled();
+    await expect(modal.getByRole("timer")).toHaveCount(0);
+
+    for (const [index, decision] of bonus.decisions.entries()) {
+      const last = index === bonus.decisions.length - 1;
+      await expect(modal.getByText(`Decision ${index + 1} of 5`)).toBeVisible();
+      await expect(modal.getByText("Best answer:")).toHaveCount(0);
+      if (decision.clue) {
+        await expect(modal.getByText(decision.clue, { exact: true })).toBeVisible();
+      }
+      const choice = index === 1 ? (decision.correct + 1) % decision.options.length : decision.correct;
+      await modal.getByRole("radio", { name: decision.options[choice], exact: true }).click();
+      await modal.getByRole("button", { name: last ? "See case feedback" : "Lock in answer" }).click();
+      if (index === 0) {
+        await expect(modal.getByText("New clue")).toBeVisible();
+        await expect(modal.getByText("Best answer:")).toHaveCount(0);
+        await modal.getByRole("button", { name: "Close bonus" }).click();
+        await page.reload();
+        await page.getByRole("button", { name: "Resume bonus case" }).click();
+      }
+    }
+
+    const result = "Bonus complete · 4 of 5";
+    await expect(modal.getByRole("heading", { name: result })).toBeVisible();
+    await expect(modal.getByText("Best answer:")).toHaveCount(5);
+    await expect(modal.getByText("Decision 2 · Incorrect")).toBeVisible();
+    await modal.getByRole("button", { name: "Back to results" }).click();
+    await expect(page.locator(".result-score")).toContainText("30 / 30");
+    await expect(page.getByRole("region", { name: "Optional bonus" })).toContainText(result);
+    expect((await saved(page)).attempts[level].answers).toEqual(regularAnswers);
+    await page.getByRole("button", { name: "Review bonus feedback" }).click();
+    await expect(modal.getByRole("heading", { name: result })).toBeVisible();
+  });
 }
 
 test("300 Markdown questions, 100 per level and 20 per cluster", () => {

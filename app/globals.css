@@ -721,6 +721,64 @@ button:not(:disabled),
 .quiz-dialog-progress [data-slot="progress"] {
   flex: 1;
 }
+.bonus-card {
+  display: grid;
+  justify-items: start;
+  gap: 8px;
+  margin-block: 20px;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface-subtle);
+  text-align: left;
+}
+.bonus-card h3 {
+  font-size: 16px;
+  font-weight: 600;
+}
+.bonus-card .bonus-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-accent);
+  font-size: 12px;
+  font-weight: 600;
+}
+.bonus-card button {
+  margin-top: 4px;
+}
+.bonus-content > p,
+.bonus-clue {
+  font-size: 14px;
+  line-height: 1.6;
+}
+.bonus-clue {
+  margin-top: 16px;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: var(--surface-subtle);
+}
+.bonus-clue h4 {
+  margin-block: 6px;
+  font-weight: 650;
+}
+.bonus-clue table {
+  width: 100%;
+  font-size: 12px;
+  text-align: left;
+}
+.bonus-clue caption {
+  padding-bottom: 6px;
+  text-align: left;
+}
+.bonus-clue :is(th, td) {
+  padding: 5px;
+  border-bottom: 1px solid var(--border);
+}
+.bonus-content .question-actions {
+  justify-content: flex-end;
+}
 .question-counter {
   font-size: 12px;
   color: var(--muted-foreground);

@@ -2,6 +2,7 @@
 
 import { useMemo, useSyncExternalStore } from "react";
 import { getQuestions, levels, type Level } from "@/lib/quiz";
+import { bonusCases } from "@/lib/bonus-cases";
 import {
   chooseQuestionIds,
   getModeTopics,
@@ -22,6 +23,7 @@ export type QuizProgress = {
   questionRevisions?: Record<string, string>;
   cursor: number;
   complete: boolean;
+  bonusAnswers?: number[];
   timeLimit: number | null;
   deadline: number | null;
 };
@@ -158,6 +160,17 @@ function validAttempt(value: unknown, level: Level): value is QuizProgress {
     (!p.complete || p.answers.every((answer) => answer !== null))
   );
 }
+function recoverBonusAnswers(progress: QuizProgress): number[] {
+  if (!progress.complete || !Array.isArray(progress.bonusAnswers)) return [];
+  const decisions = bonusCases[progress.level].decisions;
+  const answers: number[] = [];
+  for (const [index, answer] of progress.bonusAnswers.entries()) {
+    const decision = decisions[index];
+    if (!decision || !Number.isInteger(answer) || answer < 0 || answer >= decision.options.length) break;
+    answers.push(answer);
+  }
+  return answers;
+}
 function readProgress(raw: string | null): LearningProgress {
   const state = freshLearning();
   if (!raw) return state;
@@ -194,7 +207,7 @@ function readProgress(raw: string | null): LearningProgress {
       } else {
         const seen = recoverSeen(saved?.seen, id, saved?.questionRevisions);
         state.attempts[id] = validAttempt(saved, id)
-          ? { ...saved, seen }
+          ? { ...saved, seen, bonusAnswers: recoverBonusAnswers(saved) }
           : { ...freshProgress(id), seen };
       }
     }
@@ -261,6 +274,28 @@ export function clearSession(level: Level) {
     timeLimit: previous.timeLimit,
     mode: previous.mode,
   };
+  writeProgress(state);
+}
+export function submitBonusAnswer(
+  level: Level,
+  sessionId: string,
+  decisionIndex: number,
+  answer: number,
+) {
+  const state = readProgress(snapshot());
+  const progress = state.attempts[level];
+  const answers = progress.bonusAnswers ?? [];
+  const decision = bonusCases[level].decisions[decisionIndex];
+  if (
+    state.level !== level ||
+    progress.sessionId !== sessionId ||
+    !progress.complete ||
+    decisionIndex !== answers.length ||
+    !decision ||
+    !Number.isInteger(answer) ||
+    answer < 0 || answer >= decision.options.length
+  ) return;
+  state.attempts[level] = { ...progress, bonusAnswers: [...answers, answer] };
   writeProgress(state);
 }
 export function startTimedQuestion(level: Level) {
