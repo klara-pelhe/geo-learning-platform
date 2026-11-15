@@ -12,13 +12,15 @@ import {
   chooseQuestionIds,
   getModeTopics,
   getSessionQuestions,
+  QUIZ_LENGTHS,
   quizModes,
+  type QuizLength,
   type QuizMode,
 } from "../lib/quiz-session";
 
 const storageKey = "signal:quiz:v4";
 function attempt(level: Level, mode: QuizMode = "mixed", overrides = {}) {
-  const ids = chooseQuestionIds(level, mode, {});
+  const ids = chooseQuestionIds(level, mode, {}, 30);
   return {
     version: 4,
     level,
@@ -47,6 +49,7 @@ async function start(
   page: Page,
   level: Level = "beginner",
   mode: QuizMode = "mixed",
+  length: QuizLength = 15,
 ) {
   await page.goto("/");
   await page
@@ -62,7 +65,10 @@ async function start(
     })
     .click();
   await page
-    .getByRole("button", { name: "Start 30-question quiz", exact: true })
+    .getByRole("button", { name: `${length} questions`, exact: true })
+    .click();
+  await page
+    .getByRole("button", { name: `Start ${length}-question quiz`, exact: true })
     .click();
 }
 async function saved(page: Page) {
@@ -79,12 +85,16 @@ async function currentQuestion(page: Page) {
   )!;
 }
 
-for (const { id: level } of levels) {
+for (const [levelIndex, { id: level }] of levels.entries()) {
   test(`${level} bonus reveals clues, resumes, and keeps a separate score`, async ({ page }) => {
     const base = attempt(level);
-    const regularAnswers = getSessionQuestions(base).map((question) => question.correct);
+    const quizLength = QUIZ_LENGTHS[levelIndex];
+    const questionIds = base.questionIds.slice(0, quizLength);
+    const regularAnswers = getSessionQuestions({ level, questionIds }).map(
+      (question) => question.correct,
+    );
     await seed(page, level, {
-      [level]: { ...base, answers: regularAnswers, complete: true },
+      [level]: { ...base, questionIds, quizLength, answers: regularAnswers, complete: true },
     });
     await page.goto("/");
 
@@ -92,7 +102,7 @@ for (const { id: level } of levels) {
     expect(bonus.decisions).toHaveLength(5);
     const modal = page.getByRole("dialog", { name: bonus.title });
     await expect(modal).toHaveCount(0);
-    await expect(page.locator(".result-score")).toContainText("30 / 30");
+    await expect(page.locator(".result-score")).toContainText(`${quizLength} / ${quizLength}`);
     await page.getByRole("button", { name: "Play bonus case" }).click();
     await expect(modal.getByText("New clue")).toHaveCount(0);
     await expect(modal.getByRole("button", { name: "Lock in answer" })).toBeDisabled();
@@ -122,7 +132,7 @@ for (const { id: level } of levels) {
     await expect(modal.getByText("Best answer:")).toHaveCount(5);
     await expect(modal.getByText("Decision 2 · Incorrect")).toBeVisible();
     await modal.getByRole("button", { name: "Back to results" }).click();
-    await expect(page.locator(".result-score")).toContainText("30 / 30");
+    await expect(page.locator(".result-score")).toContainText(`${quizLength} / ${quizLength}`);
     await expect(page.getByRole("region", { name: "Optional bonus" })).toContainText(result);
     expect((await saved(page)).attempts[level].answers).toEqual(regularAnswers);
     await page.getByRole("button", { name: "Review bonus feedback" }).click();
@@ -152,7 +162,25 @@ test("300 Markdown questions, 100 per level and 20 per cluster", () => {
   }
 });
 
-test("session sampling is fixed at 30, balanced by focus, and covers unseen questions before repeats", () => {
+test("session sampling respects each length and balances eligible topics", () => {
+  for (const { id: level } of levels) {
+    for (const { id: mode } of quizModes) {
+      const allowed = getModeTopics(mode);
+      for (const length of QUIZ_LENGTHS) {
+        const questionIds = chooseQuestionIds(level, mode, {}, length);
+        const chosen = getSessionQuestions({ level, questionIds });
+        const counts = allowed.map(
+          (topic) => chosen.filter((question) => question.topic === topic).length,
+        );
+        expect(new Set(questionIds).size).toBe(length);
+        expect(counts.reduce((sum, count) => sum + count, 0)).toBe(length);
+        expect(Math.max(...counts) - Math.min(...counts)).toBeLessThanOrEqual(1);
+      }
+    }
+  }
+});
+
+test("30-question sampling covers unseen questions before repeats", () => {
   for (const level of levels) {
     for (const mode of quizModes) {
       const seen: Record<string, number> = {};
@@ -161,7 +189,7 @@ test("session sampling is fixed at 30, balanced by focus, and covers unseen ques
         allowed.includes(question.topic),
       ).length;
       for (let session = 0; session < Math.floor(poolSize / 30); session++) {
-        const ids = chooseQuestionIds(level.id, mode.id, seen);
+        const ids = chooseQuestionIds(level.id, mode.id, seen, 30);
         expect(ids).toHaveLength(30);
         expect(new Set(ids).size).toBe(30);
         expect(ids.every((id) => seen[id] === undefined)).toBe(true);
@@ -180,16 +208,16 @@ test("session sampling is fixed at 30, balanced by focus, and covers unseen ques
       }
       expect(Object.keys(seen)).toHaveLength(Math.floor(poolSize / 30) * 30);
       const remainder = poolSize - Object.keys(seen).length;
-      const last = chooseQuestionIds(level.id, mode.id, seen);
+      const last = chooseQuestionIds(level.id, mode.id, seen, 30);
       expect(last.filter((id) => seen[id] === undefined)).toHaveLength(
         remainder,
       );
-      expect(chooseQuestionIds(level.id, mode.id, seen)).toHaveLength(30);
+      expect(last).toHaveLength(30);
     }
   }
 });
 
-test("setup offers only SEO, GEO, Mixed and a fixed 30-question quiz", async ({
+test("setup offers three topics and three quiz lengths, defaulting to 15 questions", async ({
   page,
 }, testInfo) => {
   await page.goto("/");
@@ -199,8 +227,18 @@ test("setup offers only SEO, GEO, Mixed and a fixed 30-question quiz", async ({
   await expect(
     page.getByRole("button", { name: "Mixed", exact: true }),
   ).toHaveAttribute("aria-pressed", "true");
+  const lengths = page.getByRole("group", { name: "Questions per quiz" });
+  await expect(lengths.getByRole("button")).toHaveText([
+    "15 questions",
+    "20 questions",
+    "30 questions",
+  ]);
+  await expect(
+    lengths.getByRole("button", { name: "15 questions" }),
+  ).toHaveAttribute("aria-pressed", "true");
   await expect(page.getByRole("combobox")).toHaveCount(0);
   await expect(page.getByRole("radio")).toHaveCount(0);
+  await expect(page.getByRole("region", { name: "Optional bonus" })).toHaveCount(0);
   await expect(page.locator(".level-picker-heading")).toContainText(
     "100 questions in this level",
   );
@@ -257,7 +295,7 @@ for (const mode of quizModes) {
   test(`${mode.label} sessions contain only the selected focus and persist their question order`, async ({
     page,
   }) => {
-    await start(page, "intermediate", mode.id);
+    await start(page, "intermediate", mode.id, 30);
     const state = await saved(page);
     const session = state.attempts.intermediate;
     expect(session.questionIds).toHaveLength(30);
@@ -287,7 +325,7 @@ for (const mode of quizModes) {
   });
 }
 
-test("complete exactly 30 questions, review results, and start an unseen session while keeping bank coverage", async ({
+test("complete exactly 15 questions, review results, and start an unseen session while keeping bank coverage", async ({
   page,
 }) => {
   test.setTimeout(90_000);
@@ -304,7 +342,7 @@ test("complete exactly 30 questions, review results, and start an unseen session
     name: "Want to learn more?",
   });
   await expect(learnMoreHeading).toHaveCount(0);
-  for (let index = 0; index < 30; index++) {
+  for (let index = 0; index < 15; index++) {
     const choice =
       index === 0 ? (selected[index].correct + 1) % 4 : selected[index].correct;
     await page.getByRole("radio").nth(choice).check();
@@ -330,7 +368,7 @@ test("complete exactly 30 questions, review results, and start an unseen session
     }
     await page
       .getByRole("button", {
-        name: index === 29 ? "See my results" : "Next question",
+        name: index === 14 ? "See my results" : "Next question",
         exact: true,
       })
       .click();
@@ -339,12 +377,13 @@ test("complete exactly 30 questions, review results, and start an unseen session
   await expect(
     page.getByRole("heading", { name: "You’re sending strong signals." }),
   ).toBeFocused();
-  await expect(page.locator(".result-score")).toContainText("29 / 30");
+  await expect(page.locator(".result-score")).toContainText("14 / 15");
+  await expect(page.getByRole("button", { name: "Play bonus case" })).toBeVisible();
   await expect(page.locator(".path-summary")).toContainText(
-    "30 of 100 explored",
+    "15 of 100 explored",
   );
   await page.reload();
-  await expect(page.locator(".result-score")).toContainText("29 / 30");
+  await expect(page.locator(".result-score")).toContainText("14 / 15");
   await page.getByRole("button", { name: "Review your answers" }).click();
   await page
     .getByRole("button", { name: `1. ${selected[0].prompt}`, exact: true })
@@ -357,36 +396,36 @@ test("complete exactly 30 questions, review results, and start an unseen session
   ).toHaveAttribute("href", selected[0].source.url);
   await expect(
     page.locator(".review-card [data-slot=accordion-item]"),
-  ).toHaveCount(30);
+  ).toHaveCount(15);
   await page
     .getByRole("button", { name: "Start another quiz", exact: true })
     .click();
   await page
     .getByRole("button", { name: "Keep this quiz", exact: true })
     .click();
-  await expect(page.locator(".result-score")).toContainText("29 / 30");
+  await expect(page.locator(".result-score")).toContainText("14 / 15");
   await page
     .getByRole("button", { name: "Start another quiz", exact: true })
     .click();
   await page
-    .getByRole("button", { name: "Choose quiz topic", exact: true })
+    .getByRole("button", { name: "Continue to quiz setup", exact: true })
     .click();
   await expect(page.locator(".path-summary")).toContainText(
-    "30 of 100 explored",
+    "15 of 100 explored",
   );
   await page
-    .getByRole("button", { name: "Start 30-question quiz", exact: true })
+    .getByRole("button", { name: "Start 15-question quiz", exact: true })
     .click();
   const next = (await saved(page)).attempts.beginner;
   expect(
     next.questionIds.every((id: string) => !session.questionIds.includes(id)),
   ).toBe(true);
-  expect(Object.keys(next.seen)).toHaveLength(30);
-  await expect(page.locator(".question-counter")).toContainText("01 / 30");
+  expect(Object.keys(next.seen)).toHaveLength(15);
+  await expect(page.locator(".question-counter")).toContainText("01 / 15");
   expect(errors).toEqual([]);
 });
 
-test("level switching keeps independent session, answers, focus, and bank coverage", async ({
+test("level switching keeps independent session length, answers, focus, and bank coverage", async ({
   page,
 }) => {
   await start(page, "beginner", "seo");
@@ -398,22 +437,36 @@ test("level switching keeps independent session, answers, focus, and bank covera
   await page.getByRole("button", { name: "Close quiz" }).click();
   await page.getByRole("button", { name: "Expert level", exact: true }).click();
   await expect(
-    page.getByRole("button", { name: "Start 30-question quiz", exact: true }),
+    page.getByRole("button", { name: "Start 15-question quiz", exact: true }),
   ).toBeVisible();
   await page.getByRole("button", { name: "GEO", exact: true }).click();
   await page
-    .getByRole("button", { name: "Start 30-question quiz", exact: true })
+    .getByRole("button", { name: "20 questions", exact: true })
     .click();
+  await page
+    .getByRole("button", { name: "Start 20-question quiz", exact: true })
+    .click();
+  const expert = (await saved(page)).attempts.expert;
+  expect(expert.questionIds).toHaveLength(20);
   await page.reload();
+  await expect(page.locator(".question-counter")).toContainText("01 / 20");
   await page.getByRole("button", { name: "Close quiz" }).click();
   await expect(
     page.getByRole("button", { name: "Expert level", exact: true }),
+  ).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator(".session-summary")).toContainText("20 questions");
+  await page.getByRole("button", { name: "Change quiz", exact: true }).click();
+  await page
+    .getByRole("button", { name: "Continue to quiz setup", exact: true })
+    .click();
+  await expect(
+    page.getByRole("button", { name: "20 questions", exact: true }),
   ).toHaveAttribute("aria-pressed", "true");
   await page
     .getByRole("button", { name: "Beginner level", exact: true })
     .click();
   expect((await saved(page)).attempts.beginner).toEqual(original);
-  await expect(page.locator(".question-counter")).toContainText("02 / 30");
+  await expect(page.locator(".question-counter")).toContainText("02 / 15");
   await page.getByRole("button", { name: "Previous", exact: true }).click();
   await expect(page.getByRole("status")).toContainText("That’s right");
 });
@@ -448,13 +501,13 @@ test("v3 100-question coverage migrates to the expanded bank without creating an
     "12 of 100 explored",
   );
   await expect(
-    page.getByRole("button", { name: "Start 30-question quiz", exact: true }),
+    page.getByRole("button", { name: "Start 15-question quiz", exact: true }),
   ).toBeVisible();
   await page
-    .getByRole("button", { name: "Start 30-question quiz", exact: true })
+    .getByRole("button", { name: "Start 15-question quiz", exact: true })
     .click();
   const session = (await saved(page)).attempts.expert;
-  expect(session.questionIds).toHaveLength(30);
+  expect(session.questionIds).toHaveLength(15);
   expect(Object.keys(session.seen)).toHaveLength(12);
 });
 
@@ -473,7 +526,7 @@ test("invalid session IDs and sizes recover to setup while valid bank coverage a
   });
   await page.goto("/");
   await expect(
-    page.getByRole("button", { name: "Start 30-question quiz", exact: true }),
+    page.getByRole("button", { name: "Start 15-question quiz", exact: true }),
   ).toBeVisible();
   await expect(page.locator(".path-summary")).toContainText(
     "1 of 100 explored",
@@ -521,7 +574,7 @@ test("timers start immediately and persist across reloads and glossary navigatio
   await page.clock.runFor(10_000);
   await expect(page.getByRole("timer")).toHaveCount(0);
   await page
-    .getByRole("button", { name: "Start 30-question quiz", exact: true })
+    .getByRole("button", { name: "Start 15-question quiz", exact: true })
     .click();
   await expect(page.getByRole("timer")).toContainText("20s remaining");
   await page.getByRole("button", { name: "Close quiz" }).click();
@@ -600,7 +653,7 @@ test("glossary search and keyboard topic and answer choices work", async ({
     page.getByRole("button", { name: "SEO", exact: true }),
   ).toHaveAttribute("aria-pressed", "true");
   await page
-    .getByRole("button", { name: "Start 30-question quiz", exact: true })
+    .getByRole("button", { name: "Start 15-question quiz", exact: true })
     .click();
   const first = page.getByRole("radio").first();
   await first.focus();
@@ -639,7 +692,7 @@ test("setup, sessions, and results fit small and medium screens", async ({
       ).toBe(false);
     }
     await page
-      .getByRole("button", { name: "Start 30-question quiz", exact: true })
+      .getByRole("button", { name: "Start 15-question quiz", exact: true })
       .click();
     for (const width of [320, 768, 1024, 1280]) {
       await page.setViewportSize({ width, height: 900 });
@@ -698,7 +751,7 @@ for (const seconds of [15, 20, 30]) {
     await page.getByRole("button", { name: "With timer", exact: true }).click();
     await page.getByLabel("Seconds per answer").selectOption(String(seconds));
     await page
-      .getByRole("button", { name: "Start 30-question quiz", exact: true })
+      .getByRole("button", { name: "Start 15-question quiz", exact: true })
       .click();
     const first = await currentQuestion(page);
     await expect(
@@ -790,7 +843,7 @@ test("edited question revisions reset the affected quiz and keep unchanged cover
   });
   await page.goto("/");
   await expect(
-    page.getByRole("button", { name: "Start 30-question quiz", exact: true }),
+    page.getByRole("button", { name: "Start 15-question quiz", exact: true }),
   ).toBeVisible();
   await expect(page.locator(".path-summary")).toContainText(
     "1 of 100 explored",

@@ -5,10 +5,12 @@ import { getQuestions, levels, type Level } from "@/lib/quiz";
 import { bonusCases } from "@/lib/bonus-cases";
 import {
   chooseQuestionIds,
+  DEFAULT_QUIZ_LENGTH,
   getModeTopics,
+  isQuizLength,
   quizModes,
-  SESSION_LENGTH,
   TIMER_LIMITS,
+  type QuizLength,
   type QuizMode,
 } from "@/lib/quiz-session";
 
@@ -17,6 +19,7 @@ export type QuizProgress = {
   level: Level;
   sessionId: string | null;
   mode: QuizMode;
+  quizLength: QuizLength;
   questionIds: string[];
   answers: (number | null)[];
   seen: Record<string, number>;
@@ -43,6 +46,7 @@ export function freshProgress(level: Level = "beginner"): QuizProgress {
     level,
     sessionId: null,
     mode: "mixed",
+    quizLength: DEFAULT_QUIZ_LENGTH,
     questionIds: [],
     answers: [],
     seen: {},
@@ -134,7 +138,8 @@ function validAttempt(value: unknown, level: Level): value is QuizProgress {
       (typeof p.sessionId === "string" &&
         p.sessionId.length > 0 &&
         p.sessionId.length < 100)) &&
-    p.questionIds.length === (idle ? 0 : SESSION_LENGTH) &&
+    isQuizLength(p.quizLength) &&
+    p.questionIds.length === (idle ? 0 : p.quizLength) &&
     new Set(p.questionIds).size === p.questionIds.length &&
     p.questionIds.every((id) => allowedIds.has(id)) &&
     (!p.questionRevisions ||
@@ -205,6 +210,13 @@ function readProgress(raw: string | null): LearningProgress {
             });
         }
       } else {
+        if (saved && saved.quizLength === undefined) {
+          // Existing attempts from before the selector used 30 questions.
+          saved = {
+            ...saved,
+            quizLength: saved.sessionId === null ? DEFAULT_QUIZ_LENGTH : 30,
+          };
+        }
         const seen = recoverSeen(saved?.seen, id, saved?.questionRevisions);
         state.attempts[id] = validAttempt(saved, id)
           ? { ...saved, seen, bonusAnswers: recoverBonusAnswers(saved) }
@@ -241,6 +253,7 @@ export function saveProgress(progress: QuizProgress) {
 export function beginSession(
   level: Level,
   mode: QuizMode,
+  quizLength: QuizLength,
   timeLimit: number | null = null,
 ) {
   const state = readProgress(snapshot());
@@ -248,14 +261,16 @@ export function beginSession(
   if (
     state.level !== level ||
     previous.sessionId !== null ||
+    !isQuizLength(quizLength) ||
     (timeLimit !== null && !TIMER_LIMITS.some((limit) => limit === timeLimit))
   )
     return;
-  const questionIds = chooseQuestionIds(level, mode, previous.seen);
+  const questionIds = chooseQuestionIds(level, mode, previous.seen, quizLength);
   state.attempts[level] = {
     ...freshProgress(level),
     sessionId: crypto.randomUUID(),
     mode,
+    quizLength,
     questionIds,
     answers: questionIds.map(() => null),
     seen: previous.seen,
@@ -273,6 +288,7 @@ export function clearSession(level: Level) {
     seen: previous.seen,
     timeLimit: previous.timeLimit,
     mode: previous.mode,
+    quizLength: previous.quizLength,
   };
   writeProgress(state);
 }

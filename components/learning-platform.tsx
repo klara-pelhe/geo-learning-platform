@@ -74,8 +74,10 @@ import {
 } from "@/lib/progress";
 import {
   getSessionQuestions,
+  QUIZ_LENGTHS,
   quizModes,
   TIMER_LIMITS,
+  type QuizLength,
   type QuizMode,
 } from "@/lib/quiz-session";
 
@@ -244,23 +246,24 @@ function QuestionCountdown({
 function QuizSetup({
   level,
   initialMode,
+  initialQuizLength,
   initialTimeLimit,
 }: {
   level: Level;
   initialMode: QuizMode;
+  initialQuizLength: QuizLength;
   initialTimeLimit: number | null;
 }) {
   const [mode, setMode] = useState<QuizMode>(initialMode);
+  const [quizLength, setQuizLength] = useState(initialQuizLength);
   const [timeLimit, setTimeLimit] = useState<number | null>(initialTimeLimit);
   return (
     <Card className="quiz-card setup-card">
       <CardContent>
-        <Badge variant="secondary">30 questions per quiz</Badge>
         <h2>A little learning, one quiz at a time.</h2>
         <p>
-          Choose your focus. Each quiz draws 30 questions from this level’s
-          {getQuestions(level).length}-question bank, with unanswered questions
-          first.
+          Choose your focus and quiz length. Quizzes prioritize unanswered
+          questions from this level’s {getQuestions(level).length}-question bank.
         </p>
         <div
           role="group"
@@ -286,6 +289,27 @@ function QuizSetup({
               <span>{item.description}</span>
             </button>
           ))}
+        </div>
+        <div className="quiz-mode">
+          <span className="quiz-mode-label" id="setup-length-label">
+            Questions per quiz
+          </span>
+          <div
+            className="quiz-mode-options"
+            role="group"
+            aria-labelledby="setup-length-label"
+          >
+            {QUIZ_LENGTHS.map((length) => (
+              <Button
+                key={length}
+                variant="outline"
+                aria-pressed={quizLength === length}
+                onClick={() => setQuizLength(length)}
+              >
+                {length} questions
+              </Button>
+            ))}
+          </div>
         </div>
         <div className="quiz-mode setup-pace">
           <span className="quiz-mode-label" id="setup-pace-label">
@@ -329,9 +353,9 @@ function QuizSetup({
         </div>
         <Button
           className="primary-action"
-          onClick={() => beginSession(level, mode, timeLimit)}
+          onClick={() => beginSession(level, mode, quizLength, timeLimit)}
         >
-          Start 30-question quiz <ArrowRight size={16} />
+          Start {quizLength}-question quiz <ArrowRight size={16} />
         </Button>
         <p className="setup-note">
           One question at a time. Your progress is saved as you go.
@@ -605,7 +629,7 @@ function LevelWorkspace({
               <div className="level-picker-heading">
                 <h2>Choose your next challenge</h2>
                 <span>
-                  {bankQuestions.length} questions in this level · 30 per quiz
+                  {bankQuestions.length} questions in this level
                 </span>
               </div>
               <div className="level-options">
@@ -673,7 +697,7 @@ function LevelWorkspace({
                   data-question-count={
                     progress.sessionId
                       ? `${questions.length} questions`
-                      : "30 per quiz"
+                      : "15, 20, or 30 questions"
                   }
                 >
                   <Clock3 size={14} />{" "}
@@ -684,7 +708,9 @@ function LevelWorkspace({
               </div>
               {progress.sessionId !== null && (
                 <div className="session-summary">
-                  <span>{modeLabel} · 30 questions in this quiz</span>
+                  <span>
+                    {modeLabel} · {questions.length} questions in this quiz
+                  </span>
                   <Button
                     variant="ghost"
                     disabled={progress.deadline !== null}
@@ -700,6 +726,7 @@ function LevelWorkspace({
                     <QuizSetup
                       level={progress.level}
                       initialMode={progress.mode}
+                      initialQuizLength={progress.quizLength}
                       initialTimeLimit={progress.timeLimit}
                     />
                   ) : progress.complete ? (
@@ -718,8 +745,8 @@ function LevelWorkspace({
                             : "A little wiser. A step ahead."}
                         </h2>
                         <p>
-                          You’ve completed this 30-question quiz. Keep exploring
-                          the bank in another short session.
+                          You’ve completed this {questions.length}-question quiz.
+                          Keep exploring the bank in another session.
                         </p>
                         <div className="result-score">
                           <strong>
@@ -973,8 +1000,6 @@ function LevelWorkspace({
                       </strong>
                       <p>
                         Every cluster connects back to GEO and AI visibility.
-                        Each quiz is 30 questions. Keep building your knowledge
-                        one session at a time.
                       </p>
                     </div>
                   </div>
@@ -1284,7 +1309,7 @@ function LevelWorkspace({
                         ? "Your question timer is still running. Return to the quiz to answer or review the explanation."
                         : progress.sessionId
                           ? "Pick up your quiz right where you left off."
-                          : "Choose SEO, GEO, or Mixed for your next 30-question quiz."}
+                          : "Choose a focus and length for your next quiz."}
                   </p>
                   <TopicBreakdown progress={progress} bank />
                   <Button
@@ -1345,7 +1370,7 @@ function LevelWorkspace({
             <p>
               <strong>01. Follow your curiosity.</strong> Each level has a
               {bankQuestions.length}-question bank. Choose SEO, GEO, or Mixed
-              for a 30-question quiz.
+              for a quiz of 15, 20, or 30 questions.
             </p>
             <p>
               <strong>02. Learn a little each time.</strong> Every answer comes
@@ -1379,7 +1404,7 @@ function LevelWorkspace({
               Keep this quiz
             </Button>
             <Button onClick={restart}>
-              Choose quiz topic <ArrowRight size={15} />
+              Continue to quiz setup <ArrowRight size={15} />
             </Button>
           </div>
         </DialogContent>

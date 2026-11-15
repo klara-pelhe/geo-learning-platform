@@ -15,7 +15,7 @@ test("theme follows the system, supports the keyboard, and remembers a choice", 
   await expect(themeSwitch).toBeChecked();
   await expect(page.locator("html")).toHaveClass(/dark/);
   await page
-    .getByRole("button", { name: "Start 30-question quiz", exact: true })
+    .getByRole("button", { name: "Start 15-question quiz", exact: true })
     .click();
   const id = await page.evaluate(
     () =>
