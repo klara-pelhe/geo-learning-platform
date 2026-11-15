@@ -2219,6 +2219,7 @@ button:not(:disabled),
 }
 
 .level-picker,
+.quiz-setup-flow,
 .quiz-setup {
   container-type: inline-size;
 }
@@ -2387,7 +2388,6 @@ button.path-step:hover:not(:disabled) .step-topic {
   color: var(--text-body);
 }
 .resume-card .primary-action {
-  position: relative;
   min-height: 50px;
   padding-inline: 22px;
   gap: 14px;
@@ -2395,16 +2395,19 @@ button.path-step:hover:not(:disabled) .step-topic {
   font-weight: 700;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .resume-card[data-quiz-open="false"] .primary-action::after {
+  .primary-action[data-pulse] {
+    position: relative;
+  }
+  .primary-action[data-pulse]::after {
     position: absolute;
     inset: 0;
     border-radius: inherit;
     pointer-events: none;
     content: "";
-    animation: resume-quiz-pulse 1.5s ease-out 3;
+    animation: quiz-button-pulse 1.5s ease-out 3;
   }
 }
-@keyframes resume-quiz-pulse {
+@keyframes quiz-button-pulse {
   from {
     box-shadow: 0 0 0 0 color-mix(in srgb, var(--primary) 48%, transparent);
   }
@@ -2414,10 +2417,16 @@ button.path-step:hover:not(:disabled) .step-topic {
 }
 .quiz-setup {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 24px;
   margin-bottom: 26px;
+}
+.quiz-setup + .level-picker {
   padding-top: 26px;
   border-top: 1px solid var(--border);
+}
+.quiz-setup-flow {
+  margin-bottom: 32px;
 }
 .quiz-topic-option {
   display: grid;
@@ -2486,17 +2495,19 @@ button.path-step:hover:not(:disabled) .step-topic {
 }
 .quiz-setup-footer {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 12px 20px;
+  gap: 20px;
   padding: 14px 18px;
   border-radius: 12px;
   background: var(--secondary);
 }
 .quiz-setup-footer p {
+  min-width: 0;
   font-size: 16px;
   font-weight: 600;
+  overflow-wrap: anywhere;
+  text-align: right;
 }
 .quiz-setup-footer .primary-action {
   min-width: 172px;
@@ -2607,8 +2618,10 @@ button.path-step:hover:not(:disabled) .step-topic {
 }
 @container (max-width: 460px) {
   .quiz-setup-footer {
-    align-items: stretch;
-    flex-direction: column;
+    gap: 12px;
+  }
+  .quiz-setup-footer .primary-action {
+    min-width: 0;
   }
   .quiz-mode {
     align-items: start;
