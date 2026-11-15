@@ -55,7 +55,7 @@ Choose one of these exact topics:
 - `GEO`
 - `AI visibility`
 
-SEO quizzes draw from the first two topics. GEO quizzes draw from AEO, GEO, and AI visibility. Mixed quizzes draw from all five. Each quiz remains 30 unique questions, with timer options of 15, 20, or 30 seconds.
+SEO quizzes draw from the first two topics. GEO quizzes draw from AEO, GEO, and AI visibility. Mixed quizzes draw from all five. Each regular quiz has 15, 20, or 30 unique questions, with timer options of 15, 20, or 30 seconds per answer.
 
 To use an archived question, move its whole `##` block into the active file for that level and set its status to published. Archive files themselves are never loaded into quizzes.
 

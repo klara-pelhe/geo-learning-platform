@@ -1,6 +1,13 @@
 import { getQuestions, topics, type Level, type Topic } from "./quiz";
 
-export const SESSION_LENGTH = 30;
+export const QUIZ_LENGTHS = [15, 20, 30] as const;
+export type QuizLength = (typeof QUIZ_LENGTHS)[number];
+export const DEFAULT_QUIZ_LENGTH = QUIZ_LENGTHS[0];
+
+export function isQuizLength(value: unknown): value is QuizLength {
+  return QUIZ_LENGTHS.some((length) => length === value);
+}
+
 export const TIMER_LIMITS = [15, 20, 30] as const;
 export const quizModes = [
   {
@@ -46,9 +53,10 @@ export function chooseQuestionIds(
   level: Level,
   mode: QuizMode,
   seen: Record<string, number>,
+  length: QuizLength,
 ) {
   const bank = getQuestions(level);
-  const groups = getModeTopics(mode).map((topic) => {
+  const groups = shuffle(getModeTopics(mode)).map((topic) => {
     const group = bank.filter((question) => question.topic === topic);
     return [
       ...shuffle(group.filter((question) => seen[question.id] === undefined)),
@@ -57,10 +65,10 @@ export function chooseQuestionIds(
   });
   const chosen: string[] = [];
   // Round-robin keeps the cluster mix balanced while preferring unseen questions.
-  for (let index = 0; chosen.length < SESSION_LENGTH; index++) {
+  for (let index = 0; chosen.length < length; index++) {
     let added = false;
     for (const group of groups) {
-      if (group[index] && chosen.length < SESSION_LENGTH) {
+      if (group[index] && chosen.length < length) {
         chosen.push(group[index].id);
         added = true;
       }
