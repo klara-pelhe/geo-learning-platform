@@ -243,6 +243,9 @@ test("setup offers three topics and three quiz lengths, defaulting to 15 questio
     "100 questions in this level",
   );
   await expect(
+    page.getByRole("heading", { name: "Choose your level" }),
+  ).toBeVisible();
+  await expect(
     page.getByRole("button", { name: "Beginner level", exact: true }),
   ).toHaveAccessibleDescription(/New to SEO or GEO/);
   await expect(
@@ -289,6 +292,10 @@ test("quiz modal isolates the question and keeps the selection when closed and r
   await firstAnswer.check();
   await page.keyboard.press("Escape");
   await expect(dialog).toBeHidden();
+  await expect(page.getByRole("heading", { level: 2 }).first()).toHaveText(
+    "Your quiz is in progress",
+  );
+  await expect(page.getByRole("region", { name: "Switch level" })).toBeVisible();
   const resume = page.getByRole("button", { name: "Resume quiz" });
   await expect(resume).toBeFocused();
   await resume.click();

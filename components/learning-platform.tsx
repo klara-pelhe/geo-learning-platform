@@ -642,11 +642,32 @@ function LevelWorkspace({
             <DiscoveryArt />
           </section>
 
+          {view === "learn" && hasUnfinishedQuiz && (
+            <Card className="quiz-card resume-card">
+              <CardContent>
+                <h2>Your quiz is in progress</h2>
+                <p>
+                  {answeredCount} of {questions.length} questions answered.
+                  {progress.deadline !== null && " Your timer is still running."}
+                </p>
+                <Button
+                  ref={resumeQuizButton}
+                  className="primary-action"
+                  onClick={() => setQuizOpen(true)}
+                >
+                  Resume quiz <ArrowRight size={16} />
+                </Button>
+              </CardContent>
+            </Card>
+          )}
+
           {view !== "glossary" && (
             <section className="level-picker" aria-labelledby="level-picker-title">
               <div className="level-picker-heading">
                 <h2 id="level-picker-title" className="quiz-picker-heading">
-                  Choose your level
+                  {view === "learn" && hasUnfinishedQuiz
+                    ? "Switch level"
+                    : "Choose your level"}
                 </h2>
                 <span>
                   {bankQuestions.length} questions in this level
@@ -751,10 +772,10 @@ function LevelWorkspace({
               <div
                 className={cn(
                   "learning-grid",
-                  progress.sessionId === null && "learning-grid-setup",
+                  !progress.complete && "learning-grid-setup",
                 )}
               >
-                <div className="quiz-column" hidden={progress.sessionId === null}>
+                <div className="quiz-column" hidden={!progress.complete}>
                   {progress.sessionId !== null && progress.complete && (
                     <Card className="quiz-card results-card">
                       <CardContent>
@@ -798,26 +819,6 @@ function LevelWorkspace({
                           onClick={() => setRestartOpen(true)}
                         >
                           Start another quiz
-                        </Button>
-                      </CardContent>
-                    </Card>
-                  )}
-                  {hasUnfinishedQuiz && (
-                    <Card className="quiz-card setup-card">
-                      <CardContent>
-                        <h2>Your quiz is in progress</h2>
-                        <p>
-                          {answeredCount} of {questions.length} questions
-                          answered.
-                          {progress.deadline !== null &&
-                            " Your timer is still running."}
-                        </p>
-                        <Button
-                          ref={resumeQuizButton}
-                          className="primary-action"
-                          onClick={() => setQuizOpen(true)}
-                        >
-                          Resume quiz <ArrowRight size={16} />
                         </Button>
                       </CardContent>
                     </Card>

@@ -2366,18 +2366,22 @@ button.path-step:hover:not(:disabled) .step-topic {
     flex-wrap: wrap;
   }
 }
-.setup-card [data-slot="card-content"] {
+.resume-card {
+  margin-bottom: 32px;
+}
+.resume-card [data-slot="card-content"] {
   padding: 32px;
 }
-.setup-card h2 {
-  margin: 20px 0 12px;
+.resume-card h2 {
+  margin-bottom: 8px;
   font-family: var(--font-lora), Georgia, serif;
   font-size: 29px;
   line-height: 1.3;
   font-weight: 400;
   color: var(--text-accent);
 }
-.setup-card p {
+.resume-card p {
+  margin-bottom: 12px;
   font-size: 13px;
   line-height: 1.8;
   color: var(--text-body);
@@ -2602,8 +2606,8 @@ button.path-step:hover:not(:disabled) .step-topic {
   font-size: 12px;
 }
 @media (max-width: 480px) {
-  .setup-card [data-slot="card-content"] { padding: 24px 20px; }
-  .setup-card h2 { font-size: 26px; }
-  .setup-card .primary-action { width: 100%; }
+  .resume-card [data-slot="card-content"] { padding: 24px 20px; }
+  .resume-card h2 { font-size: 26px; }
+  .resume-card .primary-action { width: 100%; }
   .session-summary { font-size: 11px; }
 }
