@@ -340,9 +340,13 @@ for (const mode of quizModes) {
     ).toBe(true);
     await expect(page.locator(".question-counter")).toContainText("/ 30");
     await page.reload();
+    const resume = page.getByRole("button", { name: "Resume quiz" });
+    await expect(resume).toBeVisible();
+    await expect(page.getByRole("dialog")).toBeHidden();
     expect((await saved(page)).attempts.intermediate.questionIds).toEqual(
       session.questionIds,
     );
+    await resume.click();
     const firstQuestion = getSessionQuestions(session)[0];
     await expect(
       page.getByRole("heading", {
@@ -395,6 +399,9 @@ test("complete exactly 15 questions, review results, and start an unseen session
     if (index === 0) {
       await page.getByRole("button", { name: "Next question" }).click();
       await page.reload();
+      await expect(page.getByText("1 of 15 questions answered.")).toBeVisible();
+      await page.getByRole("button", { name: "Resume quiz" }).click();
+      await expect(page.locator(".question-counter")).toContainText("02 / 15");
       await page.getByRole("button", { name: "Previous", exact: true }).click();
       await expect(page.getByRole("status")).toContainText("One to remember");
       await expect(learnMoreHeading).toBeVisible();
@@ -485,6 +492,7 @@ test("level switching keeps independent session length, answers, focus, and bank
   const expert = (await saved(page)).attempts.expert;
   expect(expert.questionIds).toHaveLength(20);
   await page.reload();
+  await page.getByRole("button", { name: "Resume quiz" }).click();
   await expect(page.locator(".question-counter")).toContainText("01 / 20");
   await page.getByRole("button", { name: "Close quiz" }).click();
   await expect(
@@ -622,6 +630,9 @@ test("timers start immediately and persist across reloads and glossary navigatio
   ).toBeDisabled();
   await page.clock.runFor(2_000);
   await page.reload();
+  await expect(page.getByText(/Your timer is still running/)).toBeVisible();
+  await expect(page.getByRole("dialog")).toBeHidden();
+  await page.getByRole("button", { name: "Resume quiz" }).click();
   await expect(page.getByRole("timer")).toContainText("18s remaining");
   await page.getByRole("button", { name: "Close quiz" }).click();
   await page.getByRole("button", { name: "Glossary", exact: true }).click();
@@ -661,6 +672,7 @@ test("expired saved deadline locks immediately and timeout counts in 30-question
     },
   });
   await page.goto("/");
+  await page.getByRole("button", { name: "Resume quiz" }).click();
   await expect(page.getByRole("status")).toContainText("Time’s up");
   await expect(
     page.getByRole("heading", { name: "Want to learn more?" }),
@@ -766,6 +778,7 @@ test("Next question starts its timer without a readiness screen", async ({
     },
   });
   await page.goto("/");
+  await page.getByRole("button", { name: "Resume quiz" }).click();
   await page
     .getByRole("button", { name: "Next question", exact: true })
     .click();
@@ -838,6 +851,10 @@ test("old paused attempts resume directly with a supported duration and keep ans
   const base = attempt("beginner", "geo");
   await seed(page, "beginner", { beginner: { ...base, timeLimit: 5 } });
   await page.goto("/");
+  const resume = page.getByRole("button", { name: "Resume quiz" });
+  await expect(resume).toBeVisible();
+  expect((await saved(page)).attempts.beginner.deadline).toBeNull();
+  await resume.click();
   await expect(
     page.getByRole("heading", {
       name: getSessionQuestions(base)[0].prompt,

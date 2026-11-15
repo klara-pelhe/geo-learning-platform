@@ -257,12 +257,14 @@ function QuizSetup({
   initialQuizLength,
   initialTimeLimit,
   levelPicker,
+  onStart,
 }: {
   level: Level;
   initialMode: QuizMode;
   initialQuizLength: QuizLength;
   initialTimeLimit: number | null;
   levelPicker: ReactNode;
+  onStart: (sessionId: string) => void;
 }) {
   const [mode, setMode] = useState<QuizMode>(initialMode);
   const [quizLength, setQuizLength] = useState(initialQuizLength);
@@ -395,7 +397,10 @@ function QuizSetup({
           ref={startQuizButton}
           className="primary-action"
           data-pulse={hasSeenStartButton ? "" : undefined}
-          onClick={() => beginSession(level, mode, quizLength, timeLimit)}
+          onClick={() => {
+            const sessionId = beginSession(level, mode, quizLength, timeLimit);
+            if (sessionId) onStart(sessionId);
+          }}
         >
           Start quiz
         </Button>
@@ -410,18 +415,26 @@ function QuizSetup({
 
 export function LearningPlatform() {
   const learning = useLearningProgress();
+  const [openQuizSessionId, setOpenQuizSessionId] = useState<string | null>(null);
+  const { sessionId } = learning.attempts[learning.level];
   return (
     <LevelWorkspace
-      key={`${learning.level}:${learning.attempts[learning.level].sessionId ?? "setup"}`}
+      key={`${learning.level}:${sessionId ?? "setup"}`}
       learning={learning}
+      quizOpen={sessionId !== null && sessionId === openQuizSessionId}
+      setOpenQuizSessionId={setOpenQuizSessionId}
     />
   );
 }
 
 function LevelWorkspace({
   learning,
+  quizOpen,
+  setOpenQuizSessionId,
 }: {
   learning: ReturnType<typeof useLearningProgress>;
+  quizOpen: boolean;
+  setOpenQuizSessionId: (sessionId: string | null) => void;
 }) {
   const progress = learning.attempts[learning.level];
   const bankQuestions = getQuestions(progress.level);
@@ -437,7 +450,6 @@ function LevelWorkspace({
   const [query, setQuery] = useState("");
   const [helpOpen, setHelpOpen] = useState(false);
   const [restartOpen, setRestartOpen] = useState(false);
-  const [quizOpen, setQuizOpen] = useState(true);
   const hasUnfinishedQuiz = progress.sessionId !== null && !progress.complete;
   const questionHeading = useRef<HTMLHeadingElement>(null);
   const questionContent = useRef<HTMLDivElement>(null);
@@ -462,16 +474,16 @@ function LevelWorkspace({
   const source = question.source;
 
   useEffect(() => {
-    // Resume attempts saved by the old per-question start screen automatically.
+    // Start legacy paused timers when the learner resumes their quiz.
     if (
-      progress.sessionId !== null &&
+      quizOpen &&
       !progress.complete &&
       progress.timeLimit !== null &&
       progress.deadline === null &&
       !submitted
     )
       startTimedQuestion(progress.level);
-  }, [progress, submitted]);
+  }, [progress, quizOpen, submitted]);
 
   useEffect(() => {
     if (progress.deadline === null) return;
@@ -498,6 +510,14 @@ function LevelWorkspace({
   function changeView(next: View) {
     setView(next);
     window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+  function setQuizOpen(open: boolean) {
+    setOpenQuizSessionId(open ? progress.sessionId : null);
+  }
+  function changeLevel(next: Level) {
+    if (next === progress.level || progress.deadline !== null) return;
+    setOpenQuizSessionId(learning.attempts[next].sessionId);
+    selectLevel(next);
   }
   function moveTo(index: number) {
     if (progress.deadline !== null) return;
@@ -563,7 +583,7 @@ function LevelWorkspace({
               aria-describedby={`${item.id}-level-description ${item.id}-level-progress`}
               aria-pressed={selected}
               disabled={progress.deadline !== null}
-              onClick={() => selectLevel(item.id)}
+              onClick={() => changeLevel(item.id)}
             >
               <span className="level-option-top">
                 <strong>{item.label}</strong>
@@ -759,6 +779,7 @@ function LevelWorkspace({
               initialQuizLength={progress.quizLength}
               initialTimeLimit={progress.timeLimit}
               levelPicker={levelPicker}
+              onStart={setOpenQuizSessionId}
             />
           ) : (
             view !== "glossary" && levelPicker
@@ -1173,7 +1194,7 @@ function LevelWorkspace({
                         onClick={() =>
                           level.id === "expert"
                             ? setRestartOpen(true)
-                            : selectLevel(
+                            : changeLevel(
                                 level.id === "beginner"
                                   ? "intermediate"
                                   : "expert",

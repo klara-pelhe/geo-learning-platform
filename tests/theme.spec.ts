@@ -46,6 +46,8 @@ test("theme follows the system, supports the keyboard, and remembers a choice", 
   await expect(page.locator("html")).toHaveClass(/light/);
   await page.reload();
   await expect(page.locator("html")).toHaveClass(/light/);
+  const resume = page.getByRole("button", { name: "Resume quiz" });
+  await resume.click();
   await expect(page.getByRole("status")).toContainText("That’s right");
   await page.screenshot({
     path: testInfo.outputPath("light-quiz.png"),
@@ -57,7 +59,7 @@ test("theme follows the system, supports the keyboard, and remembers a choice", 
   await themeSwitch.click();
   await expect(themeSwitch).toBeChecked();
   await page.reload();
-  await page.getByRole("button", { name: "Close quiz" }).click();
+  await expect(resume).toBeVisible();
   await expect(themeSwitch).toBeChecked();
   await page.emulateMedia({ colorScheme: "light" });
   await expect(themeSwitch).toBeChecked();
