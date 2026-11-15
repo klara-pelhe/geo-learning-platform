@@ -13,17 +13,17 @@ export const quizModes = [
   {
     id: "seo",
     label: "SEO",
-    description: "Content and technical SEO for AI discovery.",
+    description: "Content and technical SEO.",
   },
   {
     id: "geo",
     label: "GEO",
-    description: "GEO, AEO, and AI visibility measurement.",
+    description: "AI answers, discovery, and measurement.",
   },
   {
     id: "mixed",
     label: "Mixed",
-    description: "A balanced mix of all five clusters.",
+    description: "Practice across all five topics.",
   },
 ] as const;
 export type QuizMode = (typeof quizModes)[number]["id"];
