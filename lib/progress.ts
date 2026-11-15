@@ -265,10 +265,11 @@ export function beginSession(
     (timeLimit !== null && !TIMER_LIMITS.some((limit) => limit === timeLimit))
   )
     return;
+  const sessionId = crypto.randomUUID();
   const questionIds = chooseQuestionIds(level, mode, previous.seen, quizLength);
   state.attempts[level] = {
     ...freshProgress(level),
-    sessionId: crypto.randomUUID(),
+    sessionId,
     mode,
     quizLength,
     questionIds,
@@ -278,6 +279,7 @@ export function beginSession(
     deadline: timeLimit === null ? null : Date.now() + timeLimit * 1000,
   };
   writeProgress(state);
+  return sessionId;
 }
 export function clearSession(level: Level) {
   const state = readProgress(snapshot());
