@@ -37,12 +37,12 @@ Search engines need to find a page and understand what it covers before they can
 
 ### Question
 
-What should guide a page intended to answer an AI search query?
+What should guide an answer to a search query?
 
 ### Answers
 
 - [ ] The highest possible keyword count
-- [x] The task the reader wants to accomplish
+- [x] What the reader wants to do
 - [ ] The longest competitor article
 - [ ] The site's advertising budget
 
@@ -62,7 +62,7 @@ Search intent is what someone wants to accomplish with a query. A person asking 
 
 ### Question
 
-Which asset adds original value to a guide an AI system might cite?
+Which addition gives a guide original value?
 
 ### Answers
 
@@ -162,7 +162,7 @@ A byline tells readers who is responsible for a claim. A short author bio can sh
 
 ### Question
 
-An AI-search guide contains an outdated feature description. What is the useful update?
+A guide describes an outdated feature. How should you update it?
 
 ### Answers
 
@@ -212,7 +212,7 @@ Repeating the same phrase makes an explanation harder to read. Use the terms you
 
 ### Question
 
-What should a product comparison for AI discovery include?
+What makes a product comparison useful?
 
 ### Answers
 
@@ -237,14 +237,14 @@ Pick criteria that matter to the decision, such as price, setup effort, and supp
 
 ### Question
 
-What helps an unfamiliar term in a GEO guide make sense?
+How should a guide introduce an unfamiliar term?
 
 ### Answers
 
-- [ ] Leaving only its acronym
-- [x] A plain-language definition near first use
-- [ ] Adding more technical jargon
-- [ ] Hiding the meaning in an image
+- [ ] Use only its acronym
+- [x] Define it in plain language at first use
+- [ ] Add more technical jargon
+- [ ] Put the definition only in an image
 
 ### Explanation
 
@@ -262,7 +262,7 @@ Define an unfamiliar term at the point where it first matters. A short example c
 
 ### Question
 
-What is the best length for content intended to support AI answers?
+How long should an answer be?
 
 ### Answers
 
@@ -287,14 +287,14 @@ Let the reader’s task determine how much detail the page needs. A definition m
 
 ### Question
 
-What is a useful About page for a brand seeking AI visibility?
+What should a brand's About page explain?
 
 ### Answers
 
 - [ ] A list of unrelated trending searches
 - [ ] A promise of guaranteed AI recommendations
 - [ ] A page made only of keyword variations
-- [x] A clear account of the organization and what it does
+- [x] Who the organization is and what it does
 
 ### Explanation
 
@@ -312,11 +312,11 @@ An About page tells readers who runs the site and what the organization does. Na
 
 ### Question
 
-Why disclose limitations in research you hope AI answers will reference?
+Why state a study's limitations?
 
 ### Answers
 
-- [x] To prevent conclusions being read too broadly
+- [x] To show where its conclusions apply
 - [ ] To make the research impossible to cite
 - [ ] To replace the need for a methodology
 - [ ] To ensure every engine reaches the same answer
@@ -342,7 +342,7 @@ A GEO guide targets local shop owners. Which example is most useful?
 ### Answers
 
 - [ ] An unrelated enterprise database example
-- [x] A realistic local discovery question and response
+- [x] A local shopping question and a useful answer
 - [ ] A paragraph copied from a competing guide
 - [ ] A list of every marketing acronym
 
@@ -362,13 +362,13 @@ Start with a situation the audience faces. A shop owner might want to know wheth
 
 ### Question
 
-Why link a GEO overview to a detailed citation-measurement guide?
+Why link an overview to a detailed guide on the same topic?
 
 ### Answers
 
 - [ ] To force the linked page into AI answers
 - [ ] To replace the need for unique content
-- [x] To help readers and crawlers discover related detail
+- [x] To help readers and crawlers find related information
 - [ ] To prevent readers accessing other pages
 
 ### Explanation
@@ -387,14 +387,14 @@ An overview helps readers understand a topic quickly. A related guide can take t
 
 ### Question
 
-Which claim about earning AI citations is fair?
+How can clear, well-supported content affect AI citations?
 
 ### Answers
 
 - [ ] Every well-written page gets cited
 - [ ] Special markup can always buy a citation
 - [ ] More pages always create more visibility
-- [x] Clear, well-supported content can help, but no citation is guaranteed
+- [x] It can help a page get cited, but cannot guarantee it
 
 ### Explanation
 
@@ -437,7 +437,7 @@ Start with Google Search Central when checking a requirement for Google’s AI f
 
 ### Question
 
-A key answer for AI discovery exists only in a chart image. What would improve access?
+Key findings appear only in a chart image. How can you make them easier to access?
 
 ### Answers
 
@@ -487,7 +487,7 @@ Verify factual claims against sources you can open and check. Test any instructi
 
 ### Question
 
-Which editorial plan best supports a specialist brand's AI discovery?
+Which content plan suits a specialist brand?
 
 ### Answers
 
@@ -512,11 +512,11 @@ Start with the questions your audience asks about your area of expertise. Cover 
 
 ### Question
 
-Why must search-backed AI be able to access a public source page?
+Why does a search-backed AI system need access to a source page?
 
 ### Answers
 
-- [x] Its supporting search system needs to discover its content
+- [x] To find and read the page's content
 - [ ] Access automatically guarantees a recommendation
 - [ ] Access replaces factual accuracy
 - [ ] Private content is always included by default
@@ -537,12 +537,12 @@ A search-backed AI system may rely on a search index or fetch pages as part of a
 
 ### Question
 
-Why does a page need to be indexed for Google's AI source links?
+Why must Google index a page before using it as an AI source link?
 
 ### Answers
 
 - [ ] To guarantee a citation
-- [x] So Google can consider it, along with other requirements
+- [x] Indexing is one requirement for being considered
 - [ ] To guarantee the top ranking
 - [ ] To reserve paid placement
 
@@ -587,7 +587,7 @@ A robots.txt file gives crawlers rules about which paths they may request. You c
 
 ### Question
 
-A public draft must stay out of Google-backed AI search. What is appropriate?
+How can a public draft tell Google to keep it out of search results?
 
 ### Answers
 
@@ -612,7 +612,7 @@ A noindex directive tells Google to keep a page out of its search index. Google 
 
 ### Question
 
-How can an XML sitemap support discovery of a new GEO research page?
+How can an XML sitemap help search engines find a new page?
 
 ### Answers
 
@@ -712,7 +712,7 @@ A 404 response tells clients that the requested page was not found. A 410 says t
 
 ### Question
 
-Which internal link reliably helps Google discover an AI-ready guide?
+Which link can Google reliably crawl?
 
 ### Answers
 
@@ -762,13 +762,13 @@ Google primarily uses the mobile version of a page for indexing. Check that mobi
 
 ### Question
 
-Why inspect rendered content on a JavaScript-heavy GEO page?
+Why check a page after its JavaScript has run?
 
 ### Answers
 
 - [ ] To count how many animations it has
 - [ ] To prove every AI executes JavaScript
-- [x] To check whether important text is available after rendering
+- [x] To check that the important text appears
 - [ ] To eliminate the need for crawl access
 
 ### Explanation
@@ -787,14 +787,14 @@ JavaScript can add important text after the initial HTML loads. Inspect the rend
 
 ### Question
 
-Your site's security firewall returns 403 to a search crawler. What is the problem?
+A firewall returns 403 to a search crawler. What does this mean?
 
 ### Answers
 
 - [ ] The page receives a citation bonus
 - [ ] The research has been fact-checked
 - [ ] The crawler will always bypass the block
-- [x] The crawler is blocked from reading the research
+- [x] The crawler cannot read the page
 
 ### Explanation
 
@@ -812,7 +812,7 @@ A 403 response means the server refused the request. The crawler cannot read the
 
 ### Question
 
-Which tool helps you check Google's view of a possible AI source page?
+Which tool shows how Google sees a page?
 
 ### Answers
 
@@ -837,12 +837,12 @@ URL Inspection shows information about the version of a URL Google knows about. 
 
 ### Question
 
-What should structured data on an AI-discoverable page describe?
+What should a page's structured data describe?
 
 ### Answers
 
 - [ ] Invented awards for better visibility
-- [x] Content that is genuinely present on the page
+- [x] Content visible on the page
 - [ ] Facts hidden from all visitors
 - [ ] Whatever competitors mark up
 
@@ -862,14 +862,14 @@ Structured data describes the information on a page in a machine-readable format
 
 ### Question
 
-Does Google require a special AI-only schema to appear in AI Overviews?
+What special schema does Google require for AI Overviews?
 
 ### Answers
 
-- [ ] Every page needs a paid GEO schema
-- [ ] Only video pages need AI-only schema
-- [x] No special AI-only schema is required
-- [ ] Every author needs an AI score tag
+- [ ] A paid GEO schema on every page
+- [ ] An AI-only schema on video pages
+- [x] None; no special AI-only schema is required
+- [ ] An AI score tag for every author
 
 ### Explanation
 
@@ -887,7 +887,7 @@ Google’s AI features use its existing search eligibility requirements. A suppo
 
 ### Question
 
-A new GEO guide has no internal links pointing to it. What is a useful fix?
+A guide has no incoming internal links. How can you help readers find it?
 
 ### Answers
 
@@ -912,11 +912,11 @@ A page can be difficult to discover if no other page on the site links to it. Fi
 
 ### Question
 
-Why does nosnippet matter if you want Google AI answers to link to your page?
+How can nosnippet affect a page's use as a Google AI source link?
 
 ### Answers
 
-- [x] It can prevent the page from qualifying as an AI source link
+- [x] It can make the page ineligible
 - [ ] It changes only the page's background color
 - [ ] It controls training rules for every AI company
 - [ ] It sets the website's login password
@@ -962,7 +962,7 @@ A 500 status reports a server-side failure. If it keeps happening, visitors and 
 
 ### Question
 
-Which format makes an important GEO explanation directly accessible on a page?
+Which format makes an explanation directly readable on a page?
 
 ### Answers
 
@@ -987,14 +987,14 @@ Visible HTML text makes the key explanation available to readers and assistive t
 
 ### Question
 
-A Google live URL test succeeds. What does this prove about AI search?
+What does a successful Google live URL test confirm?
 
 ### Answers
 
 - [ ] The next AI answer must cite it
 - [ ] Every AI crawler can now access it
 - [ ] Its facts have been checked independently
-- [x] The page appears accessible, but indexing and citation are not guaranteed
+- [x] The page is accessible in that test
 
 ### Explanation
 
@@ -1012,7 +1012,7 @@ A successful live URL test shows that Google could access the page at the time o
 
 ### Question
 
-What does AEO focus on in an AI-search learning plan?
+What is the main aim of AEO?
 
 ### Answers
 
@@ -1094,7 +1094,7 @@ What format best explains how to audit AI citations?
 - [ ] An unordered wall of promotional text
 - [ ] A list of unrelated benefits
 - [ ] Only a screenshot of the final result
-- [x] Ordered steps in the sequence they should be performed
+- [x] Numbered steps in the order to follow
 
 ### Explanation
 
@@ -1112,7 +1112,7 @@ Put the steps in the order someone will perform them. For a citation audit, choo
 
 ### Question
 
-When can a table make an AI-discoverable answer clearer?
+When is a table useful in an answer?
 
 ### Answers
 
@@ -1212,11 +1212,11 @@ Choose questions that help the reader do the task described on the page. In a ci
 
 ### Question
 
-How do you keep an AI-search answer concise without losing accuracy?
+How can you shorten an answer without losing accuracy?
 
 ### Answers
 
-- [x] Give the core answer, then necessary detail and caveats
+- [x] Keep the main answer and essential details
 - [ ] Remove all limitations and exceptions
 - [ ] Replace evidence with slogans
 - [ ] Use acronyms instead of explanations
@@ -1287,7 +1287,7 @@ A worked example shows exactly what goes into the calculation. Suppose 8 of 40 v
 
 ### Question
 
-Which section title best matches a reader's AI-search question?
+Which heading states a specific question the section will answer?
 
 ### Answers
 
@@ -1312,11 +1312,11 @@ A question heading can show readers exactly what the next section will answer. H
 
 ### Question
 
-An answer says 'it improves visibility.' What would make it clearer for AI reuse?
+A sentence says 'it improves visibility.' How can you clarify it?
 
 ### Answers
 
-- [x] Name what improves and which visibility is being discussed
+- [x] Name what 'it' refers to and the type of visibility
 - [ ] Add more instances of 'it'
 - [ ] Remove the preceding explanation
 - [ ] Put the statement in a smaller font
@@ -1337,12 +1337,12 @@ Name the subject in the same sentence as the result. Replace “it improves visi
 
 ### Question
 
-A short answer claims that a tactic guarantees AI recommendations. What is missing?
+A tactic promises guaranteed AI recommendations. What should you check?
 
 ### Answers
 
 - [ ] More exclamation marks
-- [x] Evidence and appropriate qualification of the claim
+- [x] Whether evidence supports the claim and its scope
 - [ ] An image of a trophy
 - [ ] A repeated brand name
 
@@ -1362,7 +1362,7 @@ A claim about guaranteed recommendations needs evidence strong enough to establi
 
 ### Question
 
-A pricing answer may be used in AI search. What detail helps readers assess it?
+What context should accompany a product's price?
 
 ### Answers
 
@@ -1412,7 +1412,7 @@ A glossary gives learners a quick place to check unfamiliar terms. A useful entr
 
 ### Question
 
-Where should the actual answer usually appear in a focused AEO section?
+Where should a section's main answer appear?
 
 ### Answers
 
@@ -1437,14 +1437,14 @@ Lead with the sentence that directly answers the question. Give the reader conte
 
 ### Question
 
-An answer describes Google's AI Overviews. What scope should it make clear?
+How should a guide define the scope of advice about Google's AI Overviews?
 
 ### Answers
 
-- [ ] All AI products follow identical rules
-- [x] The guidance applies to Google's stated feature, not every AI service
-- [ ] All answers use the same index
-- [ ] Every assistant has the same reporting tools
+- [ ] Say all AI products follow the same rules
+- [x] State that the advice applies to AI Overviews
+- [ ] Say all AI answers use the same index
+- [ ] Say every assistant uses the same reporting tools
 
 ### Explanation
 
@@ -1462,7 +1462,7 @@ Name Google AI Overviews when describing its requirements or behavior. Publisher
 
 ### Question
 
-Which presentation helps an answer serve both people and discovery systems?
+Which layout helps people and search systems understand an answer?
 
 ### Answers
 
@@ -1587,14 +1587,14 @@ A brand mention is an appearance of the brand’s name in the answer. Record wha
 
 ### Question
 
-How does GEO relate to traditional search foundations?
+How does GEO build on SEO?
 
 ### Answers
 
 - [ ] It makes crawlability irrelevant
 - [ ] It applies only to paid search ads
 - [ ] It requires removing all existing SEO work
-- [x] It builds on many of the same accessibility and content practices
+- [x] It uses many of the same access and content practices
 
 ### Explanation
 
@@ -1712,7 +1712,7 @@ Each platform can have its own crawlers and publisher settings. Check which prod
 
 ### Question
 
-What is an entity in a GEO content discussion?
+What is an entity in GEO?
 
 ### Answers
 
@@ -1737,12 +1737,12 @@ An entity is an identifiable subject, such as a person, brand, place, or product
 
 ### Question
 
-Why use a consistent organization name in important public information?
+Why use the same organization name across public profiles?
 
 ### Answers
 
 - [ ] To force AI systems to recommend it
-- [x] To reduce ambiguity about which organization is described
+- [x] To make it clear which organization they describe
 - [ ] To eliminate all need for evidence
 - [ ] To make competing brands disappear
 
@@ -1762,7 +1762,7 @@ Use a recognizable organization name across your site and important profiles. Ad
 
 ### Question
 
-What is a credible starting point for earning source consideration?
+How can a site build credibility as a source?
 
 ### Answers
 
@@ -1812,7 +1812,7 @@ AI platforms decide which sources appear for a given prompt. Those choices can c
 
 ### Question
 
-What does query fan-out mean in Google's AI search context?
+What does query fan-out mean in Google's AI search?
 
 ### Answers
 
@@ -1837,12 +1837,12 @@ Google describes query fan-out as issuing related searches to explore parts of a
 
 ### Question
 
-Which content plan fits a complex AI comparison question?
+How should content handle a comparison with several requirements?
 
 ### Answers
 
 - [ ] Repeat only the head keyword
-- [x] Cover the relevant criteria and explain tradeoffs
+- [x] Address each requirement and explain the tradeoffs
 - [ ] Answer an unrelated easier question
 - [ ] Hide important differences
 
@@ -1912,11 +1912,11 @@ Correct the obsolete fact on the page you control. Check related pages and profi
 
 ### Question
 
-How should a team distinguish organic AI citations from paid placements?
+How should reports handle paid placements and organic AI citations?
 
 ### Answers
 
-- [x] Track them separately and label the type of exposure
+- [x] Track and label them separately
 - [ ] Count every advertisement as an earned citation
 - [ ] Assume paid exposure proves editorial authority
 - [ ] Combine all exposure without recording the source
@@ -1937,12 +1937,12 @@ A paid placement is exposure purchased through advertising or sponsorship. An or
 
 ### Question
 
-What does a zero-click answer illustrate for GEO?
+What is a zero-click answer?
 
 ### Answers
 
 - [ ] All search traffic has stopped forever
-- [x] A user may receive information without visiting the source website
+- [x] An answer the user reads without visiting the source site
 - [ ] The source was necessarily inaccurate
 - [ ] The brand automatically earned a sale
 
@@ -2037,7 +2037,7 @@ Save each answer in the sample and mark whether it names the brand. Record the p
 
 ### Question
 
-Your brand appears in 12 of 40 sampled AI answers. What is its mention rate in this sample?
+Your brand appears in 12 of 40 AI answers. What is the sample mention rate?
 
 ### Answers
 
@@ -2066,10 +2066,10 @@ A report says '50% AI citation rate.' What must it explain?
 
 ### Answers
 
-- [ ] Only show the brand logo
-- [ ] Only state the team's target
+- [ ] The brand's logo
+- [ ] The team's target only
 - [x] What counts as a citation and how many answers were tested
-- [ ] Only count the website's colors
+- [ ] The website's colors
 
 ### Explanation
 
@@ -2087,7 +2087,7 @@ State what qualifies as a citation before you count. For example, count an answe
 
 ### Question
 
-Why repeat an AI visibility prompt more than once?
+Why run the same AI visibility prompt several times?
 
 ### Answers
 
@@ -2137,7 +2137,7 @@ Record the metric before making the change you want to evaluate. Keep the prompt
 
 ### Question
 
-Which prompt set better represents a brand's AI discovery opportunities?
+Which prompts best reflect how customers might discover a brand?
 
 ### Answers
 
@@ -2162,13 +2162,13 @@ Choose prompts based on real questions customers ask. Include several tasks, suc
 
 ### Question
 
-Which details should be saved with an AI answer observation?
+What should you record with each AI answer?
 
 ### Answers
 
 - [ ] Only whether the team liked the answer
 - [ ] Only the total page count of the brand's site
-- [x] Prompt, platform, date, and relevant locale
+- [x] The prompt, platform, date, language, and region
 - [ ] The analyst's preferred color theme
 
 ### Explanation
@@ -2237,7 +2237,7 @@ A brand can appear often while being described inaccurately. Check claims about 
 
 ### Question
 
-What makes a competitor comparison in an AI audit fairer?
+How can you compare competitors fairly in an AI audit?
 
 ### Answers
 
@@ -2294,7 +2294,7 @@ You test five prompts. How should the report describe its scope?
 - [ ] A complete picture of every AI answer
 - [ ] Proof of permanent market leadership
 - [ ] A census of all future customers
-- [x] A small sample of the tested prompts
+- [x] Results from five tested prompts
 
 ### Explanation
 
@@ -2368,7 +2368,7 @@ One favorable AI answer appears after a content update. What can you conclude?
 
 - [ ] The update caused all future citations
 - [ ] The experiment is complete
-- [x] It is an observation worth tracking, not proof of causation
+- [x] The result is worth tracking, but does not prove the update caused it
 - [ ] No further measurement is useful
 
 ### Explanation
@@ -2462,7 +2462,7 @@ A coverage map lists the customer topics represented in your prompt set. It migh
 
 ### Question
 
-Which dashboard label is more honest for sampled AI visibility?
+Which dashboard label states the sample result accurately?
 
 ### Answers
 
@@ -2487,14 +2487,14 @@ Include the observed count and the number of answers checked. A label such as �
 
 ### Question
 
-An audit shows weak visibility for a relevant customer topic. What is a useful next step?
+A brand rarely appears for a relevant customer topic. What should you check next?
 
 ### Answers
 
 - [ ] Publish hundreds of duplicate pages immediately
 - [ ] Assume the platform has permanently banned the brand
 - [ ] Buy a tool promising guaranteed citations
-- [x] Review source quality, access, and the questions users need answered
+- [x] Whether its pages are accessible, reliable, and answer customers' questions
 
 ### Explanation
 

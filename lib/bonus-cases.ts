@@ -38,9 +38,9 @@ export const bonusCases: Record<Level, BonusCase> = {
         ],
         prompt: "What would you check next?",
         options: [
-          "Compare desktop results to see which competitors gained visibility.",
-          "Rewrite the guide’s title based on its overall click-through rate.",
-          "Filter the report to mobile and see which search queries lost clicks.",
+          "Check which competitors gained visibility on desktop.",
+          "Rewrite the title based on the overall click-through rate.",
+          "Filter to mobile and find which queries lost clicks.",
         ],
         correct: 2,
         explanation: "The device breakdown narrows the investigation to mobile. Looking at individual queries can tell you whether the decline is broad or concentrated in a few searches.",
@@ -79,7 +79,7 @@ export const bonusCases: Record<Level, BonusCase> = {
       {
         prompt: "Where do you start?",
         options: [
-          "Break down the click loss by landing page type and inspect examples from the hardest-hit group.",
+          "Group lost clicks by page type, then inspect the hardest-hit pages.",
           "Test page speed on the homepage and the most popular product page.",
           "Compare total search demand for the retailer’s biggest product categories.",
         ],
@@ -91,7 +91,7 @@ export const bonusCases: Record<Level, BonusCase> = {
         prompt: "What do you ask engineering to do first?",
         options: [
           "Change the sitemap so Google discovers the new product URLs sooner.",
-          "Check whether the product template is adding noindex and remove it from pages intended for search.",
+          "Check the product template and remove unintended noindex instructions.",
           "Restore the old product URLs so they can recover their previous rankings.",
         ],
         correct: 1,
@@ -102,7 +102,7 @@ export const bonusCases: Record<Level, BonusCase> = {
         prompt: "What would you check before closing the fix?",
         options: [
           "Resubmit the sitemap and check that it was accepted.",
-          "Run live URL Inspection on a sample of affected products and check whether they now allow indexing.",
+          "Use live URL Inspection to check indexing permissions on affected product pages.",
           "Compare the homepage’s page speed before and after.",
         ],
         correct: 1,
@@ -112,7 +112,7 @@ export const bonusCases: Record<Level, BonusCase> = {
         clue: "The live test now allows indexing, but the indexed report still shows the old noindex.",
         prompt: "What should you check next?",
         options: [
-          "Compare the last crawl date with the fix date and monitor the report for a fresh crawl.",
+          "Compare crawl and fix dates, then check again after a fresh crawl.",
           "Restore the old redirects.",
           "Remove the product URLs from the sitemap until the report updates.",
         ],
@@ -125,7 +125,7 @@ export const bonusCases: Record<Level, BonusCase> = {
         options: [
           "Compare total store revenue before and after the migration.",
           "Run another sitewide speed audit.",
-          "Compare impressions, position, and click-through rate for the affected product pages and queries.",
+          "Check impressions, position, and click-through rate for affected pages and queries.",
         ],
         correct: 2,
         explanation: "Those metrics show whether the affected pages are appearing less often, ranking lower, or drawing fewer clicks when they appear. Looking at the affected pages and queries keeps the investigation focused on the original loss.",
@@ -139,9 +139,9 @@ export const bonusCases: Record<Level, BonusCase> = {
       {
         prompt: "What do you tell the content lead?",
         options: [
-          "Roll it out to the closest matching guides while the topic is getting traction.",
-          "Repeat the same prompt until the citation appears again, then decide whether to roll it out.",
-          "Treat the citation as an early signal and check how often it appeared before and after the edit.",
+          "Add answer boxes to similar guides while interest is growing.",
+          "Repeat the prompt until another citation appears, then decide.",
+          "Check citation frequency before and after the edit before deciding.",
         ],
         correct: 2,
         explanation: "One citation is an early signal. The previous logs can show whether the citation already occurred and how often.",
@@ -150,9 +150,9 @@ export const bonusCases: Record<Level, BonusCase> = {
         clue: "A teammate finds earlier test logs. The edited guide appeared in 1 of 10 runs before the change and 4 of 10 afterward. Over the same period, a similar guide that nobody edited went from 1 of 10 to 3 of 10. You can edit eight guides next month.",
         prompt: "How do you use those eight edits?",
         options: [
-          "Pick eight pairs of comparable guides, randomly edit one guide per pair, and compare citation changes using the same prompt set and schedule.",
-          "Edit the eight guides already cited most often so you’ll have more citations to measure.",
-          "Edit eight guides, test each one with prompts tailored to its new answer box, and compare the results with the old logs.",
+          "Pair 16 similar guides and randomly edit one per pair. Compare citation changes using fixed prompts and timing.",
+          "Edit the eight most-cited guides to get more citations to measure.",
+          "Edit eight guides, test with new prompts tailored to each edit, and compare with old logs.",
         ],
         correct: 0,
         explanation: "Citations increased for both guides, so some of the movement may have happened anyway. Random assignment within comparable pairs and consistent testing give you a better estimate of whether the answer boxes contributed.",
@@ -162,7 +162,7 @@ export const bonusCases: Record<Level, BonusCase> = {
         prompt: "Which outcome should the team define before it starts?",
         options: [
           "Total brand mentions across all prompts.",
-          "The change in each guide’s citation rate on the fixed prompt set, compared within each pair.",
+          "Each pair’s difference in citation-rate changes, using fixed prompts.",
           "Whether any edited guide gets at least one citation.",
         ],
         correct: 1,
@@ -180,7 +180,7 @@ export const bonusCases: Record<Level, BonusCase> = {
         prompt: "What would you recommend?",
         options: [
           "Roll out across all 40 guides based on the average gain.",
-          "Inspect the outlier and retest on more comparable guides before rolling out broadly.",
+          "Investigate that pair and test more similar guides before expanding.",
           "Roll out to guides that already get cited most often.",
         ],
         correct: 1,

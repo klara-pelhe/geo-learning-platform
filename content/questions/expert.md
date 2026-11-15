@@ -16,10 +16,10 @@ Two reliable studies disagree about AI search. What should you compare first?
 
 ### Answers
 
-- [x] Who took part, when and how the studies were run, and what they concluded
+- [x] Their participants, dates, methods, and conclusions
 - [ ] Only which study reports the bigger result
-- [ ] Assume the newer study makes all older results wrong
-- [ ] Average the conclusions without checking their meanings
+- [ ] Only which study is newer
+- [ ] Only the average of their conclusions
 
 ### Explanation
 
@@ -37,7 +37,7 @@ Check that both studies measured the same outcome. Compare the platforms, prompt
 
 ### Question
 
-Which research would give a GEO site useful evidence that other sites don't have?
+Which research gives a site original evidence?
 
 ### Answers
 
@@ -62,12 +62,12 @@ A study over time can show how answers change across runs and releases. Publish 
 
 ### Question
 
-A short product verdict leaves out an exception that matters to companies with strict rules. How should you edit the verdict?
+A short verdict omits an exception for companies with strict rules. How should you revise it?
 
 ### Answers
 
-- [ ] Remove it to fit a shorter quote
-- [ ] Move it to an unrelated private document
+- [ ] Remove the exception to shorten the quote
+- [ ] Move the exception to a private document
 - [x] Keep the important exception beside the verdict
 - [ ] Trust AI to add the missing detail
 
@@ -87,7 +87,7 @@ Put the exception in the same passage as the verdict. A buyer with mandatory dat
 
 ### Question
 
-A vendor pays for a well-designed AI visibility study. What should you check and disclose before using it?
+How should you assess a vendor-funded AI visibility study?
 
 ### Answers
 
@@ -112,14 +112,14 @@ Check the sample, metric definitions, and treatment of unfavorable results. Find
 
 ### Question
 
-A report you cite has updated its numbers. What should you recheck in your GEO article?
+A cited report updates its numbers. What should you recheck?
 
 ### Answers
 
-- [x] The claims that use those numbers and the version and date of the source
-- [ ] Assume the same URL still proves every old claim
-- [ ] Remove source dates to hide the change
-- [ ] Keep the old conclusion because the URL stayed the same
+- [x] Affected claims and the source's version and date
+- [ ] Only whether the URL still opens
+- [ ] Only whether removing dates hides the change
+- [ ] Only whether the source URL is unchanged
 
 ### Explanation
 
@@ -187,14 +187,14 @@ Set a review standard that applies to every article. Verify whether each page se
 
 ### Question
 
-Citations rose after a site added tables with evidence. The team tracked only the pages it changed. Which headline fits the evidence?
+Citations rose after a table update, but only edited pages were tracked. Which headline fits the evidence?
 
 ### Answers
 
 - [ ] Evidence tables proved to cause a 40% increase
 - [ ] Every AI platform now requires evidence tables
 - [ ] The edit guarantees the same result for other sites
-- [x] Citations Rose After the Edit, and the Cause Is Still Unclear
+- [x] Citations rose after the edit; the cause is unclear
 
 ### Explanation
 
@@ -212,7 +212,7 @@ The before-and-after pattern establishes when citations changed. Other events du
 
 ### Question
 
-A GEO guide splits one answer across several pages with little information on each. What should the editor consider?
+One answer is split across several thin pages. What should the editor consider?
 
 ### Answers
 
@@ -237,14 +237,14 @@ Map the pages to the questions they actually answer. Combine fragments when read
 
 ### Question
 
-AI cites both basic tips and financial claims from your site. How should you decide which claims need the most careful review?
+Your site publishes basic tips and financial claims. Which claims need the most careful review?
 
 ### Answers
 
-- [ ] Give all claims the same quick spelling check
-- [x] Give more care to claims where an error could cause harm
-- [ ] Review only pages with short titles
-- [ ] Assume high traffic proves accuracy
+- [ ] All claims need only a spelling check
+- [x] Claims where an error could cause harm
+- [ ] Only claims on pages with short titles
+- [ ] Only claims on low-traffic pages
 
 ### Explanation
 
@@ -287,7 +287,7 @@ Trace the statistic in each article back to its origin. If they all quote one pr
 
 ### Question
 
-A vendor edits pages using the same questions it plans to test them on. What limits what the test can tell you?
+A vendor edits pages for the exact questions used in its evaluation. What limits the results?
 
 ### Answers
 
@@ -342,7 +342,7 @@ You want people to find your customer research through AI search. What should yo
 ### Answers
 
 - [ ] Publish named customer records behind a robots.txt rule
-- [x] Share approved findings for groups of customers and explain how you collected the data and protected privacy
+- [x] Approved group-level findings, with methods and privacy safeguards
 - [ ] Publish private records on a noindex page
 - [ ] Invent totals to avoid a review
 
@@ -487,14 +487,14 @@ Ask what decision the benchmark helps a customer make. Check whether its tasks r
 
 ### Question
 
-How can a team keep a set of help articles accurate when AI answers often cite them?
+How can a team keep frequently cited help articles accurate?
 
 ### Answers
 
 - [ ] Change every page date monthly without reading it
 - [ ] Allow unsupported edits if they sell more
 - [ ] Check only the homepage
-- [x] Give someone responsibility for each article and set a schedule to check sources and fix errors
+- [x] Assign article owners and schedule source checks and corrections
 
 ### Explanation
 
@@ -512,7 +512,7 @@ Assign an owner to each cited article and its key claims. Record primary sources
 
 ### Question
 
-Google has indexed your report, but the report blocks search previews. What needs to change for Google to consider linking to it in AI answers?
+An indexed report blocks snippets. What must change for it to qualify as a Google AI source link?
 
 ### Answers
 
@@ -612,11 +612,11 @@ Find where the server-rendered facts and the client update get their data. Use a
 
 ### Question
 
-A team blocks Google-Extended to keep its site out of Google's AI search results. Which crawler's rules should the team check instead?
+A team blocks Google-Extended to leave Google's AI search results. Which statement corrects its mistake?
 
 ### Answers
 
-- [x] Googlebot's rules for appearing in Google Search
+- [x] Googlebot's rules govern inclusion in Google Search
 - [ ] Google-Extended controls all Google Search indexing
 - [ ] Blocking it immediately deletes every indexed URL
 - [ ] Every crawler has the same purpose
@@ -637,7 +637,7 @@ Googlebot is the crawler to review for Google Search, including its AI features.
 
 ### Question
 
-You want to hide one paragraph from Google's search previews while keeping the rest of the page eligible. Which controls should you compare?
+Which controls distinguish blocking one paragraph from blocking all Google search previews?
 
 ### Answers
 
@@ -687,14 +687,14 @@ Make a map from each old cited URL to the most relevant new page. Add direct per
 
 ### Question
 
-Your browser gets 200 OK, but a verified crawler keeps getting a cached 403 Forbidden response. What should you check?
+Your browser gets 200 OK, but a verified crawler gets a cached 403. What should you check?
 
 ### Answers
 
 - [ ] Only the title length
-- [ ] Assume your browser proves all crawlers have access
+- [ ] Only whether the page opens in your browser
 - [ ] Whether schema can override the network block
-- [x] Check whether security and caching rules send different responses to the browser and crawler
+- [x] Security and cache rules that treat the crawler differently
 
 ### Explanation
 
@@ -716,7 +716,7 @@ Your menus link to copies of a report, and nothing links to your preferred URL. 
 
 ### Answers
 
-- [x] Link to the preferred URL and make sure your canonical tags point there too
+- [x] Internal links and canonical tags should point to the preferred URL
 - [ ] Only image compression
 - [ ] Only social share buttons
 - [ ] Only the title's capital letters
@@ -762,7 +762,7 @@ Remove noindex from the initial response for pages intended to be indexed. Check
 
 ### Question
 
-A PDF sends an X-Robots-Tag header with noindex. The web page that links to the PDF sends no such header. Which resource does the instruction apply to?
+A PDF has an X-Robots-Tag: noindex header; its linking page does not. What does the header apply to?
 
 ### Answers
 
@@ -816,7 +816,7 @@ The live URL test shows your fix, but Google still has the old page in its index
 
 ### Answers
 
-- [x] The fix appears in the live test. The indexed view still shows the old version
+- [x] The live page is fixed; the indexed copy is still old
 - [ ] Every AI answer is already corrected
 - [ ] The live test guarantees immediate indexing
 - [ ] The old stored page proves the repair did not happen
@@ -916,7 +916,7 @@ Your GEO page's structured data (JSON-LD) passes a syntax check. What else shoul
 
 ### Answers
 
-- [x] Whether the data is accurate, matches what readers see, and follows the rules for that feature
+- [x] Accuracy, agreement with visible content, and the feature's rules
 - [ ] Nothing; valid code guarantees an AI citation
 - [ ] Whether hidden claims could raise the score
 - [ ] Whether unsupported fields should stay
@@ -994,7 +994,7 @@ You're documenting rules for AI crawlers. What should you record about each rule
 - [ ] Only one 'AI blocked' checkbox
 - [ ] Only whether robots.txt exists
 - [ ] Only the total number of bots
-- [x] Which service and crawler it applies to, what activity and pages it covers, and what happened in testing
+- [x] The service, crawler, activity, affected pages, and test results
 
 ### Explanation
 
@@ -1062,7 +1062,7 @@ Report when and by how much sales and mentions rose. Identify other changes duri
 
 ### Question
 
-A page explains what citation rate means and how to judge whether a particular result is reliable. How should it organize those ideas?
+A page defines citation rate and explains how to judge a result. How should it organize this information?
 
 ### Answers
 
@@ -1087,7 +1087,7 @@ Give readers a short definition of citation rate. Put the formula and a worked e
 
 ### Question
 
-A tool claims it supports AI search, but it tracks only one platform in one country. What should a product comparison say?
+An AI tool covers one platform in one country. What should a comparison disclose?
 
 ### Answers
 
@@ -1137,7 +1137,7 @@ Label 60% as the maximum observed result for one test question. Include the numb
 
 ### Question
 
-An answer relies on a summary that cites another summary. How should you check the claim?
+An answer cites a summary of another summary. What should you check?
 
 ### Answers
 
@@ -1162,7 +1162,7 @@ Follow the citations until you find the original evidence. Check how it defines 
 
 ### Question
 
-A guide says, 'There's no evidence this GEO tactic works.' What should the guide tell readers about that conclusion?
+A guide says a GEO tactic lacks evidence. What should it explain?
 
 ### Answers
 
@@ -1212,7 +1212,7 @@ Identify the constraints that divide the buyers, such as budget or required inte
 
 ### Question
 
-You're summarizing a GEO study for executives. Which details about how you ran the study should you keep?
+Which study details belong in an executive summary?
 
 ### Answers
 
@@ -1267,9 +1267,9 @@ An AI feature rolls out on different dates for different account types. What sho
 ### Answers
 
 - [ ] That everyone has access
-- [ ] Remove the limits to make it shorter
+- [ ] Only a broad claim with no limits
 - [x] Which accounts can use it, since when, and with what limits
-- [ ] Use only the word 'latest'
+- [ ] Only the word 'latest'
 
 ### Explanation
 
@@ -1316,7 +1316,7 @@ A way of formatting answers worked in a small internal AEO test. How should a gu
 
 ### Answers
 
-- [x] Report what worked in that specific test
+- [x] As a result from that specific test
 - [ ] As a required platform setting
 - [ ] As proof of permanent AI inclusion
 - [ ] As a replacement for access and accuracy
@@ -1387,7 +1387,7 @@ Keep GiB if the source gives the quantity in gibibytes. A gibibyte is based on p
 
 ### Question
 
-A comparison table names a winner, but an important drawback appears much farther down the page. What would help AI summaries keep that detail?
+A table names a winner but places its drawback far below. How can you make the drawback harder to miss?
 
 ### Answers
 
@@ -1412,14 +1412,14 @@ Add the decision-changing drawback to the same row as the recommendation. Label 
 
 ### Question
 
-The AI visibility score fell after you changed the test questions. What should you compare before deciding whether visibility actually dropped?
+Visibility scores fall after the test questions change. What should you compare first?
 
 ### Answers
 
-- [x] Compare results from the same kinds of questions
-- [ ] The content team definitely caused it
-- [ ] The product's quality definitely fell
-- [ ] The platform permanently removed the site
+- [x] Results for comparable questions
+- [ ] Only pages edited by the content team
+- [ ] Only product quality scores
+- [ ] Only results from before the change
 
 ### Explanation
 
@@ -1462,14 +1462,14 @@ Check whether the documentation covers the exact product, version, and setting n
 
 ### Question
 
-A GEO checklist says 'verify indexing.' What should it tell people about doing the check and reading the result?
+A checklist says 'verify indexing.' What instructions are missing?
 
 ### Answers
 
 - [ ] A motivational slogan
-- [ ] Remove the check
-- [x] Where to check, what to look for, and what the result can tell you
-- [ ] Assume a live test proves every AI outcome
+- [ ] A reason to skip the check
+- [x] The tool, expected evidence, and limits of the result
+- [ ] A claim that a live test proves AI inclusion
 
 ### Explanation
 
@@ -1487,7 +1487,7 @@ Name the inspection tool and the exact URL to check. Explain how to recognize wh
 
 ### Question
 
-A team wants to cut all the conditions and exceptions from its answers so AI can quote them more easily. What should you advise?
+A team wants to remove every caveat to make answers easier to quote. What should you advise?
 
 ### Answers
 
@@ -1594,7 +1594,7 @@ AI often cites a brand when defining terms, but rarely recommends it to buyers. 
 - [ ] Every source citation shows buying intent
 - [ ] Definition citations have no value at all
 - [ ] All question types mean the same thing
-- [x] The brand is a useful source for definitions. Buyer recommendations measure something different
+- [x] Definition citations and buyer recommendations measure different things
 
 ### Explanation
 
@@ -1612,11 +1612,11 @@ Group prompts by purpose before you interpret the results. Definition questions 
 
 ### Question
 
-A page gets less visibility in AI search than you expected. What steps should you check?
+A page has low AI visibility. Which stages should you investigate?
 
 ### Answers
 
-- [x] Check access, indexing if needed, whether AI finds and cites the page accurately, and what users do next
+- [x] Access, any required indexing, retrieval, citation accuracy, and user actions
 - [ ] Word count, logo size, and domain length
 - [ ] One unexplained AI score
 - [ ] Citation count without source or question details
@@ -1716,7 +1716,7 @@ One old report accounts for most of your AI citations. What should you review fi
 
 ### Answers
 
-- [x] Check that report and identify important topics it does not cover
+- [x] The report's accuracy and important topics it misses
 - [ ] Ignore it because it already gets citations
 - [ ] Delete it without checking existing links
 - [ ] Publish unrelated pages to grow the site
@@ -1794,7 +1794,7 @@ Which proposal for GEO spending sets realistic expectations?
 - [ ] Guaranteed control of all answers in six weeks
 - [ ] Citation counts with no business goal
 - [ ] A promise that SEO and analytics no longer matter
-- [x] Set a goal for the audience, explain costs and uncertainty, and plan how to test results
+- [x] An audience goal, costs, uncertainty, and a measurement plan
 
 ### Explanation
 
@@ -1887,7 +1887,7 @@ Compare the claims against current specifications, product tests, and review dat
 
 ### Question
 
-A broader product description gets the brand mentioned more often, but sends people to a product that doesn't fit their needs. What's the tradeoff?
+Broader wording increases mentions but attracts unsuitable buyers. What is the tradeoff?
 
 ### Answers
 
@@ -1912,7 +1912,7 @@ Measure how often the product appears and how often it fits the question. Check 
 
 ### Question
 
-A tool claims its score proves an AI model trained on your site. What evidence would you need besides crawl logs or citations?
+A tool claims a model trained on your site. What evidence would support that claim?
 
 ### Answers
 
@@ -1968,7 +1968,7 @@ You get press coverage and update your GEO content at the same time. How should 
 
 - [ ] Credit every improvement only to GEO copy
 - [ ] Remove the press dates
-- [x] Report what changed and explain that either effort may have contributed
+- [x] Describe both changes and acknowledge that either may have helped
 - [ ] Assume outside coverage cannot affect discovery
 
 ### Explanation
@@ -2012,11 +2012,11 @@ Maintain accurate, accessible facts that address durable customer questions. Che
 
 ### Question
 
-Two audits find a 50% AI mention rate. One checks 10 answers and the other checks 1,000 under similar conditions. What usually differs between the estimates?
+Two sound, comparable audits find a 50% mention rate from 10 and 1,000 answers. What usually differs?
 
 ### Answers
 
-- [x] How much the rate could vary by chance, if both audits use sound samples
+- [x] How much the estimated rate could vary by chance
 - [ ] The observed percentage must be different
 - [ ] The smaller study is automatically less biased
 - [ ] The larger study proves cause and effect
@@ -2037,7 +2037,7 @@ Both samples produce the same point estimate. With sound sampling and similar co
 
 ### Question
 
-You run the same five AI questions 100 times each. What does repeating them tell you about the range of customer situations you tested?
+You run five prompts 100 times each. What does this mean for topic coverage?
 
 ### Answers
 
@@ -2087,7 +2087,7 @@ The overall rate weights each country by its share of the observations. If more 
 
 ### Question
 
-After a GEO edit, the citation rate for the edited topic goes from 20% to 35%. An unchanged topic goes from 10% to 20%. How much more did the edited topic gain?
+Citation rates rise from 20% to 35% for an edited topic and 10% to 20% for an unchanged topic. How much larger is the edited topic's gain?
 
 ### Answers
 
@@ -2168,7 +2168,7 @@ Why include fresh test questions that the team never saw while editing the pages
 
 - [ ] To guarantee all future questions behave the same
 - [ ] To remove every platform change
-- [x] To see whether it also helps on new questions
+- [x] To see whether the edits also help on new questions
 - [ ] To avoid defining success
 
 ### Explanation
@@ -2216,7 +2216,7 @@ An AI platform changes models during your GEO test. What should you do?
 
 ### Answers
 
-- [x] Record when the model changed and compare tests that ran under similar conditions
+- [x] Record the change and compare runs under similar conditions
 - [ ] Credit the whole change to your content
 - [ ] Delete the model change from the log
 - [ ] Pool everything and claim the conditions stayed the same
@@ -2268,7 +2268,7 @@ A dashboard used to divide by answers with citations. It now divides by all vali
 
 - [ ] Treat the percentages as identical measures
 - [ ] Explain only if the score falls
-- [x] Use one calculation for the full timeline or mark where the calculation changed
+- [x] Recalculate the timeline consistently or label the change
 - [ ] Keep the old name because the count stayed the same
 
 ### Explanation
@@ -2287,14 +2287,14 @@ List exactly which answers were eligible under each calculation. Recompute earli
 
 ### Question
 
-A tool mistakes a common word for your brand name. What should you check to see how well it counts mentions?
+A tool mistakes a common word for your brand. How should you assess its mention counts?
 
 ### Answers
 
-- [ ] Only the total it labels as mentions
-- [ ] Whether the chart looks smooth
-- [ ] Whether the wrong matches raise the score
-- [x] Have a person check which matches are wrong and which real mentions the tool missed
+- [ ] Check only the total labeled as mentions
+- [ ] Check whether the chart looks smooth
+- [ ] Check whether false matches raise the score
+- [x] Manually check false matches and missed mentions
 
 ### Explanation
 
@@ -2368,7 +2368,7 @@ Your brand's share of mentions drops after you double the list of competitors yo
 
 - [ ] Only whether the chart is red
 - [ ] Whether competitor names are shorter
-- [x] Whether your brand appears less often or just makes up a smaller share of a larger total
+- [x] Whether mentions fell or the larger competitor set reduced your share
 - [ ] Whether old results should be deleted
 
 ### Explanation
@@ -2394,7 +2394,7 @@ Leads and AI mentions rise, but you don't know where some website visits came fr
 - [ ] Every extra lead came from AI mentions
 - [ ] Every unknown visit came from AI
 - [ ] Mention rate directly measures revenue
-- [x] Report both trends and explain the gaps in tracking and what you can attribute to AI
+- [x] Both trends, tracking gaps, and the results you can attribute to AI
 
 ### Explanation
 
@@ -2442,7 +2442,7 @@ Before and after an edit, you run the same AI questions under the same condition
 ### Answers
 
 - [ ] Only totals, with the matches deleted
-- [x] Pair the before and after answers for each question and test setting
+- [x] Match each prompt and test setting before and after the edit
 - [ ] Only questions that improved
 - [ ] A different question for every later test
 
@@ -2466,10 +2466,10 @@ Your score rises after you add many test questions that name your brand. What sh
 
 ### Answers
 
-- [ ] How soon can we claim market leadership?
-- [ ] Can we remove the old questions from the evidence?
-- [x] Check whether the new questions drove the increase
-- [ ] Does the score prove sales rose?
+- [ ] Whether you can claim market leadership
+- [ ] Whether you can discard the old questions
+- [x] Whether the added branded questions drove the increase
+- [ ] Whether the score alone proves a sales increase
 
 ### Explanation
 
@@ -2487,14 +2487,14 @@ Recalculate the score using the original set of questions. Compare branded and u
 
 ### Question
 
-A GEO test suggests a small gain in citations, but the estimate is uncertain and there's no clear increase in leads. What's a sensible next step?
+A test suggests an uncertain citation gain with no clear rise in leads. What should guide the next step?
 
 ### Answers
 
 - [ ] Promise the same return in every market
 - [ ] Expand immediately without reviewing costs
 - [ ] Hide the uncertainty because the estimate is positive
-- [x] Weigh the likely benefit and its uncertainty against the cost of expanding
+- [x] The likely benefit, uncertainty, and cost of expanding
 
 ### Explanation
 
