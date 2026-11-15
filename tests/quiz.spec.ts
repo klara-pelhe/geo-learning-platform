@@ -249,16 +249,24 @@ test("setup offers three topics and three quiz lengths, defaulting to 15 questio
     page.getByRole("button", { name: "Beginner level", exact: true }),
   ).toHaveAccessibleDescription(/New to SEO or GEO/);
   await expect(
-    page.getByRole("region", { name: "Set up your quiz" }).getByRole("status"),
+    page.getByRole("main").getByRole("status"),
   ).toHaveText("Beginner · Mixed · 15 questions · Untimed");
   const setup = await page
     .getByRole("region", { name: "Set up your quiz" })
     .boundingBox();
+  const levelPicker = await page
+    .getByRole("region", { name: "Choose your level" })
+    .boundingBox();
+  expect(levelPicker!.y).toBeGreaterThanOrEqual(setup!.y + setup!.height);
+  const startButton = await page
+    .getByRole("button", { name: "Start quiz", exact: true })
+    .boundingBox();
+  expect(startButton!.y).toBeGreaterThanOrEqual(levelPicker!.y + levelPicker!.height);
   const learningPath = page.locator(".path-card");
   await expect(learningPath).toBeVisible();
   const path = await learningPath.boundingBox();
   expect(path!.x).toBeCloseTo(setup!.x, 0);
-  expect(path!.y).toBeGreaterThanOrEqual(setup!.y + setup!.height);
+  expect(path!.y).toBeGreaterThanOrEqual(startButton!.y + startButton!.height);
   await page
     .getByRole("button", { name: "Intermediate level", exact: true })
     .click();
@@ -469,7 +477,7 @@ test("level switching keeps independent session length, answers, focus, and bank
     .getByRole("button", { name: "20 questions", exact: true })
     .click();
   await expect(
-    page.getByRole("region", { name: "Set up your quiz" }).getByRole("status"),
+    page.getByRole("main").getByRole("status"),
   ).toHaveText("Expert · GEO · 20 questions · Untimed");
   await page
     .getByRole("button", { name: "Start quiz", exact: true })
