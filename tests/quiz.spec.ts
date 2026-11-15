@@ -68,7 +68,7 @@ async function start(
     .getByRole("button", { name: `${length} questions`, exact: true })
     .click();
   await page
-    .getByRole("button", { name: `Start ${length}-question quiz`, exact: true })
+    .getByRole("button", { name: "Start quiz", exact: true })
     .click();
 }
 async function saved(page: Page) {
@@ -242,6 +242,24 @@ test("setup offers three topics and three quiz lengths, defaulting to 15 questio
   await expect(page.locator(".level-picker-heading")).toContainText(
     "100 questions in this level",
   );
+  await expect(
+    page.getByRole("button", { name: "Beginner level", exact: true }),
+  ).toHaveAccessibleDescription(/New to SEO or GEO/);
+  await expect(
+    page.getByRole("region", { name: "Set up your quiz" }).getByRole("status"),
+  ).toHaveText("Beginner · Mixed · 15 questions · Untimed");
+  const setup = await page
+    .getByRole("region", { name: "Set up your quiz" })
+    .boundingBox();
+  const learningPath = page.locator(".path-card");
+  await expect(learningPath).toBeVisible();
+  const path = await learningPath.boundingBox();
+  expect(path!.x).toBeCloseTo(setup!.x, 0);
+  expect(path!.y).toBeGreaterThanOrEqual(setup!.y + setup!.height);
+  await page
+    .getByRole("button", { name: "Intermediate level", exact: true })
+    .click();
+  await page.getByRole("button", { name: "SEO", exact: true }).click();
   await page.screenshot({
     path: testInfo.outputPath("quiz-setup.png"),
     fullPage: true,
@@ -414,7 +432,7 @@ test("complete exactly 15 questions, review results, and start an unseen session
     "15 of 100 explored",
   );
   await page
-    .getByRole("button", { name: "Start 15-question quiz", exact: true })
+    .getByRole("button", { name: "Start quiz", exact: true })
     .click();
   const next = (await saved(page)).attempts.beginner;
   expect(
@@ -437,14 +455,17 @@ test("level switching keeps independent session length, answers, focus, and bank
   await page.getByRole("button", { name: "Close quiz" }).click();
   await page.getByRole("button", { name: "Expert level", exact: true }).click();
   await expect(
-    page.getByRole("button", { name: "Start 15-question quiz", exact: true }),
+    page.getByRole("button", { name: "Start quiz", exact: true }),
   ).toBeVisible();
   await page.getByRole("button", { name: "GEO", exact: true }).click();
   await page
     .getByRole("button", { name: "20 questions", exact: true })
     .click();
+  await expect(
+    page.getByRole("region", { name: "Set up your quiz" }).getByRole("status"),
+  ).toHaveText("Expert · GEO · 20 questions · Untimed");
   await page
-    .getByRole("button", { name: "Start 20-question quiz", exact: true })
+    .getByRole("button", { name: "Start quiz", exact: true })
     .click();
   const expert = (await saved(page)).attempts.expert;
   expect(expert.questionIds).toHaveLength(20);
@@ -501,10 +522,10 @@ test("v3 100-question coverage migrates to the expanded bank without creating an
     "12 of 100 explored",
   );
   await expect(
-    page.getByRole("button", { name: "Start 15-question quiz", exact: true }),
+    page.getByRole("button", { name: "Start quiz", exact: true }),
   ).toBeVisible();
   await page
-    .getByRole("button", { name: "Start 15-question quiz", exact: true })
+    .getByRole("button", { name: "Start quiz", exact: true })
     .click();
   const session = (await saved(page)).attempts.expert;
   expect(session.questionIds).toHaveLength(15);
@@ -526,7 +547,7 @@ test("invalid session IDs and sizes recover to setup while valid bank coverage a
   });
   await page.goto("/");
   await expect(
-    page.getByRole("button", { name: "Start 15-question quiz", exact: true }),
+    page.getByRole("button", { name: "Start quiz", exact: true }),
   ).toBeVisible();
   await expect(page.locator(".path-summary")).toContainText(
     "1 of 100 explored",
@@ -569,12 +590,12 @@ test("timers start immediately and persist across reloads and glossary navigatio
   await page.clock.install();
   await page.goto("/");
   await page.getByRole("button", { name: "GEO", exact: true }).click();
-  await page.getByRole("button", { name: "With timer", exact: true }).click();
+  await page.getByRole("button", { name: "Timed", exact: true }).click();
   await page.getByLabel("Seconds per answer").selectOption("20");
   await page.clock.runFor(10_000);
   await expect(page.getByRole("timer")).toHaveCount(0);
   await page
-    .getByRole("button", { name: "Start 15-question quiz", exact: true })
+    .getByRole("button", { name: "Start quiz", exact: true })
     .click();
   await expect(page.getByRole("timer")).toContainText("20s remaining");
   await page.getByRole("button", { name: "Close quiz" }).click();
@@ -653,7 +674,7 @@ test("glossary search and keyboard topic and answer choices work", async ({
     page.getByRole("button", { name: "SEO", exact: true }),
   ).toHaveAttribute("aria-pressed", "true");
   await page
-    .getByRole("button", { name: "Start 15-question quiz", exact: true })
+    .getByRole("button", { name: "Start quiz", exact: true })
     .click();
   const first = page.getByRole("radio").first();
   await first.focus();
@@ -692,7 +713,7 @@ test("setup, sessions, and results fit small and medium screens", async ({
       ).toBe(false);
     }
     await page
-      .getByRole("button", { name: "Start 15-question quiz", exact: true })
+      .getByRole("button", { name: "Start quiz", exact: true })
       .click();
     for (const width of [320, 768, 1024, 1280]) {
       await page.setViewportSize({ width, height: 900 });
@@ -708,7 +729,7 @@ test("setup, sessions, and results fit small and medium screens", async ({
 
 test("timer choices are exactly 15, 20, and 30 seconds", async ({ page }) => {
   await page.goto("/");
-  await page.getByRole("button", { name: "With timer", exact: true }).click();
+  await page.getByRole("button", { name: "Timed", exact: true }).click();
   await expect(
     page.getByLabel("Seconds per answer").locator("option"),
   ).toHaveText(["15s", "20s", "30s"]);
@@ -748,10 +769,10 @@ for (const seconds of [15, 20, 30]) {
   }) => {
     await page.clock.install();
     await page.goto("/");
-    await page.getByRole("button", { name: "With timer", exact: true }).click();
+    await page.getByRole("button", { name: "Timed", exact: true }).click();
     await page.getByLabel("Seconds per answer").selectOption(String(seconds));
     await page
-      .getByRole("button", { name: "Start 15-question quiz", exact: true })
+      .getByRole("button", { name: "Start quiz", exact: true })
       .click();
     const first = await currentQuestion(page);
     await expect(
@@ -843,7 +864,7 @@ test("edited question revisions reset the affected quiz and keep unchanged cover
   });
   await page.goto("/");
   await expect(
-    page.getByRole("button", { name: "Start 15-question quiz", exact: true }),
+    page.getByRole("button", { name: "Start quiz", exact: true }),
   ).toBeVisible();
   await expect(page.locator(".path-summary")).toContainText(
     "1 of 100 explored",

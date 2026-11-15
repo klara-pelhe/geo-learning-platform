@@ -15,7 +15,7 @@ test("theme follows the system, supports the keyboard, and remembers a choice", 
   await expect(themeSwitch).toBeChecked();
   await expect(page.locator("html")).toHaveClass(/dark/);
   await page
-    .getByRole("button", { name: "Start 15-question quiz", exact: true })
+    .getByRole("button", { name: "Start quiz", exact: true })
     .click();
   const id = await page.evaluate(
     () =>
@@ -98,7 +98,7 @@ test("theme switches immediately without transitions", async ({ page }) => {
   await themeSwitch.click();
   await expect(themeSwitch).toBeChecked();
   const duration = await page
-    .locator(".quiz-card")
+    .getByRole("button", { name: "Mixed", exact: true })
     .evaluate((element) =>
       parseFloat(getComputedStyle(element).transitionDuration),
     );

@@ -13,6 +13,8 @@ import {
   Check,
   CheckCheck,
   ChevronRight,
+  Circle,
+  CircleDot,
   CircleHelp,
   Clock3,
   Compass,
@@ -119,6 +121,12 @@ const navigation = [
     icon: ChartNoAxesColumnIncreasing,
   },
 ];
+
+const levelFit = {
+  beginner: "New to SEO or GEO.",
+  intermediate: "Know the basics.",
+  expert: "Work with search or AI visibility.",
+} satisfies Record<Level, string>;
 
 function ChameleonLogo({ small = false }: { small?: boolean }) {
   return (
@@ -257,39 +265,46 @@ function QuizSetup({
   const [mode, setMode] = useState<QuizMode>(initialMode);
   const [quizLength, setQuizLength] = useState(initialQuizLength);
   const [timeLimit, setTimeLimit] = useState<number | null>(initialTimeLimit);
+  const levelLabel = levels.find((item) => item.id === level)!.label;
+  const modeLabel = quizModes.find((item) => item.id === mode)!.label;
+
   return (
-    <Card className="quiz-card setup-card">
-      <CardContent>
-        <h2>A little learning, one quiz at a time.</h2>
-        <p>
-          Choose your focus and quiz length. Quizzes prioritize unanswered
-          questions from this level’s {getQuestions(level).length}-question bank.
-        </p>
-        <div
-          role="group"
-          aria-label="Quiz topic"
-          className="quiz-topic-options"
-        >
-          {quizModes.map((item) => (
+    <section className="quiz-setup" aria-labelledby="quiz-setup-heading">
+      <h2 id="quiz-setup-heading" className="quiz-picker-heading">
+        Set up your quiz
+      </h2>
+      <div role="group" aria-label="Quiz topic" className="quiz-topic-options">
+        {quizModes.map((item) => {
+          const selected = mode === item.id;
+          const SelectionIcon = selected ? CircleDot : Circle;
+          return (
             <button
               key={item.id}
               type="button"
               aria-label={item.label}
-              aria-pressed={mode === item.id}
+              aria-describedby={`quiz-focus-${item.id}`}
+              aria-pressed={selected}
               onClick={() => setMode(item.id)}
-              className={cn(
-                "quiz-topic-option",
-                mode === item.id && "quiz-topic-selected",
-              )}
+              className="quiz-topic-option"
             >
-              <span className="between">
+              <SelectionIcon
+                className="quiz-selection-icon"
+                aria-hidden="true"
+              />
+              <span>
                 <strong>{item.label}</strong>
-                {mode === item.id && <Check size={17} />}
+                <span
+                  id={`quiz-focus-${item.id}`}
+                  className="quiz-topic-description"
+                >
+                  {item.description}
+                </span>
               </span>
-              <span>{item.description}</span>
             </button>
-          ))}
-        </div>
+          );
+        })}
+      </div>
+      <div className="quiz-settings">
         <div className="quiz-mode">
           <span className="quiz-mode-label" id="setup-length-label">
             Questions per quiz
@@ -311,9 +326,9 @@ function QuizSetup({
             ))}
           </div>
         </div>
-        <div className="quiz-mode setup-pace">
+        <div className="quiz-mode">
           <span className="quiz-mode-label" id="setup-pace-label">
-            Choose your pace
+            Pace
           </span>
           <div
             className="quiz-mode-options"
@@ -325,14 +340,14 @@ function QuizSetup({
               aria-pressed={timeLimit === null}
               onClick={() => setTimeLimit(null)}
             >
-              Without timer
+              Untimed
             </Button>
             <Button
               variant="outline"
               aria-pressed={timeLimit !== null}
               onClick={() => setTimeLimit(timeLimit ?? 15)}
             >
-              <Clock3 size={14} /> With timer
+              Timed
             </Button>
             {timeLimit !== null && (
               <label className="timer-limit">
@@ -351,17 +366,20 @@ function QuizSetup({
             )}
           </div>
         </div>
+      </div>
+      <div className="quiz-setup-footer">
+        <p role="status">
+          {levelLabel} · {modeLabel} · {quizLength} questions ·{" "}
+          {timeLimit === null ? "Untimed" : `Timed (${timeLimit}s per answer)`}
+        </p>
         <Button
           className="primary-action"
           onClick={() => beginSession(level, mode, quizLength, timeLimit)}
         >
-          Start {quizLength}-question quiz <ArrowRight size={16} />
+          Start quiz
         </Button>
-        <p className="setup-note">
-          One question at a time. Your progress is saved as you go.
-        </p>
-      </CardContent>
-    </Card>
+      </div>
+    </section>
   );
 }
 
@@ -625,48 +643,55 @@ function LevelWorkspace({
           </section>
 
           {view !== "glossary" && (
-            <section className="level-picker" aria-label="Choose your level">
+            <section className="level-picker" aria-labelledby="level-picker-title">
               <div className="level-picker-heading">
-                <h2>Choose your next challenge</h2>
+                <h2 id="level-picker-title" className="quiz-picker-heading">
+                  Choose your level
+                </h2>
                 <span>
                   {bankQuestions.length} questions in this level
                 </span>
               </div>
               <div className="level-options">
-                {levels.map((item, index) => {
-                  const attempt = learning.attempts[item.id];
-                  const count = Object.keys(attempt.seen).length;
+                {levels.map((item) => {
+                  const count = Object.keys(learning.attempts[item.id].seen).length;
+                  const bankSize = getQuestions(item.id).length;
+                  const selected = item.id === level.id;
+                  const SelectionIcon = selected ? CircleDot : Circle;
                   return (
                     <button
                       key={item.id}
                       type="button"
-                      className={cn(
-                        "level-option",
-                        item.id === level.id && "level-option-active",
-                      )}
+                      className="level-option"
                       aria-label={`${item.label} level`}
-                      aria-pressed={item.id === level.id}
+                      aria-describedby={`${item.id}-level-description ${item.id}-level-progress`}
+                      aria-pressed={selected}
                       disabled={progress.deadline !== null}
                       onClick={() => selectLevel(item.id)}
                     >
                       <span className="level-option-top">
-                        <span>LEVEL 0{index + 1}</span>
-                        {item.id === level.id ? (
-                          <Check size={16} />
-                        ) : (
-                          <ArrowUpRight size={16} />
-                        )}
+                        <strong>{item.label}</strong>
+                        <SelectionIcon
+                          className="quiz-selection-icon"
+                          aria-hidden="true"
+                        />
                       </span>
-                      <strong>{item.label}</strong>
-                      <span className="level-description">
+                      <span
+                        id={`${item.id}-level-description`}
+                        className="level-description"
+                      >
+                        <span>{levelFit[item.id]}</span>
                         {item.description}
                       </span>
-                      <span className="level-option-progress">
-                        {count} / {getQuestions(item.id).length} explored
+                      <span
+                        id={`${item.id}-level-progress`}
+                        className="level-option-progress"
+                      >
+                        {count} / {bankSize} explored
                       </span>
                       <Progress
-                        value={(count / getQuestions(item.id).length) * 100}
-                        aria-label={`${item.label} progress`}
+                        value={(count / bankSize) * 100}
+                        aria-hidden="true"
                       />
                     </button>
                   );
@@ -682,54 +707,55 @@ function LevelWorkspace({
 
           {view === "learn" && (
             <>
-              <div className="section-heading">
-                <div>
-                  <span className="section-number">
-                    0{levels.indexOf(level) + 1}
-                  </span>
-                  <h2>{level.title}</h2>
-                  <Badge variant="secondary" className="beginner-badge">
-                    <span /> {level.label}
-                  </Badge>
-                </div>
-                <span
-                  className="section-meta"
-                  data-question-count={
-                    progress.sessionId
-                      ? `${questions.length} questions`
-                      : "15, 20, or 30 questions"
-                  }
-                >
-                  <Clock3 size={14} />{" "}
-                  {progress.sessionId
-                    ? `${modeLabel} quiz · ${questions.length} questions`
-                    : "Choose SEO, GEO, or Mixed"}
-                </span>
-              </div>
-              {progress.sessionId !== null && (
-                <div className="session-summary">
-                  <span>
-                    {modeLabel} · {questions.length} questions in this quiz
-                  </span>
-                  <Button
-                    variant="ghost"
-                    disabled={progress.deadline !== null}
-                    onClick={() => setRestartOpen(true)}
-                  >
-                    Change quiz
-                  </Button>
-                </div>
+              {progress.sessionId === null ? (
+                <QuizSetup
+                  level={progress.level}
+                  initialMode={progress.mode}
+                  initialQuizLength={progress.quizLength}
+                  initialTimeLimit={progress.timeLimit}
+                />
+              ) : (
+                <>
+                  <div className="section-heading">
+                    <div>
+                      <span className="section-number">
+                        0{levels.indexOf(level) + 1}
+                      </span>
+                      <h2>{level.title}</h2>
+                      <Badge variant="secondary" className="beginner-badge">
+                        <span /> {level.label}
+                      </Badge>
+                    </div>
+                    <span
+                      className="section-meta"
+                      data-question-count={`${questions.length} questions`}
+                    >
+                      <Clock3 size={14} /> {modeLabel} quiz · {questions.length}{" "}
+                      questions
+                    </span>
+                  </div>
+                  <div className="session-summary">
+                    <span>
+                      {modeLabel} · {questions.length} questions in this quiz
+                    </span>
+                    <Button
+                      variant="ghost"
+                      disabled={progress.deadline !== null}
+                      onClick={() => setRestartOpen(true)}
+                    >
+                      Change quiz
+                    </Button>
+                  </div>
+                </>
               )}
-              <div className="learning-grid">
-                <div className="quiz-column">
-                  {progress.sessionId === null ? (
-                    <QuizSetup
-                      level={progress.level}
-                      initialMode={progress.mode}
-                      initialQuizLength={progress.quizLength}
-                      initialTimeLimit={progress.timeLimit}
-                    />
-                  ) : progress.complete ? (
+              <div
+                className={cn(
+                  "learning-grid",
+                  progress.sessionId === null && "learning-grid-setup",
+                )}
+              >
+                <div className="quiz-column" hidden={progress.sessionId === null}>
+                  {progress.sessionId !== null && progress.complete && (
                     <Card className="quiz-card results-card">
                       <CardContent>
                         <div className="result-symbol">
@@ -775,7 +801,8 @@ function LevelWorkspace({
                         </Button>
                       </CardContent>
                     </Card>
-                  ) : (
+                  )}
+                  {hasUnfinishedQuiz && (
                     <Card className="quiz-card setup-card">
                       <CardContent>
                         <h2>Your quiz is in progress</h2>
