@@ -2386,6 +2386,32 @@ button.path-step:hover:not(:disabled) .step-topic {
   line-height: 1.8;
   color: var(--text-body);
 }
+.resume-card .primary-action {
+  position: relative;
+  min-height: 50px;
+  padding-inline: 22px;
+  gap: 14px;
+  font-size: 17px;
+  font-weight: 700;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .resume-card[data-quiz-open="false"] .primary-action::after {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    content: "";
+    animation: resume-quiz-pulse 1.5s ease-out 3;
+  }
+}
+@keyframes resume-quiz-pulse {
+  from {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--primary) 48%, transparent);
+  }
+  to {
+    box-shadow: 0 0 0 9px transparent;
+  }
+}
 .quiz-setup {
   display: grid;
   gap: 24px;

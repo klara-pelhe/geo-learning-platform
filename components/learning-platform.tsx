@@ -643,7 +643,7 @@ function LevelWorkspace({
           </section>
 
           {view === "learn" && hasUnfinishedQuiz && (
-            <Card className="quiz-card resume-card">
+            <Card className="quiz-card resume-card" data-quiz-open={quizOpen}>
               <CardContent>
                 <h2>Your quiz is in progress</h2>
                 <p>
