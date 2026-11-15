@@ -247,7 +247,7 @@ test("setup offers three topics and three quiz lengths, defaulting to 15 questio
   ).toBeVisible();
   await expect(
     page.getByRole("button", { name: "Beginner level", exact: true }),
-  ).toHaveAccessibleDescription(/New to SEO or GEO/);
+  ).toHaveAccessibleDescription(/Build your vocabulary and understand how AI discovery works/);
   await expect(
     page.getByRole("main").getByRole("status"),
   ).toHaveText("Beginner · Mixed · 15 questions · Untimed");
@@ -499,8 +499,13 @@ test("level switching keeps independent session length, answers, focus, and bank
     page.getByRole("button", { name: "Expert level", exact: true }),
   ).toHaveAttribute("aria-pressed", "true");
   await expect(page.locator(".session-summary")).toContainText("20 questions");
-  await page.getByRole("button", { name: "Change quiz", exact: true }).click();
-  await page
+  const restart = page.getByRole("button", { name: "or restart the quiz", exact: true });
+  await restart.click();
+  const restartDialog = page.getByRole("dialog", { name: "Set up another quiz?" });
+  await restartDialog.getByRole("button", { name: "Keep this quiz", exact: true }).click();
+  expect((await saved(page)).attempts.expert).toEqual(expert);
+  await restart.click();
+  await restartDialog
     .getByRole("button", { name: "Continue to quiz setup", exact: true })
     .click();
   await expect(
@@ -510,6 +515,8 @@ test("level switching keeps independent session length, answers, focus, and bank
     .getByRole("button", { name: "Beginner level", exact: true })
     .click();
   expect((await saved(page)).attempts.beginner).toEqual(original);
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  await page.getByRole("button", { name: "Resume quiz", exact: true }).click();
   await expect(page.locator(".question-counter")).toContainText("02 / 15");
   await page.getByRole("button", { name: "Previous", exact: true }).click();
   await expect(page.getByRole("status")).toContainText("That’s right");
@@ -576,6 +583,7 @@ test("invalid session IDs and sizes recover to setup while valid bank coverage a
     "1 of 100 explored",
   );
   await page.getByRole("button", { name: "Expert level", exact: true }).click();
+  await page.getByRole("button", { name: "Resume quiz", exact: true }).click();
   await expect(
     page.getByRole("heading", {
       name: getSessionQuestions(validExpert)[0].prompt,
@@ -601,6 +609,7 @@ test("blocked storage supports sessions and answering in memory", async ({
   await page
     .getByRole("button", { name: "Beginner level", exact: true })
     .click();
+  await page.getByRole("button", { name: "Resume quiz", exact: true }).click();
   await expect(page.getByRole("status")).toBeVisible();
   await expect(page.locator(".path-summary")).toContainText(
     "1 of 100 explored",
@@ -624,6 +633,9 @@ test("timers start immediately and persist across reloads and glossary navigatio
   await page.getByRole("button", { name: "Close quiz" }).click();
   await expect(
     page.getByRole("button", { name: "Change quiz", exact: true }),
+  ).toBeDisabled();
+  await expect(
+    page.getByRole("button", { name: "or restart the quiz", exact: true }),
   ).toBeDisabled();
   await expect(
     page.getByRole("button", { name: "Expert level", exact: true }),
@@ -752,6 +764,43 @@ test("setup, sessions, and results fit small and medium screens", async ({
     }
     await page.getByRole("button", { name: "Close quiz" }).click();
   }
+});
+
+test("long quiz text stays readable and fits the dialog on narrow screens", async ({
+  page,
+}) => {
+  const level = "expert";
+  const longest = getQuestions(level).reduce((current, item) => {
+    const length = Math.max(...item.options.map((option) => option.length));
+    const longestSoFar = Math.max(...current.options.map((option) => option.length));
+    return length > longestSoFar ? item : current;
+  });
+  const otherIds = chooseQuestionIds(level, "mixed", {}, 30).filter(
+    (id) => id !== longest.id,
+  );
+  const questionIds = [longest.id, ...otherIds.slice(0, 14)];
+  await seed(page, level, {
+    [level]: attempt(level, "mixed", {
+      quizLength: 15,
+      questionIds,
+      answers: questionIds.map(() => null),
+    }),
+  });
+  await page.setViewportSize({ width: 320, height: 600 });
+  await page.goto("/");
+  await page.getByRole("button", { name: "Resume quiz", exact: true }).click();
+
+  const dialog = page.getByRole("dialog");
+  await expect(dialog.getByRole("heading", { name: longest.prompt })).toBeVisible();
+  await expect(dialog.locator(".answer-text").first()).toHaveCSS("font-size", "16px");
+  await dialog.getByRole("radio").first().click();
+  await dialog.getByRole("button", { name: "Check answer" }).click();
+  await expect(dialog.locator(".answer-explanation p").first()).toHaveCSS("line-height", "24.8px");
+  const contentFits = await dialog.locator(".question-content").evaluate(
+    (content) => content.scrollWidth <= content.clientWidth,
+  );
+  expect(contentFits).toBe(true);
+  await expect(dialog.getByRole("button", { name: "Next question" })).toBeEnabled();
 });
 
 test("timer choices are exactly 15, 20, and 30 seconds", async ({ page }) => {
@@ -902,5 +951,6 @@ test("edited question revisions reset the affected quiz and keep unchanged cover
     "1 of 100 explored",
   );
   await page.getByRole("button", { name: "Expert level", exact: true }).click();
+  await page.getByRole("button", { name: "Resume quiz", exact: true }).click();
   await expect(page.locator(".question-counter")).toContainText("/ 30");
 });
