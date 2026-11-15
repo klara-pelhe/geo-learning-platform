@@ -122,12 +122,6 @@ const navigation = [
   },
 ];
 
-const levelFit = {
-  beginner: "New to SEO or GEO.",
-  intermediate: "Know the basics.",
-  expert: "Work with search or AI visibility.",
-} satisfies Record<Level, string>;
-
 function ChameleonLogo({ small = false }: { small?: boolean }) {
   return (
     <Image
@@ -269,26 +263,8 @@ function QuizSetup({
   const [mode, setMode] = useState<QuizMode>(initialMode);
   const [quizLength, setQuizLength] = useState(initialQuizLength);
   const [timeLimit, setTimeLimit] = useState<number | null>(initialTimeLimit);
-  const [hasSeenStartButton, setHasSeenStartButton] = useState(false);
-  const startQuizButton = useRef<HTMLButtonElement>(null);
   const levelLabel = levels.find((item) => item.id === level)!.label;
   const modeLabel = quizModes.find((item) => item.id === mode)!.label;
-
-  useEffect(() => {
-    const button = startQuizButton.current;
-    if (!button) return;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (!entries.some((entry) => entry.intersectionRatio >= 0.5)) return;
-        setHasSeenStartButton(true);
-        observer.disconnect();
-      },
-      { threshold: 0.5 },
-    );
-    observer.observe(button);
-    return () => observer.disconnect();
-  }, []);
 
   return (
     <div className="quiz-setup-flow">
@@ -314,14 +290,12 @@ function QuizSetup({
                   className="quiz-selection-icon"
                   aria-hidden="true"
                 />
-                <span>
-                  <strong>{item.label}</strong>
-                  <span
-                    id={`quiz-focus-${item.id}`}
-                    className="quiz-topic-description"
-                  >
-                    {item.description}
-                  </span>
+                <strong>{item.label}</strong>
+                <span
+                  id={`quiz-focus-${item.id}`}
+                  className="quiz-topic-description"
+                >
+                  {item.description}
                 </span>
               </button>
             );
@@ -394,9 +368,7 @@ function QuizSetup({
       {levelPicker}
       <div className="quiz-setup-footer">
         <Button
-          ref={startQuizButton}
-          className="primary-action"
-          data-pulse={hasSeenStartButton ? "" : undefined}
+          className="primary-action quiz-action-pulse"
           onClick={() => {
             const sessionId = beginSession(level, mode, quizLength, timeLimit);
             if (sessionId) onStart(sessionId);
@@ -509,14 +481,14 @@ function LevelWorkspace({
 
   function changeView(next: View) {
     setView(next);
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    window.scrollTo({ top: 0 });
   }
   function setQuizOpen(open: boolean) {
     setOpenQuizSessionId(open ? progress.sessionId : null);
   }
   function changeLevel(next: Level) {
     if (next === progress.level || progress.deadline !== null) return;
-    setOpenQuizSessionId(learning.attempts[next].sessionId);
+    setOpenQuizSessionId(null);
     selectLevel(next);
   }
   function moveTo(index: number) {
@@ -553,7 +525,7 @@ function LevelWorkspace({
     setSelected(null);
     setView("learn");
     setRestartOpen(false);
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    window.scrollTo({ top: 0 });
   }
 
   const levelPicker = (
@@ -596,7 +568,6 @@ function LevelWorkspace({
                 id={`${item.id}-level-description`}
                 className="level-description"
               >
-                <span>{levelFit[item.id]}</span>
                 {item.description}
               </span>
               <span
@@ -755,19 +726,30 @@ function LevelWorkspace({
           {view === "learn" && hasUnfinishedQuiz && (
             <Card className="quiz-card resume-card">
               <CardContent>
-                <h2>Your quiz is in progress</h2>
-                <p>
-                  {answeredCount} of {questions.length} questions answered.
-                  {progress.deadline !== null && " Your timer is still running."}
-                </p>
-                <Button
-                  ref={resumeQuizButton}
-                  className="primary-action"
-                  data-pulse={quizOpen ? undefined : ""}
-                  onClick={() => setQuizOpen(true)}
-                >
-                  Resume quiz <ArrowRight size={16} />
-                </Button>
+                <div>
+                  <h2>Your quiz is in progress</h2>
+                  <p>
+                    {answeredCount} of {questions.length} questions answered.
+                    {progress.deadline !== null && " Your timer is still running."}
+                  </p>
+                </div>
+                <div className="resume-actions">
+                  <Button
+                    ref={resumeQuizButton}
+                    className="primary-action quiz-action-pulse"
+                    onClick={() => setQuizOpen(true)}
+                  >
+                    Resume quiz <ArrowRight size={16} />
+                  </Button>
+                  <Button
+                    variant="link"
+                    className="resume-restart"
+                    disabled={progress.deadline !== null}
+                    onClick={() => setRestartOpen(true)}
+                  >
+                    or restart the quiz
+                  </Button>
+                </div>
               </CardContent>
             </Card>
           )}
@@ -795,8 +777,8 @@ function LevelWorkspace({
                         0{levels.indexOf(level) + 1}
                       </span>
                       <h2>{level.title}</h2>
-                      <Badge variant="secondary" className="beginner-badge">
-                        <span /> {level.label}
+                      <Badge variant="secondary" className="quiz-status-badge">
+                        {level.label}
                       </Badge>
                     </div>
                     <span
@@ -861,7 +843,7 @@ function LevelWorkspace({
                           onClick={() =>
                             document
                               .getElementById("answer-review")
-                              ?.scrollIntoView({ behavior: "smooth" })
+                              ?.scrollIntoView()
                           }
                         >
                           Review your answers <ArrowDown size={16} />
@@ -965,20 +947,28 @@ function LevelWorkspace({
                                 submitted && "option-submitted",
                               )}
                             >
-                              <span className="answer-letter">
+                              <span className="answer-letter" aria-hidden="true">
                                 {String.fromCharCode(65 + index)}
                               </span>
                               <span className="answer-text">{option}</span>
                               {submitted && index === question.correct ? (
-                                <Check
-                                  className="answer-feedback-icon"
-                                  size={19}
-                                />
+                                <>
+                                  <span className="sr-only">Correct answer</span>
+                                  <Check
+                                    className="answer-feedback-icon"
+                                    size={19}
+                                    aria-hidden="true"
+                                  />
+                                </>
                               ) : submitted && recorded === index ? (
-                                <X
-                                  className="answer-feedback-icon"
-                                  size={19}
-                                />
+                                <>
+                                  <span className="sr-only">Your answer, incorrect</span>
+                                  <X
+                                    className="answer-feedback-icon"
+                                    size={19}
+                                    aria-hidden="true"
+                                  />
+                                </>
                               ) : (
                                 <RadioGroupItem
                                   value={String(index)}
@@ -1028,7 +1018,8 @@ function LevelWorkspace({
                                 target="_blank"
                                 rel="noreferrer"
                               >
-                                {source.label} <ExternalLink size={11} />
+                                <span>{source.label}</span>
+                                <ExternalLink size={14} aria-hidden="true" />
                               </a>
                             </div>
                           </div>
@@ -1138,7 +1129,14 @@ function LevelWorkspace({
                                 )}
                               </span>
                               <span className="step-content">
-                                <span className="step-topic">{topic}</span>
+                                <span className="step-title">
+                                  <span className="step-topic">{topic}</span>
+                                  {active && (
+                                    <Badge variant="secondary" className="quiz-status-badge">
+                                      You’re here
+                                    </Badge>
+                                  )}
+                                </span>
                                 <span className="step-detail">
                                   {clusters[index].description}
                                 </span>
@@ -1151,7 +1149,6 @@ function LevelWorkspace({
                                     ).length
                                   }
                                   /{group.length} answered{" "}
-                                  {active && <span>YOU’RE HERE</span>}
                                   {done && <span>COMPLETE</span>}
                                 </span>
                               </span>
@@ -1220,7 +1217,13 @@ function LevelWorkspace({
                     <Accordion>
                       {questions.map((item, index) => (
                         <AccordionItem value={item.id} key={item.id}>
-                          <AccordionTrigger>
+                          <AccordionTrigger
+                            aria-description={
+                              progress.answers[index] === item.correct
+                                ? "Correct"
+                                : "Incorrect"
+                            }
+                          >
                             <span className="review-question">
                               <span
                                 className={cn(
@@ -1231,9 +1234,9 @@ function LevelWorkspace({
                                 )}
                               >
                                 {progress.answers[index] === item.correct ? (
-                                  <Check size={14} />
+                                  <Check size={14} aria-hidden="true" />
                                 ) : (
-                                  <X size={14} />
+                                  <X size={14} aria-hidden="true" />
                                 )}
                               </span>
                               <span>
@@ -1263,7 +1266,7 @@ function LevelWorkspace({
                                 target="_blank"
                                 rel="noreferrer"
                               >
-                                Read the source <ExternalLink size={12} />
+                                Read the source <ExternalLink size={14} aria-hidden="true" />
                               </a>
                             </div>
                           </AccordionContent>
