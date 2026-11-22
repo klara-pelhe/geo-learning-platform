@@ -62,14 +62,14 @@ Read both guides as if you needed to follow their advice today. Check whether th
 
 ### Question
 
-What would make a product review more useful as an AI source?
+What makes a product review easier for readers and AI tools to verify?
 
 ### Answers
 
-- [ ] Give it a higher score without reasons
-- [ ] Add more praise to the final paragraph
-- [x] Explain how you tested it, the results, and the limits
-- [ ] Copy the product's feature list
+- [ ] List the product’s main features.
+- [ ] Summarize what other reviewers say.
+- [x] Say how you tested it, what you found, and what you didn’t test.
+- [ ] Give the product an overall score.
 
 ### Explanation
 
@@ -112,14 +112,14 @@ Verify prices and availability using current product information. Update any rec
 
 ### Question
 
-A guide serves home users and companies with strict rules. How can it address both?
+A setup guide is for home users and companies with strict security rules. How should it present the setup steps?
 
 ### Answers
 
-- [x] Give separate advice for each group's needs
-- [ ] Choose one winner for everyone without reasons
-- [ ] Remove the advice for large companies
-- [ ] Put both audience names in every heading
+- [x] Give each group its own steps and explain when they differ.
+- [ ] Use the home setup for both groups.
+- [ ] Use the company setup for both groups.
+- [ ] List the steps together and let readers decide which ones apply.
 
 ### Explanation
 
@@ -137,14 +137,14 @@ Name each audience in a separate heading. Explain which constraints change the r
 
 ### Question
 
-A blog quotes a survey statistic. What should you verify before reusing it?
+You want to reuse a survey statistic you found in a blog post. What should you check first?
 
 ### Answers
 
-- [ ] Whether the blog has a stylish logo
-- [x] The original survey's method, date, and findings
-- [ ] How many blogs repeat the number
-- [ ] Whether the number sounds right
+- [ ] When the blog post was last updated.
+- [x] Who took the survey, when it ran, and what it found.
+- [ ] How many other sites quote the same number.
+- [ ] Whether the blog covers surveys regularly.
 
 ### Explanation
 
@@ -187,14 +187,14 @@ Describe the change precisely enough that a reader could try it. Show the before
 
 ### Question
 
-A product page says 'best for all teams,' but tests covered only small teams. What should change?
+You tested a product with small teams. What should replace “best for all teams”?
 
 ### Answers
 
-- [ ] Remove the test details
-- [ ] Repeat the claim in structured data
-- [ ] Add more team types to the title
-- [x] Limit the claim to what the tests show
+- [ ] Keep “best for all teams” and add a link to the test.
+- [ ] Say “best for most teams.”
+- [ ] Say “best for small teams.”
+- [x] Describe how the product performed for the small teams you tested.
 
 ### Explanation
 
@@ -287,14 +287,14 @@ Check service areas, opening hours, and available services on the site and manag
 
 ### Question
 
-A GEO article uses a US survey to describe people worldwide. What is wrong?
+An article uses a survey of US respondents to say what people worldwide prefer. What should change?
 
 ### Answers
 
-- [ ] The source URL is too long
-- [ ] A source link makes the country irrelevant
-- [ ] A chart would make the claim correct
-- [x] The claim goes beyond the people surveyed
+- [ ] Keep the worldwide claim and add the survey date.
+- [ ] Keep the worldwide claim and add a chart.
+- [ ] Say the results describe everyone in the US.
+- [x] Say what the US respondents reported.
 
 ### Explanation
 
@@ -312,14 +312,14 @@ A survey describes the people it sampled under its stated method. Put the countr
 
 ### Question
 
-How should a resource page link to related research?
+A resource page discusses a study. What’s the clearest way to link to it?
 
 ### Answers
 
-- [x] Use a descriptive link in a relevant section
-- [ ] Link every word to the same article
-- [ ] Hide links in the background
-- [ ] Call every link 'click here'
+- [x] Link the study’s name where you discuss it.
+- [ ] Put a “Click here” link below the paragraph.
+- [ ] Link to the publisher’s homepage.
+- [ ] Put the raw URL at the bottom of the page.
 
 ### Explanation
 
@@ -387,14 +387,14 @@ Tell readers how affiliate links are used in the comparison. Describe the test c
 
 ### Question
 
-A software guide may be quoted after its features change. What would help readers?
+Software features can change. What should a guide include so readers know whether the advice applies to them?
 
 ### Answers
 
-- [ ] Use 'always' for every feature claim
-- [ ] Remove all version numbers
-- [ ] Keep old screenshots without labels
-- [x] State the software version and when it was checked
+- [ ] The guide’s original publication date.
+- [ ] The date the software first launched.
+- [ ] A screenshot of the feature.
+- [x] The software version and the date you checked the feature.
 
 ### Explanation
 
@@ -412,14 +412,14 @@ Put the software version and verification date next to the relevant claim. Ident
 
 ### Question
 
-A brand asks only loyal customers about their preferences. How should a GEO report describe the results?
+A brand asks only its loyal customers which features they prefer. How should the report describe the results?
 
 ### Answers
 
-- [x] As answers from those customers
-- [ ] As proof of what the whole market prefers
-- [ ] As a random survey of all buyers
-- [ ] As proof that everyone prefers the brand
+- [x] Feature preferences among the loyal customers surveyed.
+- [ ] Feature preferences among all the brand’s customers.
+- [ ] Feature preferences among people who might buy the product.
+- [ ] Feature preferences across the whole market.
 
 ### Explanation
 
@@ -437,14 +437,14 @@ Describe the respondents as the loyal customers you surveyed. Explain how you se
 
 ### Question
 
-A guide is being translated for another country. What should you check about its prices and laws?
+You’re translating a guide for readers in another country. How should you handle prices and laws?
 
 ### Answers
 
-- [ ] Only whether the title is translated
-- [x] Whether those examples apply in the new country
-- [ ] Whether both versions have the same word count
-- [ ] Whether every country can use the original price
+- [ ] Translate the text and keep the original examples.
+- [x] Check local prices and laws, then update the examples as needed.
+- [ ] Convert the prices and keep the original legal advice.
+- [ ] Check local laws and use the original prices everywhere.
 
 ### Explanation
 
@@ -462,14 +462,14 @@ Check the country and currency for each price example. Confirm whether rules and
 
 ### Question
 
-What should a specialist brand cover next for AI discovery?
+A specialist brand wants to be found through AI search. Which topic should it cover next?
 
 ### Answers
 
-- [ ] An unrelated topic popular on social media
-- [ ] A copy of its best page
-- [x] An important customer question it has the knowledge to answer
-- [ ] A list of competitor names
+- [ ] A trending topic outside its field.
+- [ ] A topic its current guide already answers well.
+- [x] A question customers need answered that the brand can answer from experience.
+- [ ] A topic a competitor covered recently, regardless of customer demand.
 
 ### Explanation
 
@@ -487,14 +487,14 @@ Start with a customer question that affects a real decision. Check whether your 
 
 ### Question
 
-Why keep a list linking each main GEO claim to its source?
+Why record the source behind each key claim in an article?
 
 ### Answers
 
-- [ ] To guarantee AI will cite every claim
-- [ ] To avoid checking source dates
-- [ ] To judge quality by link count alone
-- [x] To check and update claims when their evidence changes
+- [ ] To guarantee AI tools will cite the article.
+- [ ] To see how many links the article contains.
+- [ ] To reuse the same sources in every article.
+- [x] To verify each claim and update it if the evidence changes.
 
 ### Explanation
 
@@ -587,14 +587,14 @@ Compare the initial HTML with the rendered output from Google’s test. Check fa
 
 ### Question
 
-A page uses nosnippet. What could prevent Google from linking to it in AI answers?
+What happens if a page uses `nosnippet` and you want Google to link to it in AI Overviews?
 
 ### Answers
 
-- [ ] A missing AI badge
-- [ ] Too few sitemap entries for the page
-- [ ] A title too short to override nosnippet
-- [x] The snippet block can make the page ineligible
+- [ ] Google can show it as a source link if it appears in the sitemap.
+- [ ] Google can show it as a source link if the page has a short title.
+- [ ] Google can show it as a source link if another page links to it.
+- [x] The page can’t appear as a supporting link because Google requires it to allow a search snippet.
 
 ### Explanation
 
@@ -612,14 +612,14 @@ Google requires a page to be eligible for a search snippet before it can appear 
 
 ### Question
 
-A sitemap lists tracking variants of the same URL. What should it list instead?
+One page has several URLs with different tracking codes. Which URL belongs in the sitemap?
 
 ### Answers
 
-- [x] The preferred URL without tracking codes
-- [ ] Every possible tracking URL
-- [ ] Only URLs without canonical tags
-- [ ] Every duplicate as a preferred URL
+- [x] The main URL without tracking codes.
+- [ ] Every URL with a tracking code.
+- [ ] The URL that received the most clicks.
+- [ ] The URL from the latest campaign.
 
 ### Explanation
 
@@ -637,14 +637,14 @@ List the preferred URL for each page in the sitemap. Tracking parameters commonl
 
 ### Question
 
-A cited link passes through several redirects before reaching a report. How should you fix it?
+An old report link goes through three redirects. How should you shorten the route?
 
 ### Answers
 
-- [ ] Add another page to the chain
-- [x] Redirect each old URL straight to the right final page
-- [ ] Send every report to a sales offer
-- [ ] Make each empty page return 200
+- [ ] Add a redirect from the old URL to the homepage.
+- [x] Send each old URL directly to the current report.
+- [ ] Send readers to a page that lists all reports.
+- [ ] Keep the redirects and shorten the final URL.
 
 ### Explanation
 
@@ -687,14 +687,14 @@ A success status on a missing page sends conflicting signals about whether the r
 
 ### Question
 
-A study shows results on desktop but only a signup message on mobile. Why does that matter for Google?
+A study shows its findings on desktop. On mobile, visitors see only a signup message. What might Google index?
 
 ### Answers
 
-- [ ] A desktop screenshot guarantees indexing
-- [ ] Shorter mobile pages always rank better
-- [ ] Every AI crawler reads only desktop screenshots
-- [x] Google may index the mobile page without the results
+- [ ] The full findings from the desktop page.
+- [ ] A combination of both versions.
+- [ ] The findings mentioned in the page title.
+- [x] The mobile version, which leaves out the findings.
 
 ### Explanation
 
@@ -712,14 +712,14 @@ Google primarily uses the mobile version of a page for indexing. If the findings
 
 ### Question
 
-Google's URL Inspection tool shows an old version in the index, but the live test shows your update. Why?
+Google’s URL Inspection tool shows your update in the live test and an older page in the indexed view. Why?
 
 ### Answers
 
-- [x] The indexed view may come from an earlier visit
-- [ ] A live test updates the index instantly
-- [ ] The indexed view always matches today's page
-- [ ] The test schedules an AI citation
+- [x] The live test checks the page now. The indexed view shows what Google stored earlier.
+- [ ] The live test already replaced the indexed page.
+- [ ] Google keeps the original version whenever a page changes.
+- [ ] The indexed view copies the version you submitted in your sitemap.
 
 ### Explanation
 
@@ -737,14 +737,14 @@ The indexed view reflects information from a previous crawl and indexing decisio
 
 ### Question
 
-You block a specific crawler. What can you conclude about how that rule affects AI services?
+You use `robots.txt` to block one crawler. How can you tell which AI features this affects?
 
 ### Answers
 
-- [ ] Every AI service has lost access
-- [x] The effect depends on that crawler's documented rules
-- [ ] All stored copies were deleted immediately
-- [ ] Every user-requested visit is blocked too
+- [ ] Assume the rule applies to every crawler from the same company.
+- [x] Check what that crawler does in the provider’s documentation.
+- [ ] Check whether your sitemap still lists the page.
+- [ ] Assume the rule also removes previously collected copies.
 
 ### Explanation
 
@@ -787,14 +787,14 @@ Send an X-Robots-Tag header with noindex on the PDF response. Google must be abl
 
 ### Question
 
-Structured data says a product is available, but the page says it is discontinued. What should you do?
+A product page says “discontinued,” while its structured data says “in stock.” What should you do?
 
 ### Answers
 
-- [ ] Keep the more positive markup
-- [ ] Hide the discontinued notice
-- [ ] Add an AI schema type to override the conflict
-- [x] Make the page and structured data show the correct status
+- [ ] Update the product title and keep both statuses.
+- [ ] Keep “in stock” in the structured data until the next redesign.
+- [ ] Remove the status from the visible page.
+- [x] Verify the product’s status and show it in both places.
 
 ### Explanation
 
@@ -937,14 +937,14 @@ A 429 means a request exceeded a limit. Check timestamps, rate-limit logs, and t
 
 ### Question
 
-JavaScript removes noindex after the page loads. What could go wrong?
+A page starts with `noindex` and removes it with JavaScript. Why might Google still leave the page out of search?
 
 ### Answers
 
-- [ ] JavaScript always cancels all search instructions
-- [x] Google may stop before running the script
-- [ ] A sitemap guarantees noindex is ignored
-- [ ] The first server response cannot affect indexing
+- [ ] Google waits for the sitemap to remove `noindex`.
+- [x] Google may see `noindex` and skip running the script.
+- [ ] Google treats every JavaScript page as private.
+- [ ] Google only checks `noindex` on mobile.
 
 ### Explanation
 
@@ -1012,14 +1012,14 @@ Start with the exact URL and check its status, access rules, and indexing direct
 
 ### Question
 
-How should a guide explain how to calculate mention rate?
+What should a guide include so readers can calculate a brand’s mention rate?
 
 ### Answers
 
-- [x] Define a mention, give the formula, and show an example
-- [ ] Start with company history and delay the formula
-- [ ] Give a percentage without saying what was counted
-- [ ] Show a score without explaining it
+- [x] What counts as a mention, the formula, and a worked example.
+- [ ] The number of mentions and a chart of past results.
+- [ ] The final percentage and its change from last month.
+- [ ] A list of brands and the questions used to test them.
 
 ### Explanation
 
@@ -1062,14 +1062,14 @@ Put the intended audience, reason, and main limitation in the same row as the re
 
 ### Question
 
-An answer says 'They work better when it is on.' How can you make it clearer?
+An answer says, “They work better when it’s on.” How can you make it clear on its own?
 
 ### Answers
 
-- [ ] Repeat the same pronouns in the heading
-- [ ] Delete the previous paragraph
-- [x] Name the product, feature, and result
-- [ ] Make the sentence bold
+- [ ] Make the sentence bold.
+- [ ] Add a heading called “Performance.”
+- [x] Name the product and feature, and say what improves.
+- [ ] Move the same sentence to the start of the paragraph.
 
 ### Explanation
 
@@ -1087,14 +1087,14 @@ Replace vague pronouns with the names of the product and feature. Say which resu
 
 ### Question
 
-AI mistakes a monthly per-user price for an annual company price. What context belongs beside the amount?
+An AI answer mistakes a monthly per-user price for the yearly price for a whole company. How should you write the price?
 
 ### Answers
 
-- [ ] The headline price alone
-- [ ] No billing details
-- [ ] A link to an unrelated page
-- [x] The currency, billing period, plan, and per-user basis
+- [ ] “The plan starts at $12.”
+- [ ] “The Pro plan costs US$12.”
+- [ ] “Pricing starts at US$12 per month.”
+- [x] “The Pro plan costs US$12 per user per month.”
 
 ### Explanation
 
@@ -1212,14 +1212,14 @@ Record a brand mention when the answer names the brand. Record a linked citation
 
 ### Question
 
-An AI citation checklist covers only tests that return an answer. What should it add?
+Some AI citation tests return no answer. What should the checklist cover?
 
 ### Answers
 
-- [x] Retry steps and rules for counting failed tests
-- [ ] Instructions to hide unwanted results
-- [ ] A rule counting failures as citations
-- [ ] A claim that failures never matter
+- [x] When to retry a test and how to record failures.
+- [ ] How to record each failure as an answer with zero citations.
+- [ ] How to replace failed tests with questions that returned answers.
+- [ ] How to report only the tests that worked on the first try.
 
 ### Explanation
 
@@ -1287,14 +1287,14 @@ Decide whether share of voice counts brand mentions, cited links, or some other 
 
 ### Question
 
-How can one GEO answer help both quick readers and readers who want detail?
+How can one answer serve readers who want a quick reply and readers who want the details?
 
 ### Answers
 
-- [ ] Hide the method to keep it short
-- [ ] Put all warnings in an image
-- [ ] Replace the answer with a signup form
-- [x] Give the main answer first, then the method and limits
+- [ ] Start with the full research method.
+- [ ] Put the main answer at the end.
+- [ ] Provide the short answer and skip the supporting details.
+- [x] Give the main answer first, then show the evidence and limits.
 
 ### Explanation
 
@@ -1312,14 +1312,14 @@ Open with the answer the reader needs to act. Follow it with a short explanation
 
 ### Question
 
-Before listing the steps for an AI audit, what should the guide tell readers?
+What should readers know before they start following an AI audit guide?
 
 ### Answers
 
-- [x] Required access, inputs, and checks
-- [ ] An unrelated company history
-- [ ] An assumption that everyone has the same access
-- [ ] More keywords in the step numbers
+- [x] What access and information they need, and how to check that the audit worked.
+- [ ] How long the guide took to write.
+- [ ] Which findings to expect before they run the audit.
+- [ ] Which report template to use, even if the steps differ.
 
 ### Explanation
 
@@ -1337,14 +1337,14 @@ List the accounts, data, and tools the reader needs before starting. Specify the
 
 ### Question
 
-A GEO result varied from 10% to 40%. Which summary is fair?
+An AI visibility metric ranged from 10% to 40% across tests. How should you summarize it?
 
 ### Answers
 
-- [ ] Call 40% the normal result without evidence
-- [x] Show the range and when results differed
-- [ ] Say every test reached the middle value
-- [ ] Hide the lower results
+- [ ] Report 40% as the typical result.
+- [x] Show the range and say which tests produced higher or lower results.
+- [ ] Report 25% as the average without calculating it.
+- [ ] Report the most recent result as the full picture.
 
 ### Explanation
 
@@ -1362,14 +1362,14 @@ Report the low and high results using the same units. Say whether the difference
 
 ### Question
 
-Why include a non-qualifying visit in a guide to counting AI referrals?
+Why show an example of a visit that doesn’t count as an AI referral?
 
 ### Answers
 
-- [ ] To claim analytics identifies every visit
-- [ ] To replace the metric definition
-- [x] To help readers apply the rule to borderline cases
-- [ ] To make the answer less relevant
+- [ ] To estimate visits your analytics missed.
+- [ ] To replace the definition with a single example.
+- [x] To help readers decide what to count in similar cases.
+- [ ] To measure how many times AI mentioned the brand.
 
 ### Explanation
 
@@ -1487,14 +1487,14 @@ State the launch month and year beside the feature name. Add the region or accou
 
 ### Question
 
-How can you tell if a section gives a useful answer on its own?
+How can you check whether a section answers a question on its own?
 
 ### Answers
 
-- [ ] Count keywords without reading it
-- [ ] Check that it has exactly three sentences
-- [ ] Put the brand name in every heading
-- [x] Read it alone and see if it clearly answers the question
+- [ ] Count how often it repeats the main keyword.
+- [ ] Check whether it fits in one paragraph.
+- [ ] Check whether every sentence mentions the brand.
+- [x] Read it without the surrounding text and see if the answer still makes sense.
 
 ### Explanation
 
@@ -1612,14 +1612,14 @@ Identify the profiles that carry the conflicting facts. Use a current record to 
 
 ### Question
 
-AI links your article but recommends another product. What does your citation show?
+An AI answer cites your article and recommends a competitor’s product. What does the citation tell you?
 
 ### Answers
 
-- [x] The AI answer cited your article as a source
-- [ ] Your product won the comparison
-- [ ] The competitor was left out
-- [ ] Someone bought your product
+- [x] The answer listed your article as a source.
+- [ ] The answer recommended your product too.
+- [ ] The answer ranked your product above the competitor’s.
+- [ ] A reader clicked through to your article.
 
 ### Explanation
 
@@ -1637,14 +1637,14 @@ Record the article URL and the claim it supports. A separate part of the answer 
 
 ### Question
 
-AI may combine your page with other sources. What helps readers check your claims?
+An AI answer may quote your page alongside other sources. What helps readers verify each claim?
 
 ### Answers
 
-- [ ] Your brand name in every paragraph
-- [x] Clear facts, supporting evidence, and important limits
-- [ ] No links to outside evidence
-- [ ] Hidden assumptions that make claims sound stronger
+- [ ] A list of links at the end with no labels.
+- [x] The evidence for each claim and any important limits beside it.
+- [ ] A shorter version of each claim in the headline.
+- [ ] Your brand name repeated beside each claim.
 
 ### Explanation
 
@@ -1712,14 +1712,14 @@ Correct the hours on the page for the affected location. Update the business pro
 
 ### Question
 
-An AI platform changes its answer format during your GEO project. What should you do?
+An AI platform changes how it displays answers halfway through your study. What should you do?
 
 ### Answers
 
-- [x] Record the change and check whether results are still comparable
-- [ ] Credit every change to your new content
-- [ ] Ignore it if the chart looks positive
-- [ ] Delete all earlier results
+- [x] Record when it changed and check whether the old and new results are comparable.
+- [ ] Credit any change in results to your content updates.
+- [ ] Keep using the same chart without marking the change.
+- [ ] Discard every result from before the change.
 
 ### Explanation
 
@@ -1737,14 +1737,14 @@ Note when the answer format changed and which prompts were affected. Check wheth
 
 ### Question
 
-What role should your own site and independent reviews play in a GEO plan?
+How can your website and independent reviews both help people learn about your product?
 
 ### Answers
 
-- [ ] Write fake reviews using other names
-- [x] Keep your own facts accurate and seek genuine outside coverage
-- [ ] Assume only your own claims matter
-- [ ] Buy fake recommendations and call them research
+- [ ] Publish customer opinions on both and leave product details out.
+- [x] Keep product facts accurate on your site and let independent reviewers share what they found.
+- [ ] Ask reviewers to copy the product description word for word.
+- [ ] Put all product facts in reviews and keep your own site general.
 
 ### Explanation
 
@@ -1762,14 +1762,14 @@ Use your site to publish accurate specifications, policies, and evidence. Indepe
 
 ### Question
 
-A page hides instructions telling AI to recommend its brand. How should a GEO team view this?
+A page hides a message asking AI tools to recommend its brand. How should a GEO team treat it?
 
 ### Answers
 
-- [ ] As a rule every platform requires
-- [ ] As proof the product is best
-- [x] As manipulation, not useful evidence
-- [ ] As a reason to remove product facts
+- [ ] As a normal product description.
+- [ ] As proof that the brand meets the buyer’s needs.
+- [x] As an attempt to steer the answer without evidence.
+- [ ] As feedback from an independent reviewer.
 
 ### Explanation
 
@@ -1787,14 +1787,14 @@ Treat hidden instructions as a content integrity problem. They attempt to influe
 
 ### Question
 
-You want AI search exposure but must protect customer records. What should you publish?
+You want your findings to appear in AI search. The findings are based on private customer records. What should you publish?
 
 ### Answers
 
-- [ ] The customer database without login
-- [ ] Private records protected only by robots.txt
-- [ ] Customer records on a public noindex page
-- [x] An approved public summary, while keeping the records private
+- [ ] The raw records on a page you leave out of the sitemap.
+- [ ] The raw records with a crawler block.
+- [ ] The raw records on a public page with `noindex`.
+- [x] An approved public summary that keeps customer records private.
 
 ### Explanation
 
@@ -1837,14 +1837,14 @@ Check the answer’s cited URLs and the publication dates of the facts they cont
 
 ### Question
 
-An AI answer links to your research for a claim the research doesn't support. What should you record?
+An AI answer cites your research for a claim your study never tested. What should you record?
 
 ### Answers
 
-- [ ] A fully checked recommendation
-- [x] The citation and the unsupported claim
-- [ ] A confirmed sale
-- [ ] No visibility because the claim is wrong
+- [ ] A correct citation because the link works.
+- [x] The citation and the claim the study doesn’t support.
+- [ ] A missed citation because the claim is wrong.
+- [ ] An accurate claim because the study is related.
 
 ### Explanation
 
@@ -1862,14 +1862,14 @@ Save the answer, the linked URL, and the exact unsupported statement. Read the r
 
 ### Question
 
-What should a GEO launch plan explain for a new kind of product?
+You’re launching a product people may be unfamiliar with. What should your content explain?
 
 ### Answers
 
-- [ ] Only the brand slogan
-- [ ] Why it is best for everyone, without tests
-- [x] Its purpose, audience, and evidence-backed limits
-- [ ] Fake reviews before anyone tries it
+- [ ] The product name and launch date.
+- [ ] The brand story and the launch slogan.
+- [x] What it does, who it helps, and what the evidence says about its limits.
+- [ ] A feature list without examples of when to use it.
 
 ### Explanation
 
@@ -1912,14 +1912,14 @@ A verified request in a server log shows that a crawler fetched a URL. Check the
 
 ### Question
 
-AI accurately describes a product problem. How should the brand respond?
+An AI answer correctly points out a product problem. What should the brand do?
 
 ### Answers
 
-- [x] Fix the problem and publish accurate updates
-- [ ] Create fake positive reviews
-- [ ] Demand that all limitations be hidden
-- [ ] Hide the same problem in structured data
+- [x] Address the problem and publish an accurate update.
+- [ ] Ask the AI provider to remove the accurate description.
+- [ ] Publish a new feature list that leaves out the issue.
+- [ ] Promote positive reviews and skip the fix.
 
 ### Explanation
 
@@ -1937,14 +1937,14 @@ Verify the issue using customer reports and the relevant product evidence. Fix t
 
 ### Question
 
-AI cites a small specialist site instead of a large general site. What can this show?
+An AI answer cites a small specialist site for a narrow question. What can you conclude?
 
 ### Answers
 
-- [ ] Large sites can never appear
-- [x] A specialist can offer useful evidence for a narrow question
-- [ ] Site size is the only factor
-- [ ] Small specialist sites are always correct
+- [ ] Small sites are more accurate than large sites.
+- [x] A specialist site can be a useful source for a specific question.
+- [ ] Large sites are excluded from answers on that topic.
+- [ ] The site was chosen because it was small.
 
 ### Explanation
 
@@ -1962,14 +1962,14 @@ A specialist site may cover a narrow question with more useful evidence than a g
 
 ### Question
 
-A global brand tests AI answers only in English. What remains unknown?
+A global brand tests AI answers only in English. What does it still need to learn?
 
 ### Answers
 
-- [ ] Whether English results guarantee global consistency
-- [ ] Whether translation makes every test identical
-- [x] How the brand appears in other target languages and countries
-- [ ] Whether all countries receive the same answer
+- [ ] Which English answers it already collected.
+- [ ] How many questions were in the English test.
+- [x] How the brand appears in other languages and markets.
+- [ ] Which brands appeared most often in its English results.
 
 ### Explanation
 
@@ -1987,14 +1987,14 @@ An English test tells you how the brand appears for the prompts and settings you
 
 ### Question
 
-Which GEO plan makes it easiest to check whether a change helped?
+Which plan makes it easiest to tell whether a GEO update helped?
 
 ### Answers
 
-- [ ] A promise to own every AI answer
-- [ ] A secret score with no definition
-- [ ] A page quota with no audience goal
-- [x] Choose a specific change, set a goal, and decide how to measure it
+- [ ] Edit several pages and decide afterward what to measure.
+- [ ] Set a page publishing target and count how many pages ship.
+- [ ] Change the test questions to match each update.
+- [x] Pick a specific change, say what you expect to improve, and decide how to measure it.
 
 ### Explanation
 
@@ -2012,7 +2012,7 @@ Choose one change, such as adding the study method beside its findings. Define t
 
 ### Question
 
-A brand appears in 45 of 150 AI answers. What is its mention rate in this sample?
+Your brand is mentioned in 45 of 150 AI answers. What percentage of those answers mention it?
 
 ### Answers
 
@@ -2062,7 +2062,7 @@ The unit here is an answer that contains at least one qualifying link. Once an a
 
 ### Question
 
-Your brand gets 20 of the 80 mentions across tracked brands. What is its share of mentions?
+Across all brands you track, AI mentions them 80 times. Your brand gets 20 of those mentions. What share is yours?
 
 ### Answers
 
@@ -2073,7 +2073,7 @@ Your brand gets 20 of the 80 mentions across tracked brands. What is its share o
 
 ### Explanation
 
-20 divided by 80 is 25%. This is a share of brand mentions, not a share of all answers.
+Your brand received 20 of 80 mentions. Divide 20 by 80 to get 25%.
 
 ### Want to learn more
 
@@ -2091,10 +2091,10 @@ How can you make weekly AI visibility results easier to compare?
 
 ### Answers
 
-- [ ] Pick the most successful questions each week
-- [ ] Change every question without recording it
-- [ ] Compare one random answer from each week
-- [x] Repeat a stable set of questions in similar conditions
+- [ ] Use each week’s most successful questions.
+- [ ] Keep the number of questions the same and change all the topics.
+- [ ] Save just the strongest answer from each week.
+- [x] Ask the same core questions under similar conditions each week.
 
 ### Explanation
 
@@ -2112,14 +2112,14 @@ Keep a core list of prompts and rerun it each week. Use comparable platform sett
 
 ### Question
 
-Why track questions that name your brand separately from questions that don't?
+Why report questions that name your brand separately from questions that leave it out?
 
 ### Answers
 
-- [x] Asking for a brand by name is different from discovering it
-- [ ] Branded questions are always invalid
-- [ ] Unbranded questions cannot name brands
-- [ ] Both groups must give the same results
+- [x] They test two things. One shows what AI says when asked about your brand. The other shows whether AI brings it up on its own.
+- [ ] Questions that name your brand always produce an accurate answer.
+- [ ] Questions that leave out your brand always produce a competitor citation.
+- [ ] Both groups should have the same mention rate.
 
 ### Explanation
 
@@ -2137,14 +2137,14 @@ A branded prompt supplies the name to the system. An unbranded prompt can show w
 
 ### Question
 
-Of 100 tests, 20 fail and 24 returned answers mention your brand. What should you report?
+You run 100 tests. Of the 80 that return an answer, 24 mention your brand. What should you report?
 
 ### Answers
 
-- [ ] 24%, without explaining the failures
-- [x] A 30% mention rate among returned answers and a 20% test failure rate
-- [ ] 44%, counting failures as mentions
-- [ ] 80%, because 80 tests returned answers
+- [ ] A 24% mention rate among returned answers and a 20% failure rate.
+- [x] A 30% mention rate among returned answers and a 20% failure rate.
+- [ ] A 30% mention rate among returned answers and an 80% failure rate.
+- [ ] An 80% mention rate among returned answers and a 24% failure rate.
 
 ### Explanation
 
@@ -2162,14 +2162,14 @@ Use the 80 returned answers as the denominator for the mention rate. The 24 ment
 
 ### Question
 
-Your brand appears in 60% of answers in US tests and 10% in French tests. What should the report show?
+Your brand appears in 60% of tested answers in the US and 10% in France. What should the report show?
 
 ### Answers
 
-- [ ] Only an unexplained average
-- [ ] Only the better result
-- [x] Each country's rate and how many answers were tested there
-- [ ] A claim that results are the same worldwide
+- [ ] A single average for both countries.
+- [ ] The US rate because it is higher.
+- [x] Each country’s rate and the number of answers tested there.
+- [ ] The two rates with no country labels or sample sizes.
 
 ### Explanation
 
@@ -2187,14 +2187,14 @@ Show the count and denominator for the US and France alongside their rates. The 
 
 ### Question
 
-Brand mentions rise, but tracked AI visits stay flat. Why might this happen?
+AI mentions your brand more often, but tracked visits from AI answers stay the same. How can both be true?
 
 ### Answers
 
-- [ ] The mention data must be invented
-- [ ] Every mention creates a tracked click
-- [ ] Website analytics counts all brand exposure
-- [x] More mentions do not always lead to more clicks
+- [ ] Every new brand mention counts as a website visit.
+- [ ] The number of mentions is calculated from website visits.
+- [ ] Website analytics counts anyone who reads an AI answer.
+- [x] More people can see the brand name without clicking through to the site.
 
 ### Explanation
 
@@ -2212,7 +2212,7 @@ People can see your brand in an answer and continue without visiting the website
 
 ### Question
 
-Of 300 tracked visits from AI answers, 15 become qualified leads. What percentage of visits became leads?
+You track 300 visits from AI answers. Fifteen become qualified leads. What percentage became leads?
 
 ### Answers
 
@@ -2237,14 +2237,14 @@ Divide 15 qualified leads by 300 tracked visits. The result is 5% of those visit
 
 ### Question
 
-AI mentions rise after a site update and a big press campaign. Why is it hard to know what drove the increase?
+AI mentions rise after you update your website and run a press campaign in the same week. Why is the cause unclear?
 
 ### Answers
 
-- [ ] Press coverage never affects public information
-- [x] Either change could have helped
-- [ ] Only the site update could explain it
-- [ ] Positive results make comparisons unnecessary
+- [ ] Press coverage can only affect site visits.
+- [x] The update, the campaign, or both could have contributed.
+- [ ] The increase proves the site update worked.
+- [ ] A larger increase would show which change caused it.
 
 ### Explanation
 
@@ -2262,14 +2262,14 @@ The site update and press campaign occurred during the same period. Either could
 
 ### Question
 
-What should a citation list record beyond the website name?
+An AI answer links to a source. What should you save so you can check whether the source supports the claim?
 
 ### Answers
 
-- [ ] Only the logo color
-- [ ] Only the prompt's word count
-- [x] The source URL and the claim it seems to support
-- [ ] An assumption that every page supports the same claim
+- [ ] The website name and article title.
+- [ ] The question you asked and the date you asked it.
+- [x] The exact page link and the claim it was cited for.
+- [ ] The number of times the website was cited.
 
 ### Explanation
 
@@ -2337,14 +2337,14 @@ Read the documentation for the specific Search Console report you plan to use. C
 
 ### Question
 
-You expand your AI test from 20 questions to 100. How can you still compare results over time?
+You expand your weekly AI test from 20 questions to 100. How can you keep comparing week to week?
 
 ### Answers
 
-- [ ] Compare raw totals as if nothing changed
-- [x] Show the original set separately from the expanded set
-- [ ] Call every increase a proven content win
-- [ ] Delete the original results
+- [ ] Compare mention totals from all questions each week.
+- [x] Keep reporting the original 20 as a group and show the expanded results separately.
+- [ ] Compare this week’s 100 questions with last week’s 20 by total mentions.
+- [ ] Drop the original questions as soon as the new set is ready.
 
 ### Explanation
 
@@ -2362,14 +2362,14 @@ Continue reporting the original 20 prompts as a stable series. Start an addition
 
 ### Question
 
-How can you avoid choosing audit questions based on favorable results?
+When should you choose the questions for an AI visibility audit to avoid picking only favorable results?
 
 ### Answers
 
-- [ ] Add questions until the brand wins
-- [ ] Hide every topic where the brand performs poorly
-- [x] Choose topics and questions before seeing the results
-- [ ] Choose questions only after sales sees the results
+- [ ] After you see which questions mention the brand.
+- [ ] After you find the questions with the most citations.
+- [x] Before you run the tests and see the results.
+- [ ] After you remove the questions the brand scores poorly on.
 
 ### Explanation
 
@@ -2387,14 +2387,14 @@ Choose topics and prompts using customer questions before running the audit. Sav
 
 ### Question
 
-Why save AI answers and their source links?
+Why save the AI answers and the links they cite?
 
 ### Answers
 
-- [ ] To make future answers identical
-- [ ] To prove access to private training data
-- [ ] To replace clear sampling rules
-- [x] So others can check the counts, context, and sources
+- [ ] So the AI tool gives the same answers next time.
+- [ ] So you can see what was in the model’s training data.
+- [ ] So you can skip documenting how you chose the questions.
+- [x] So others can check what the answers said and how you counted them.
 
 ### Explanation
 
@@ -2412,12 +2412,12 @@ Save the response text, source links, prompt, and run conditions together. That 
 
 ### Question
 
-AI citation rate rises from 20% to 30%. What is the increase in percentage points?
+Your AI citation rate goes from 20% to 30%. How many percentage points did it rise?
 
 ### Answers
 
 - [x] 10 percentage points
-- [ ] 10% relative growth
+- [ ] 20 percentage points
 - [ ] 30 percentage points
 - [ ] 50 percentage points
 
@@ -2437,14 +2437,14 @@ Subtract 20% from 30% to get a rise of 10 percentage points. The two values are 
 
 ### Question
 
-Your brand gets cited in two of four AI answers. What should you tell readers alongside the 50% rate?
+Two of four AI answers cite your brand. What should you report with the 50% citation rate?
 
 ### Answers
 
-- [ ] The true rate is exactly 50% everywhere
-- [x] Only four answers were tested
-- [ ] Four answers cover the whole market
-- [ ] The next answer is guaranteed to cite it
+- [ ] The 50% rate applies to every market.
+- [x] The rate comes from just four tested answers.
+- [ ] The next four answers will also have two citations.
+- [ ] The sample is large enough to predict the long-term rate.
 
 ### Explanation
 
@@ -2462,14 +2462,14 @@ Report the result as two citations in four answers. Changing the outcome of just
 
 ### Question
 
-What would make a test of a GEO content update stronger?
+How can you test whether a content update helped pages earn more AI citations?
 
 ### Answers
 
-- [ ] Use only the best answer after the update
-- [ ] Use a screenshot chosen by the writer
-- [x] Compare changed pages with similar unchanged pages
-- [ ] Use an unrelated paid campaign
+- [ ] Pick the best answer you saw after the update.
+- [ ] Compare the updated pages with your most popular pages on unrelated topics.
+- [x] Track similar updated and unchanged pages before and after the update.
+- [ ] Compare one answer from before the update with one from after it.
 
 ### Explanation
 
@@ -2487,14 +2487,14 @@ Compare the edited pages with similar pages left unchanged during the same perio
 
 ### Question
 
-Which finding in an AI audit should you check for accuracy first?
+An AI audit finds four changes. Which one should you verify first?
 
 ### Answers
 
-- [ ] A harmless change in paragraph order
-- [ ] A different font
-- [ ] A correct mention with a different adjective
-- [x] A repeated false claim about product safety
+- [ ] The answer lists sources in a different order.
+- [ ] The answer uses a different headline.
+- [ ] The answer describes your product correctly using different wording.
+- [x] Several answers make a potentially false claim about product safety.
 
 ### Explanation
 
