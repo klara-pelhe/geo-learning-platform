@@ -37,18 +37,18 @@ Search engines need to find a page and understand what it covers before they can
 
 ### Question
 
-What should guide an answer to a search query?
+What should you focus on when answering a question people search for?
 
 ### Answers
 
-- [ ] The highest possible keyword count
-- [x] What the reader wants to do
-- [ ] The longest competitor article
-- [ ] The site's advertising budget
+- [ ] Using as many keywords as possible
+- [x] What the reader wants to know or do
+- [ ] Matching the longest competing article
+- [ ] How much the site spends on ads
 
 ### Explanation
 
-Understand the reader's intent before writing. A useful answer addresses their task rather than a keyword quota.
+Start with what the reader needs. If they ask how to do something, give them instructions they can follow.
 
 ### Want to learn more
 
@@ -62,18 +62,18 @@ Search intent is what someone wants to accomplish with a query. A person asking 
 
 ### Question
 
-Which addition gives a guide original value?
+What can you add to a product guide to give readers new information?
 
 ### Answers
 
-- [ ] A lightly reworded competitor article
-- [ ] A collection of unsupported claims
-- [x] A documented first-hand product test
-- [ ] A longer introduction repeating the title
+- [ ] A competitor’s article with a few words changed
+- [ ] Claims about the product without evidence
+- [x] Results from a product test you ran and explained
+- [ ] A longer introduction that repeats the title
 
 ### Explanation
 
-First-hand evidence gives readers something they cannot obtain from generic summaries.
+Testing a product yourself gives readers new evidence. Explain how you ran the test so they can judge the results.
 
 ### Want to learn more
 
@@ -87,18 +87,18 @@ A first-hand test gives readers observations they can use to evaluate a product.
 
 ### Question
 
-Which heading helps readers locate an answer about AI citation tracking?
+Which heading fits a section about tracking source links in AI answers?
 
 ### Answers
 
-- [ ] Things you should know
-- [ ] The ultimate amazing solution
-- [ ] More information below
+- [ ] What you need to know
+- [ ] Getting started with AI
+- [ ] More information
 - [x] How to track AI citations
 
 ### Explanation
 
-Specific headings describe the section's question and make relevant information easier to locate.
+An AI citation is a source reference in an AI answer. A heading that names the task helps readers find the right section.
 
 ### Want to learn more
 
@@ -137,18 +137,18 @@ Link to the original study so readers can check how the figure was produced. Giv
 
 ### Question
 
-Why identify the author of an article about AI search?
+Why should an AI search article say who wrote it?
 
 ### Answers
 
-- [ ] To guarantee first position in AI answers
-- [x] To help readers assess relevant experience
-- [ ] To replace source citations
-- [ ] To increase the article's word count
+- [ ] To guarantee the article appears first in AI answers
+- [x] To help readers check the writer’s experience with the topic
+- [ ] To avoid linking to sources
+- [ ] To make the article longer
 
 ### Explanation
 
-A byline and relevant background make responsibility and expertise easier to assess.
+Naming the writer and explaining their experience helps readers decide how much to trust the article.
 
 ### Want to learn more
 
@@ -237,18 +237,18 @@ Pick criteria that matter to the decision, such as price, setup effort, and supp
 
 ### Question
 
-How should a guide introduce an unfamiliar term?
+How should a guide introduce a term readers may be seeing for the first time?
 
 ### Answers
 
-- [ ] Use only its acronym
-- [x] Define it in plain language at first use
-- [ ] Add more technical jargon
+- [ ] Use only the abbreviation
+- [x] Explain what it means the first time it appears
+- [ ] Explain it using more specialist terms
 - [ ] Put the definition only in an image
 
 ### Explanation
 
-Explain terms where readers need them so the answer can be understood in context.
+A short definition beside the first use lets readers keep going without looking up the term.
 
 ### Want to learn more
 
@@ -312,18 +312,18 @@ An About page tells readers who runs the site and what the organization does. Na
 
 ### Question
 
-Why state a study's limitations?
+Why should a study say what it couldn’t test?
 
 ### Answers
 
-- [x] To show where its conclusions apply
-- [ ] To make the research impossible to cite
-- [ ] To replace the need for a methodology
-- [ ] To ensure every engine reaches the same answer
+- [x] So readers know what the results can tell them
+- [ ] So other people can’t cite the study
+- [ ] So the authors can skip explaining how they ran it
+- [ ] So every AI tool gives the same answer
 
 ### Explanation
 
-Limitations show where evidence applies and where it does not.
+If a study tested one AI tool, readers should know that its results are based on that tool.
 
 ### Want to learn more
 
@@ -362,18 +362,18 @@ Start with a situation the audience faces. A shop owner might want to know wheth
 
 ### Question
 
-Why link an overview to a detailed guide on the same topic?
+Why link an overview of AI search to a guide on tracking AI citations?
 
 ### Answers
 
-- [ ] To force the linked page into AI answers
-- [ ] To replace the need for unique content
-- [x] To help readers and crawlers find related information
-- [ ] To prevent readers accessing other pages
+- [ ] To guarantee the guide appears in AI answers
+- [ ] To avoid writing useful content for the guide
+- [x] To help readers and search engines find the detailed guide
+- [ ] To keep readers from opening any other pages
 
 ### Explanation
 
-Relevant internal links connect the overview to supporting information.
+A link gives readers a clear next step and helps search engines discover the related page.
 
 ### Want to learn more
 
@@ -387,18 +387,18 @@ An overview helps readers understand a topic quickly. A related guide can take t
 
 ### Question
 
-How can clear, well-supported content affect AI citations?
+Can publishing clear, well-sourced content help your page get cited in AI answers?
 
 ### Answers
 
-- [ ] Every well-written page gets cited
-- [ ] Special markup can always buy a citation
-- [ ] More pages always create more visibility
-- [x] It can help a page get cited, but cannot guarantee it
+- [ ] Yes, every well-written page gets cited
+- [ ] Yes, but only if you add special code to the page
+- [ ] Yes, but only if you publish more pages than your competitors
+- [x] Yes, it can help, but the AI tool decides which sources to cite
 
 ### Explanation
 
-Useful content can improve your chances. The AI system still chooses its sources for each question.
+Useful content gives an AI tool a reason to cite your page. The sources it chooses can vary from one question to the next.
 
 ### Want to learn more
 
@@ -487,18 +487,18 @@ Verify factual claims against sources you can open and check. Test any instructi
 
 ### Question
 
-Which content plan suits a specialist brand?
+What should a specialist business write about to help customers find it through AI search?
 
 ### Answers
 
-- [ ] Publish on every trending subject
-- [ ] Duplicate one answer across hundreds of pages
-- [ ] Change the site's subject every week
-- [x] Answer related questions within its area of expertise
+- [ ] Every topic that happens to be trending
+- [ ] The same answer on hundreds of pages
+- [ ] A different subject every week
+- [x] Common customer questions in its area of expertise
 
 ### Explanation
 
-A coherent focus and useful expertise serve the audience better than chasing unrelated traffic.
+Cover related questions your customers ask and share what your business knows about the topic.
 
 ### Want to learn more
 
@@ -512,18 +512,18 @@ Start with the questions your audience asks about your area of expertise. Cover 
 
 ### Question
 
-Why does a search-backed AI system need access to a source page?
+Why does an AI tool that searches the web need to be able to open a source page?
 
 ### Answers
 
-- [x] To find and read the page's content
-- [ ] Access automatically guarantees a recommendation
-- [ ] Access replaces factual accuracy
-- [ ] Private content is always included by default
+- [x] So it can find and read what the page says
+- [ ] So it has to recommend the page
+- [ ] So it can treat every claim on the page as true
+- [ ] So it can automatically read private pages too
 
 ### Explanation
 
-Discovery and access are prerequisites for many search-backed experiences, not promises of selection.
+Web access lets the search system read the page and consider what it says when choosing sources.
 
 ### Want to learn more
 
@@ -537,18 +537,18 @@ A search-backed AI system may rely on a search index or fetch pages as part of a
 
 ### Question
 
-Why must Google index a page before using it as an AI source link?
+What has to happen before a page can appear as a source link in Google’s AI answers?
 
 ### Answers
 
-- [ ] To guarantee a citation
-- [x] Indexing is one requirement for being considered
-- [ ] To guarantee the top ranking
-- [ ] To reserve paid placement
+- [ ] Google has to rank the page first
+- [x] Google has to add the page to its search index
+- [ ] The publisher has to submit the page to an AI-only directory
+- [ ] The publisher has to pay Google for the link
 
 ### Explanation
 
-Google's AI source links require an indexed page that can show a search snippet. Meeting these rules does not guarantee a link.
+Google’s search index is its list of pages for search. A page also has to be allowed to show a preview in search results to be eligible as an AI source link.
 
 ### Want to learn more
 
@@ -587,18 +587,18 @@ A robots.txt file gives crawlers rules about which paths they may request. You c
 
 ### Question
 
-How can a public draft tell Google to keep it out of search results?
+How can you keep a public draft out of Google Search, including its AI results?
 
 ### Answers
 
-- [ ] Only remove its navigation link
-- [ ] Rename the page's heading
-- [ ] Add the draft to the sitemap
-- [x] Allow crawling so Google can read a noindex directive
+- [ ] Remove the link to the draft from your menu
+- [ ] Change the draft’s title
+- [ ] Add the draft to your sitemap
+- [x] Add a noindex instruction and let Google read the page
 
 ### Explanation
 
-Google needs crawl access to see noindex. A robots.txt block can prevent that directive being read.
+The noindex instruction tells Google to leave the page out of its search results. Google must be able to open the draft to read that instruction.
 
 ### Want to learn more
 
@@ -737,18 +737,18 @@ An HTML link with an href gives Google a URL it can follow. Descriptive link tex
 
 ### Question
 
-Why should a research article's main answer be visible on mobile?
+Why should the main answer on a page also appear on phones?
 
 ### Answers
 
-- [ ] AI search accepts only mobile apps
-- [x] Google uses mobile content for indexing and ranking
-- [ ] Every AI system ignores desktop text
-- [ ] Mobile pages need fewer facts
+- [ ] Google shows only mobile apps in its AI answers
+- [x] Google reads the mobile version when adding pages to its search index
+- [ ] Every AI tool ignores text on desktop pages
+- [ ] Pages viewed on phones need fewer facts
 
 ### Explanation
 
-Keep the important information on mobile too. Google uses the mobile version to understand and index the page.
+Google uses the mobile version to understand the page. If the main answer is missing there, Google may miss it too.
 
 ### Want to learn more
 
@@ -812,18 +812,18 @@ A 403 response means the server refused the request. The crawler cannot read the
 
 ### Question
 
-Which tool shows how Google sees a page?
+Which Google tool can tell you whether a specific page is in its search index?
 
 ### Answers
 
-- [x] Search Console's URL Inspection tool
-- [ ] An email subject tester
-- [ ] A social follower counter
-- [ ] An image export tool
+- [x] URL Inspection in Google Search Console
+- [ ] Google Analytics
+- [ ] Google Trends
+- [ ] Google PageSpeed Insights
 
 ### Explanation
 
-URL Inspection helps check access and indexing. It does not promise that AI answers will use the page.
+Enter the page’s address in URL Inspection to see whether Google has indexed it and to check whether Google can access it.
 
 ### Want to learn more
 
@@ -962,18 +962,18 @@ A 500 status reports a server-side failure. If it keeps happening, visitors and 
 
 ### Question
 
-Which format makes an explanation directly readable on a page?
+How should you show an important explanation so people and search engines can read it?
 
 ### Answers
 
-- [ ] A screenshot of a paragraph alone
-- [ ] Text hidden behind a broken script
-- [x] Visible HTML text
-- [ ] A background image without a description
+- [ ] Put it only in a screenshot
+- [ ] Make it appear through a script that fails to load
+- [x] Write it as visible text on the page
+- [ ] Put it only in a background image
 
 ### Explanation
 
-Make important information available in text, alongside useful media.
+Put the main explanation in readable text. You can also use images to illustrate it.
 
 ### Want to learn more
 
@@ -1012,18 +1012,18 @@ A successful live URL test shows that Google could access the page at the time o
 
 ### Question
 
-What is the main aim of AEO?
+What is the main goal of answer engine optimization (AEO)?
 
 ### Answers
 
-- [x] Making useful answers easy to find and understand
-- [ ] Buying more display advertising
-- [ ] Hiding answers to force extra clicks
-- [ ] Repeating an exact phrase on every page
+- [x] Make clear, useful answers easy to find
+- [ ] Buy more online ads
+- [ ] Make readers click more times to get an answer
+- [ ] Repeat the same phrase on every page
 
 ### Explanation
 
-Answer Engine Optimization focuses on answering people's questions clearly. It overlaps with useful content and GEO practice.
+AEO starts with the questions people ask and makes the answers easy to find and understand.
 
 ### Want to learn more
 
@@ -1112,18 +1112,18 @@ Put the steps in the order someone will perform them. For a citation audit, choo
 
 ### Question
 
-When is a table useful in an answer?
+When does a table make an answer easier to understand?
 
 ### Answers
 
 - [x] When it compares the same features across several options
-- [ ] When it replaces every explanation
-- [ ] When its cells contain only keywords
-- [ ] When its headings hide the comparison
+- [ ] When it replaces all the explanation, even where more detail is needed
+- [ ] When it lists keywords without saying what they mean
+- [ ] When it uses vague labels for the rows and columns
 
 ### Explanation
 
-Use clear headings and the same criteria for each option so readers can compare like with like.
+A table helps readers compare options side by side, such as checking the price and storage for each plan.
 
 ### Want to learn more
 
@@ -1312,18 +1312,18 @@ A question heading can show readers exactly what the next section will answer. H
 
 ### Question
 
-A sentence says 'it improves visibility.' How can you clarify it?
+The sentence “It improves visibility” is vague. How can you make it clearer?
 
 ### Answers
 
-- [x] Name what 'it' refers to and the type of visibility
-- [ ] Add more instances of 'it'
-- [ ] Remove the preceding explanation
-- [ ] Put the statement in a smaller font
+- [x] Name what helps and say what people can find and where
+- [ ] Repeat the word “it” several times
+- [ ] Remove the details from the paragraph before it
+- [ ] Use smaller text for the sentence
 
 ### Explanation
 
-Explicit subjects reduce ambiguity in extracted or summarized passages.
+Name the thing you mean and where people can find it. For example, “Adding a store address helps shoppers find the business in Google Maps.”
 
 ### Want to learn more
 
@@ -1362,18 +1362,18 @@ A claim about guaranteed recommendations needs evidence strong enough to establi
 
 ### Question
 
-What context should accompany a product's price?
+When you list a product’s price, what else should you include?
 
 ### Answers
 
-- [ ] Only the word 'cheap'
-- [ ] An undated screenshot without a plan name
-- [x] When the price was checked and what plan it applies to
-- [ ] A claim that prices never change
+- [ ] A label that says “cheap”
+- [ ] A screenshot without a date or plan name
+- [x] The plan name and the date you checked the price
+- [ ] A promise that the price won’t change
 
 ### Explanation
 
-Time-sensitive facts need dates and context, with a source for verification.
+Prices can change and vary by plan. Naming the plan and date helps readers check whether the price still applies.
 
 ### Want to learn more
 
@@ -1437,18 +1437,18 @@ Lead with the sentence that directly answers the question. Give the reader conte
 
 ### Question
 
-How should a guide define the scope of advice about Google's AI Overviews?
+If your advice is based on Google’s AI Overviews, what should you tell readers?
 
 ### Answers
 
-- [ ] Say all AI products follow the same rules
-- [x] State that the advice applies to AI Overviews
-- [ ] Say all AI answers use the same index
-- [ ] Say every assistant uses the same reporting tools
+- [ ] The advice works for every AI tool
+- [x] The advice applies to Google’s AI Overviews
+- [ ] All AI tools search the same list of websites
+- [ ] All AI tools measure results the same way
 
 ### Explanation
 
-Platforms differ. Product-specific claims should identify their scope.
+Name the tool or feature you tested. Readers need that detail to decide where they can use your advice.
 
 ### Want to learn more
 
@@ -1612,18 +1612,18 @@ Both SEO and GEO benefit from pages that people and search systems can access an
 
 ### Question
 
-What does retrieval mean in a search-backed AI answer?
+In AI search, what does “retrieval” mean?
 
 ### Answers
 
-- [x] Finding relevant information to help answer the question
-- [ ] Training a new model for every visitor
-- [ ] Approving every source as true
-- [ ] Buying a banner advert
+- [x] Finding information that can help answer the question
+- [ ] Training a new AI model for each visitor
+- [ ] Checking that every source is correct
+- [ ] Writing the final answer
 
 ### Explanation
 
-Retrieval brings information into the answer process. Finding a source does not automatically prove that its claims are correct.
+Retrieval is the step where the system looks for relevant information. It can then use that information to write the answer.
 
 ### Want to learn more
 
@@ -1637,18 +1637,18 @@ Retrieval is the step where a search-backed system looks for relevant informatio
 
 ### Question
 
-What happens during generation in an AI search experience?
+In AI search, what does “generation” mean?
 
 ### Answers
 
-- [ ] Every source page is copied in full
-- [x] The system produces an answer using its available context
-- [ ] The publisher controls every word of the answer
-- [ ] Every possible website is consulted
+- [ ] Copying every source page in full
+- [x] Writing an answer using the information available
+- [ ] Letting a website owner write the AI’s reply
+- [ ] Searching every website on the web
 
 ### Explanation
 
-Generated responses are composed by the system and may summarize selected information.
+During generation, the AI puts together the reply you see. It may summarize information from several sources.
 
 ### Want to learn more
 
@@ -1762,18 +1762,18 @@ Use a recognizable organization name across your site and important profiles. Ad
 
 ### Question
 
-How can a site build credibility as a source?
+How can you make your website a source people can trust?
 
 ### Answers
 
-- [ ] Invent expert endorsements
-- [ ] Hide claims in invisible text
-- [x] Publish useful, accurate, verifiable information
-- [ ] Publish the same page on hundreds of URLs
+- [ ] Invent quotes from experts
+- [ ] Hide claims in text visitors can’t see
+- [x] Publish accurate, useful information that readers can check
+- [ ] Copy the same page to hundreds of web addresses
 
 ### Explanation
 
-Helpful source material gives readers a reason to trust it; source selection is still not guaranteed.
+Support important claims with sources or explain how you tested them so readers can check your work.
 
 ### Want to learn more
 
@@ -1837,18 +1837,18 @@ Google describes query fan-out as issuing related searches to explore parts of a
 
 ### Question
 
-How should content handle a comparison with several requirements?
+How should you answer someone comparing products by price, battery life, and weight?
 
 ### Answers
 
-- [ ] Repeat only the head keyword
-- [x] Address each requirement and explain the tradeoffs
-- [ ] Answer an unrelated easier question
-- [ ] Hide important differences
+- [ ] Repeat the product names throughout the answer
+- [x] Compare all three features and explain what you gain or give up with each option
+- [ ] Answer a simpler question about a different product
+- [ ] Leave out the differences between the products
 
 ### Explanation
 
-Complex questions may combine several needs; useful source material addresses those needs clearly.
+Cover each feature the reader asked about. A lighter product might cost more, so show how the options differ.
 
 ### Want to learn more
 
@@ -2062,18 +2062,18 @@ Count the 12 answers that mention your brand. Divide by the 40 answers you check
 
 ### Question
 
-A report says '50% AI citation rate.' What must it explain?
+A report says the AI citation rate was 50%. What do you need to know to understand that number?
 
 ### Answers
 
-- [ ] The brand's logo
-- [ ] The team's target only
-- [x] What counts as a citation and how many answers were tested
-- [ ] The website's colors
+- [ ] Which logo the brand uses
+- [ ] What percentage the team hoped to reach
+- [x] What counted as a citation and how many answers were checked
+- [ ] What colors the website uses
 
 ### Explanation
 
-A percentage needs a clear counting rule and total. Otherwise, readers cannot tell what the 50% describes.
+For example, 50% could mean 10 of 20 answers linked to the site. The report should explain what it counted and the total it checked.
 
 ### Want to learn more
 
@@ -2137,18 +2137,18 @@ Record the metric before making the change you want to evaluate. Keep the prompt
 
 ### Question
 
-Which prompts best reflect how customers might discover a brand?
+Which questions should you test to see how customers might find a brand through AI search?
 
 ### Answers
 
-- [ ] Only prompts explicitly asking for its brand
-- [x] Relevant questions across its customers' needs
-- [ ] Only the one prompt where it appears first
-- [ ] Random questions unrelated to its market
+- [ ] Only questions that name the brand
+- [x] Questions about different problems those customers need to solve
+- [ ] Only the question where the brand already comes first
+- [ ] Random questions unrelated to what the brand offers
 
 ### Explanation
 
-Prompt selection determines what the audit represents. Cherry-picked prompts create a misleading picture.
+Try questions customers might ask at different stages, such as how to solve a problem or how to choose between products.
 
 ### Want to learn more
 
@@ -2212,18 +2212,18 @@ A referral visit is recorded when someone arrives and analytics can identify the
 
 ### Question
 
-Why assess the accuracy of a brand mention in an AI answer?
+Why check what an AI answer says about your brand?
 
 ### Answers
 
-- [x] A visible but incorrect description can mislead users
-- [ ] Every mention has identical value
-- [ ] Accuracy matters only after a sale
-- [ ] Any mention proves the source is current
+- [x] Wrong details can mislead customers
+- [ ] Every mention is equally helpful
+- [ ] Accuracy matters only after someone buys something
+- [ ] Any mention proves the AI used current information
 
 ### Explanation
 
-Exposure quality matters alongside frequency. Record wrong or outdated claims for investigation.
+An AI answer can mention your brand and still give an old price or describe a service you no longer offer.
 
 ### Want to learn more
 
@@ -2237,18 +2237,18 @@ A brand can appear often while being described inaccurately. Check claims about 
 
 ### Question
 
-How can you compare competitors fairly in an AI audit?
+How can you fairly compare how often two brands appear in AI answers?
 
 ### Answers
 
-- [ ] Give each brand only favorable prompts
-- [x] Use the same prompts and observation conditions
-- [ ] Compare different months without recording dates
-- [ ] Count ads for one brand and citations for another
+- [ ] Ask different questions that favor each brand
+- [x] Use the same questions, AI tool, and settings for both brands
+- [ ] Test each brand in a different month and leave out the dates
+- [ ] Count ads for one brand and source links for the other
 
 ### Explanation
 
-Comparable conditions reduce avoidable bias in a visibility comparison.
+Keep the questions and test conditions the same so differences in the results are easier to interpret.
 
 ### Want to learn more
 
@@ -2262,18 +2262,18 @@ Run the same prompts for every brand in the comparison. Keep the platform, local
 
 ### Question
 
-Which objective connects GEO reporting to business needs?
+How can you connect a report on AI search visibility to business goals?
 
 ### Answers
 
-- [ ] Maximize mentions on unrelated prompts
-- [ ] Count only the longest generated answers
-- [x] Track relevant visibility alongside qualified visits or leads
-- [ ] Treat every appearance as a completed sale
+- [ ] Track mentions in answers unrelated to the business
+- [ ] Count only the longest AI answers
+- [x] Track relevant AI mentions alongside visits from potential customers or sales inquiries
+- [ ] Count every appearance as a sale
 
 ### Explanation
 
-Choose outcomes that matter to the audience and organization, with visibility as one part of the picture.
+Appearing in a relevant answer is one step. Visits and sales inquiries help show what happens after people discover the business.
 
 ### Want to learn more
 
@@ -2287,18 +2287,18 @@ Start with a business outcome such as qualified enquiries. Track whether the bra
 
 ### Question
 
-You test five prompts. How should the report describe its scope?
+You tested five questions in AI search. How should you describe the results?
 
 ### Answers
 
-- [ ] A complete picture of every AI answer
-- [ ] Proof of permanent market leadership
-- [ ] A census of all future customers
-- [x] Results from five tested prompts
+- [ ] A complete picture of all AI answers
+- [ ] Proof the brand will always come first
+- [ ] A count of everyone who might become a customer
+- [x] Results from the five questions you tested
 
 ### Explanation
 
-State sampling limits so a narrow audit is not interpreted as universal coverage.
+Tell readers how many questions you tested so they know how much the report covers.
 
 ### Want to learn more
 
@@ -2312,18 +2312,18 @@ List the five prompts and the platform where you ran them. Explain why you chose
 
 ### Question
 
-A report counts linked citations. Which observation qualifies?
+You’re counting AI answers that link to your site as a source. What counts?
 
 ### Answers
 
-- [x] A source link to the measured domain in the answer
-- [ ] A brand name with no link
-- [ ] A browser bookmark outside the answer
-- [ ] A guess about what the model read
+- [x] A source link in the answer that leads to your site
+- [ ] Your brand name in the answer without a link
+- [ ] A bookmark to your site in your browser
+- [ ] A guess that the AI read your site
 
 ### Explanation
 
-Use an explicit counting rule and apply it consistently.
+Check where the source link leads before counting it. A link to your page meets the rule in this report.
 
 ### Want to learn more
 
@@ -2462,18 +2462,18 @@ A coverage map lists the customer topics represented in your prompt set. It migh
 
 ### Question
 
-Which dashboard label states the sample result accurately?
+Your brand appeared in 18 of the 60 AI answers you checked. Which dashboard label reports that accurately?
 
 ### Answers
 
-- [ ] Brand owns 30% of all AI conversations
-- [ ] Brand will receive 30% of all sales
-- [x] Brand mentioned in 18 of 60 sampled answers
-- [ ] Brand is guaranteed to appear tomorrow
+- [ ] Brand appeared in 30% of all AI answers
+- [ ] Brand earned 30% of all sales
+- [x] Brand mentioned in 18 of 60 answers checked
+- [ ] Brand will appear in 30% of future answers
 
 ### Explanation
 
-Concrete counts and scope make a sample result interpretable.
+Give both counts so readers know how often the brand appeared and how many answers you checked.
 
 ### Want to learn more
 
