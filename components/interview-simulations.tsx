@@ -6,11 +6,18 @@ import {
   ArrowRight,
   ChartNoAxesColumnIncreasing,
   MessagesSquare,
+  Wrench,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { interviews } from "@/lib/interviews";
 
 type Attempt = { round: number; answers: string[] };
+
+const roleIcons = {
+  seo: ChartNoAxesColumnIncreasing,
+  geo: MessagesSquare,
+  "technical-seo": Wrench,
+};
 
 export function InterviewSimulations() {
   const [selectedId, setSelectedId] = useState<string | null>(null);
@@ -37,12 +44,11 @@ export function InterviewSimulations() {
         </h1>
         <p>
           Choose a role and talk through what you’d do in everyday situations
-          on the job. Compare your answers with the interviewer’s notes at the end.
+          on the job. Compare your answers with the suggested responses at the end.
         </p>
         <div className="interview-cases">
           {interviews.map((item) => {
-            const Icon =
-              item.id === "seo" ? ChartNoAxesColumnIncreasing : MessagesSquare;
+            const Icon = roleIcons[item.id];
             const attempt = attempts[item.id];
             const action = !attempt
               ? "Start interview"
@@ -155,7 +161,7 @@ export function InterviewSimulations() {
             Interview debrief
           </h2>
           <p>
-            Compare your reasoning with the interviewer’s notes. What evidence
+            Compare your reasoning with the suggested responses. What evidence
             would lead you to a different decision?
           </p>
           {rounds.map((item, index) => (
@@ -164,7 +170,7 @@ export function InterviewSimulations() {
               <p>{item.prompt}</p>
               <h4>Your response</h4>
               <p className="interview-transcript">{attempt.answers[index]}</p>
-              <h4>Interviewer’s notes</h4>
+              <h4>Suggested response</h4>
               <p>{item.notes}</p>
             </article>
           ))}
