@@ -18,6 +18,9 @@ test("interview practice keeps each role's answers separate from quiz progress",
   await expect(
     page.getByRole("heading", { name: "Choose your level" }),
   ).toHaveCount(0);
+  await expect(
+    page.getByRole("button", { name: "Start interview for Technical SEO Specialist" }),
+  ).toBeVisible();
 
   for (const item of interviews) {
     expect(item.rounds.length).toBeGreaterThanOrEqual(10);
@@ -69,6 +72,6 @@ test("interview practice keeps each role's answers separate from quiz progress",
   }
   await expect(
     page.getByRole("button", { name: /^Review answers for/ }),
-  ).toHaveCount(2);
+  ).toHaveCount(interviews.length);
   expect(await quizState()).toBe(originalQuiz);
 });
