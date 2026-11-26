@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { Activity, useEffect, useRef, useState, type ReactNode } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import {
@@ -9,6 +9,7 @@ import {
   ArrowRight,
   ArrowUpRight,
   BookOpen,
+  BriefcaseBusiness,
   ChartNoAxesColumnIncreasing,
   Check,
   CheckCheck,
@@ -48,6 +49,7 @@ import { Input } from "@/components/ui/input";
 import { Separator } from "@/components/ui/separator";
 import { ThemeSwitcher } from "@/components/theme-switcher";
 import { BonusRound } from "@/components/bonus-round";
+import { InterviewSimulations } from "@/components/interview-simulations";
 import {
   Accordion,
   AccordionContent,
@@ -83,7 +85,7 @@ import {
   type QuizMode,
 } from "@/lib/quiz-session";
 
-type View = "learn" | "glossary" | "progress";
+type View = "learn" | "interviews" | "glossary" | "progress";
 
 function LearnMore({ text }: { text: string }) {
   const content: ReactNode[] = [];
@@ -114,6 +116,7 @@ function LearnMore({ text }: { text: string }) {
 
 const navigation = [
   { id: "learn" as const, label: "Learning path", icon: Compass },
+  { id: "interviews" as const, label: "Interview simulations", icon: BriefcaseBusiness },
   { id: "glossary" as const, label: "Glossary", icon: BookOpen },
   {
     id: "progress" as const,
@@ -622,6 +625,7 @@ function LevelWorkspace({
             >
               <Icon size={19} strokeWidth={1.7} />
               <span>{label}</span>
+              {id === "interviews" && <span className="interview-beta">Beta</span>}
               {view === id && <span className="nav-active-dot" />}
             </Button>
           ))}
@@ -686,7 +690,10 @@ function LevelWorkspace({
           </div>
         </header>
         <main id="main-content" className="main-content">
-          <section className="hero">
+          <Activity mode={view === "interviews" ? "visible" : "hidden"}>
+            <InterviewSimulations />
+          </Activity>
+          {view !== "interviews" && <section className="hero">
             <div className="hero-copy">
               <div className="eyebrow">
                 <span /> THE HAPPY CHAMELEON LEARNING SPACE
@@ -721,7 +728,7 @@ function LevelWorkspace({
               </p>
             </div>
             <DiscoveryArt />
-          </section>
+          </section>}
 
           {view === "learn" && hasUnfinishedQuiz && (
             <Card className="quiz-card resume-card">
@@ -764,7 +771,7 @@ function LevelWorkspace({
               onStart={setOpenQuizSessionId}
             />
           ) : (
-            view !== "glossary" && levelPicker
+            (view === "learn" || view === "progress") && levelPicker
           )}
 
           {view === "learn" && (
