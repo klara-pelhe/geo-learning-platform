@@ -138,7 +138,7 @@ function validAttempt(value: unknown, level: Level): value is QuizProgress {
       (typeof p.sessionId === "string" &&
         p.sessionId.length > 0 &&
         p.sessionId.length < 100)) &&
-    isQuizLength(p.quizLength) &&
+    isQuizLength(p.quizLength, p.mode) &&
     p.questionIds.length === (idle ? 0 : p.quizLength) &&
     new Set(p.questionIds).size === p.questionIds.length &&
     p.questionIds.every((id) => allowedIds.has(id)) &&
@@ -261,7 +261,7 @@ export function beginSession(
   if (
     state.level !== level ||
     previous.sessionId !== null ||
-    !isQuizLength(quizLength) ||
+    !isQuizLength(quizLength, mode) ||
     (timeLimit !== null && !TIMER_LIMITS.some((limit) => limit === timeLimit))
   )
     return;

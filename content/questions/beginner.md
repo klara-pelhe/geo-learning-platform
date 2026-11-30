@@ -2503,3 +2503,2103 @@ Use the finding to investigate meaningful content and accessibility gaps, then m
 ### Want to learn more
 
 Look at the answers and sources for the topic where visibility was weak. Check whether your relevant pages are accessible and answer the questions customers ask. Improve the gaps you can verify, then rerun the same prompts. The [technical SEO guide for AI search](https://klarapelhe.rs/en/technical-seo-for-ai-search) offers checks for access, indexing, and visible content.
+
+## beginner-ai-google-model
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Google’s Gemini models](https://ai.google.dev/gemini-api/docs/models)
+
+### Question
+
+Which AI model family does Google make?
+
+### Answers
+
+- [ ] Claude
+- [x] Gemini
+- [ ] GPT
+- [ ] Llama
+
+### Explanation
+
+Google makes Gemini.
+
+## beginner-ai-claude-maker
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Anthropic’s model guide](https://platform.claude.com/docs/en/models/overview)
+
+### Question
+
+Who makes Claude?
+
+### Answers
+
+- [ ] Meta
+- [ ] Google
+- [ ] OpenAI
+- [x] Anthropic
+
+### Explanation
+
+Haiku, Sonnet, and Opus are all members of Anthropic’s Claude family.
+
+## beginner-ai-frontier-model
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Frontier AI definition](https://www.gov.uk/government/publications/emerging-processes-for-frontier-ai-safety/emerging-processes-for-frontier-ai-safety)
+
+### Question
+
+What does “frontier model” mean?
+
+### Answers
+
+- [x] One of the most capable AI models available
+- [ ] A model still being tested in private
+- [ ] The newest model from any company
+- [ ] A model that can search the web
+
+### Explanation
+
+“Frontier” describes how capable a model is compared with other models available at the time.
+
+## beginner-ai-b004
+
+- Status: published
+- Topic: AI in Practice
+- Source: [OpenAI’s model catalog](https://developers.openai.com/api/docs/models/all)
+
+### Question
+
+Which company develops the GPT family?
+
+### Answers
+
+- [ ] Mistral AI
+- [ ] Anthropic
+- [x] OpenAI
+- [ ] Meta
+
+### Explanation
+
+GPT is the name OpenAI uses for several of its models.
+
+## beginner-ai-b005
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Meta Llama model card](https://huggingface.co/meta-llama/Llama-3.3-70B-Instruct)
+
+### Question
+
+Which animal name is also a family of AI models from Meta?
+
+### Answers
+
+- [ ] Falcon
+- [x] Llama
+- [ ] Panda
+- [ ] Python
+
+### Explanation
+
+Meta publishes Llama models, including versions that follow instructions.
+
+## beginner-ai-b006
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Google’s Gemma models](https://ai.google.dev/gemma/docs)
+
+### Question
+
+Which family of open models does Google publish for people to run themselves?
+
+### Answers
+
+- [ ] Llama
+- [ ] Claude
+- [ ] Command
+- [x] Gemma
+
+### Explanation
+
+Google provides Gemma model files for developers to use under its terms.
+
+## beginner-ai-b007
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Anthropic’s model catalog](https://platform.claude.com/docs/en/models/overview)
+
+### Question
+
+Which set of names belongs to the Claude family?
+
+### Answers
+
+- [ ] Command, Embed, Rerank
+- [ ] Gemma, Gemini, Lyria
+- [x] Haiku, Sonnet, Opus
+- [ ] GPT, Whisper, Codex
+
+### Explanation
+
+Anthropic uses names drawn from poetry and music for these Claude models.
+
+## beginner-ai-b008
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Cohere model catalog](https://docs.cohere.com/docs/models)
+
+### Question
+
+Which company publishes models named Command and Rerank?
+
+### Answers
+
+- [ ] Google
+- [x] Cohere
+- [ ] OpenAI
+- [ ] Meta
+
+### Explanation
+
+These are names in Cohere’s model catalog.
+
+## beginner-ai-b009
+
+- Status: published
+- Topic: AI in Practice
+- Source: [OpenAI’s Whisper](https://openai.com/index/whisper/)
+
+### Question
+
+What was OpenAI’s Whisper built to recognize?
+
+### Answers
+
+- [ ] Faces in photos
+- [ ] Rows in a table
+- [x] Spoken words
+- [ ] Objects in videos
+
+### Explanation
+
+Whisper learns from audio paired with written text.
+
+## beginner-ai-b010
+
+- Status: published
+- Topic: AI in Practice
+- Source: [DeepSeek-R1](https://huggingface.co/deepseek-ai/DeepSeek-R1)
+
+### Question
+
+What kind of task is DeepSeek-R1 known for?
+
+### Answers
+
+- [ ] Editing photographs
+- [x] Reasoning through problems
+- [ ] Generating songs
+- [ ] Cloning a speaking voice
+
+### Explanation
+
+R1 was developed for reasoning tasks such as mathematics.
+
+## beginner-ai-b011
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Qwen model card](https://huggingface.co/Qwen/Qwen3-8B)
+
+### Question
+
+On the model card for Qwen3-8B, what does the B in 8B stand for?
+
+### Answers
+
+- [ ] Batch
+- [ ] Byte
+- [x] Billion
+- [ ] Browser
+
+### Explanation
+
+This part of a model name describes its approximate number of parameters in billions.
+
+## beginner-ai-b012
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Meta’s Segment Anything](https://ai.meta.com/sam2/)
+
+### Question
+
+What can Meta’s Segment Anything Model 2 help you do?
+
+### Answers
+
+- [ ] Write the video’s music
+- [ ] Read the credits aloud
+- [ ] Translate the video’s dialogue
+- [x] Outline an object in a video
+
+### Explanation
+
+It can mark the pixels that belong to a selected object across frames.
+
+## beginner-ai-b013
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Mistral document reader](https://docs.mistral.ai/studio/document-processing/basic-ocr)
+
+### Question
+
+What is Mistral OCR designed to read?
+
+### Answers
+
+- [ ] Motion sensors
+- [x] Scanned documents
+- [ ] Voice messages
+- [ ] Music tracks
+
+### Explanation
+
+OCR turns marks on a page into text you can work with.
+
+## beginner-ai-b014
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Anthropic’s model catalog](https://platform.claude.com/docs/en/models/overview)
+
+### Question
+
+In the Claude family, which model would you try first for very fast, simple labeling?
+
+### Answers
+
+- [ ] Gemini Pro
+- [ ] Opus
+- [ ] Fable
+- [x] Haiku
+
+### Explanation
+
+Anthropic positions Haiku for quick tasks such as assigning labels.
+
+## beginner-ai-b015
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Anthropic’s model catalog](https://platform.claude.com/docs/en/models/overview)
+
+### Question
+
+Which name completes the model name “Claude ___” in Anthropic’s catalog?
+
+### Answers
+
+- [x] Sonnet
+- [ ] Whisper
+- [ ] Llama
+- [ ] Gemma
+
+### Explanation
+
+Sonnet is a member of the Claude family.
+
+## beginner-ai-b016
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Google’s model catalog](https://ai.google.dev/gemini-api/docs/models)
+
+### Question
+
+Which Gemini 4 model does Google describe as its strongest for reasoning?
+
+### Answers
+
+- [ ] Gemma
+- [ ] Flash-Lite
+- [ ] Hydrogen
+- [x] Carbon
+
+### Explanation
+
+Google points to Carbon for difficult work that takes several steps.
+
+## beginner-ai-b017
+
+- Status: published
+- Topic: AI in Practice
+- Source: [OpenAI’s model catalog](https://developers.openai.com/api/docs/models/all)
+
+### Question
+
+GPT-Image produces which kind of result?
+
+### Answers
+
+- [x] A picture
+- [ ] A music track
+- [ ] A video transcript
+- [ ] A voice recording
+
+### Explanation
+
+OpenAI lists GPT-Image in its image creation and editing family.
+
+## beginner-ai-b018
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Google’s model catalog](https://ai.google.dev/gemini-api/docs/models)
+
+### Question
+
+What kind of content is Google’s Lyria designed to create?
+
+### Answers
+
+- [ ] Maps
+- [x] Music
+- [ ] Spreadsheets
+- [ ] Transcripts
+
+### Explanation
+
+Lyria is Google’s music generation family.
+
+## beginner-ai-b019
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Mistral model catalog](https://docs.mistral.ai/models)
+
+### Question
+
+Which name in Mistral’s catalog points to speech and audio models?
+
+### Answers
+
+- [x] Voxtral
+- [ ] Mistral OCR
+- [ ] Devstral
+- [ ] Codestral
+
+### Explanation
+
+Voxtral is the audio family in Mistral’s lineup.
+
+## beginner-ai-b020
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Generating video](https://ai.google.dev/gemini-api/docs/video)
+
+### Question
+
+What kind of result would you expect from a Google Veo model?
+
+### Answers
+
+- [x] A video clip
+- [ ] A list of text labels
+- [ ] A voice transcript
+- [ ] A search ranking
+
+### Explanation
+
+Veo makes moving images from prompts.
+
+## beginner-ai-b021
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Cohere model catalog](https://docs.cohere.com/docs/models)
+
+### Question
+
+What does a model named Cohere Rerank help arrange?
+
+### Answers
+
+- [ ] Audio clips by volume
+- [ ] Words in alphabetical order
+- [ ] Tasks by due date
+- [x] Search results
+
+### Explanation
+
+Rerank orders candidate results by their relevance to a query.
+
+## beginner-ai-b022
+
+- Status: published
+- Topic: AI in Practice
+- Source: [OpenAI’s model catalog](https://developers.openai.com/api/docs/models/all)
+
+### Question
+
+Which OpenAI model name points to a model for live voice conversations?
+
+### Answers
+
+- [ ] GPT-Transcribe
+- [ ] GPT-Image
+- [ ] GPT-Image Flare
+- [x] GPT-Live
+
+### Explanation
+
+A live voice model can take part in a spoken exchange.
+
+## beginner-ai-b023
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Mistral model catalog](https://docs.mistral.ai/models)
+
+### Question
+
+Which Mistral model name suggests a tool for writing code?
+
+### Answers
+
+- [ ] Mistral OCR
+- [ ] Voxtral
+- [ ] Lyria
+- [x] Codestral
+
+### Explanation
+
+Codestral is designed for programming tasks.
+
+## beginner-ai-b024
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Writing prompts](https://ai.google.dev/gemini-api/docs/prompting-strategies)
+
+### Question
+
+What is a prompt?
+
+### Answers
+
+- [ ] The speed of its reply
+- [ ] The name of its maker
+- [ ] The model’s price
+- [x] The request you give a model
+
+### Explanation
+
+A prompt can be a simple instruction such as “Summarize this note.”
+
+## beginner-ai-b025
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Google’s model catalog](https://ai.google.dev/gemini-api/docs/models)
+
+### Question
+
+What does multimodal mean?
+
+### Answers
+
+- [ ] The model has several owners
+- [ ] The model always gives several answers
+- [x] The model can work with more than one kind of content
+- [ ] The model has several prices
+
+### Explanation
+
+Text, images, and audio are different kinds of content.
+
+## beginner-ai-b026
+
+- Status: published
+- Topic: AI in Practice
+- Source: [OpenAI’s model catalog](https://developers.openai.com/api/docs/models/all)
+
+### Question
+
+A model page lists text as its output. What is the output?
+
+### Answers
+
+- [ ] What the model costs
+- [x] What the model gives back
+- [ ] What you type before starting
+- [ ] What you upload
+
+### Explanation
+
+For example, a written caption can be the output for an uploaded photo.
+
+## beginner-ai-b027
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Tokens](https://ai.google.dev/gemini-api/docs/tokens)
+
+### Question
+
+What is a token in a text model?
+
+### Answers
+
+- [x] A unit the model uses to process text
+- [ ] A link to a source
+- [ ] A minute of computing time
+- [ ] A score for a correct answer
+
+### Explanation
+
+A token can be part of a word, a word, or punctuation.
+
+## beginner-ai-b028
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Long documents](https://ai.google.dev/gemini-api/docs/long-context)
+
+### Question
+
+What is a context window?
+
+### Answers
+
+- [ ] How long the app stays open
+- [ ] How soon a reply appears
+- [x] How much material a model can consider at once
+- [ ] How big the chat looks on screen
+
+### Explanation
+
+The window limits the amount of information available for a response.
+
+## beginner-ai-b029
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Anthropic’s model catalog](https://platform.claude.com/docs/en/models/overview)
+
+### Question
+
+A model has a knowledge cutoff. What does that date describe?
+
+### Answers
+
+- [x] How recent its training knowledge is
+- [ ] When your subscription renews
+- [ ] When your chat closes
+- [ ] When its next version arrives
+
+### Explanation
+
+A model may need another source for events after that date.
+
+## beginner-ai-b030
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Google’s Gemma models](https://ai.google.dev/gemma/docs)
+
+### Question
+
+What can you download when a model has open weights?
+
+### Answers
+
+- [ ] Every computer used to train it
+- [x] The learned numbers used by the model
+- [ ] The private account of its maker
+- [ ] Every chat that trained it
+
+### Explanation
+
+The weights are the learned values needed to run the model.
+
+## beginner-ai-b031
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Reading a model card](https://huggingface.co/docs/hub/model-cards)
+
+### Question
+
+What is a model card?
+
+### Answers
+
+- [ ] A picture made by a model
+- [ ] A password for a chat app
+- [ ] A bill for one conversation
+- [x] A page describing a model and its intended uses
+
+### Explanation
+
+A model card can explain capabilities, limits, and license terms.
+
+## beginner-ai-b032
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Testing model answers](https://developers.openai.com/api/docs/guides/evaluation-best-practices)
+
+### Question
+
+What is a benchmark for AI models?
+
+### Answers
+
+- [ ] A list of monthly prices
+- [ ] A name for a chat window
+- [x] A set of tasks used to compare performance
+- [ ] A model’s release date
+
+### Explanation
+
+Models can be scored on the same tasks to make a comparison.
+
+## beginner-ai-b033
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Measuring speed](https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-latency)
+
+### Question
+
+What does latency tell you about a model?
+
+### Answers
+
+- [x] How long you wait for a response
+- [ ] How many users gave it a rating
+- [ ] How many languages it knows
+- [ ] How much data trained it
+
+### Explanation
+
+A shorter wait generally means lower latency.
+
+## beginner-ai-b034
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Writing prompts](https://ai.google.dev/gemini-api/docs/prompting-strategies)
+
+### Question
+
+Which request asks a model to summarize?
+
+### Answers
+
+- [ ] Translate this into Spanish
+- [x] Give me the three main points
+- [ ] Copy every word exactly
+- [ ] List every comma
+
+### Explanation
+
+A summary keeps the central ideas and leaves out detail.
+
+## beginner-ai-b035
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Writing prompts](https://ai.google.dev/gemini-api/docs/prompting-strategies)
+
+### Question
+
+Which request asks for a translation?
+
+### Answers
+
+- [ ] Shorten this Italian note
+- [x] Write this Italian note in English
+- [ ] Check its spelling
+- [ ] Count its sentences
+
+### Explanation
+
+Translation carries the meaning from one language into another.
+
+## beginner-ai-b036
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Writing prompts](https://ai.google.dev/gemini-api/docs/prompting-strategies)
+
+### Question
+
+A model puts each email into “billing” or “delivery.” What is it doing?
+
+### Answers
+
+- [x] Sorting messages into categories
+- [ ] Translating messages
+- [ ] Correcting spelling
+- [ ] Writing a summary
+
+### Explanation
+
+Giving an item one of a set of labels is called classification.
+
+## beginner-ai-b037
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Structured answers](https://ai.google.dev/gemini-api/docs/structured-output)
+
+### Question
+
+A model copies the invoice number from a receipt. What is it doing?
+
+### Answers
+
+- [ ] Ranking the products
+- [ ] Estimating the total
+- [x] Picking out a specific detail
+- [ ] Rewriting the receipt
+
+### Explanation
+
+Finding a named piece of information is called extraction.
+
+## beginner-ai-b038
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Writing prompts](https://ai.google.dev/gemini-api/docs/prompting-strategies)
+
+### Question
+
+Which request asks a model to change the tone of a note?
+
+### Answers
+
+- [ ] Find the date in it
+- [x] Make it sound friendlier
+- [ ] Count the names in it
+- [ ] Translate it into French
+
+### Explanation
+
+Tone describes how the words sound to a reader.
+
+## beginner-ai-b039
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Writing prompts](https://ai.google.dev/gemini-api/docs/prompting-strategies)
+
+### Question
+
+You want a first draft of an invitation. What should you give the model?
+
+### Answers
+
+- [ ] Only a greeting you like
+- [ ] Only the closing signature
+- [x] The event details
+- [ ] Only a suggested subject line
+
+### Explanation
+
+The event, audience, date, and place give the draft something to say.
+
+## beginner-ai-b040
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Writing prompts](https://ai.google.dev/gemini-api/docs/prompting-strategies)
+
+### Question
+
+Which task asks for ideas rather than a single fact?
+
+### Answers
+
+- [ ] Find the author on this page
+- [x] Suggest names for our book club
+- [ ] Copy the title on this cover
+- [ ] Read the date on this ticket
+
+### Explanation
+
+Many different book club names could fit the request.
+
+## beginner-ai-b041
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Writing prompts](https://ai.google.dev/gemini-api/docs/prompting-strategies)
+
+### Question
+
+Which answer format works best for a packing checklist?
+
+### Answers
+
+- [x] One item per line
+- [ ] A photo caption
+- [ ] A greeting and signature
+- [ ] A paragraph about travel
+
+### Explanation
+
+Separate lines make individual items easy to check off.
+
+## beginner-ai-b042
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Writing prompts](https://ai.google.dev/gemini-api/docs/prompting-strategies)
+
+### Question
+
+You ask for a rewrite “for an eight-year-old.” What did you specify?
+
+### Answers
+
+- [ ] The time limit
+- [ ] The file type
+- [x] The audience
+- [ ] The source language
+
+### Explanation
+
+Knowing the reader helps the model choose suitable words.
+
+## beginner-ai-b043
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Writing prompts](https://ai.google.dev/gemini-api/docs/prompting-strategies)
+
+### Question
+
+What is an example of a follow-up request?
+
+### Answers
+
+- [x] Make your last answer shorter
+- [ ] Check the subscription price
+- [ ] Open a new account
+- [ ] Change the app icon
+
+### Explanation
+
+A follow-up builds on something already said in the conversation.
+
+## beginner-ai-b044
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Understanding images](https://ai.google.dev/gemini-api/docs/image-understanding)
+
+### Question
+
+You want a description of a photo. What should a model be able to accept?
+
+### Answers
+
+- [ ] Only a website name
+- [ ] Only a date
+- [x] An image
+- [ ] Only sound
+
+### Explanation
+
+The photo itself supplies the visual details.
+
+## beginner-ai-b045
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Generating and editing images](https://ai.google.dev/gemini-api/docs/image-generation)
+
+### Question
+
+Which request asks a model to edit an existing image?
+
+### Answers
+
+- [ ] Count its wheels
+- [ ] Read the label on the bicycle
+- [x] Give the bicycle in this photo a blue frame
+- [ ] Describe the bicycle
+
+### Explanation
+
+Editing changes the picture you supplied.
+
+## beginner-ai-b046
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Generating and editing images](https://ai.google.dev/gemini-api/docs/image-generation)
+
+### Question
+
+What is a reference image?
+
+### Answers
+
+- [ ] A link to a pricing page
+- [ ] The time the picture was made
+- [ ] The final written caption
+- [x] A picture supplied to guide the result
+
+### Explanation
+
+A reference can show the shape, colors, or style you want.
+
+## beginner-ai-b047
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Speech generation](https://ai.google.dev/gemini-api/docs/speech-generation)
+
+### Question
+
+Which feature reads a typed story aloud?
+
+### Answers
+
+- [x] Text-to-speech
+- [ ] File search
+- [ ] Image recognition
+- [ ] Speech-to-text
+
+### Explanation
+
+Text-to-speech turns written words into spoken audio.
+
+## beginner-ai-b048
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Working with audio](https://ai.google.dev/gemini-api/docs/audio)
+
+### Question
+
+Which file would help a model identify the sound of applause?
+
+### Answers
+
+- [x] A recording of the room
+- [ ] The guest list
+- [ ] A seating chart
+- [ ] The ticket price
+
+### Explanation
+
+The sound is evidence in the recording.
+
+## beginner-ai-b049
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Understanding video](https://ai.google.dev/gemini-api/docs/video-understanding)
+
+### Question
+
+Which question needs a sequence of video frames?
+
+### Answers
+
+- [x] Did the dog sit before or after the door opened?
+- [ ] What color is this still image?
+- [ ] What word is on this sign?
+- [ ] How many legs does this chair have?
+
+### Explanation
+
+The order of events depends on what happens over time.
+
+## beginner-ai-b050
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Generating video](https://ai.google.dev/gemini-api/docs/video)
+
+### Question
+
+What does a text-to-video model use as its starting point?
+
+### Answers
+
+- [x] A written description of a scene
+- [ ] A finished video only
+- [ ] A spoken transcript only
+- [ ] A file of prices
+
+### Explanation
+
+The description guides the moving scene the model creates.
+
+## beginner-ai-b051
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Understanding images](https://ai.google.dev/gemini-api/docs/image-understanding)
+
+### Question
+
+What does an image caption usually do?
+
+### Answers
+
+- [ ] Show when every object was made
+- [x] Describe what is visible
+- [ ] Prove who owns the photo
+- [ ] Play the sounds in the photo
+
+### Explanation
+
+A caption says in words what the picture shows.
+
+## beginner-ai-b052
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Reading documents](https://ai.google.dev/gemini-api/docs/document-processing)
+
+### Question
+
+A PDF has a chart and a paragraph. Which feature helps a model use both?
+
+### Answers
+
+- [ ] Changing the voice speed
+- [x] Reading the page layout and images
+- [ ] Sorting by filename
+- [ ] Generating music
+
+### Explanation
+
+The visual layout may carry details that plain text misses.
+
+## beginner-ai-b053
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Speech recognition](https://developers.openai.com/api/docs/guides/speech-to-text)
+
+### Question
+
+In a transcript, what is a timestamp?
+
+### Answers
+
+- [ ] The number of words spoken
+- [ ] The file’s price
+- [x] A time showing when something was said
+- [ ] A guess at the speaker’s age
+
+### Explanation
+
+A timestamp lets you jump to that moment in the recording.
+
+## beginner-ai-b054
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Writing prompts](https://ai.google.dev/gemini-api/docs/prompting-strategies)
+
+### Question
+
+Which prompt says exactly how long the answer should be?
+
+### Answers
+
+- [ ] Tell me something interesting
+- [x] Explain it in two sentences
+- [ ] Give me your thoughts
+- [ ] Explain it well
+
+### Explanation
+
+Two sentences is a clear length target.
+
+## beginner-ai-b055
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Writing prompts](https://ai.google.dev/gemini-api/docs/prompting-strategies)
+
+### Question
+
+A prompt includes a sample reply. What can the model learn from it?
+
+### Answers
+
+- [ ] The date of your next meeting
+- [ ] The password for your account
+- [ ] The exact speed of your connection
+- [x] The style and format you want
+
+### Explanation
+
+A sample demonstrates what a suitable answer looks like.
+
+## beginner-ai-b056
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Writing prompts](https://ai.google.dev/gemini-api/docs/prompting-strategies)
+
+### Question
+
+You want the model to keep a quotation word for word. What should you ask?
+
+### Answers
+
+- [x] Copy the quotation exactly
+- [ ] Shorten the quotation
+- [ ] Make the quotation more vivid
+- [ ] Write the quotation from memory
+
+### Explanation
+
+Asking for an exact copy tells the model to preserve the wording.
+
+## beginner-ai-b057
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Writing prompts](https://ai.google.dev/gemini-api/docs/prompting-strategies)
+
+### Question
+
+You need a recipe for two people. Which detail matters most in your request?
+
+### Answers
+
+- [ ] The length of the recipe title
+- [ ] The name of the dish
+- [ ] The order of the cooking steps
+- [x] The number of servings
+
+### Explanation
+
+The serving count helps set the ingredient amounts.
+
+## beginner-ai-b058
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Writing prompts](https://ai.google.dev/gemini-api/docs/prompting-strategies)
+
+### Question
+
+What makes “Write an email” clearer?
+
+### Answers
+
+- [ ] Leave out the subject
+- [x] Say who will read it and what they should know
+- [ ] Use only capital letters
+- [ ] Repeat “email” three times
+
+### Explanation
+
+The recipient and purpose guide the draft.
+
+## beginner-ai-b059
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Structured answers](https://ai.google.dev/gemini-api/docs/structured-output)
+
+### Question
+
+You ask for a table. What do its column headings tell the model?
+
+### Answers
+
+- [x] Which details belong together in each row
+- [ ] How quickly to answer
+- [ ] Which voice to use
+- [ ] How recent the model is
+
+### Explanation
+
+Headings such as “item” and “price” define the table’s fields.
+
+## beginner-ai-b060
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Writing prompts](https://ai.google.dev/gemini-api/docs/prompting-strategies)
+
+### Question
+
+When might the model need to ask you a question first?
+
+### Answers
+
+- [ ] When you ask it to copy one word
+- [ ] When you supply a complete date and venue
+- [ ] When you ask for two bullet points
+- [x] When “book it for Friday” leaves the event unclear
+
+### Explanation
+
+Clarifying which event you mean avoids a guess.
+
+## beginner-ai-b061
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Writing prompts](https://ai.google.dev/gemini-api/docs/prompting-strategies)
+
+### Question
+
+You want a reply in Hungarian. Which instruction is clearest?
+
+### Answers
+
+- [ ] Use a Hungarian name
+- [x] Answer in Hungarian
+- [ ] Write about Hungary
+- [ ] Mention Budapest
+
+### Explanation
+
+A topic or place name does not specify the answer language.
+
+## beginner-ai-b062
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Writing prompts](https://ai.google.dev/gemini-api/docs/prompting-strategies)
+
+### Question
+
+Which instruction keeps a rewrite close to the source?
+
+### Answers
+
+- [ ] Change the ending
+- [ ] Replace all numbers with estimates
+- [x] Keep the names, dates, and amounts as written
+- [ ] Add colorful examples
+
+### Explanation
+
+Listing the details to preserve makes the editing boundary clear.
+
+## beginner-ai-b063
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Structured answers](https://ai.google.dev/gemini-api/docs/structured-output)
+
+### Question
+
+A form asks for a phone number, but the note has none. What is a useful answer?
+
+### Answers
+
+- [ ] The first date in the note
+- [ ] A made-up number
+- [ ] The sender’s street number
+- [x] No phone number given
+
+### Explanation
+
+A missing value should stay visibly missing.
+
+## beginner-ai-b064
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Using Google Search](https://ai.google.dev/gemini-api/docs/google-search)
+
+### Question
+
+Which tool helps an AI answer a question about today’s news?
+
+### Answers
+
+- [ ] Text-to-speech
+- [ ] Image cropping
+- [x] Web search
+- [ ] Voice selection
+
+### Explanation
+
+Search can find material published after the model was trained.
+
+## beginner-ai-b065
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Finding passages in files](https://developers.openai.com/api/docs/guides/tools-file-search)
+
+### Question
+
+Which tool helps an AI find an answer in your uploaded handbook?
+
+### Answers
+
+- [ ] Image editing
+- [ ] Music generation
+- [ ] Voice recording
+- [x] File search
+
+### Explanation
+
+File search looks through documents you make available.
+
+## beginner-ai-b066
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Using Google Search](https://ai.google.dev/gemini-api/docs/google-search)
+
+### Question
+
+What is a citation in an AI answer?
+
+### Answers
+
+- [ ] A second answer in another language
+- [ ] The model’s nickname
+- [x] A reference to a source
+- [ ] The length of the answer
+
+### Explanation
+
+A citation gives the reader somewhere to check a claim.
+
+## beginner-ai-b067
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Using Google Search](https://ai.google.dev/gemini-api/docs/google-search)
+
+### Question
+
+An answer links to a page. What should you check on that page?
+
+### Answers
+
+- [ ] Whether the page looks professional
+- [ ] Whether it mentions the same general topic
+- [ ] Whether it repeats the headline
+- [x] Whether it supports the claim
+
+### Explanation
+
+A link is useful when the source actually backs the statement.
+
+## beginner-ai-b068
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Calling tools](https://ai.google.dev/gemini-api/docs/function-calling)
+
+### Question
+
+What is a tool in an AI app?
+
+### Answers
+
+- [ ] A set of training examples
+- [ ] An example answer in a prompt
+- [ ] A record of previous replies
+- [x] A capability the model can call to do a task
+
+### Explanation
+
+For example, a weather tool can return a forecast.
+
+## beginner-ai-b069
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Checking calculations](https://ai.google.dev/gemini-api/docs/code-execution)
+
+### Question
+
+Which tool fits an exact sum of 200 prices?
+
+### Answers
+
+- [ ] A speech generator
+- [x] A calculator or code tool
+- [ ] A voice selector
+- [ ] A picture editor
+
+### Explanation
+
+Arithmetic tools can calculate from the supplied numbers.
+
+## beginner-ai-b070
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Calling tools](https://ai.google.dev/gemini-api/docs/function-calling)
+
+### Question
+
+A model writes a draft email. What would it need to actually send it?
+
+### Answers
+
+- [ ] A longer subject line
+- [ ] A second draft
+- [x] Access to an email-sending tool
+- [ ] A more formal greeting
+
+### Explanation
+
+Writing text and sending a message require different capabilities.
+
+## beginner-ai-b071
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Retrieval-augmented generation](https://docs.cohere.com/docs/retrieval-augmented-generation-rag)
+
+### Question
+
+An assistant answers from your handbook. Why give it the handbook?
+
+### Answers
+
+- [x] To base its answer on your actual rules
+- [ ] To change every model in the world
+- [ ] To train a new voice
+- [ ] To publish the handbook online
+
+### Explanation
+
+The relevant passage provides evidence for the answer.
+
+## beginner-ai-b072
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Frontier AI definition](https://www.gov.uk/government/publications/emerging-processes-for-frontier-ai-safety/emerging-processes-for-frontier-ai-safety)
+
+### Question
+
+Which fact would help most in deciding whether a model is at the frontier?
+
+### Answers
+
+- [ ] How recently it was announced
+- [x] How it performs across demanding tasks
+- [ ] How many people use the chat app
+- [ ] How much a subscription costs
+
+### Explanation
+
+Frontier status concerns capabilities compared with leading models.
+
+## beginner-ai-b073
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Using Google Search](https://ai.google.dev/gemini-api/docs/google-search)
+
+### Question
+
+A model gives two different dates for an event. What should you consult?
+
+### Answers
+
+- [ ] The date mentioned first
+- [ ] The date in the most confident reply
+- [x] The organizer’s dated announcement
+- [ ] The date in the longest reply
+
+### Explanation
+
+The organizer is in a position to state the event date.
+
+## beginner-ai-b074
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Tokens](https://ai.google.dev/gemini-api/docs/tokens)
+
+### Question
+
+What does an input token measure?
+
+### Answers
+
+- [ ] One full conversation
+- [x] Part of what you send to the model
+- [ ] One correct answer
+- [ ] A second of waiting
+
+### Explanation
+
+Input tokens count the material the model receives.
+
+## beginner-ai-b075
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Tokens](https://ai.google.dev/gemini-api/docs/tokens)
+
+### Question
+
+A model allows a longer output. What can it return in one reply?
+
+### Answers
+
+- [x] More generated text
+- [ ] More accurate prices by default
+- [ ] Newer training facts
+- [ ] A faster internet connection
+
+### Explanation
+
+The output limit caps how much the model can write.
+
+## beginner-ai-b076
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Searching by meaning](https://ai.google.dev/gemini-api/docs/embeddings)
+
+### Question
+
+Which search feature can match “fix a bike” with “repair a bicycle”?
+
+### Answers
+
+- [ ] Sort by title length
+- [ ] Search by exact phrase only
+- [ ] Sort by file date
+- [x] Search by meaning
+
+### Explanation
+
+An embedding can represent similar ideas even when the words differ.
+
+## beginner-ai-b077
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Live conversations](https://ai.google.dev/gemini-api/docs/live)
+
+### Question
+
+What makes a live voice conversation different from uploading a recording?
+
+### Answers
+
+- [x] You can talk back and forth as it happens
+- [ ] It returns only a text file
+- [ ] It requires a printed script
+- [ ] It always creates a video
+
+### Explanation
+
+Live audio supports an ongoing exchange.
+
+## beginner-ai-b078
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Streaming responses](https://developers.openai.com/api/docs/guides/streaming-responses)
+
+### Question
+
+The answer appears a few words at a time. What is that called?
+
+### Answers
+
+- [ ] Training
+- [ ] Batching
+- [ ] Ranking
+- [x] Streaming
+
+### Explanation
+
+Streaming displays pieces of the response as they arrive.
+
+## beginner-ai-b079
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Batch jobs](https://ai.google.dev/gemini-api/docs/batch-api)
+
+### Question
+
+What is a batch job?
+
+### Answers
+
+- [ ] A single image crop
+- [x] A group of requests processed together
+- [ ] A type of microphone
+- [ ] One sentence in a chat
+
+### Explanation
+
+A batch suits work that can be collected and processed later.
+
+## beginner-ai-b080
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Usage limits](https://ai.google.dev/gemini-api/docs/rate-limits)
+
+### Question
+
+What is a rate limit?
+
+### Answers
+
+- [x] A cap on usage in a period of time
+- [ ] The word limit on one sentence
+- [ ] The date a model was released
+- [ ] The model’s test score
+
+### Explanation
+
+A service might limit how many requests you can make per minute.
+
+## beginner-ai-b081
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Model versions](https://platform.claude.com/docs/en/about-claude/models/model-ids-and-versions)
+
+### Question
+
+What does a model version help you identify?
+
+### Answers
+
+- [x] Which release you are using
+- [ ] Which microphone is connected
+- [ ] Who owns the file you upload
+- [ ] Who read your last chat
+
+### Explanation
+
+Versions distinguish releases within the same model family.
+
+## beginner-ai-b082
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Model retirement](https://platform.claude.com/docs/en/about-claude/models/model-deprecations)
+
+### Question
+
+What does it mean when an API model is retired?
+
+### Answers
+
+- [ ] The model becomes free
+- [ ] All old answers disappear
+- [ ] The model gets a longer name
+- [x] The provider stops serving that model there
+
+### Explanation
+
+Apps using a retired model need a supported replacement.
+
+## beginner-ai-b083
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Reading a model card](https://huggingface.co/docs/hub/model-cards)
+
+### Question
+
+Where should you look for the terms for sharing a downloaded model?
+
+### Answers
+
+- [ ] Its sample prompts
+- [ ] Its file-size listing
+- [ ] Its performance scores
+- [x] Its license
+
+### Explanation
+
+The license describes what use and redistribution are allowed.
+
+## beginner-ai-b084
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Choosing a model](https://developers.openai.com/api/docs/guides/model-selection)
+
+### Question
+
+You need replies during a live chat. Which property matters most for the wait?
+
+### Answers
+
+- [ ] Number of input formats
+- [ ] Training cutoff date
+- [x] Response speed
+- [ ] Maximum reply length
+
+### Explanation
+
+A slow response can interrupt a live exchange.
+
+## beginner-ai-b085
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Model thinking](https://ai.google.dev/gemini-api/docs/thinking)
+
+### Question
+
+Which task is a good reason to use a reasoning model?
+
+### Answers
+
+- [x] Work out how several clues fit together
+- [ ] Repeat a greeting
+- [ ] Read one printed word
+- [ ] Copy one email address
+
+### Explanation
+
+Combining clues takes more reasoning than copying text.
+
+## beginner-ai-b086
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Gemini pricing](https://ai.google.dev/gemini-api/docs/pricing)
+
+### Question
+
+Two models meet your needs. What tells you which costs less for each request?
+
+### Answers
+
+- [ ] Only the model name
+- [x] The rates and how much input and output you use
+- [ ] Only the release date
+- [ ] Only the chat title
+
+### Explanation
+
+The bill depends on both usage and the rates for that usage.
+
+## beginner-ai-b087
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Long documents](https://ai.google.dev/gemini-api/docs/long-context)
+
+### Question
+
+You need to compare several long reports in one request. Which limit matters?
+
+### Answers
+
+- [ ] How many requests you can send per minute
+- [x] How much input the model can read
+- [ ] How many image styles it offers
+- [ ] How many languages its voice speaks
+
+### Explanation
+
+The reports must fit into the available context.
+
+## beginner-ai-b088
+
+- Status: published
+- Topic: AI in Practice
+- Source: [OpenAI’s model catalog](https://developers.openai.com/api/docs/models/all)
+
+### Question
+
+You need an actual picture for a poster. Which output should you look for?
+
+### Answers
+
+- [ ] Audio output only
+- [ ] Text output only
+- [ ] Number labels only
+- [x] Image output
+
+### Explanation
+
+A written description alone is not a picture file.
+
+## beginner-ai-b089
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Live conversations](https://ai.google.dev/gemini-api/docs/live)
+
+### Question
+
+Which input does a voice assistant need to hear your question?
+
+### Answers
+
+- [ ] Only an image
+- [x] Audio input
+- [ ] Only a date
+- [ ] Only typed text
+
+### Explanation
+
+A voice question reaches the model as sound.
+
+## beginner-ai-b090
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Reading a model card](https://huggingface.co/docs/hub/model-cards)
+
+### Question
+
+A model is described as multilingual. What does that mean?
+
+### Answers
+
+- [ ] It produces only translations
+- [ ] It always knows your location
+- [x] It works with multiple languages
+- [ ] It speaks in every recorded voice
+
+### Explanation
+
+A multilingual model can handle language tasks in more than one language.
+
+## beginner-ai-b091
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Choosing a model](https://developers.openai.com/api/docs/guides/model-selection)
+
+### Question
+
+A model is called general-purpose. What does that suggest?
+
+### Answers
+
+- [ ] It is the cheapest option
+- [x] It can help with many kinds of tasks
+- [ ] It gives only short answers
+- [ ] It is limited to one file type
+
+### Explanation
+
+A general-purpose model can be used for varied work such as writing and analysis.
+
+## beginner-ai-b092
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Preparing test examples](https://platform.claude.com/docs/en/test-and-evaluate/develop-tests)
+
+### Question
+
+You want to check a spelling model. Which example gives you a known answer?
+
+### Answers
+
+- [ ] A blank page
+- [ ] A random model name
+- [x] A misspelled word and its correct spelling
+- [ ] A word nobody can read
+
+### Explanation
+
+A known correction lets you judge the result.
+
+## beginner-ai-b093
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Cohere model catalog](https://docs.cohere.com/docs/models)
+
+### Question
+
+What does an embedding model typically return for a piece of text?
+
+### Answers
+
+- [ ] A finished translation
+- [ ] A new photo of the text
+- [ ] A spoken version of every word
+- [x] A list of numbers representing its meaning
+
+### Explanation
+
+The numbers help software compare the text with other material.
+
+## beginner-ai-b094
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Reading documents](https://ai.google.dev/gemini-api/docs/document-processing)
+
+### Question
+
+A model quotes page 8 of a report. Where can you verify the wording?
+
+### Answers
+
+- [ ] In a summary written from memory
+- [ ] In the model’s release notes
+- [ ] In the table of contents alone
+- [x] On page 8 of that report
+
+### Explanation
+
+The original passage is the direct check for a quotation.
+
+## beginner-ai-b095
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Testing model answers](https://developers.openai.com/api/docs/guides/evaluation-best-practices)
+
+### Question
+
+The same model answers a question correctly once. What have you learned?
+
+### Answers
+
+- [x] It got that example right
+- [ ] It will always be right
+- [ ] It beats all other models
+- [ ] It works equally well in every language
+
+### Explanation
+
+One example gives evidence about one answer.
+
+## beginner-ai-b096
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Understanding images](https://ai.google.dev/gemini-api/docs/image-understanding)
+
+### Question
+
+A price tag is blurry in a photo. What would help the model read it?
+
+### Answers
+
+- [x] A clearer photo of the tag
+- [ ] A longer description of the shop
+- [ ] The model’s best guess at the price
+- [ ] A different name for the image file
+
+### Explanation
+
+A clearer image supplies the missing visual detail.
+
+## beginner-ai-b097
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Speech recognition](https://developers.openai.com/api/docs/guides/speech-to-text)
+
+### Question
+
+A transcript spells a guest’s name incorrectly. What could confirm the spelling?
+
+### Answers
+
+- [ ] The file extension
+- [ ] The length of the recording
+- [x] The guest’s written name on the event program
+- [ ] The loudest word
+
+### Explanation
+
+Audio may leave more than one plausible spelling.
+
+## beginner-ai-b098
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Structured answers](https://ai.google.dev/gemini-api/docs/structured-output)
+
+### Question
+
+An answer is neatly organized as a table. What still needs checking?
+
+### Answers
+
+- [x] Whether the values are correct
+- [ ] Whether the model can type
+- [ ] Whether a table has rows
+- [ ] Whether the file has a name
+
+### Explanation
+
+Good formatting is separate from factual accuracy.
+
+## beginner-ai-b099
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Testing model answers](https://developers.openai.com/api/docs/guides/evaluation-best-practices)
+
+### Question
+
+You asked for exactly three ideas. Which check tests that instruction?
+
+### Answers
+
+- [ ] Count the words in the answer
+- [ ] Check whether the ideas rhyme
+- [x] Count the ideas
+- [ ] Count the sentences in the prompt
+
+### Explanation
+
+An exact count is a simple requirement you can verify.
+
+## beginner-ai-b100
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Preparing test examples](https://platform.claude.com/docs/en/test-and-evaluate/develop-tests)
+
+### Question
+
+Which feedback helps someone improve an AI answer?
+
+### Answers
+
+- [ ] Try harder
+- [ ] I did not like it
+- [x] It says Tuesday, but the invitation says Thursday
+- [ ] It felt strange
+
+### Explanation
+
+Specific feedback identifies the error and points to the evidence.

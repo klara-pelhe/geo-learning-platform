@@ -2311,6 +2311,9 @@ button:not(:disabled),
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 16px;
 }
+.quiz-topic-options {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
 .level-option,
 .quiz-topic-option {
   min-width: 0;
@@ -2655,6 +2658,9 @@ button.path-step:hover:not(:disabled) .step-topic {
   }
 }
 @container (min-width: 850px) {
+  .quiz-topic-options {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
   .quiz-settings {
     display: grid;
     grid-template-columns: 3fr 2fr;
