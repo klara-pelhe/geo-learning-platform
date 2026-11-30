@@ -28,12 +28,12 @@ Does a citation guarantee a sale?
 A source link shows exposure. It does not show that a reader bought the product.
 `;
 
-test("the active Markdown files supply 100 questions each and the archive keeps all extra drafts", () => {
+test("the active Markdown files supply 200 questions each and the archive keeps all extra drafts", () => {
   for (const level of levels) {
     const text = readFileSync(`content/questions/${level.id}.md`, "utf8");
     const bank = parseQuestionMarkdown(text, level.id);
     expect(bank).toEqual(getQuestions(level.id));
-    expect(bank).toHaveLength(100);
+    expect(bank).toHaveLength(200);
     const archive = readFileSync(
       `content/questions/archive/${level.id}.md`,
       "utf8",

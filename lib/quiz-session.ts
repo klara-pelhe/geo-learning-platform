@@ -1,11 +1,16 @@
 import { getQuestions, topics, type Level, type Topic } from "./quiz";
 
 export const QUIZ_LENGTHS = [15, 20, 30] as const;
-export type QuizLength = (typeof QUIZ_LENGTHS)[number];
+const PRACTICE_LENGTHS = [3, ...QUIZ_LENGTHS] as const;
+export type QuizLength = (typeof PRACTICE_LENGTHS)[number];
 export const DEFAULT_QUIZ_LENGTH = QUIZ_LENGTHS[0];
 
-export function isQuizLength(value: unknown): value is QuizLength {
-  return QUIZ_LENGTHS.some((length) => length === value);
+export function getQuizLengths(mode: QuizMode): readonly QuizLength[] {
+  return mode === "ai-practice" ? PRACTICE_LENGTHS : QUIZ_LENGTHS;
+}
+
+export function isQuizLength(value: unknown, mode: QuizMode): value is QuizLength {
+  return getQuizLengths(mode).some((length) => length === value);
 }
 
 export const TIMER_LIMITS = [15, 20, 30] as const;
@@ -23,14 +28,21 @@ export const quizModes = [
   {
     id: "mixed",
     label: "Mixed",
-    description: "Practice across all five topics.",
+    description: "Practice SEO and GEO together.",
+  },
+  {
+    id: "ai-practice",
+    label: "AI in Practice",
+    description: "Get to know AI models and when to use them.",
   },
 ] as const;
 export type QuizMode = (typeof quizModes)[number]["id"];
 export function getModeTopics(mode: QuizMode): Topic[] {
   if (mode === "seo") return topics.filter((topic) => topic.startsWith("SEO"));
-  if (mode === "geo") return topics.filter((topic) => !topic.startsWith("SEO"));
-  return topics;
+  if (mode === "ai-practice") return ["AI in Practice"];
+  const discoveryTopics = topics.filter((topic) => topic !== "AI in Practice");
+  if (mode === "geo") return discoveryTopics.filter((topic) => !topic.startsWith("SEO"));
+  return discoveryTopics;
 }
 export function getSessionQuestions(session: {
   level: Level;

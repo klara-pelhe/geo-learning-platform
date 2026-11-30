@@ -6,7 +6,7 @@ These are real Markdown source files. Open them in a text editor, edit the text,
 - [Intermediate](intermediate.md)
 - [Expert](expert.md)
 
-There are 100 published questions per level for this review batch. The extra 50 per level are kept in [archive](archive/). The app imports the three active Markdown files directly; no TypeScript content file or generated copy needs editing.
+There are 200 published questions per level, including 100 in AI in Practice. The extra 50 per level are kept in [archive](archive/). The app imports the three active Markdown files directly; no TypeScript content file or generated copy needs editing.
 
 ## Change an existing question
 
@@ -54,8 +54,9 @@ Choose one of these exact topics:
 - `AEO`
 - `GEO`
 - `AI visibility`
+- `AI in Practice`
 
-SEO quizzes draw from the first two topics. GEO quizzes draw from AEO, GEO, and AI visibility. Mixed quizzes draw from all five. Each regular quiz has 15, 20, or 30 unique questions, with timer options of 15, 20, or 30 seconds per answer.
+SEO quizzes draw from the first two topics. GEO quizzes draw from AEO, GEO, and AI visibility. Mixed quizzes combine those five topics. AI in Practice draws from its own model questions. All four modes offer 15, 20, or 30 unique questions. AI in Practice also offers a 3-question round, with timer options of 15, 20, or 30 seconds per answer.
 
 To use an archived question, move its whole `##` block into the active file for that level and set its status to published. Archive files themselves are never loaded into quizzes.
 
@@ -67,7 +68,7 @@ Run this from the project folder:
 npm run questions:check
 ```
 
-It checks IDs, topics, four different choices, exactly one correct answer, explanations, source URLs, and enough published questions for 30-question quizzes. An error names the file, line, and question to fix. Each level needs at least 30 published SEO questions and 30 published GEO/AEO/AI visibility questions; the initial batch has 40 and 60 respectively.
+It checks IDs, topics, four different choices, exactly one correct answer, explanations, source URLs, and enough published questions for 30-question quizzes. An error names the file, line, and question to fix. Each level needs at least 30 published questions in each of the SEO, GEO (including AEO and AI visibility), and AI in Practice pools.
 
 ## See changes in the preview
 

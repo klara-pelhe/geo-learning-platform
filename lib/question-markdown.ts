@@ -158,7 +158,10 @@ export function validatePublishedBank(
   const seo = bank.filter((question) =>
     question.topic.startsWith("SEO"),
   ).length;
-  const geo = bank.length - seo;
+  const practice = bank.filter((question) => question.topic === "AI in Practice").length;
+  if (practice < 30)
+    throw new Error(`${filename}: publish at least 30 AI in Practice questions per level.`);
+  const geo = bank.length - seo - practice;
   if (seo < 30 || geo < 30)
     throw new Error(
       `${filename}: publish at least 30 SEO and 30 GEO/AEO/AI visibility questions so each quiz can contain 30 unique questions. Found ${seo} SEO and ${geo} GEO.`,

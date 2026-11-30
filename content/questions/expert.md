@@ -2503,3 +2503,2103 @@ A small possible gain may justify another test, especially if rolling it out wou
 ### Want to learn more
 
 Suppose the test suggests a few more links and no clear lead gain. Estimate what those links would be worth to your team. Compare that with the cost of changing every page. A smaller follow-up can help you decide.
+
+## expert-ai-reasoning-time
+
+- Status: published
+- Topic: AI in Practice
+- Source: [OpenAI’s reasoning guide](https://developers.openai.com/api/docs/guides/reasoning)
+
+### Question
+
+For which task would it help most to give a reasoning model extra time to think?
+
+### Answers
+
+- [x] Find a work schedule that fits everyone’s shifts and days off
+- [ ] Put five names in alphabetical order
+- [ ] Change a heading to lowercase
+- [ ] Count the names on a short list
+
+### Explanation
+
+A schedule can look right until you check it against everyone’s availability. Extra reasoning is useful when several conditions must fit together.
+
+## expert-ai-compare-summaries
+
+- Status: published
+- Topic: AI in Practice
+- Source: [OpenAI’s model selection guide](https://developers.openai.com/api/docs/guides/model-selection)
+
+### Question
+
+You’re choosing between GPT and Claude to summarize customer calls. What is the fairest test?
+
+### Answers
+
+- [ ] Compare the length of their summaries
+- [ ] Give each model a different call
+- [x] Give both the same calls and check which key details each captures
+- [ ] Pick the one that finishes first
+
+### Explanation
+
+Using the same calls lets you compare how well each model does the job you care about.
+
+## expert-ai-email-sorting
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Anthropic’s guide to choosing a model](https://platform.claude.com/docs/en/about-claude/models/choosing-a-model)
+
+### Question
+
+You test two models on your team’s emails. Both sort routine emails correctly, but only the stronger model handles tricky ones reliably. How could you keep costs down and still handle both well?
+
+### Answers
+
+- [ ] Use the stronger model for every email
+- [x] Use the cheaper model for routine emails and the stronger one for tricky cases
+- [ ] Run every email through both models
+- [ ] Use the cheaper model for every email
+
+### Explanation
+
+Your test shows where paying for the stronger model makes a difference.
+
+## expert-ai-e004
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Choosing a Claude model](https://platform.claude.com/docs/en/about-claude/models/choosing-a-model)
+
+### Question
+
+Haiku meets your accuracy target for labeling tickets and replies fastest in your trial. Which Claude model fits that queue?
+
+### Answers
+
+- [ ] Fable
+- [ ] Opus
+- [ ] Sonnet
+- [x] Haiku
+
+### Explanation
+
+Your trial already shows that Haiku meets the queue’s quality and speed needs.
+
+## expert-ai-e005
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Choosing a Claude model](https://platform.claude.com/docs/en/about-claude/models/choosing-a-model)
+
+### Question
+
+Opus misses important steps in your hardest planning tests even at higher effort. Which Claude model does Anthropic suggest trying for demanding reasoning?
+
+### Answers
+
+- [x] Fable
+- [ ] Whisper
+- [ ] Haiku
+- [ ] Voxtral
+
+### Explanation
+
+Anthropic points to Fable for demanding tasks when Opus falls short.
+
+## expert-ai-e006
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Google’s model catalog](https://ai.google.dev/gemini-api/docs/models)
+
+### Question
+
+You want to see whether Gemini 4 Carbon improves on Neon for your hardest reports. Which test is most informative?
+
+### Answers
+
+- [x] Score both on reports where Neon missed key facts
+- [ ] Compare their easiest report only
+- [ ] Ask each to rate its own performance
+- [ ] Compare answers on two unrelated subjects
+
+### Explanation
+
+The missed facts give you specific failures to check for improvement.
+
+## expert-ai-e007
+
+- Status: published
+- Topic: AI in Practice
+- Source: [OpenAI’s model catalog](https://developers.openai.com/api/docs/models/all)
+
+### Question
+
+A team uses GPT-Image Flare for rough drafts and wants more detail in the chosen image. Which OpenAI image option is designed for detailed work?
+
+### Answers
+
+- [x] Sunburst
+- [ ] GPT-Live
+- [ ] GPT-Realtime-Translate
+- [ ] GPT-Transcribe
+
+### Explanation
+
+Sunburst is the image option focused on detailed visual work.
+
+## expert-ai-e008
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Mistral document reader](https://docs.mistral.ai/studio/document-processing/basic-ocr)
+
+### Question
+
+You need exact text from a scanned contract and a plain-language summary. Where does Mistral OCR fit best?
+
+### Answers
+
+- [ ] Generate a new scan from the summary
+- [ ] Assign a signing date from the filename
+- [x] Read the pages before summarizing their text
+- [ ] Summarize without reading the pages
+
+### Explanation
+
+Extracting the wording first gives the summarizer a source to work from.
+
+## expert-ai-e009
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Cohere Rerank](https://docs.cohere.com/docs/rerank-overview)
+
+### Question
+
+A search system using Cohere Rerank never returns the right manual. The manual is missing from the initial results. What should you fix first?
+
+### Answers
+
+- [ ] The length of the reply
+- [ ] The wording of the answer after sorting
+- [x] How candidate manuals are found
+- [ ] The final sort order only
+
+### Explanation
+
+Rerank can only reorder documents it receives.
+
+## expert-ai-e010
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Meta’s Segment Anything](https://ai.meta.com/sam2/)
+
+### Question
+
+SAM 2 outlines a damaged panel in a video. Which further claim needs separate evidence?
+
+### Answers
+
+- [x] How much the repair will cost
+- [ ] Which pixels the mask selects
+- [ ] Where the outline appears
+- [ ] Which frame contains the selection
+
+### Explanation
+
+An object outline does not give repair prices.
+
+## expert-ai-e011
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Google’s Gemma models](https://ai.google.dev/gemma/docs)
+
+### Question
+
+A field tool must work with the network unplugged. What would demonstrate that a Gemma setup meets the requirement?
+
+### Answers
+
+- [x] Run the full task on the device while offline
+- [ ] Show a screenshot from a cloud demo
+- [ ] Test it only on office Wi-Fi
+- [ ] Download the model card only
+
+### Explanation
+
+An offline run checks all the parts the field tool actually needs.
+
+## expert-ai-e012
+
+- Status: published
+- Topic: AI in Practice
+- Source: [DeepSeek-R1](https://huggingface.co/deepseek-ai/DeepSeek-R1)
+
+### Question
+
+A DeepSeek-R1 variant was made smaller for local use. What should you measure before replacing the larger one?
+
+### Answers
+
+- [x] Whether it still solves your hard examples
+- [ ] Whether the smaller download finishes first
+- [ ] Whether the family name is unchanged
+- [ ] Whether its model card has the same headings
+
+### Explanation
+
+Being in the same family does not establish equal task performance.
+
+## expert-ai-e013
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Cohere model catalog](https://docs.cohere.com/docs/models)
+
+### Question
+
+Cohere Embed finds similar passages. Your users need a written answer based on those passages. What must happen next?
+
+### Answers
+
+- [ ] The numeric vectors are displayed as the answer
+- [x] A text model reads the passages and writes the answer
+- [ ] The question is replaced with a title
+- [ ] The files are sorted by size
+
+### Explanation
+
+Finding evidence and composing an answer are separate jobs.
+
+## expert-ai-e014
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Choosing a model](https://developers.openai.com/api/docs/guides/model-selection)
+
+### Question
+
+Two models score 94% and 96%. The job requires at least 95%. Which one meets the quality rule?
+
+### Answers
+
+- [x] Only the 96% model
+- [ ] Both models
+- [ ] Neither model
+- [ ] Only the 94% model
+
+### Explanation
+
+Only one score reaches the stated minimum.
+
+## expert-ai-e015
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Choosing a model](https://developers.openai.com/api/docs/guides/model-selection)
+
+### Question
+
+Model A costs 1 cent and needs 4 seconds. B costs 2 cents and needs 1 second. Both are accurate enough. Which fits a 2-second deadline?
+
+### Answers
+
+- [ ] Neither
+- [ ] A only
+- [x] B only
+- [ ] Both
+
+### Explanation
+
+B is the only option fast enough for this deadline.
+
+## expert-ai-e016
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Gemini pricing](https://ai.google.dev/gemini-api/docs/pricing)
+
+### Question
+
+One model costs 2 cents per document and another costs 5 cents. What is the saving on 100 documents at the lower rate?
+
+### Answers
+
+- [x] 3 dollars
+- [ ] 7 dollars
+- [ ] 30 cents
+- [ ] 300 dollars
+
+### Explanation
+
+The difference is 3 cents per document, or 300 cents for 100.
+
+## expert-ai-e017
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Response times](https://developers.openai.com/api/docs/guides/latency-optimization)
+
+### Question
+
+Model A shows the first words sooner, but B finishes the full answer sooner. Your system waits for the whole answer before printing. Which time matters?
+
+### Answers
+
+- [x] Time until the full answer is ready
+- [ ] Time until the chat bubble opens
+- [ ] Time until the prompt is typed
+- [ ] Time until the first word appears
+
+### Explanation
+
+Printing cannot begin until the whole result is available.
+
+## expert-ai-e018
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Gemini pricing](https://ai.google.dev/gemini-api/docs/pricing)
+
+### Question
+
+One chat model writes 400 words and another writes 80. Both include every detail users need. Which measurement tells you whether the shorter answer saves money?
+
+### Answers
+
+- [ ] Only the number of models tested
+- [ ] Only the count of sentences
+- [x] The actual charge for each complete request
+- [ ] Only the number of paragraphs
+
+### Explanation
+
+Rates can differ, so the shorter response is not automatically the cheaper request.
+
+## expert-ai-e019
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Choosing a model](https://developers.openai.com/api/docs/guides/model-selection)
+
+### Question
+
+A smaller model is cheaper per call but often needs three tries. Which comparison best captures the real cost?
+
+### Answers
+
+- [ ] Length of the shortest reply
+- [ ] Number of models in each family
+- [ ] Price of the first call only
+- [x] Total cost per acceptable result
+
+### Explanation
+
+Retries also consume resources and can change which model costs less overall.
+
+## expert-ai-e020
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Measuring speed](https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-latency)
+
+### Question
+
+Most users get fast answers, but some wait a minute. Which figure helps reveal that problem?
+
+### Answers
+
+- [ ] Only the shortest prompt
+- [ ] The model’s launch date
+- [x] How long the slowest group waits
+- [ ] Only the fastest reply
+
+### Explanation
+
+A figure for slow responses reveals waits hidden by a typical result.
+
+## expert-ai-e021
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Model thinking](https://ai.google.dev/gemini-api/docs/thinking)
+
+### Question
+
+You add more thinking time. Puzzle scores improve, but simple greetings get slower. Where is the added time justified by this test?
+
+### Answers
+
+- [ ] Only on the greetings
+- [ ] On every request equally
+- [ ] On neither task
+- [x] On puzzles that benefit from it
+
+### Explanation
+
+Use extra reasoning where the measured improvement serves the task.
+
+## expert-ai-e022
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Reusing a prompt](https://ai.google.dev/gemini-api/docs/caching)
+
+### Question
+
+A repeated manual is cached. A customer asks a brand-new question about it. What can the system reuse?
+
+### Answers
+
+- [ ] The final answer to a different question
+- [ ] A guessed customer ID
+- [ ] A price that changed yesterday
+- [x] The unchanged manual input
+
+### Explanation
+
+The shared material can be reused while the new question still needs an answer.
+
+## expert-ai-e023
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Usage limits](https://ai.google.dev/gemini-api/docs/rate-limits)
+
+### Question
+
+A model supports 100 requests per minute. You need to finish 250 separate requests. With no other limits, how many one-minute slots are needed?
+
+### Answers
+
+- [ ] Two
+- [ ] One
+- [ ] Five
+- [x] Three
+
+### Explanation
+
+Two slots cover 200 requests. The remaining 50 need a third.
+
+## expert-ai-e024
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Testing model answers](https://developers.openai.com/api/docs/guides/evaluation-best-practices)
+
+### Question
+
+A test question appeared word for word in the examples used to improve the prompt. What is a better final check?
+
+### Answers
+
+- [ ] Count the practice question twice
+- [x] Use fresh questions the prompt designer has not seen
+- [ ] Run only the familiar question again
+- [ ] Show the answer key in the prompt
+
+### Explanation
+
+Fresh examples test whether the improvement carries over.
+
+## expert-ai-e025
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Preparing test examples](https://platform.claude.com/docs/en/test-and-evaluate/develop-tests)
+
+### Question
+
+Two reviewers know which reply came from the expensive model. How can you reduce the influence of that knowledge?
+
+### Answers
+
+- [ ] Always show the expensive answer first
+- [x] Hide the model names while they score
+- [ ] Choose the reviewer who likes that brand
+- [ ] Show the price in larger type
+
+### Explanation
+
+Removing the label keeps attention on the answer itself.
+
+## expert-ai-e026
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Testing model answers](https://developers.openai.com/api/docs/guides/evaluation-best-practices)
+
+### Question
+
+In side-by-side tests, the first answer often wins regardless of model. What should you vary?
+
+### Answers
+
+- [ ] The source document for one model
+- [ ] The scoring rule for one model
+- [x] Which answer appears first
+- [ ] The correct answer for each case
+
+### Explanation
+
+Swapping positions helps uncover a preference for the first slot.
+
+## expert-ai-e027
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Preparing test examples](https://platform.claude.com/docs/en/test-and-evaluate/develop-tests)
+
+### Question
+
+A summary must include a decision, an owner, and a due date. How should a reviewer score completeness?
+
+### Answers
+
+- [ ] Check only whether the decision is present
+- [x] Check each required item separately
+- [ ] Use the total word count
+- [ ] Give full marks for a date alone
+
+### Explanation
+
+An item-by-item check shows exactly what is present or missing.
+
+## expert-ai-e028
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Testing model answers](https://developers.openai.com/api/docs/guides/evaluation-best-practices)
+
+### Question
+
+A model succeeds on one run and fails on the next with the same request. What would measure consistency?
+
+### Answers
+
+- [ ] Use a different question every time
+- [ ] Keep only the worst result
+- [x] Repeat the task and record how often it succeeds
+- [ ] Keep only the best result
+
+### Explanation
+
+Several runs reveal variation that one answer cannot show.
+
+## expert-ai-e029
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Preparing test examples](https://platform.claude.com/docs/en/test-and-evaluate/develop-tests)
+
+### Question
+
+A support team mostly serves two languages but tests only the more common one. What could the overall score hide?
+
+### Answers
+
+- [ ] The number of users online
+- [ ] The model’s output limit
+- [ ] The price of the model
+- [x] Weak answers in the other language
+
+### Explanation
+
+A high score on one language does not test the other.
+
+## expert-ai-e030
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Testing model answers](https://developers.openai.com/api/docs/guides/evaluation-best-practices)
+
+### Question
+
+A test set contains 90 easy cases and 10 hard ones. A model passes all easy cases and none of the hard ones. What is its score on the hard cases?
+
+### Answers
+
+- [ ] 10%
+- [ ] 100%
+- [x] 0%
+- [ ] 90%
+
+### Explanation
+
+It passed zero of the ten hard cases, even though its overall score is high.
+
+## expert-ai-e031
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Testing model answers](https://developers.openai.com/api/docs/guides/evaluation-best-practices)
+
+### Question
+
+You are trying a new prompt. Why keep some old passing cases in the test?
+
+### Answers
+
+- [x] To catch tasks the new wording breaks
+- [ ] To remove difficult examples
+- [ ] To make the answer key longer
+- [ ] To guarantee the new prompt wins
+
+### Explanation
+
+Improving one behavior can accidentally harm another.
+
+## expert-ai-e032
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Preparing test examples](https://platform.claude.com/docs/en/test-and-evaluate/develop-tests)
+
+### Question
+
+Two reviewers disagree because “brief” means one sentence to one and one paragraph to the other. What should you settle first?
+
+### Answers
+
+- [x] An explicit length rule
+- [ ] Which reviewer sees the answers first
+- [ ] How many test files to download
+- [ ] Which model replies faster
+
+### Explanation
+
+A measurable rule gives both reviewers the same target.
+
+## expert-ai-e033
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Testing model answers](https://developers.openai.com/api/docs/guides/evaluation-best-practices)
+
+### Question
+
+A model wins a public coding benchmark. Your team needs accurate meeting notes. What evidence is missing?
+
+### Answers
+
+- [ ] A second copy of the coding score
+- [ ] A list of programming languages
+- [x] Results on representative meeting recordings
+- [ ] The longest sample program
+
+### Explanation
+
+A score in one domain does not directly measure another.
+
+## expert-ai-e034
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Retrieval-augmented generation](https://docs.cohere.com/docs/retrieval-augmented-generation-rag)
+
+### Question
+
+A handbook search returns the right paragraph, but the model reverses its meaning. Which step needs attention first?
+
+### Answers
+
+- [ ] How many copies of the file exist
+- [ ] The order of unrelated files
+- [x] How the model turns the passage into an answer
+- [ ] Whether the file was found
+
+### Explanation
+
+The evidence reached the model correctly. The error appeared in the reply.
+
+## expert-ai-e035
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Finding passages in files](https://developers.openai.com/api/docs/guides/tools-file-search)
+
+### Question
+
+Search finds a travel policy for Canada. The employee works in Spain. What should happen before answering?
+
+### Answers
+
+- [ ] Average the two countries’ rates from memory
+- [x] Find the policy that covers Spain
+- [ ] Leave the country out of the answer
+- [ ] Apply the Canadian amount everywhere
+
+### Explanation
+
+A policy can be genuine and still apply to the wrong place.
+
+## expert-ai-e036
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Retrieval-augmented generation](https://docs.cohere.com/docs/retrieval-augmented-generation-rag)
+
+### Question
+
+A refund rule has its exception in the next paragraph. The assistant keeps missing it. What should the search result include?
+
+### Answers
+
+- [ ] Three unrelated rules
+- [x] The rule and its neighboring exception
+- [ ] Only the first sentence
+- [ ] The heading alone
+
+### Explanation
+
+An answer can change when a condition is separated from the rule it modifies.
+
+## expert-ai-e037
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Using Google Search](https://ai.google.dev/gemini-api/docs/google-search)
+
+### Question
+
+Two sources report different train fares. One is a base fare and one includes a reservation. What should the answer clarify?
+
+### Answers
+
+- [ ] Which site has more pictures
+- [ ] Which number appeared first
+- [x] Which charges each figure includes
+- [ ] Which source has the shorter title
+
+### Explanation
+
+The two figures describe different things and may both be correct.
+
+## expert-ai-e038
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Finding passages in files](https://developers.openai.com/api/docs/guides/tools-file-search)
+
+### Question
+
+A user asks for an exact clause number. Search finds a similar clause but no matching number. What is the soundest answer?
+
+### Answers
+
+- [x] Say which match was found and that the requested number is unverified
+- [ ] Silently drop the number from a quotation
+- [ ] Assign the nearby number to the requested clause
+- [ ] Invent the next number
+
+### Explanation
+
+A close match is a lead, not proof of an exact reference.
+
+## expert-ai-e039
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Using Google Search](https://ai.google.dev/gemini-api/docs/google-search)
+
+### Question
+
+A model cites a page that confirms the company name but says nothing about the claimed award. What does the citation support?
+
+### Answers
+
+- [ ] Every statement in the paragraph
+- [ ] The award only
+- [x] The company name only
+- [ ] The name and the award
+
+### Explanation
+
+Each part of a claim needs evidence that addresses it.
+
+## expert-ai-e040
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Retrieval-augmented generation](https://docs.cohere.com/docs/retrieval-augmented-generation-rag)
+
+### Question
+
+A handbook and a newer correction disagree. The correction explicitly replaces one sentence. What should guide the answer about that sentence?
+
+### Answers
+
+- [x] The correction together with its effective date
+- [ ] Whichever text uses simpler words
+- [ ] The older sentence because it came first
+- [ ] The longer document in all cases
+
+### Explanation
+
+A dated amendment tells you what changed and when.
+
+## expert-ai-e041
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Finding passages in files](https://developers.openai.com/api/docs/guides/tools-file-search)
+
+### Question
+
+Search finds the right product family but quotes instructions for a different model number. What should it match more closely?
+
+### Answers
+
+- [ ] The retailer’s name
+- [x] The exact product identifier
+- [ ] The release year alone
+- [ ] The product category alone
+
+### Explanation
+
+Nearby model numbers can have different procedures.
+
+## expert-ai-e042
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Searching by meaning](https://ai.google.dev/gemini-api/docs/embeddings)
+
+### Question
+
+Meaning-based search groups tickets about “cancel my plan” and “undo my cancellation.” Why check the full wording?
+
+### Answers
+
+- [x] The two users want opposite actions
+- [ ] Both users typed the same instruction
+- [ ] The longer ticket always wins
+- [ ] Neither ticket mentions a plan
+
+### Explanation
+
+Related words can describe opposite intentions.
+
+## expert-ai-e043
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Cohere Rerank](https://docs.cohere.com/docs/rerank-overview)
+
+### Question
+
+Two search articles are equally relevant by topic. One is archived and one is current. What extra rule helps a policy bot?
+
+### Answers
+
+- [ ] Prefer the longest headline
+- [ ] Prefer the oldest filename
+- [x] Prefer the version effective for the date asked about
+- [ ] Prefer whichever has more links
+
+### Explanation
+
+Relevance alone does not establish that a rule is in force.
+
+## expert-ai-e044
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Checking calculations](https://ai.google.dev/gemini-api/docs/code-execution)
+
+### Question
+
+A list has three prices of 10 dollars. One customer bought two of each item. What should a calculation tool total?
+
+### Answers
+
+- [ ] 90 dollars
+- [x] 60 dollars
+- [ ] 30 dollars
+- [ ] 20 dollars
+
+### Explanation
+
+Three items times two units times 10 dollars gives 60 dollars.
+
+## expert-ai-e045
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Structured answers](https://ai.google.dev/gemini-api/docs/structured-output)
+
+### Question
+
+A receipt has a subtotal of 80 and a final total of 96. Your form needs the amount paid. Which value belongs there?
+
+### Answers
+
+- [ ] 16
+- [ ] 176
+- [x] 96
+- [ ] 80
+
+### Explanation
+
+The final total is the amount including the extra charge.
+
+## expert-ai-e046
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Checking calculations](https://ai.google.dev/gemini-api/docs/code-execution)
+
+### Question
+
+A chart rises from 20% to 25%. How many percentage points is the increase?
+
+### Answers
+
+- [ ] 25
+- [x] 5
+- [ ] 45
+- [ ] 20
+
+### Explanation
+
+Subtract the earlier percentage from the later one to get the point change.
+
+## expert-ai-e047
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Structured answers](https://ai.google.dev/gemini-api/docs/structured-output)
+
+### Question
+
+An order number is “0017.” What should a form preserve if this is an ID?
+
+### Answers
+
+- [x] All four characters, including both zeros
+- [ ] Only the number 17
+- [ ] The text “seventeen items”
+- [ ] The number 0.017
+
+### Explanation
+
+Removing leading zeros can change an identifier.
+
+## expert-ai-e048
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Checking calculations](https://ai.google.dev/gemini-api/docs/code-execution)
+
+### Question
+
+A model averages a 2-star review and a 4-star review and reports 6 stars. Which check catches the error?
+
+### Answers
+
+- [x] Divide their sum by the number of reviews
+- [ ] Round the larger rating up
+- [ ] Use only the most recent rating
+- [ ] Add the two ratings again
+
+### Explanation
+
+The mean of 2 and 4 is 3.
+
+## expert-ai-e049
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Structured answers](https://ai.google.dev/gemini-api/docs/structured-output)
+
+### Question
+
+A spreadsheet has an empty price for one item. A model writes “free.” What went wrong?
+
+### Answers
+
+- [ ] It converted currencies
+- [ ] It sorted the row incorrectly
+- [x] It turned a missing value into a known price
+- [ ] It rounded down a known price
+
+### Explanation
+
+A blank cell supplies no evidence of a zero price.
+
+## expert-ai-e050
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Checking calculations](https://ai.google.dev/gemini-api/docs/code-execution)
+
+### Question
+
+A French price list uses “12,50” for euros. What must a tool understand before adding prices?
+
+### Answers
+
+- [ ] The value is 1,250 euros
+- [ ] The comma separates two products
+- [ ] All commas mean thousands
+- [x] The comma is a decimal separator
+
+### Explanation
+
+Locale affects how a written number should be read.
+
+## expert-ai-e051
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Structured answers](https://ai.google.dev/gemini-api/docs/structured-output)
+
+### Question
+
+A model extracts a start date of June 20 and an end date of June 12 for the same week-long stay. Which check would flag this?
+
+### Answers
+
+- [ ] Both fields are filled
+- [x] The end must follow the start
+- [ ] Each day is below 31
+- [ ] Both dates contain a month
+
+### Explanation
+
+Checking the relationship between fields catches a problem that separate checks miss.
+
+## expert-ai-e052
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Checking calculations](https://ai.google.dev/gemini-api/docs/code-execution)
+
+### Question
+
+An assistant totals 10 euros and 10 dollars as “20 euros.” What information is missing?
+
+### Answers
+
+- [ ] The name of the shop alone
+- [x] An exchange rate for the chosen date
+- [ ] The final total before conversion
+- [ ] The number of decimal places alone
+
+### Explanation
+
+Amounts in different currencies need a common unit before addition.
+
+## expert-ai-e053
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Preparing test examples](https://platform.claude.com/docs/en/test-and-evaluate/develop-tests)
+
+### Question
+
+A model must copy a 12-digit tracking ID. Its answer differs by one digit. How should an exact-match test score it?
+
+### Answers
+
+- [ ] Correct because most digits match
+- [x] Incorrect
+- [ ] Correct if the answer is quick
+- [ ] Correct if the prefix matches
+
+### Explanation
+
+Even one changed digit can point to a different parcel.
+
+## expert-ai-e054
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Speech recognition](https://developers.openai.com/api/docs/guides/speech-to-text)
+
+### Question
+
+Two people talk over each other in a meeting. The transcript assigns a promise to Maya. What should you verify before assigning her the task?
+
+### Answers
+
+- [ ] Which speaker talked the longest
+- [ ] Who spoke first in the meeting
+- [x] Who actually spoke that part of the recording
+- [ ] Whose name is shorter
+
+### Explanation
+
+Overlapping speech can make speaker attribution uncertain.
+
+## expert-ai-e055
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Understanding video](https://ai.google.dev/gemini-api/docs/video-understanding)
+
+### Question
+
+A model reviews one frame per second and misses a very brief flash. What change directly tests that explanation?
+
+### Answers
+
+- [ ] Ask for a longer written summary
+- [ ] Change the video’s title
+- [x] Examine more frames around that moment
+- [ ] Reduce the number of frames again
+
+### Explanation
+
+A flash can occur between sampled frames.
+
+## expert-ai-e056
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Understanding images](https://ai.google.dev/gemini-api/docs/image-understanding)
+
+### Question
+
+A graph has two vertical axes. The model reads the orange line using the left axis. What should it confirm?
+
+### Answers
+
+- [ ] How many dates are shown
+- [ ] Which line is thicker
+- [ ] Which label is longest
+- [x] Which axis the legend assigns to orange
+
+### Explanation
+
+Using the wrong scale can produce a plausible but incorrect value.
+
+## expert-ai-e057
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Understanding images](https://ai.google.dev/gemini-api/docs/image-understanding)
+
+### Question
+
+A photo shows two items side by side. You want their actual widths in centimeters. What extra evidence is most useful?
+
+### Answers
+
+- [ ] A closer crop with no scale
+- [x] A ruler in the same plane as the items
+- [ ] The distance between the objects in pixels alone
+- [ ] The image width in pixels alone
+
+### Explanation
+
+A reference of known size connects pixels to physical measurements.
+
+## expert-ai-e058
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Generating and editing images](https://ai.google.dev/gemini-api/docs/image-generation)
+
+### Question
+
+An image editor changes a jacket’s color but also alters the company logo. What test would catch this?
+
+### Answers
+
+- [ ] Check only the new jacket color
+- [ ] Count the pixels in the whole file
+- [x] Compare the logo area before and after
+- [ ] Compare only the filenames
+
+### Explanation
+
+Testing both the requested edit and the protected detail catches unwanted changes.
+
+## expert-ai-e059
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Reading documents](https://ai.google.dev/gemini-api/docs/document-processing)
+
+### Question
+
+A PDF contains a footnote that excludes weekends. The summary says the offer applies every day. Which part of the source resolves this?
+
+### Answers
+
+- [ ] The author’s portrait
+- [ ] The page size
+- [x] The footnote attached to the offer
+- [ ] The number of pages
+
+### Explanation
+
+A qualification can narrow a claim in the main text.
+
+## expert-ai-e060
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Working with audio](https://ai.google.dev/gemini-api/docs/audio)
+
+### Question
+
+A model reports laughter in a clip. Which conclusion needs more evidence?
+
+### Answers
+
+- [x] Everyone agreed with the proposal
+- [ ] There is sound in the clip
+- [ ] The laughter occurs during the recording
+- [ ] A laugh is audible
+
+### Explanation
+
+A sound does not establish every listener’s opinion.
+
+## expert-ai-e061
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Speech generation](https://ai.google.dev/gemini-api/docs/speech-generation)
+
+### Question
+
+A generated announcement says the station name incorrectly. Which check is most direct before release?
+
+### Answers
+
+- [x] Listen to that name and compare with the approved pronunciation
+- [ ] Compare only the written spellings
+- [ ] Count the sentences in the script
+- [ ] Check the audio file size
+
+### Explanation
+
+A correct spelling can still produce the wrong spoken pronunciation.
+
+## expert-ai-e062
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Generating video](https://ai.google.dev/gemini-api/docs/video)
+
+### Question
+
+A generated clip should show a cup upright throughout. The first and last frames look right. What should the reviewer check?
+
+### Answers
+
+- [ ] Only the first frame again
+- [ ] The length of the prompt
+- [ ] Only the file extension
+- [x] The frames in between
+
+### Explanation
+
+A problem can appear briefly and disappear before the final frame.
+
+## expert-ai-e063
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Speech recognition](https://developers.openai.com/api/docs/guides/speech-to-text)
+
+### Question
+
+A transcript gets every word right but all subtitles appear two seconds late. Which part needs correcting?
+
+### Answers
+
+- [ ] Word choice
+- [x] Time alignment
+- [ ] Text capitalization
+- [ ] Speaker language
+
+### Explanation
+
+The words are accurate, but their display times do not match the speech.
+
+## expert-ai-e064
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Frontier AI definition](https://www.gov.uk/government/publications/emerging-processes-for-frontier-ai-safety/emerging-processes-for-frontier-ai-safety)
+
+### Question
+
+A new specialist beats every other model on one narrow image test. What more would support calling it a general-purpose frontier model?
+
+### Answers
+
+- [ ] A higher price for each image
+- [ ] Another run of the same image test only
+- [ ] A newer release date
+- [x] Strong results across a wide range of demanding tasks
+
+### Explanation
+
+General-purpose frontier capability covers a broad range of work.
+
+## expert-ai-e065
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Model versions](https://platform.claude.com/docs/en/about-claude/models/model-ids-and-versions)
+
+### Question
+
+A team records the exact Claude release for each test run. Why does that help when results change?
+
+### Answers
+
+- [ ] It proves the prompt never changed
+- [ ] It removes the need to keep examples
+- [ ] It guarantees identical replies
+- [x] It helps separate model changes from other changes
+
+### Explanation
+
+The release is one important part of understanding what was tested.
+
+## expert-ai-e066
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Model retirement](https://platform.claude.com/docs/en/about-claude/models/model-deprecations)
+
+### Question
+
+An announcement gives a model retirement date. Your team has a working replacement. Which final check matters most?
+
+### Answers
+
+- [ ] Compare only the release dates
+- [ ] Change only the model name in the documentation
+- [ ] Check only that the new model exists
+- [x] Run a complete real task through the app with the replacement
+
+### Explanation
+
+A supported model still has to work with the app’s inputs and expected outputs.
+
+## expert-ai-e067
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Reading a model card](https://huggingface.co/docs/hub/model-cards)
+
+### Question
+
+A model card reports results on short English articles. Your workload is long, bilingual manuals. Which claim can you make from the card alone?
+
+### Answers
+
+- [ ] It handles the two languages equally well
+- [ ] It reads every chart correctly
+- [ ] It meets your manual-reading target
+- [x] It was tested on the reported short English articles
+
+### Explanation
+
+The published test only establishes what was measured on that test.
+
+## expert-ai-e068
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Anthropic’s model catalog](https://platform.claude.com/docs/en/models/overview)
+
+### Question
+
+A Claude model accepts images and returns text. Can that specification alone promise a newly drawn logo file?
+
+### Answers
+
+- [ ] Yes, because it can accept a reference image
+- [x] No, you also need image output to be supported
+- [ ] Yes, because it can describe the logo precisely
+- [ ] Yes, because it can read lettering in the logo
+
+### Explanation
+
+Understanding a picture and generating a picture are distinct capabilities.
+
+## expert-ai-e069
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Long documents](https://ai.google.dev/gemini-api/docs/long-context)
+
+### Question
+
+A model accepts the full length of a book. Which test still matters for a book assistant?
+
+### Answers
+
+- [ ] Whether the uploaded file retains its name
+- [x] Whether it finds the right detail in different chapters
+- [ ] Whether the model recognizes the cover
+- [ ] Whether the model can count the chapter titles
+
+### Explanation
+
+Capacity to receive the book does not measure how well the model uses it.
+
+## expert-ai-e070
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Choosing a Claude model](https://platform.claude.com/docs/en/about-claude/models/choosing-a-model)
+
+### Question
+
+A vendor recommends a flagship model for difficult work. Your cheaper model already meets every requirement on one simple job. What does the recommendation establish?
+
+### Answers
+
+- [ ] Your own measured results are invalid
+- [x] The flagship is a candidate for harder jobs
+- [ ] Every request must move to the flagship
+- [ ] The cheaper model must fail next time
+
+### Explanation
+
+General guidance can inform trials while your task still has its own requirements.
+
+## expert-ai-e071
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Google’s Gemma models](https://ai.google.dev/gemma/docs)
+
+### Question
+
+Your locally run Gemma model worked on a laptop. The final device has less memory. What should you verify on that device?
+
+### Answers
+
+- [ ] Only that the download exists
+- [ ] Only that both devices share a brand
+- [x] That the model loads and completes the real task
+- [ ] Only that the model answered once on the laptop
+
+### Explanation
+
+Device limits affect whether the complete workflow will run.
+
+## expert-ai-e072
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Tokens](https://ai.google.dev/gemini-api/docs/tokens)
+
+### Question
+
+Two providers both quote a price per million tokens. Why measure the same sample on both before estimating cost?
+
+### Answers
+
+- [x] They may split the same text into different token counts
+- [ ] Every prompt produces the same number of output tokens
+- [ ] Tokens always equal full words
+- [ ] A million means a different number at each provider
+
+### Explanation
+
+Different ways of dividing text can change the billable count.
+
+## expert-ai-e073
+
+- Status: published
+- Topic: AI in Practice
+- Source: [OpenAI’s model catalog](https://developers.openai.com/api/docs/models/all)
+
+### Question
+
+A model catalog lists both general and specialized audio models. You only need an exact transcript. Which comparison is most relevant?
+
+### Answers
+
+- [ ] Quality of generated illustrations
+- [ ] Ability to compose music
+- [ ] Length of written essays
+- [x] Transcription errors on recordings like yours
+
+### Explanation
+
+The model’s performance on your required output is what matters.
+
+## expert-ai-e074
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Long documents](https://ai.google.dev/gemini-api/docs/long-context)
+
+### Question
+
+You summarize each chapter separately, then combine the summaries. What could be lost?
+
+### Answers
+
+- [x] A detail that links two chapters
+- [ ] Every chapter heading automatically
+- [ ] The count of summary files
+- [ ] The fact that chapters existed
+
+### Explanation
+
+Separate summaries can omit connections that only stand out across chapters.
+
+## expert-ai-e075
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Finding passages in files](https://developers.openai.com/api/docs/guides/tools-file-search)
+
+### Question
+
+A user asks “What changed?” after uploading two versions of a policy. What should the assistant establish first?
+
+### Answers
+
+- [ ] Which was uploaded faster
+- [ ] Which version has more pages
+- [x] Which file is earlier and which is later
+- [ ] Which file has a shorter name
+
+### Explanation
+
+Direction matters when describing an addition or a removal.
+
+## expert-ai-e076
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Long documents](https://ai.google.dev/gemini-api/docs/long-context)
+
+### Question
+
+A chat summary keeps the decision but drops “only for the pilot.” What should be restored?
+
+### Answers
+
+- [ ] The model name used for the summary
+- [ ] The number of chat turns
+- [ ] The first speaker’s greeting
+- [x] The limit on where the decision applies
+
+### Explanation
+
+Omitting a condition makes the decision sound broader than it was.
+
+## expert-ai-e077
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Reading documents](https://ai.google.dev/gemini-api/docs/document-processing)
+
+### Question
+
+A model must compare tables across two years. One table reports dollars and the other thousands of dollars. What should happen first?
+
+### Answers
+
+- [ ] Compare only the number of rows
+- [ ] Compare the printed digits directly
+- [ ] Drop the year headings
+- [x] Put the figures on the same scale
+
+### Explanation
+
+A common scale makes the values comparable.
+
+## expert-ai-e078
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Reusing a prompt](https://ai.google.dev/gemini-api/docs/caching)
+
+### Question
+
+A prompt cache holds last month’s product guide. Prices changed today. Which copy should a quote assistant use?
+
+### Answers
+
+- [ ] Last month’s guide because it is already cached
+- [x] The updated guide with refreshed cached content
+- [ ] A blend of both price lists
+- [ ] The guide with fewer pages
+
+### Explanation
+
+Reusing old input is only appropriate while that input is valid.
+
+## expert-ai-e079
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Retrieval-augmented generation](https://docs.cohere.com/docs/retrieval-augmented-generation-rag)
+
+### Question
+
+A model answers from a long report but cites only its cover. What would make the claim easier to verify?
+
+### Answers
+
+- [ ] A longer introduction
+- [x] A reference to the exact page or passage
+- [ ] A larger thumbnail
+- [ ] A second link to the same cover
+
+### Explanation
+
+A precise reference points the reader to the supporting evidence.
+
+## expert-ai-e080
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Long documents](https://ai.google.dev/gemini-api/docs/long-context)
+
+### Question
+
+A long prompt includes one instruction in each of two documents, and those instructions conflict. The user only asked for a comparison. What should the reply do?
+
+### Answers
+
+- [ ] Treat the longer sentence as official
+- [ ] Choose a rule silently
+- [ ] Merge the two rules into a new one
+- [x] Describe the conflict and identify the documents
+
+### Explanation
+
+The comparison should preserve what each document says.
+
+## expert-ai-e081
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Finding passages in files](https://developers.openai.com/api/docs/guides/tools-file-search)
+
+### Question
+
+A manual uses the same heading “Setup” for three products. What information should stay with each retrieved section?
+
+### Answers
+
+- [x] The product and chapter it came from
+- [ ] Only the word “Setup”
+- [ ] Only its character count
+- [ ] Only the file extension
+
+### Explanation
+
+Context identifies which setup steps apply to the user’s product.
+
+## expert-ai-e082
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Long documents](https://ai.google.dev/gemini-api/docs/long-context)
+
+### Question
+
+A travel itinerary crosses midnight. A summary drops the day from each time. What should the assistant keep?
+
+### Answers
+
+- [ ] Only the city names
+- [ ] Only the trip length
+- [x] The date together with each time
+- [ ] Only the earliest time
+
+### Explanation
+
+Clock times alone can put events on the wrong day.
+
+## expert-ai-e083
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Tokens](https://ai.google.dev/gemini-api/docs/tokens)
+
+### Question
+
+A model needs room to write a long answer, and its context limit counts input and output together. What should you budget for?
+
+### Answers
+
+- [ ] Only the final paragraph
+- [x] Both the material sent and the planned reply
+- [ ] Only the names of uploaded files
+- [ ] Only the source document
+
+### Explanation
+
+Filling the entire window with input can leave too little room to answer.
+
+## expert-ai-e084
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Calling tools](https://ai.google.dev/gemini-api/docs/function-calling)
+
+### Question
+
+A model requests a calendar booking, but the calendar returns an error. What should the assistant tell the user?
+
+### Answers
+
+- [x] The booking failed and has not been confirmed
+- [ ] The calendar accepted a different date
+- [ ] An invitation is already on its way
+- [ ] The booking succeeded
+
+### Explanation
+
+A requested action and a completed action are different events.
+
+## expert-ai-e085
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Calling tools](https://ai.google.dev/gemini-api/docs/function-calling)
+
+### Question
+
+A shop tool times out just after a user places an order. What should the assistant check before submitting it again?
+
+### Answers
+
+- [ ] Whether the product description has changed
+- [x] Whether the first order was recorded
+- [ ] Whether another model would reply faster
+- [ ] Whether the checkout page still loads
+
+### Explanation
+
+Checking the order record helps avoid creating a duplicate.
+
+## expert-ai-e086
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Calling tools](https://ai.google.dev/gemini-api/docs/function-calling)
+
+### Question
+
+A model finds two contacts named Alex Lee. The user asks it to email Alex. What should happen first?
+
+### Answers
+
+- [ ] Pick the most recent contact automatically
+- [ ] Pick the first search result
+- [ ] Send to both
+- [x] Confirm which Alex the user means
+
+### Explanation
+
+A matching name does not uniquely identify the recipient.
+
+## expert-ai-e087
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Calling tools](https://ai.google.dev/gemini-api/docs/function-calling)
+
+### Question
+
+A weather tool returns a forecast for Paris, Texas. The user meant Paris, France. Which input needs correction?
+
+### Answers
+
+- [ ] The language of the summary
+- [ ] The forecast date alone
+- [ ] The unit for wind speed only
+- [x] The location passed to the tool
+
+### Explanation
+
+The wrong place was looked up, so the existing forecast cannot answer the question.
+
+## expert-ai-e088
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Checking calculations](https://ai.google.dev/gemini-api/docs/code-execution)
+
+### Question
+
+A calculation tool returns a negative stock count after subtracting sales. What should a model check before reporting it as fact?
+
+### Answers
+
+- [ ] Whether the result rounds to zero
+- [ ] Whether to drop the minus sign
+- [ ] Whether the absolute value looks reasonable
+- [x] The starting stock and sales records used
+
+### Explanation
+
+Arithmetic can be correct even when an input record is incomplete.
+
+## expert-ai-e089
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Using Google Search](https://ai.google.dev/gemini-api/docs/google-search)
+
+### Question
+
+A search tool is unavailable during a request for a live score. What can the assistant honestly report?
+
+### Answers
+
+- [ ] A predicted result as the final score
+- [ ] A score inferred from team rankings
+- [ ] The score from the last match as today’s score
+- [x] It could not verify the current score
+
+### Explanation
+
+A live claim needs current evidence.
+
+## expert-ai-e090
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Calling tools](https://ai.google.dev/gemini-api/docs/function-calling)
+
+### Question
+
+A delivery lookup returns “label created.” What can the assistant safely infer?
+
+### Answers
+
+- [ ] The parcel has left the depot
+- [ ] The customer signed for it
+- [x] A shipping label exists
+- [ ] The parcel has arrived
+
+### Explanation
+
+Each delivery status supports only the step it actually records.
+
+## expert-ai-e091
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Batch jobs](https://ai.google.dev/gemini-api/docs/batch-api)
+
+### Question
+
+A batch of 100 summaries returns 98 successes and 2 failures. What is the most efficient retry?
+
+### Answers
+
+- [ ] Resubmit all 100 items
+- [x] Retry the two failed items
+- [ ] Treat both failures as blank summaries
+- [ ] Discard all 98 successes
+
+### Explanation
+
+Item-level results let you recover the missing work without repeating successful jobs.
+
+## expert-ai-e092
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Structured answers](https://ai.google.dev/gemini-api/docs/structured-output)
+
+### Question
+
+A tool expects a quantity as a whole number. The model supplies “a few.” What should happen before placing the order?
+
+### Answers
+
+- [ ] Send the words unchanged
+- [x] Obtain a specific quantity
+- [ ] Round it down to one
+- [ ] Assume it means three
+
+### Explanation
+
+The system needs an unambiguous count for an order.
+
+## expert-ai-e093
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Streaming responses](https://developers.openai.com/api/docs/guides/streaming-responses)
+
+### Question
+
+A streamed answer stops midway through a sentence because the connection breaks. What should the app show?
+
+### Answers
+
+- [ ] That the model rejected the topic
+- [ ] That the unfinished claim is verified
+- [ ] That the answer is complete
+- [x] That the response was interrupted
+
+### Explanation
+
+A partial stream is not evidence that the model finished.
+
+## expert-ai-e094
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Testing model answers](https://developers.openai.com/api/docs/guides/evaluation-best-practices)
+
+### Question
+
+A model scores better overall after an update but gets every address change wrong. What should a support team inspect before rollout?
+
+### Answers
+
+- [ ] Only the easiest task
+- [x] Results for each important task
+- [ ] Only the model’s release notes
+- [ ] Only the overall score
+
+### Explanation
+
+An overall gain can hide a serious failure in one workflow.
+
+## expert-ai-e095
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Preparing test examples](https://platform.claude.com/docs/en/test-and-evaluate/develop-tests)
+
+### Question
+
+A headline writer returns several different good headlines. What is a fairer test than matching one exact sentence?
+
+### Answers
+
+- [x] Check whether each headline is accurate and fits the brief
+- [ ] Require the same first word every time
+- [ ] Use only the longest headline
+- [ ] Reject every new wording
+
+### Explanation
+
+Creative tasks can have more than one valid answer.
+
+## expert-ai-e096
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Testing model answers](https://developers.openai.com/api/docs/guides/evaluation-best-practices)
+
+### Question
+
+An automatic judge prefers long answers even when they add nothing. How can you check its judgments?
+
+### Answers
+
+- [ ] Let the judge grade its own fairness
+- [ ] Drop all short answers
+- [ ] Give every long answer full marks
+- [x] Compare them with human ratings on a varied sample
+
+### Explanation
+
+Independent ratings can expose a consistent preference unrelated to quality.
+
+## expert-ai-e097
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Choosing a model](https://developers.openai.com/api/docs/guides/model-selection)
+
+### Question
+
+Model A drafts faster, but editors spend longer correcting it. What measure reflects the whole team’s work?
+
+### Answers
+
+- [ ] Number of model parameters
+- [ ] Time to the first word alone
+- [ ] How soon the title appears
+- [x] Total time from request to approved draft
+
+### Explanation
+
+Editing time counts toward the real cost of finishing a usable draft.
+
+## expert-ai-e098
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Preparing test examples](https://platform.claude.com/docs/en/test-and-evaluate/develop-tests)
+
+### Question
+
+A team tests a model on receipts from one shop. It will serve many shops. Which new examples add the most value?
+
+### Answers
+
+- [x] Receipts with different layouts and wording
+- [ ] Only blank receipt forms
+- [ ] More copies of the same receipt
+- [ ] Only the same shop’s standard template
+
+### Explanation
+
+Varied formats test whether the model can generalize beyond one template.
+
+## expert-ai-e099
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Testing model answers](https://developers.openai.com/api/docs/guides/evaluation-best-practices)
+
+### Question
+
+Two models tie on ten examples. What is a sound conclusion?
+
+### Answers
+
+- [x] This small test did not separate them
+- [ ] They are equal on every task
+- [ ] The more expensive one must be better
+- [ ] The newer one must be better
+
+### Explanation
+
+A tie on a small sample leaves room for differences elsewhere.
+
+## expert-ai-e100
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Preparing test examples](https://platform.claude.com/docs/en/test-and-evaluate/develop-tests)
+
+### Question
+
+A model update fixes yesterday’s error. What should the team keep from that incident?
+
+### Answers
+
+- [ ] Only a screenshot of the dashboard
+- [ ] Only a note that says “fixed”
+- [x] A test case with the input and expected behavior
+- [ ] Only the model’s marketing name
+
+### Explanation
+
+Reusing the case helps catch the same problem in a later release.

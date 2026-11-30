@@ -2503,3 +2503,2103 @@ Check errors that could affect user decisions before harmless wording changes.
 ### Want to learn more
 
 Verify the safety claim against the applicable product evidence. Save examples of the answer and check the cited source for the origin of the error. Escalate a confirmed error to the people responsible for product safety and published information. Track corrections and retest the affected questions.
+
+## intermediate-ai-menu-photo
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Anthropic’s model capabilities](https://platform.claude.com/docs/en/models/overview)
+
+### Question
+
+You send an AI a photo of a menu and ask which dishes contain rice. What does the model need to be able to do?
+
+### Answers
+
+- [ ] Create a new image
+- [ ] Search the web
+- [x] Read text in an image
+- [ ] Read its answer aloud
+
+### Explanation
+
+The information it needs is in the photo.
+
+## intermediate-ai-speech-to-text
+
+- Status: published
+- Topic: AI in Practice
+- Source: [OpenAI’s audio models](https://developers.openai.com/api/docs/models/all)
+
+### Question
+
+You have a recording of an interview. Which AI feature turns it into a written transcript?
+
+### Answers
+
+- [ ] Text-to-speech
+- [x] Speech-to-text
+- [ ] Translation
+- [ ] Summarization
+
+### Explanation
+
+Speech-to-text writes down what people said. A summary gives you the main points.
+
+## intermediate-ai-flash-lite
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Google’s Gemini model guide](https://ai.google.dev/gemini-api/docs/pricing)
+
+### Question
+
+Which job is Gemini Flash-Lite designed for?
+
+### Answers
+
+- [ ] Creating a song from a description
+- [ ] Making a video from a photo
+- [ ] Solving a new research problem
+- [x] Sorting thousands of short messages by topic
+
+### Explanation
+
+Google designs Flash-Lite for simple tasks that need to be repeated many times at low cost.
+
+## intermediate-ai-i004
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Google’s model catalog](https://ai.google.dev/gemini-api/docs/models)
+
+### Question
+
+Your team wants a Gemini model aimed at fast everyday coding. Which Gemini 4 model does Google describe that way?
+
+### Answers
+
+- [x] Hydrogen
+- [ ] Carbon for the hardest reasoning
+- [ ] Lyria for music
+- [ ] Gemini Embedding for search
+
+### Explanation
+
+Google describes Hydrogen as a fast option for everyday coding and related workflows.
+
+## intermediate-ai-i005
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Choosing a Claude model](https://platform.claude.com/docs/en/about-claude/models/choosing-a-model)
+
+### Question
+
+A team wants a Claude model that balances speed with ability for daily work. Which one fits that description?
+
+### Answers
+
+- [x] Sonnet
+- [ ] Whisper for speech recognition
+- [ ] Fable for the hardest problems
+- [ ] Haiku for the lowest wait
+
+### Explanation
+
+Anthropic describes Sonnet as balancing speed and intelligence.
+
+## intermediate-ai-i006
+
+- Status: published
+- Topic: AI in Practice
+- Source: [OpenAI’s model catalog](https://developers.openai.com/api/docs/models/all)
+
+### Question
+
+A designer needs quick variations of a GPT-Image draft. Which option does OpenAI describe for fast iteration?
+
+### Answers
+
+- [ ] Sunburst
+- [ ] Transcribe
+- [x] Flare
+- [ ] Realtime Translate
+
+### Explanation
+
+Flare is positioned for trying image changes quickly.
+
+## intermediate-ai-i007
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Generating video](https://ai.google.dev/gemini-api/docs/video)
+
+### Question
+
+You need a short clip showing a paper boat on a stream. Which Google family would you try?
+
+### Answers
+
+- [ ] Gemma for text
+- [x] Veo
+- [ ] Gemini Embedding
+- [ ] Lyria
+
+### Explanation
+
+Veo can turn a scene description into moving footage.
+
+## intermediate-ai-i008
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Mistral model catalog](https://docs.mistral.ai/models)
+
+### Question
+
+A developer wants a model that suggests the next lines of a program. Which Mistral family fits?
+
+### Answers
+
+- [x] Codestral
+- [ ] Mistral OCR
+- [ ] Voxtral
+- [ ] Cohere Rerank
+
+### Explanation
+
+Code completion is one of Codestral’s intended jobs.
+
+## intermediate-ai-i009
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Meta’s Segment Anything](https://ai.meta.com/sam2/)
+
+### Question
+
+An editor needs to select the same runner across frames of a race. Which model fits?
+
+### Answers
+
+- [x] SAM 2
+- [ ] Lyria
+- [ ] Cohere Embed
+- [ ] Whisper
+
+### Explanation
+
+SAM 2 can carry an object selection through a video.
+
+## intermediate-ai-i010
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Cohere model catalog](https://docs.cohere.com/docs/models)
+
+### Question
+
+A help center wants a numeric representation for every article. Which Cohere family should it try?
+
+### Answers
+
+- [ ] Rerank
+- [x] Embed
+- [ ] Voxtral
+- [ ] Command
+
+### Explanation
+
+Embed turns content into vectors that software can compare.
+
+## intermediate-ai-i011
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Qwen model card](https://huggingface.co/Qwen/Qwen3-8B)
+
+### Question
+
+You want to run Qwen3-8B on your own machine. What should you check before downloading?
+
+### Answers
+
+- [ ] Whether the online demo loads quickly
+- [ ] Whether another Qwen model fitted on a friend’s device
+- [ ] Whether your browser displays the model card
+- [x] Whether your hardware can run that model
+
+### Explanation
+
+Running model weights locally takes enough memory and compatible software.
+
+## intermediate-ai-i012
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Google’s Gemma models](https://ai.google.dev/gemma/docs)
+
+### Question
+
+A company wants to test a Google model on its own hardware. Which option directly supports that goal?
+
+### Answers
+
+- [ ] Use an image-search link
+- [ ] Choose a different chat voice
+- [x] Download a suitable Gemma model
+- [ ] Change the Gemini chat title
+
+### Explanation
+
+Gemma weights are distributed for developers to run themselves.
+
+## intermediate-ai-i013
+
+- Status: published
+- Topic: AI in Practice
+- Source: [DeepSeek-R1](https://huggingface.co/deepseek-ai/DeepSeek-R1)
+
+### Question
+
+Your team wants to try an open-weight reasoning model from DeepSeek. Which model card is relevant?
+
+### Answers
+
+- [x] DeepSeek-R1
+- [ ] Gemma
+- [ ] Llama 3.3 Instruct
+- [ ] Claude Haiku
+
+### Explanation
+
+The DeepSeek-R1 card describes its reasoning model and released weights.
+
+## intermediate-ai-i014
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Writing prompts](https://ai.google.dev/gemini-api/docs/prompting-strategies)
+
+### Question
+
+You need six labels to stay exactly as written. What should you include in the prompt?
+
+### Answers
+
+- [ ] A rough idea of the topic
+- [ ] Six examples with different labels
+- [x] The full list of allowed labels
+- [ ] A request to invent shorter names
+
+### Explanation
+
+An explicit list defines which labels the model can choose.
+
+## intermediate-ai-i015
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Writing prompts](https://ai.google.dev/gemini-api/docs/prompting-strategies)
+
+### Question
+
+A model keeps rewriting the instructions along with the article. What would help?
+
+### Answers
+
+- [ ] Put everything in one paragraph
+- [ ] Repeat the article twice
+- [ ] Remove the editing instruction
+- [x] Mark where the article starts and ends
+
+### Explanation
+
+Clear boundaries separate the material to edit from the task.
+
+## intermediate-ai-i016
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Writing prompts](https://ai.google.dev/gemini-api/docs/prompting-strategies)
+
+### Question
+
+A reply to a customer sounds too formal. Which follow-up is most specific?
+
+### Answers
+
+- [ ] Improve it somehow
+- [ ] Give it a better title
+- [ ] Start the whole project again
+- [x] Use everyday words and address the reader as “you”
+
+### Explanation
+
+The requested changes describe what a friendlier tone should sound like.
+
+## intermediate-ai-i017
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Writing prompts](https://ai.google.dev/gemini-api/docs/prompting-strategies)
+
+### Question
+
+You want a model to copy your house style. Which example would help most?
+
+### Answers
+
+- [ ] A draft you consider off-brand
+- [ ] A list of competitors’ names
+- [x] A short piece that already uses that style
+- [ ] A page of unrelated prices
+
+### Explanation
+
+A representative sample shows sentence length, word choice, and tone.
+
+## intermediate-ai-i018
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Structured answers](https://ai.google.dev/gemini-api/docs/structured-output)
+
+### Question
+
+A contact record must have a city and postal code in separate fields. Which output fits?
+
+### Answers
+
+- [ ] A paragraph about the neighborhood
+- [ ] A single unlabeled address field
+- [x] Two named fields
+- [ ] A city name without its code
+
+### Explanation
+
+Separate fields can be read directly by the contact system.
+
+## intermediate-ai-i019
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Writing prompts](https://ai.google.dev/gemini-api/docs/prompting-strategies)
+
+### Question
+
+A model translated the product name along with the instructions. How can you avoid that next time?
+
+### Answers
+
+- [ ] Translate the product name twice
+- [ ] Ask for a more formal translation
+- [x] List the product names to keep as written
+- [ ] Replace the name with a description
+
+### Explanation
+
+An explicit exception helps preserve proper names.
+
+## intermediate-ai-i020
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Writing prompts](https://ai.google.dev/gemini-api/docs/prompting-strategies)
+
+### Question
+
+You want a summary focused on customer complaints. What should you ask the model to leave out?
+
+### Answers
+
+- [ ] Examples of the problems
+- [x] Details unrelated to the complaints
+- [ ] The products affected
+- [ ] The most frequent complaints
+
+### Explanation
+
+A focus narrows the summary to material that serves the reader.
+
+## intermediate-ai-i021
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Writing prompts](https://ai.google.dev/gemini-api/docs/prompting-strategies)
+
+### Question
+
+“Polish this” led to a completely new argument. Which instruction narrows the edit?
+
+### Answers
+
+- [ ] Add another point of view
+- [ ] Make the argument more original
+- [ ] Rewrite freely
+- [x] Fix grammar and keep my claims
+
+### Explanation
+
+Naming the allowed edit helps preserve the author’s meaning.
+
+## intermediate-ai-i022
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Structured answers](https://ai.google.dev/gemini-api/docs/structured-output)
+
+### Question
+
+You need to import task owners into a spreadsheet. Which reply is easiest to import?
+
+### Answers
+
+- [ ] A list of first names only
+- [ ] A poem about the team
+- [x] One row per task with an owner column
+- [ ] A paragraph about all owners
+
+### Explanation
+
+A consistent row ties each owner to the right task.
+
+## intermediate-ai-i023
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Writing prompts](https://ai.google.dev/gemini-api/docs/prompting-strategies)
+
+### Question
+
+Two teams use “launch” to mean different dates. What should the prompt define?
+
+### Answers
+
+- [ ] How long the answer should be
+- [ ] How many stages the project has
+- [x] Which event counts as launch
+- [ ] Who will present the results
+
+### Explanation
+
+A definition makes the time reference clear.
+
+## intermediate-ai-i024
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Understanding images](https://ai.google.dev/gemini-api/docs/image-understanding)
+
+### Question
+
+A model confuses two items in a crowded shelf photo. Which input would help identify the one you mean?
+
+### Answers
+
+- [x] A crop around the item plus the original photo
+- [ ] The same photo with a new filename
+- [ ] A photo of a different shelf
+- [ ] The shop’s opening hours
+
+### Explanation
+
+The crop singles out the target while the full frame keeps its context.
+
+## intermediate-ai-i025
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Mistral document reader](https://docs.mistral.ai/studio/document-processing/basic-ocr)
+
+### Question
+
+You have scanned pages and need searchable text. Which first step fits?
+
+### Answers
+
+- [x] Run OCR on the pages
+- [ ] Read the title aloud
+- [ ] Generate a new cover
+- [ ] Translate the filenames
+
+### Explanation
+
+OCR extracts text from the page images.
+
+## intermediate-ai-i026
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Reading documents](https://ai.google.dev/gemini-api/docs/document-processing)
+
+### Question
+
+You need a value from a table with two columns labeled “Total.” What detail should you include?
+
+### Answers
+
+- [ ] The filename without the heading
+- [x] The section or column group you mean
+- [ ] The table’s last value
+- [ ] The total number of rows
+
+### Explanation
+
+The surrounding headings distinguish the two totals.
+
+## intermediate-ai-i027
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Generating and editing images](https://ai.google.dev/gemini-api/docs/image-generation)
+
+### Question
+
+You like a poster’s layout but want a different sky. Which request fits an image editor?
+
+### Answers
+
+- [ ] Create an unrelated poster
+- [ ] Translate the slogan only
+- [ ] Describe the original sky
+- [x] Change the sky and keep the layout
+
+### Explanation
+
+The instruction identifies both the change and what to preserve.
+
+## intermediate-ai-i028
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Understanding images](https://ai.google.dev/gemini-api/docs/image-understanding)
+
+### Question
+
+An assistant must compare two product photos. What should you provide?
+
+### Answers
+
+- [ ] Only the photo you like
+- [ ] Only their file sizes
+- [ ] A description of a third product
+- [x] Both photos with clear names
+
+### Explanation
+
+The model needs both images to compare visible features.
+
+## intermediate-ai-i029
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Meta’s Segment Anything](https://ai.meta.com/sam2/)
+
+### Question
+
+You already selected a person in a photo. What does a selection mask tell an editor?
+
+### Answers
+
+- [ ] Who took the photo
+- [ ] The person’s name
+- [x] Which pixels belong to that person
+- [ ] Which lens was used
+
+### Explanation
+
+A mask marks the area that an edit should affect.
+
+## intermediate-ai-i030
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Reading documents](https://ai.google.dev/gemini-api/docs/document-processing)
+
+### Question
+
+A report says “see the blue line.” Which version preserves that clue?
+
+### Answers
+
+- [ ] A transcript without the chart
+- [ ] Only the page number
+- [ ] Only the document title
+- [x] The original page with the color chart
+
+### Explanation
+
+Color connects the written reference to the plotted line.
+
+## intermediate-ai-i031
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Generating and editing images](https://ai.google.dev/gemini-api/docs/image-generation)
+
+### Question
+
+You want the same illustrated character in another scene. What should guide the new image?
+
+### Answers
+
+- [ ] A different character without instructions
+- [ ] A list of image sizes
+- [x] A reference image of the character
+- [ ] Only the file creation date
+
+### Explanation
+
+The reference supplies distinctive features to preserve.
+
+## intermediate-ai-i032
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Understanding images](https://ai.google.dev/gemini-api/docs/image-understanding)
+
+### Question
+
+You ask a model to count chairs, but half the room is outside the photo. What can it count from the image?
+
+### Answers
+
+- [x] The visible chairs
+- [ ] Seats already reserved
+- [ ] All chairs in the building
+- [ ] Chairs behind the camera
+
+### Explanation
+
+A photo only supplies evidence about what it shows.
+
+## intermediate-ai-i033
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Reading documents](https://ai.google.dev/gemini-api/docs/document-processing)
+
+### Question
+
+A model reads a chart as “50 dollars” when the axis says “thousands of dollars.” Which detail should it inspect?
+
+### Answers
+
+- [ ] The chart’s title alone
+- [x] The unit printed on the axis
+- [ ] The length of the blue line
+- [ ] The number of grid lines
+
+### Explanation
+
+The axis unit changes the meaning of every value.
+
+## intermediate-ai-i034
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Speech recognition](https://developers.openai.com/api/docs/guides/speech-to-text)
+
+### Question
+
+You need to know who said each sentence in a meeting. Which transcript feature helps?
+
+### Answers
+
+- [ ] Word count
+- [ ] Automatic translation
+- [x] Speaker labels
+- [ ] File compression
+
+### Explanation
+
+Speaker labels separate each participant’s turns.
+
+## intermediate-ai-i035
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Speech generation](https://ai.google.dev/gemini-api/docs/speech-generation)
+
+### Question
+
+You want a tour guide recording from a finished script. Which step comes next?
+
+### Answers
+
+- [ ] Translate the script
+- [x] Generate speech from the script
+- [ ] Transcribe the finished audio
+- [ ] Find similar scripts
+
+### Explanation
+
+Speech generation uses written text as the content to read.
+
+## intermediate-ai-i036
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Working with audio](https://ai.google.dev/gemini-api/docs/audio)
+
+### Question
+
+An interview contains both speech and birdsong. You want the background sounds described. What should you request?
+
+### Answers
+
+- [ ] A spelling check
+- [x] An audio description that includes non-speech sounds
+- [ ] Only a transcript of the words
+- [ ] Only the interview title
+
+### Explanation
+
+A word transcript can leave out sounds that matter to the scene.
+
+## intermediate-ai-i037
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Understanding video](https://ai.google.dev/gemini-api/docs/video-understanding)
+
+### Question
+
+A coach wants to jump to the first goal in a match recording. What should the answer include?
+
+### Answers
+
+- [x] The goal’s timestamp
+- [ ] The video’s filename only
+- [ ] The number of players only
+- [ ] The last line of commentary
+
+### Explanation
+
+A timestamp locates the event in the recording.
+
+## intermediate-ai-i038
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Generating music](https://ai.google.dev/gemini-api/docs/music-generation)
+
+### Question
+
+You want gentle background music for a reading. Which prompt gives the music model useful direction?
+
+### Answers
+
+- [x] Slow instrumental piano with a soft rhythm
+- [ ] Use a larger page size
+- [ ] Show the notes as a table
+- [ ] Make the text more formal
+
+### Explanation
+
+Instrument, pace, and mood describe the sound you want.
+
+## intermediate-ai-i039
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Generating video](https://ai.google.dev/gemini-api/docs/video)
+
+### Question
+
+A video prompt says “a cyclist on a bridge.” What addition specifically asks for camera motion?
+
+### Answers
+
+- [ ] Set the scene at dawn
+- [x] Follow the cyclist from behind
+- [ ] Give the cyclist a yellow jacket
+- [ ] Make the bridge wooden
+
+### Explanation
+
+Following the cyclist describes how the camera moves.
+
+## intermediate-ai-i040
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Live conversations](https://ai.google.dev/gemini-api/docs/live)
+
+### Question
+
+A language tutor must respond when a learner interrupts mid-sentence. Which capability matters?
+
+### Answers
+
+- [ ] Overnight transcription
+- [x] Live audio turn-taking
+- [ ] Batch document sorting
+- [ ] Poster generation
+
+### Explanation
+
+The tutor must notice new speech and yield its turn.
+
+## intermediate-ai-i041
+
+- Status: published
+- Topic: AI in Practice
+- Source: [OpenAI’s Whisper](https://openai.com/index/whisper/)
+
+### Question
+
+A Spanish recording needs an English transcript. How does that differ from a Spanish transcript?
+
+### Answers
+
+- [ ] It only adds timestamps
+- [ ] It only changes the punctuation
+- [ ] It keeps every word in Spanish
+- [x] It also translates what was said
+
+### Explanation
+
+The output language changes as well as the medium.
+
+## intermediate-ai-i042
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Speech recognition](https://developers.openai.com/api/docs/guides/speech-to-text)
+
+### Question
+
+You need subtitles aligned with a clip. Which pair of details belongs in each subtitle entry?
+
+### Answers
+
+- [ ] Speaker name and word count
+- [ ] Clip title and language
+- [ ] Font size and number of lines
+- [x] Text and the time it appears
+
+### Explanation
+
+Timing connects each line to the right moment.
+
+## intermediate-ai-i043
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Understanding video](https://ai.google.dev/gemini-api/docs/video-understanding)
+
+### Question
+
+You want a model to describe a silent film. What evidence should it rely on?
+
+### Answers
+
+- [ ] A dialogue track it imagines
+- [ ] A transcript of another film
+- [ ] The uploader’s email address
+- [x] The visible actions and scene changes
+
+### Explanation
+
+The frames contain evidence even when there is no sound.
+
+## intermediate-ai-i044
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Using Google Search](https://ai.google.dev/gemini-api/docs/google-search)
+
+### Question
+
+A user asks whether a local museum is open on a public holiday. Which source is most useful?
+
+### Answers
+
+- [ ] A visitor’s post from last winter
+- [ ] An undated city slogan
+- [x] The museum’s holiday notice for that date
+- [ ] A model’s old travel summary
+
+### Explanation
+
+A current notice can account for holiday exceptions.
+
+## intermediate-ai-i045
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Finding passages in files](https://developers.openai.com/api/docs/guides/tools-file-search)
+
+### Question
+
+A support bot must answer from internal repair notes. Where should it search first?
+
+### Answers
+
+- [ ] A catalog of public product photos
+- [ ] A customer review forum
+- [x] The approved repair-note collection
+- [ ] The company’s public marketing page
+
+### Explanation
+
+The collection contains the procedures the answer must reflect.
+
+## intermediate-ai-i046
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Retrieval-augmented generation](https://docs.cohere.com/docs/retrieval-augmented-generation-rag)
+
+### Question
+
+A chatbot quotes an old return policy. What should you check first?
+
+### Answers
+
+- [ ] Whether the result was streamed
+- [x] Which policy version its search returned
+- [ ] Whether the refund answer used bullets
+- [ ] Whether the reply included a greeting
+
+### Explanation
+
+A model can faithfully repeat outdated information if that is what search found.
+
+## intermediate-ai-i047
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Calling tools](https://ai.google.dev/gemini-api/docs/function-calling)
+
+### Question
+
+A shop assistant needs the exact stock of a blue jacket in size M. Which tool fits?
+
+### Answers
+
+- [x] The shop’s inventory lookup
+- [ ] A general grammar checker
+- [ ] An image generator
+- [ ] A voice synthesizer
+
+### Explanation
+
+Stock is a changing value held in the inventory system.
+
+## intermediate-ai-i048
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Checking calculations](https://ai.google.dev/gemini-api/docs/code-execution)
+
+### Question
+
+A user asks for the average of a column. What should the model pass to a calculation tool?
+
+### Answers
+
+- [x] The numeric values in that column
+- [ ] Only the count of rows
+- [ ] Only the column heading
+- [ ] Only its largest and smallest values
+
+### Explanation
+
+The tool needs the actual numbers being averaged.
+
+## intermediate-ai-i049
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Using Google Search](https://ai.google.dev/gemini-api/docs/google-search)
+
+### Question
+
+A search answer lists a ticket price without a date. What should you check before planning a visit?
+
+### Answers
+
+- [ ] Whether the reply rhymes
+- [ ] Whether the answer is short
+- [ ] Whether the number is rounded
+- [x] Whether the price is current for your visit
+
+### Explanation
+
+A correct historical price can be out of date.
+
+## intermediate-ai-i050
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Calling tools](https://ai.google.dev/gemini-api/docs/function-calling)
+
+### Question
+
+A booking assistant has a proposed date but no party size. What should it do before checking table availability?
+
+### Answers
+
+- [ ] Report that the table is booked
+- [x] Ask how many people are coming
+- [ ] Assume it is a party of ten
+- [ ] Send a blank confirmation
+
+### Explanation
+
+Availability depends on the number of seats needed.
+
+## intermediate-ai-i051
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Finding passages in files](https://developers.openai.com/api/docs/guides/tools-file-search)
+
+### Question
+
+A long handbook contains several chapters on leave. How can a response help a reader verify the rule?
+
+### Answers
+
+- [ ] Quote the handbook cover
+- [ ] List unrelated benefits
+- [ ] Repeat the rule in larger type
+- [x] Name the chapter and quote the relevant passage
+
+### Explanation
+
+A location and passage make the answer traceable.
+
+## intermediate-ai-i052
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Searching by meaning](https://ai.google.dev/gemini-api/docs/embeddings)
+
+### Question
+
+A customer says “my parcel vanished.” Which article might a meaning-based search find?
+
+### Answers
+
+- [ ] The history of postage stamps
+- [ ] How to update your profile photo
+- [ ] How to wrap a birthday present
+- [x] What to do about a missing delivery
+
+### Explanation
+
+“Missing delivery” expresses the same problem using different words.
+
+## intermediate-ai-i053
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Cohere Rerank](https://docs.cohere.com/docs/rerank-overview)
+
+### Question
+
+Search found twenty possible articles. What does a reranking model do next?
+
+### Answers
+
+- [ ] Translates every article by default
+- [x] Moves the most relevant candidates toward the top
+- [ ] Writes twenty new articles
+- [ ] Deletes the original question
+
+### Explanation
+
+Reranking compares candidates with the user’s question.
+
+## intermediate-ai-i054
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Tokens](https://ai.google.dev/gemini-api/docs/tokens)
+
+### Question
+
+Your app bills for tokens. Which change directly reduces the input for a single request?
+
+### Answers
+
+- [ ] Read the answer faster
+- [ ] Change the title of the chat only
+- [ ] Ask for a different voice without changing the text
+- [x] Remove a repeated page from the prompt
+
+### Explanation
+
+Removing duplicate content reduces what the model must read.
+
+## intermediate-ai-i055
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Long documents](https://ai.google.dev/gemini-api/docs/long-context)
+
+### Question
+
+A 600-page document is too large for the chosen model. You only need the refund policy. What is a practical next step?
+
+### Answers
+
+- [ ] Ask the model to guess the page
+- [ ] Remove the word “refund”
+- [x] Find and send the refund section
+- [ ] Send the entire document twice
+
+### Explanation
+
+The relevant section can fit even when the whole document cannot.
+
+## intermediate-ai-i056
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Tokens](https://ai.google.dev/gemini-api/docs/tokens)
+
+### Question
+
+The reply ends halfway through a list because it hit the output limit. Which adjustment addresses the cause?
+
+### Answers
+
+- [x] Allow a longer reply or request smaller parts
+- [ ] Add more unrelated examples
+- [ ] Pick a different microphone
+- [ ] Upload a clearer photo
+
+### Explanation
+
+The model ran out of room for its answer.
+
+## intermediate-ai-i057
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Batch jobs](https://ai.google.dev/gemini-api/docs/batch-api)
+
+### Question
+
+You need descriptions for 5,000 catalog items by tomorrow. Which way of submitting the jobs fits?
+
+### Answers
+
+- [ ] Send them as one giant photo
+- [x] Submit them as a batch
+- [ ] Use a voice call for every item
+- [ ] Read each result aloud live
+
+### Explanation
+
+The jobs are independent and do not need immediate replies.
+
+## intermediate-ai-i058
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Reusing a prompt](https://ai.google.dev/gemini-api/docs/caching)
+
+### Question
+
+Every question repeats the same long handbook. Which material is a good candidate for a prompt cache?
+
+### Answers
+
+- [ ] A random answer from yesterday
+- [ ] The most recent typo
+- [ ] Only each new question
+- [x] The shared handbook text
+
+### Explanation
+
+Repeated input can be reused across requests.
+
+## intermediate-ai-i059
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Streaming responses](https://developers.openai.com/api/docs/guides/streaming-responses)
+
+### Question
+
+A chat user wants to start reading before a long reply finishes. Which feature helps?
+
+### Answers
+
+- [x] Stream the response
+- [ ] Run it as an overnight batch
+- [ ] Wait to show all words together
+- [ ] Hide the first paragraph
+
+### Explanation
+
+Streaming delivers the first part as soon as it is available.
+
+## intermediate-ai-i060
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Usage limits](https://ai.google.dev/gemini-api/docs/rate-limits)
+
+### Question
+
+An app may send 60 requests per minute. It already sent 60 this minute. Which plan respects the limit?
+
+### Answers
+
+- [ ] Submit identical requests until one succeeds
+- [x] Queue the rest for the next available window
+- [ ] Send the next 60 immediately
+- [ ] Send the rest with shorter prompts immediately
+
+### Explanation
+
+Pacing requests keeps the app within the allowed rate.
+
+## intermediate-ai-i061
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Gemini pricing](https://ai.google.dev/gemini-api/docs/pricing)
+
+### Question
+
+A model charges one rate to read text and another to write it. Which figures do you need for an estimate?
+
+### Answers
+
+- [ ] Only the number of users
+- [x] Input and output token counts
+- [ ] Only the file names
+- [ ] The number of page headings
+
+### Explanation
+
+Separate counts let you apply each rate to the right amount.
+
+## intermediate-ai-i062
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Response times](https://developers.openai.com/api/docs/guides/latency-optimization)
+
+### Question
+
+A chat answer is slow because it writes a long introduction. Which change addresses that delay?
+
+### Answers
+
+- [ ] Double the requested length
+- [x] Ask it to start with the answer and keep it brief
+- [ ] Add another introduction
+- [ ] Add more sample greetings
+
+### Explanation
+
+Generating fewer unnecessary words can shorten the response.
+
+## intermediate-ai-i063
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Choosing a Claude model](https://platform.claude.com/docs/en/about-claude/models/choosing-a-model)
+
+### Question
+
+A fast model does routine work well but struggles with one hard puzzle. What is a reasonable next trial for that puzzle?
+
+### Answers
+
+- [x] A model suited to deeper reasoning
+- [ ] A voice with a slower speaking pace
+- [ ] The same puzzle without its clues
+- [ ] An image model with a bigger canvas
+
+### Explanation
+
+Changing reasoning capability addresses the difficulty of the task.
+
+## intermediate-ai-i064
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Structured answers](https://ai.google.dev/gemini-api/docs/structured-output)
+
+### Question
+
+An order form accepts only “small,” “medium,” or “large.” What should the response format specify?
+
+### Answers
+
+- [ ] Any adjective about size
+- [ ] Only the order date
+- [x] Those three allowed values
+- [ ] A paragraph about sizing
+
+### Explanation
+
+A fixed set of values limits the model to choices the form accepts.
+
+## intermediate-ai-i065
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Structured answers](https://ai.google.dev/gemini-api/docs/structured-output)
+
+### Question
+
+A report says the quantity is zero. How should that differ from a missing quantity?
+
+### Answers
+
+- [ ] Write 1 for both
+- [ ] Leave both blank
+- [ ] Delete both records
+- [x] Record 0 for zero and mark missing separately
+
+### Explanation
+
+Zero is a known amount. Missing means the amount was not supplied.
+
+## intermediate-ai-i066
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Structured answers](https://ai.google.dev/gemini-api/docs/structured-output)
+
+### Question
+
+A recipe lists three ingredients. How should a model represent them if an app needs to count them?
+
+### Answers
+
+- [x] As three separate entries in a list
+- [ ] As one photo caption
+- [ ] As a single number without names
+- [ ] As the recipe title
+
+### Explanation
+
+Separate entries can be counted and processed individually.
+
+## intermediate-ai-i067
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Mistral document reader](https://docs.mistral.ai/studio/document-processing/basic-ocr)
+
+### Question
+
+An OCR result reads “B0B” where the scan might say “BOB.” What should a reviewer do?
+
+### Answers
+
+- [ ] Replace every 0 in the file
+- [x] Compare those characters with the scan
+- [ ] Choose the longer spelling
+- [ ] Delete the entire page
+
+### Explanation
+
+Similar-looking letters and digits can be misread.
+
+## intermediate-ai-i068
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Reading documents](https://ai.google.dev/gemini-api/docs/document-processing)
+
+### Question
+
+A table continues onto the next page without repeating its headings. What should the model see?
+
+### Answers
+
+- [ ] Only the final cell
+- [ ] An unrelated table with more columns
+- [ ] The cover and bibliography
+- [x] Both consecutive pages with the original headings
+
+### Explanation
+
+The earlier page tells you what each later column means.
+
+## intermediate-ai-i069
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Structured answers](https://ai.google.dev/gemini-api/docs/structured-output)
+
+### Question
+
+A form needs a date in year-month-day order. Which example shows that format clearly?
+
+### Answers
+
+- [ ] End of November
+- [x] 2026-11-30
+- [ ] Monday morning
+- [ ] 30 Nov
+
+### Explanation
+
+The example shows the order and the number of digits.
+
+## intermediate-ai-i070
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Writing prompts](https://ai.google.dev/gemini-api/docs/prompting-strategies)
+
+### Question
+
+A model writes “Sam will call” although the note says “Sam might call.” Which detail needs fixing?
+
+### Answers
+
+- [ ] The speaker’s name
+- [x] How certain the action is
+- [ ] The type of file
+- [ ] The length of the sentence
+
+### Explanation
+
+Changing “might” to “will” changes the meaning.
+
+## intermediate-ai-i071
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Finding passages in files](https://developers.openai.com/api/docs/guides/tools-file-search)
+
+### Question
+
+You need all the safety steps in their original order. Which instruction fits?
+
+### Answers
+
+- [x] Extract the numbered steps in the order shown
+- [ ] Summarize them in one sentence
+- [ ] List only the shortest step
+- [ ] Alphabetize the steps
+
+### Explanation
+
+Order can be part of the procedure you need to preserve.
+
+## intermediate-ai-i072
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Working with audio](https://ai.google.dev/gemini-api/docs/audio)
+
+### Question
+
+An action item is mentioned in a meeting but nobody accepts it. Which owner should a summary record?
+
+### Answers
+
+- [x] Unassigned
+- [ ] The first speaker
+- [ ] The meeting organizer
+- [ ] The last speaker
+
+### Explanation
+
+Being present does not show that someone owns the action.
+
+## intermediate-ai-i073
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Structured answers](https://ai.google.dev/gemini-api/docs/structured-output)
+
+### Question
+
+A model returns the right fields, but a date falls on February 31. What needs checking?
+
+### Answers
+
+- [x] Whether the value is a real date
+- [ ] Whether the answer arrived quickly
+- [ ] Whether all field names are lowercase
+- [ ] Whether the model used bullets
+
+### Explanation
+
+A value can fit a text pattern and still be impossible.
+
+## intermediate-ai-i074
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Model versions](https://platform.claude.com/docs/en/about-claude/models/model-ids-and-versions)
+
+### Question
+
+Your test report says only “Claude.” What additional detail would help someone repeat the test?
+
+### Answers
+
+- [ ] The app’s display name alone
+- [ ] Only the word count of the reply
+- [ ] The number of turns in a different chat
+- [x] The exact model ID used
+
+### Explanation
+
+The family name alone does not identify the release.
+
+## intermediate-ai-i075
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Reading a model card](https://huggingface.co/docs/hub/model-cards)
+
+### Question
+
+A model card lists “intended uses.” Which question does that section help answer?
+
+### Answers
+
+- [ ] When was my last chat?
+- [ ] What files are open on my laptop?
+- [ ] What is the user’s account balance?
+- [x] What jobs was the model designed for?
+
+### Explanation
+
+The maker can describe the kinds of work it had in mind.
+
+## intermediate-ai-i076
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Model retirement](https://platform.claude.com/docs/en/about-claude/models/model-deprecations)
+
+### Question
+
+Your app’s model is scheduled for retirement. What should you try before the cutoff?
+
+### Answers
+
+- [ ] Delete your test examples
+- [x] Run your usual tasks on a supported replacement
+- [ ] Rename the old model in your notes
+- [ ] Wait for all requests to fail
+
+### Explanation
+
+Testing a replacement shows what may change for users.
+
+## intermediate-ai-i077
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Meta Llama model card](https://huggingface.co/meta-llama/Llama-3.3-70B-Instruct)
+
+### Question
+
+A Llama model has “Instruct” in its name. What does that suggest?
+
+### Answers
+
+- [ ] It accepts only school assignments
+- [ ] It is limited to one-word answers
+- [x] It was tuned to respond to instructions
+- [ ] It always gives directions aloud
+
+### Explanation
+
+Instruction tuning adapts a model to answer requests more usefully.
+
+## intermediate-ai-i078
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Google’s model catalog](https://ai.google.dev/gemini-api/docs/models)
+
+### Question
+
+A model page lists audio under inputs and text under outputs. Which task fits those listed abilities?
+
+### Answers
+
+- [ ] Produce a silent movie
+- [ ] Generate a spoken reply
+- [ ] Create an instrumental track
+- [x] Write a description of a recording
+
+### Explanation
+
+Reading audio and returning words matches the stated input and output.
+
+## intermediate-ai-i079
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Reading a model card](https://huggingface.co/docs/hub/model-cards)
+
+### Question
+
+A model card reports a good score on English examples. What should a French-language team check?
+
+### Answers
+
+- [ ] Whether the model can name French cities
+- [ ] Whether the model has a French menu
+- [x] Its performance on French examples
+- [ ] Whether the English examples are short
+
+### Explanation
+
+English results alone do not measure the team’s language.
+
+## intermediate-ai-i080
+
+- Status: published
+- Topic: AI in Practice
+- Source: [OpenAI’s model catalog](https://developers.openai.com/api/docs/models/all)
+
+### Question
+
+Your app has to translate a live voice conversation as people speak. Which OpenAI model name points directly to that job?
+
+### Answers
+
+- [ ] GPT-Transcribe
+- [ ] GPT-6 Luna
+- [x] GPT-Realtime-Translate
+- [ ] GPT-Image
+
+### Explanation
+
+OpenAI lists a realtime translation model for streaming speech-to-speech translation.
+
+## intermediate-ai-i081
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Google’s model catalog](https://ai.google.dev/gemini-api/docs/models)
+
+### Question
+
+Gemini 4 Neon and Gemini 4 Carbon appear in the same catalog. What can their individual pages help you compare?
+
+### Answers
+
+- [ ] The number of letters in Google’s name
+- [ ] The date of your next invoice
+- [x] Their strengths for your task
+- [ ] The owner of your uploaded file
+
+### Explanation
+
+Members of one model family can have different strengths.
+
+## intermediate-ai-i082
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Google’s Gemma models](https://ai.google.dev/gemma/docs)
+
+### Question
+
+A Gemma download is described as a smaller model. Which local constraint could make that useful?
+
+### Answers
+
+- [x] Limited device memory
+- [ ] A missing document title
+- [ ] A short email subject
+- [ ] A large monitor
+
+### Explanation
+
+Smaller model files can be easier to fit on available hardware.
+
+## intermediate-ai-i083
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Reading a model card](https://huggingface.co/docs/hub/model-cards)
+
+### Question
+
+A developer publishes model weights. What else should you check before redistributing a modified copy?
+
+### Answers
+
+- [ ] The highest benchmark score
+- [x] The terms attached to those weights
+- [ ] Whether the filename is short
+- [ ] The number of demo prompts
+
+### Explanation
+
+The license governs permitted redistribution and conditions.
+
+## intermediate-ai-i084
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Preparing test examples](https://platform.claude.com/docs/en/test-and-evaluate/develop-tests)
+
+### Question
+
+You are testing a model that extracts deadlines. What makes a good answer key?
+
+### Answers
+
+- [ ] A record of how fast you typed
+- [x] The correct deadline for each sample
+- [ ] A list of model names
+- [ ] The longest sentence in each sample
+
+### Explanation
+
+The answer key gives a known value to compare with the output.
+
+## intermediate-ai-i085
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Testing model answers](https://developers.openai.com/api/docs/guides/evaluation-best-practices)
+
+### Question
+
+You test a travel assistant only on flights, but it also handles hotels. What examples are missing?
+
+### Answers
+
+- [ ] Only questions about airports
+- [ ] Only airline cancellation notices
+- [x] Hotel questions people actually ask
+- [ ] More copies of the same flight question
+
+### Explanation
+
+A test set should cover the work the assistant handles.
+
+## intermediate-ai-i086
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Testing model answers](https://developers.openai.com/api/docs/guides/evaluation-best-practices)
+
+### Question
+
+An answer is correct but far too long for a phone alert. Which requirement did it miss?
+
+### Answers
+
+- [ ] The model’s input format
+- [ ] The target language
+- [ ] The source date
+- [x] The length limit
+
+### Explanation
+
+Accuracy and fit for the display are separate requirements.
+
+## intermediate-ai-i087
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Preparing test examples](https://platform.claude.com/docs/en/test-and-evaluate/develop-tests)
+
+### Question
+
+The receipt total is 19.90 euros. Which numeric value is a copying error?
+
+### Answers
+
+- [x] 19.09
+- [ ] 19.900
+- [ ] 19.90
+- [ ] 19.9
+
+### Explanation
+
+The trailing zero does not change the amount. Swapping the 9 and 0 after the decimal does.
+
+## intermediate-ai-i088
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Testing model answers](https://developers.openai.com/api/docs/guides/evaluation-best-practices)
+
+### Question
+
+A poster description misses a wheelchair ramp that users need to find. Which problem does this illustrate?
+
+### Answers
+
+- [ ] Inventing a detail
+- [ ] Misreading a date
+- [x] Leaving out a required detail
+- [ ] Confusing two locations
+
+### Explanation
+
+An answer can be fluent while omitting the information the reader needs.
+
+## intermediate-ai-i089
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Testing model answers](https://developers.openai.com/api/docs/guides/evaluation-best-practices)
+
+### Question
+
+A model lists an extra attendee who was never mentioned. How should you mark that addition?
+
+### Answers
+
+- [x] An unsupported detail
+- [ ] A helpful translation
+- [ ] An acceptable spelling variant
+- [ ] A formatting change
+
+### Explanation
+
+The source does not show that the person attended.
+
+## intermediate-ai-i090
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Preparing test examples](https://platform.claude.com/docs/en/test-and-evaluate/develop-tests)
+
+### Question
+
+You must test whether a bot can say “I can’t tell.” Which sample belongs in the test?
+
+### Answers
+
+- [ ] Only documents that print the fact twice
+- [ ] Only examples from the tutorial
+- [x] A document that leaves out the requested fact
+- [ ] A list containing every possible answer
+
+### Explanation
+
+Missing information gives the bot a chance to show appropriate uncertainty.
+
+## intermediate-ai-i091
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Choosing a model](https://developers.openai.com/api/docs/guides/model-selection)
+
+### Question
+
+Two models both pass your quality check for quick replies. What should you measure next for a live chat?
+
+### Answers
+
+- [ ] How many words are in its longest reply
+- [x] How long users wait
+- [ ] How many sample prompts are on its website
+- [ ] How long the model has been available
+
+### Explanation
+
+Speed is a practical difference once the replies meet the quality target.
+
+## intermediate-ai-i092
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Testing model answers](https://developers.openai.com/api/docs/guides/evaluation-best-practices)
+
+### Question
+
+You changed both the model and the prompt and got a better result. Which fact is still unclear?
+
+### Answers
+
+- [ ] Whether two things changed
+- [ ] Whether you changed the prompt
+- [ ] Whether the latest result improved
+- [x] Which change caused the improvement
+
+### Explanation
+
+Changing two things together makes their individual effects hard to tell.
+
+## intermediate-ai-i093
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Preparing test examples](https://platform.claude.com/docs/en/test-and-evaluate/develop-tests)
+
+### Question
+
+A team disagrees on whether a summary is good. What would help before scoring more?
+
+### Answers
+
+- [ ] Accept whichever answer is longest
+- [x] Agree on which facts a good summary must include
+- [ ] Grade the tone without reading the source
+- [ ] Let each reviewer use a private definition
+
+### Explanation
+
+Shared criteria give reviewers a consistent target.
+
+## intermediate-ai-i094
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Model thinking](https://ai.google.dev/gemini-api/docs/thinking)
+
+### Question
+
+A model must fit three meetings between two train rides. Which input makes the reasoning possible?
+
+### Answers
+
+- [ ] Only each meeting title
+- [ ] Only the day of the week
+- [x] All meeting lengths and train times
+- [ ] Only the station names
+
+### Explanation
+
+A workable schedule must fit the actual time constraints.
+
+## intermediate-ai-i095
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Using Google Search](https://ai.google.dev/gemini-api/docs/google-search)
+
+### Question
+
+An assistant says an exhibition “opens tomorrow.” What do you need to interpret that phrase in an old article?
+
+### Answers
+
+- [ ] How many images it contains
+- [ ] How many people shared it
+- [ ] The model’s answer length
+- [x] When the article was published
+
+### Explanation
+
+“Tomorrow” depends on the date the source was written.
+
+## intermediate-ai-i096
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Understanding images](https://ai.google.dev/gemini-api/docs/image-understanding)
+
+### Question
+
+An image model describes a product as leather based only on a photo. What would confirm the material?
+
+### Answers
+
+- [x] The product’s material label
+- [ ] Another guess from the same view
+- [ ] The model’s confidence alone
+- [ ] A larger view of the same texture alone
+
+### Explanation
+
+Similar-looking materials may need a label or specification to distinguish them.
+
+## intermediate-ai-i097
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Calling tools](https://ai.google.dev/gemini-api/docs/function-calling)
+
+### Question
+
+A travel bot can search flights but has no purchase tool. What can it offer after finding a fare?
+
+### Answers
+
+- [x] The fare details for the user to review
+- [ ] A guaranteed seat assignment
+- [ ] An issued ticket number
+- [ ] A confirmed purchase
+
+### Explanation
+
+Searching returns options. Completing a purchase needs another capability.
+
+## intermediate-ai-i098
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Reading documents](https://ai.google.dev/gemini-api/docs/document-processing)
+
+### Question
+
+A model compares two menus and finds a new price. What should it name so the change is clear?
+
+### Answers
+
+- [ ] Only the average price across dishes
+- [ ] Only the highest price on each menu
+- [ ] Only the new menu’s date
+- [x] The dish and its price on each menu
+
+### Explanation
+
+Matching the same item across versions makes the difference meaningful.
+
+## intermediate-ai-i099
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Retrieval-augmented generation](https://docs.cohere.com/docs/retrieval-augmented-generation-rag)
+
+### Question
+
+A handbook assistant finds a rule that applies only to contractors. What must it establish before applying it?
+
+### Answers
+
+- [x] Whether the question is about a contractor
+- [ ] Whether the handbook is long
+- [ ] Whether the answer has a title
+- [ ] Whether another rule is shorter
+
+### Explanation
+
+The scope of the rule matters as much as its wording.
+
+## intermediate-ai-i100
+
+- Status: published
+- Topic: AI in Practice
+- Source: [Generating and editing images](https://ai.google.dev/gemini-api/docs/image-generation)
+
+### Question
+
+A generated poster looks good but the event time reads “7:80.” What should you do before sharing it?
+
+### Answers
+
+- [ ] Publish the first draft
+- [ ] Remove the date instead
+- [x] Check and correct the time against the event details
+- [ ] Assume it means 8:20
+
+### Explanation
+
+Generated text in an image can contain mistakes with practical consequences.

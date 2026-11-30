@@ -15,27 +15,28 @@ Open http://localhost:3000. No environment variables or external services are ne
 
 ## Curriculum and quizzes
 
-The review bank contains 300 questions: 100 each for Beginner, Intermediate, and Expert. Every level has 20 questions in each of five clusters: SEO content, technical SEO, AEO, GEO, and AI visibility measurement. All topics connect to GEO or AI discovery. An additional 50 questions per level are archived as drafts in `content/questions/archive/`.
+The review bank contains 600 questions, with 200 each for Beginner, Intermediate, and Expert. Every level has 20 questions in each of five clusters: SEO content, technical SEO, AEO, GEO, and AI visibility measurement. Each level also includes 100 AI in Practice questions about models and how to use them. An additional 50 questions per level are archived as drafts in `content/questions/archive/`.
 
 The app reads real, editable Markdown source files: [Beginner](content/questions/beginner.md), [Intermediate](content/questions/intermediate.md), and [Expert](content/questions/expert.md). Open a file in a text editor, make your changes, and save. See the [editing guide](content/questions/README.md) for a copyable template, draft status, source links, and validation. No TypeScript or generated content copy needs editing.
 
-A quiz can contain **15, 20, or 30 questions** at any level. Setup defaults to 15 questions and remembers the last length used at each level. Choose a focus to set the question pool.
+A quiz in any focus can contain **15, 20, or 30 questions** at any level. Setup defaults to 15 questions and remembers the last length used at each level. Choose a focus to set the question pool.
 
-| Focus | Pool per level | Composition of a 30-question quiz             |
+| Focus | Pool per level | Longest quiz             |
 | ----- | -------------- | ---------------------------------------------- |
 | SEO   | 40 questions   | 15 content and 15 technical SEO questions      |
 | GEO   | 60 questions   | 10 AEO, 10 GEO, and 10 AI visibility questions |
 | Mixed | 100 questions  | 6 questions from each of the five clusters     |
+| AI in Practice | 100 questions | 30 model questions at the selected level |
 
-Selection is randomized and balanced across available clusters. Within each cluster, reviewed questions fill slots after unseen questions run out. Every focus must retain at least 30 published questions to support the longest quiz. Counts and coverage come from the Markdown, so publishing or drafting questions needs no UI code changes. Session IDs and selected question IDs are persisted, so reloading keeps the same question order.
+Selection is randomized and balanced across available clusters. Within each cluster, reviewed questions fill slots after unseen questions run out. AI in Practice also offers a 3-question round. SEO, GEO, and AI in Practice must each retain at least 30 published questions to support the longest quiz. Counts and coverage come from the Markdown, so publishing or drafting questions needs no UI code changes. Session IDs and selected question IDs are persisted, so reloading keeps the same question order.
 
 Beginner questions build vocabulary and foundations; intermediate questions apply practical diagnosis; expert questions cover evidence quality, complex controls, strategic tradeoffs, and experiment interpretation. Each question has four options, one correct answer, an explanation, and a reference link. Google documentation supplies technical references; NIST and scikit-learn supply measurement references. Platform requirements are distinguished from proposed practices, and inclusion in AI answers is never guaranteed.
 
 ## Learning experience
 
-- Choose a level, a focus (SEO, GEO, or Mixed), and a quiz length.
+- Choose a level, a focus (SEO, GEO, Mixed, or AI in Practice), and a quiz length.
 - Each level keeps its own active quiz, cursor, answers, length, and timer preference.
-- After finishing a quiz, select **Play bonus case** to make up to five untimed decisions in that level’s scenario. Lock in each answer to reveal the next clue. The bonus round saves your place and shows its own score and feedback.
+- After finishing an SEO, GEO, or Mixed quiz, select **Play bonus case** to make up to five untimed decisions in that level’s scenario. Lock in each answer to reveal the next clue. The bonus round saves your place and shows its own score and feedback.
 - View the current quiz score and review its answers when complete. Per-topic results include only topics in that quiz.
 - Start another quiz through confirmation. This replaces the active quiz and its review; bank coverage and other levels remain saved.
 - Track unique questions explored across the full published bank. Latest answers determine the bank's per-topic correct counts.

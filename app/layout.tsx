@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   title: "Happy Chameleon — Learn SEO, GEO & AI",
   icons: { icon: "/happy-chameleon-green-pointed.png" },
   description:
-    "Build your SEO, AEO, GEO, and AI visibility knowledge with quizzes of 15, 20, or 30 questions at beginner, intermediate, and expert levels. Choose SEO, GEO, or Mixed.",
+    "Test your knowledge at beginner, intermediate, or expert level. Choose SEO, GEO, Mixed, or AI in Practice.",
 };
 
 export default function RootLayout({

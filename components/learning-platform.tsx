@@ -78,7 +78,7 @@ import {
 } from "@/lib/progress";
 import {
   getSessionQuestions,
-  QUIZ_LENGTHS,
+  getQuizLengths,
   quizModes,
   TIMER_LIMITS,
   type QuizLength,
@@ -253,18 +253,20 @@ function QuizSetup({
   initialMode,
   initialQuizLength,
   initialTimeLimit,
-  levelPicker,
+  renderLevelPicker,
   onStart,
 }: {
   level: Level;
   initialMode: QuizMode;
   initialQuizLength: QuizLength;
   initialTimeLimit: number | null;
-  levelPicker: ReactNode;
+  renderLevelPicker: (mode: QuizMode) => ReactNode;
   onStart: (sessionId: string) => void;
 }) {
   const [mode, setMode] = useState<QuizMode>(initialMode);
-  const [quizLength, setQuizLength] = useState(initialQuizLength);
+  const [preferredLength, setPreferredLength] = useState(initialQuizLength);
+  const lengths = getQuizLengths(mode);
+  const quizLength = lengths.includes(preferredLength) ? preferredLength : lengths[0];
   const [timeLimit, setTimeLimit] = useState<number | null>(initialTimeLimit);
   const levelLabel = levels.find((item) => item.id === level)!.label;
   const modeLabel = quizModes.find((item) => item.id === mode)!.label;
@@ -314,12 +316,12 @@ function QuizSetup({
               role="group"
               aria-labelledby="setup-length-label"
             >
-              {QUIZ_LENGTHS.map((length) => (
+              {lengths.map((length) => (
                 <Button
                   key={length}
                   variant="outline"
                   aria-pressed={quizLength === length}
-                  onClick={() => setQuizLength(length)}
+                  onClick={() => setPreferredLength(length)}
                 >
                   {length} questions
                 </Button>
@@ -368,7 +370,7 @@ function QuizSetup({
           </div>
         </div>
       </section>
-      {levelPicker}
+      {renderLevelPicker(mode)}
       <div className="quiz-setup-footer">
         <Button
           className="primary-action quiz-action-pulse"
@@ -531,7 +533,7 @@ function LevelWorkspace({
     window.scrollTo({ top: 0 });
   }
 
-  const levelPicker = (
+  const renderLevelPicker = (mode: QuizMode) => (
     <section className="level-picker" aria-labelledby="level-picker-title">
       <div className="level-picker-heading">
         <h2 id="level-picker-title" className="quiz-picker-heading">
@@ -571,7 +573,7 @@ function LevelWorkspace({
                 id={`${item.id}-level-description`}
                 className="level-description"
               >
-                {item.description}
+                {mode === "ai-practice" ? item.practiceDescription : item.description}
               </span>
               <span
                 id={`${item.id}-level-progress`}
@@ -767,11 +769,11 @@ function LevelWorkspace({
               initialMode={progress.mode}
               initialQuizLength={progress.quizLength}
               initialTimeLimit={progress.timeLimit}
-              levelPicker={levelPicker}
+              renderLevelPicker={renderLevelPicker}
               onStart={setOpenQuizSessionId}
             />
           ) : (
-            (view === "learn" || view === "progress") && levelPicker
+            (view === "learn" || view === "progress") && renderLevelPicker(progress.mode)
           )}
 
           {view === "learn" && (
@@ -844,7 +846,7 @@ function LevelWorkspace({
                           <span>questions answered correctly</span>
                         </div>
                         <TopicBreakdown progress={progress} />
-                        <BonusRound progress={progress} />
+                        {progress.mode !== "ai-practice" && <BonusRound progress={progress} />}
                         <Button
                           className="primary-action"
                           onClick={() =>
@@ -1077,7 +1079,7 @@ function LevelWorkspace({
                           : "Build on what you know."}
                       </strong>
                       <p>
-                        Every cluster connects back to GEO and AI visibility.
+                        Pick another topic to keep practicing.
                       </p>
                     </div>
                   </div>
@@ -1117,6 +1119,7 @@ function LevelWorkspace({
                             Target,
                             Sparkles,
                             ChartNoAxesColumnIncreasing,
+                            Lightbulb,
                           ][index];
                           return (
                             <div
@@ -1452,15 +1455,14 @@ function LevelWorkspace({
             <DialogTitle>A little guidance to get you going.</DialogTitle>
             <DialogDescription>
               Happy Chameleon is your starting point for understanding SEO, GEO,
-              AEO, and AI visibility. Start at beginner, intermediate, or
+              AEO, AI visibility, and AI models. Start at beginner, intermediate, or
               expert.
             </DialogDescription>
           </DialogHeader>
           <div className="guidance-steps">
             <p>
-              <strong>01. Follow your curiosity.</strong> Each level has a
-              {bankQuestions.length}-question bank. Choose SEO, GEO, or Mixed
-              for a quiz of 15, 20, or 30 questions.
+              <strong>01. Follow your curiosity.</strong> Choose SEO, GEO, Mixed, or AI in Practice for a quiz of 15, 20, or 30 questions.
+              AI in Practice also offers a quick 3-question round.
             </p>
             <p>
               <strong>02. Learn a little each time.</strong> Every answer comes
