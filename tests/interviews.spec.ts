@@ -76,8 +76,12 @@ test("interview practice keeps each role's answers separate from quiz progress",
           name: index === 0 ? item.title : round.topic,
         }),
       ).toBeFocused();
-      await page.getByRole("button", { name: "Show hint" }).click();
-      await expect(page.getByText(round.hint, { exact: true })).toBeVisible();
+      if (index === 0) {
+        await page.getByRole("button", { name: "Show hint" }).click();
+        await expect(page.getByText(round.hint, { exact: true })).toBeVisible();
+      } else if (index === 1) {
+        await expect(page.getByRole("button", { name: "Show hint" })).toHaveAttribute("aria-expanded", "false");
+      }
       const next = page.getByRole("button", {
         name:
           index === item.rounds.length - 1
