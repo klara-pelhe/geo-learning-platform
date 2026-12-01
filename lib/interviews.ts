@@ -1,9 +1,18 @@
+import { keyPoint, type KeyPoint } from "./interview-scoring";
+
+export type InterviewRound = {
+  topic: string;
+  prompt: string;
+  notes: string;
+  rubric: KeyPoint[];
+};
+
 type RoleInterview = {
   id: "seo" | "geo" | "technical-seo";
   role: string;
   title: string;
   brief: string;
-  rounds: { topic: string; prompt: string; notes: string }[];
+  rounds: InterviewRound[];
 };
 
 export const interviews: RoleInterview[] = [
@@ -15,6 +24,23 @@ export const interviews: RoleInterview[] = [
     rounds: [
       {
         topic: "Finding the cause of a drop",
+        rubric: [
+          keyPoint(
+            "Look at the queries that previously brought readers to this page.",
+            /search report|search console|\bgsc\b|quer(y|ies)|search terms|searches/,
+            /used to|previous|before|lost|declin|drop|fell|histor|brought|traffic|click|visitors|performance/,
+          ),
+          keyPoint(
+            "Check whether rankings or competitors in the results changed.",
+            /rank|position|serp|results/,
+            /slip|drop|fell|lost|mov|chang|above|compet|outrank|compar|declin|dipp/,
+          ),
+          keyPoint(
+            "Compare demand with the same period last year or with related guides.",
+            /season|last year|prior year|previous year|year earlier|year ago|year over year|\byoy\b|related guides|similar pages/,
+            /compar|pattern|check|demand|trend/,
+          ),
+        ],
         prompt:
           "Fewer people are finding our guide through Google. What would you check first?",
         notes:
@@ -22,6 +48,23 @@ export const interviews: RoleInterview[] = [
       },
       {
         topic: "Choosing a page format",
+        rubric: [
+          keyPoint(
+            "Use the current search results to identify the shopper’s intent.",
+            /current results|search results|serps?|ranking pages|what ranks/,
+            /look|inspect|check|review|analy[sz]|intent|expect/,
+          ),
+          keyPoint(
+            "Choose a comparison guide or a filterable category that fits the search.",
+            /compar|brows|filter|shopping intent/,
+            /guide|category|list of|roundup/,
+          ),
+          keyPoint(
+            "Explain which boots suit specific foot shapes or fit needs.",
+            /forefoot|heel|toe|width|wide feet|fit/,
+            /room|hold|narrow|suit|comfort|snug|space|recommend/,
+          ),
+        ],
         prompt:
           "We sell hiking boots and want to appear for “best hiking boots for wide feet.” What kind of page would you create?",
         notes:
@@ -29,6 +72,23 @@ export const interviews: RoleInterview[] = [
       },
       {
         topic: "Deciding whether to merge pages",
+        rubric: [
+          keyPoint(
+            "Compare the searches and reader needs served by the two articles.",
+            /searches|quer(y|ies)|intent|reader needs/,
+            /each|both|two articles|overlap|differ|distinct|same/,
+          ),
+          keyPoint(
+            "Consolidate overlapping content and redirect the retired URL.",
+            /redirect|301/,
+            /old|retired|weaker|stronger|consolidat|merg|surviv/,
+          ),
+          keyPoint(
+            "Check that the surviving page still attracts both groups of searches.",
+            /after|surviving|merged|monitor|track/,
+            /traffic|clicks|searches|queries|rankings/,
+          ),
+        ],
         prompt:
           "Two articles on our site show up for the same search. How would you decide whether to combine them?",
         notes:
@@ -36,6 +96,23 @@ export const interviews: RoleInterview[] = [
       },
       {
         topic: "Finding a page Google missed",
+        rubric: [
+          keyPoint(
+            "Use URL Inspection to check discovery and indexing.",
+            /url inspection|search console|\bgsc\b|inspect the (url|address)/,
+            /index|discover|found/,
+          ),
+          keyPoint(
+            "Look for a discovery link, an indexing directive or a different canonical.",
+            /check|look|inspect|review|audit/,
+            /links? to the page|internal link|instruction to leave it out|noindex|canonical/,
+          ),
+          keyPoint(
+            "Inspect the intended URL again after Google crawls it.",
+            /recrawl|fresh crawl|crawl.*again|again.*crawl/,
+            /inspect|check|confirm|verify|monitor/,
+          ),
+        ],
         prompt:
           "Customers can open our new product page, but it doesn’t appear in Google. How would you find out why?",
         notes:
@@ -43,6 +120,23 @@ export const interviews: RoleInterview[] = [
       },
       {
         topic: "Choosing internal links",
+        rubric: [
+          keyPoint(
+            "Place the link where the shopper chooses a size.",
+            /product page|size selector|size picker|size dropdown|size selection|choos(?:es|ing) a size/,
+            /beside|near|next to|from|link|place/,
+          ),
+          keyPoint(
+            "Use descriptive link text and send it to the relevant guide.",
+            /link text|anchor text|find your size|size guide link/,
+            /clear|descript|right|relevant|specific|find your size/,
+          ),
+          keyPoint(
+            "Test the journey on a phone or back to the selected product.",
+            /phone|mobile|back to the product|selected size/,
+            /test|try|follow|verify|check|preserv|return/,
+          ),
+        ],
         prompt:
           "A useful size guide is buried on our clothing site. Where would you add links to it?",
         notes:
@@ -50,6 +144,23 @@ export const interviews: RoleInterview[] = [
       },
       {
         topic: "Planning a site move",
+        rubric: [
+          keyPoint(
+            "Map old URLs to their intended destinations and test the redirects.",
+            /redirect|301|map/,
+            /old|previous|retired|destination|replacement/,
+          ),
+          keyPoint(
+            "Update internal navigation and sitemap entries.",
+            /navigation|internal links?/,
+            /sitemap/,
+          ),
+          keyPoint(
+            "Monitor important URLs for errors or traffic changes after launch.",
+            /after launch|post launch|post migration|monitor|recheck/,
+            /traffic|errors|clicks|404/,
+          ),
+        ],
         prompt:
           "We’re changing the web addresses of our most popular pages. What would you check before the move goes live?",
         notes:
@@ -57,6 +168,23 @@ export const interviews: RoleInterview[] = [
       },
       {
         topic: "Refreshing older content",
+        rubric: [
+          keyPoint(
+            "Check what changed for readers or in the products themselves.",
+            /products?|reader questions|advice|models?/,
+            /chang|outdat|available|discontinu/,
+          ),
+          keyPoint(
+            "Test a recommendation against current price, availability or alternatives.",
+            /price|budget|alternatives|availab/,
+            /check|test|verify|compar|assess|validat/,
+          ),
+          keyPoint(
+            "Explain which recommendation should change and why.",
+            /replac|takes its place|recommend|new pick/,
+            /explain|reason|why|because|justif/,
+          ),
+        ],
         prompt:
           "An editor wants to add this year’s date to an old buying guide. What would make the guide worth updating?",
         notes:
@@ -64,6 +192,23 @@ export const interviews: RoleInterview[] = [
       },
       {
         topic: "Setting SEO priorities",
+        rubric: [
+          keyPoint(
+            "Locate the issues and identify the pages most important to users.",
+            /homepage|main guides|important (page|section)|pages most important|business critical|high traffic|key pages|top pages/,
+            /link|title|issue|prioriti/,
+          ),
+          keyPoint(
+            "Weigh how many visitors are affected against the effort to fix it.",
+            /visitors|traffic|reach|impact|users/,
+            /effort|how hard|cost|time to fix|ease/,
+          ),
+          keyPoint(
+            "Consider the reach of a shared template and test a sample.",
+            /template|generated titles/,
+            /check|sample|whole section|test|scale|verify/,
+          ),
+        ],
         prompt:
           "Our site has broken links and pages with vague titles. How would you choose which problem to fix first?",
         notes:
@@ -71,6 +216,23 @@ export const interviews: RoleInterview[] = [
       },
       {
         topic: "Planning local pages",
+        rubric: [
+          keyPoint(
+            "Base a town page on genuine differences in local service.",
+            /coverage|response times?|examples of work|surcharge|service hours|local projects|local service/,
+            /local|town|differ|dedicated|page|area/,
+          ),
+          keyPoint(
+            "Use a shared service-area page for towns with the same details.",
+            /single|shared|one |consolidat|combine/,
+            /service area|same details|similar towns|same (service|information)/,
+          ),
+          keyPoint(
+            "Verify local details with someone who delivers the service.",
+            /dispatcher|plumber|technician|local team|service team|operations|delivers the service/,
+            /ask|interview|check|confirm|verify|speak|talk/,
+          ),
+        ],
         prompt:
           "A plumber serves several towns and wants a page for each one. How would you decide which pages to create?",
         notes:
@@ -78,6 +240,24 @@ export const interviews: RoleInterview[] = [
       },
       {
         topic: "Checking whether a change helped",
+        rubric: [
+          keyPoint(
+            "Compare clicks or CTR for the same queries before and after the edit.",
+            /click|ctr/,
+            /before and after|change date|same (searches|queries)|pre and post/,
+          ),
+          keyPoint(
+            "Check whether position or search demand also changed.",
+            /rank|position|demand|impressions/,
+            /mov|chang|steady|compar|check|stable|control/,
+          ),
+          keyPoint(
+            "Compare similar pages whose titles stayed unchanged.",
+            /other|control|similar|unchanged|untouched|unedited/,
+            /pages|group|titles/,
+            /same|control|unchanged|untouched|unedited|didn't change/,
+          ),
+        ],
         prompt:
           "You rewrote a group of page titles. How would you tell if the new titles helped people find those pages?",
         notes:
@@ -93,6 +273,23 @@ export const interviews: RoleInterview[] = [
     rounds: [
       {
         topic: "Choosing questions to track",
+        rubric: [
+          keyPoint(
+            "Use questions and language from actual clinic staff.",
+            /support tickets|sales calls|search logs|customer interviews|clinic staff|customer queries/,
+            /use|start|look|collect|ask|gather|mine|language|review/,
+          ),
+          keyPoint(
+            "Include both discovery questions and questions that name the product.",
+            /task|unbranded|non branded|generic|discovery/,
+            /name our product|\bbranded\b|brand name|name the product/,
+          ),
+          keyPoint(
+            "Keep the prompt wording so the test can be repeated.",
+            /wording|prompts?|questions?/,
+            /on file|repeat|retest|save|log|record|reuse/,
+          ),
+        ],
         prompt:
           "We make scheduling software for clinics. How would you choose the questions to test in AI assistants?",
         notes:
@@ -100,6 +297,23 @@ export const interviews: RoleInterview[] = [
       },
       {
         topic: "Investigating a missing brand",
+        rubric: [
+          keyPoint(
+            "Check the exact request against what the product can do.",
+            /question|prompt|request|requirement/,
+            /fit|capabilit|meets?|satisf|supports?|product can do|suitab|requirements?/,
+          ),
+          keyPoint(
+            "Repeat the question and inspect the assistant’s reasons or sources.",
+            /again|repeat|rerun|retest/,
+            /reason|sources?|citations?|links?/,
+          ),
+          keyPoint(
+            "Distinguish a missing feature from one buyers cannot verify.",
+            /feature|integration|capabilit/,
+            /verify|document|lack|product gap|missing|evidence/,
+          ),
+        ],
         prompt:
           "A customer asked an AI assistant for tools like ours. It recommended a competitor. What would you check before changing our site?",
         notes:
@@ -107,6 +321,23 @@ export const interviews: RoleInterview[] = [
       },
       {
         topic: "Checking a misleading citation",
+        rubric: [
+          keyPoint(
+            "Open the exact source attached to the answer.",
+            /cited|citation|exact (page|source|url)|linked (page|source)|link it|page it links/,
+            /open|inspect|read|visit|review|check/,
+          ),
+          keyPoint(
+            "Check the version and look for outdated claims in the sources.",
+            /older version|old setup guide|outdated|stale|version histor|other sources/,
+            /check|compar|correct|verify|trace|review/,
+          ),
+          keyPoint(
+            "Retest the customer’s question and watch for the error or citation.",
+            /repeat|retest|rerun|fresh chats/,
+            /error|citation|offline|recurs?|inaccur/,
+          ),
+        ],
         prompt:
           "An AI answer links to our help page but says our app works offline. It only works online. How would you trace the mistake?",
         notes:
@@ -114,6 +345,23 @@ export const interviews: RoleInterview[] = [
       },
       {
         topic: "Untangling similar names",
+        rubric: [
+          keyPoint(
+            "Identify which details the assistant attributed to the wrong company.",
+            /mixed up|other company|wrong company|conflat|mixing|confus/,
+            /details|address|headquarters|attributes?|facts?|answers/,
+          ),
+          keyPoint(
+            "Clarify the company’s identity on its site and external profiles.",
+            /description|product|audience|official website|contact page|identity|company name/,
+            /profiles?|directory|directories|external listings|third party/,
+          ),
+          keyPoint(
+            "Repeat the original question and check the corrected detail.",
+            /repeat|rerun|retest/,
+            /address|detail|original question|attribution|accur/,
+          ),
+        ],
         prompt:
           "An AI assistant keeps mixing up our company with another one that has the same name. What would you change first?",
         notes:
@@ -121,6 +369,23 @@ export const interviews: RoleInterview[] = [
       },
       {
         topic: "Writing an answer worth using",
+        rubric: [
+          keyPoint(
+            "Describe the conditions under which the jacket keeps water out.",
+            /rain|water resist|waterproof|water out/,
+            /light|prolonged|heavy|limit|conditions|duration|leak/,
+          ),
+          keyPoint(
+            "Support the claim with verifiable test details.",
+            /test|evidence|specifications?/,
+            /link|verif|publish|cite|show|method|results/,
+          ),
+          keyPoint(
+            "Distinguish the finished jacket’s performance from the fabric’s.",
+            /fabric|material/,
+            /finished|seams?|whole jacket|garment/,
+          ),
+        ],
         prompt:
           "Buyers ask AI assistants whether our jacket is waterproof. What would you put on the product page to help them get an accurate answer?",
         notes:
@@ -128,6 +393,23 @@ export const interviews: RoleInterview[] = [
       },
       {
         topic: "Handling an outdated source",
+        rubric: [
+          keyPoint(
+            "Verify when phone support launched and who qualifies.",
+            /launched|launch date|paid plans?|eligible|availability/,
+            /support|customers?|condition|verify|eligib/,
+          ),
+          keyPoint(
+            "Give the editor the exact correction and a verifiable source.",
+            /editor|correction|corrected wording|outdated sentence/,
+            /public source|verifiable source|evidence|official|link|documentation/,
+          ),
+          keyPoint(
+            "Follow up on the review or retest across free and paid accounts.",
+            /track|check|retest|monitor|follow up/,
+            /reflect the update|free account|paid one|free and paid|updated review|review.*ai answers/,
+          ),
+        ],
         prompt:
           "An AI assistant quotes an old review that says we don’t offer phone support. We do now. How would you approach the review site?",
         notes:
@@ -135,6 +417,23 @@ export const interviews: RoleInterview[] = [
       },
       {
         topic: "Interpreting uneven results",
+        rubric: [
+          keyPoint(
+            "Repeat identical wording in fresh chats under comparable conditions.",
+            /repeat|rerun|multiple runs|several runs/,
+            /exact|same|identical|consistent|comparable/,
+          ),
+          keyPoint(
+            "Report how often brands appeared and the size of the sample.",
+            /(?:\d+|one|two|three|four|five|six|seven|eight|nine|ten) (?:times? )?(?:of|out of|in) (?:\d+|two|three|four|five|six|seven|eight|nine|ten)|sample size|number of runs|denominator|frequency|how often/,
+            /brand|appear|recommend|report|count/,
+          ),
+          keyPoint(
+            "Record the assistant and the date or market.",
+            /assistant|model/,
+            /date|market|location|region|locale/,
+          ),
+        ],
         prompt:
           "The same question gets different brand recommendations each time you ask it. How would you decide what to report?",
         notes:
@@ -142,6 +441,23 @@ export const interviews: RoleInterview[] = [
       },
       {
         topic: "Spotting a weak comparison",
+        rubric: [
+          keyPoint(
+            "Compare prompts or assistants present in both periods.",
+            /questions|prompts|assistants/,
+            /both months|both periods|same set|common|unchanged|overlap|matched/,
+          ),
+          keyPoint(
+            "Report newly added prompts separately or start a new baseline.",
+            /new|added/,
+            /separate|baseline|fresh starting point/,
+          ),
+          keyPoint(
+            "Give counts alongside percentages.",
+            /counts?|numerator|raw numbers/,
+            /percent|denominator|rates/,
+          ),
+        ],
         prompt:
           "A report says we appear in more AI answers this month. The team also changed the questions it tracks. How would you check the claim?",
         notes:
@@ -149,6 +465,24 @@ export const interviews: RoleInterview[] = [
       },
       {
         topic: "Reading a citation in context",
+        rubric: [
+          keyPoint(
+            "Read the claim or sentence the citation supports.",
+            /claim|sentence|passage|context/,
+            /citation|cited|source|link/,
+          ),
+          keyPoint(
+            "Record source credit separately from a product recommendation.",
+            /citation|source credit|attribution|cited/,
+            /recommend|endorse/,
+            /separat|distinguish|differe|distinct/,
+          ),
+          keyPoint(
+            "Look for the reason the assistant preferred the other product.",
+            /reason|why|rationale/,
+            /choice|recommend|competitor|prefer|chose/,
+          ),
+        ],
         prompt:
           "An AI assistant cites our guide but recommends another brand. What does that result tell you about our visibility?",
         notes:
@@ -156,6 +490,23 @@ export const interviews: RoleInterview[] = [
       },
       {
         topic: "Testing a content change",
+        rubric: [
+          keyPoint(
+            "Repeat the original questions and compare with saved answers.",
+            /same|original|baseline/,
+            /repeat|rerun|compare|retest/,
+          ),
+          keyPoint(
+            "Verify the policy details and the cited source.",
+            /return window|exceptions?|deadline|policy details/,
+            /source|link|citations?/,
+          ),
+          keyPoint(
+            "Test an exception such as a sale item near the deadline.",
+            /boundary|edge case|sale item|discounted item|exception/,
+            /include|test|try|deadline|scenario/,
+          ),
+        ],
         prompt:
           "You rewrote a returns policy because AI assistants kept describing it incorrectly. How would you check whether the rewrite helped?",
         notes:
@@ -171,6 +522,23 @@ export const interviews: RoleInterview[] = [
     rounds: [
       {
         topic: "Diagnosing an indexing drop",
+        rubric: [
+          keyPoint(
+            "Compare an affected category with one that remains indexed.",
+            /missing|\baffected|deindexed|lost/,
+            /still appears|unaffected|still indexed|remains indexed|control|healthy/,
+          ),
+          keyPoint(
+            "Trace an indexing blocker to the released template.",
+            /noindex|indexing directive|indexing blocker/,
+            /template|release|deploy/,
+          ),
+          keyPoint(
+            "Verify the fix and watch affected pages after recrawling.",
+            /recrawl|fresh crawl|return to the index|reindexed/,
+            /check|monitor|verify|track|confirm/,
+          ),
+        ],
         prompt:
           "A week after a release, hundreds of category pages disappear from Google. Where would you start?",
         notes:
@@ -178,6 +546,23 @@ export const interviews: RoleInterview[] = [
       },
       {
         topic: "Finding content lost during rendering",
+        rubric: [
+          keyPoint(
+            "Compare the initial HTML with what Google renders.",
+            /initial html|raw html|source html|server response/,
+            /render|url inspection/,
+          ),
+          keyPoint(
+            "Investigate whether fetching the description requires a signed-in session.",
+            /request|fetch|api|description/,
+            /signed in|log(?:ged)? in|authenticat|session|anonymous/,
+          ),
+          keyPoint(
+            "Serve the public description in the HTML and verify it on the live URL.",
+            /initial html|server render|server side|prerender|description in the html/,
+            /include|embed|serve|put|test the live/,
+          ),
+        ],
         prompt:
           "Shoppers see a product description, but Google’s rendered page is missing it. How would you investigate?",
         notes:
@@ -185,6 +570,23 @@ export const interviews: RoleInterview[] = [
       },
       {
         topic: "Choosing a canonical URL",
+        rubric: [
+          keyPoint(
+            "Compare the declared canonical with Google’s selection.",
+            /declar|specified|user chosen|user selected|preferred/,
+            /google selected|google chose|google's (choice|selection|canonical)|google.*selected/,
+          ),
+          keyPoint(
+            "Align internal links and sitemap entries with the clean URL.",
+            /internal links?|navigation/,
+            /sitemap/,
+          ),
+          keyPoint(
+            "Reinspect both versions after recrawling.",
+            /recrawl|fresh crawl/,
+            /inspect|verify|check|monitor/,
+          ),
+        ],
         prompt:
           "Google shows a campaign URL for a product even though we prefer the clean product address. What would you inspect?",
         notes:
@@ -192,6 +594,24 @@ export const interviews: RoleInterview[] = [
       },
       {
         topic: "Finding products behind a button",
+        rubric: [
+          keyPoint(
+            "Try reaching a later product by following ordinary links.",
+            /second batch|later products?|next (batch|twenty|20)|page 2/,
+            /link|crawl|reach/,
+          ),
+          keyPoint(
+            "Give each batch a crawlable URL and link pages in sequence.",
+            /url|pagination|paginated/,
+            /link|href|sequence/,
+          ),
+          keyPoint(
+            "Crawl again to verify the product is reachable.",
+            /crawl/,
+            /again|verify|confirm|recheck|retest/,
+            /product|reach|discover/,
+          ),
+        ],
         prompt:
           "Our category displays twenty products and a “Load more” button. How would you check whether Google can find the next twenty?",
         notes:
@@ -199,6 +619,24 @@ export const interviews: RoleInterview[] = [
       },
       {
         topic: "Investigating filter combinations",
+        rubric: [
+          keyPoint(
+            "Group log requests by filter and inspect the resulting pages.",
+            /requests|logs|crawl data/,
+            /group|segment|break down|categor/,
+            /filter|parameter/,
+          ),
+          keyPoint(
+            "Identify equivalent filter orders and generate consistent URLs.",
+            /order|sort|normaliz|normalis/,
+            /filter|parameter|consistent url/,
+          ),
+          keyPoint(
+            "Recheck logs and confirm useful pages stay reachable.",
+            /log|crawl/,
+            /reach|discover|useful categor|remain accessible/,
+          ),
+        ],
         prompt:
           "Server logs show repeated crawling of thousands of filter combinations in our shop. How would you choose what to change?",
         notes:
@@ -206,6 +644,24 @@ export const interviews: RoleInterview[] = [
       },
       {
         topic: "Tracing a redirect chain",
+        rubric: [
+          keyPoint(
+            "Trace the hops and verify the final destination.",
+            /status|hops|chain|successful response|200/,
+            /destination|final|replacement|record|trace/,
+          ),
+          keyPoint(
+            "Point retired URLs straight to the replacement with a permanent redirect.",
+            /permanent|301|308/,
+            /direct|single hop|straight|one hop/,
+          ),
+          keyPoint(
+            "Update internal links and test the old entry points.",
+            /internal links?/,
+            /test|check|verify/,
+            /old|entry points|original/,
+          ),
+        ],
         prompt:
           "An old link to our most popular guide passes through three redirects. How would you fix it?",
         notes:
@@ -213,6 +669,23 @@ export const interviews: RoleInterview[] = [
       },
       {
         topic: "Cleaning up a sitemap",
+        rubric: [
+          keyPoint(
+            "Remove permanently gone URLs from the sitemap.",
+            /404|410|permanent|retired/,
+            /remove|come out|exclude|take out|drop/,
+          ),
+          keyPoint(
+            "Keep useful live pages for temporarily unavailable products.",
+            /temporar|out of stock|backorder/,
+            /stay|keep|live|retain/,
+          ),
+          keyPoint(
+            "Fix the generator and verify its next output.",
+            /generator|generat|sitemap feed/,
+            /next output|refresh|verify|validate|recheck|check/,
+          ),
+        ],
         prompt:
           "Our sitemap lists discontinued products, some of which now return 404. What should change?",
         notes:
@@ -220,6 +693,23 @@ export const interviews: RoleInterview[] = [
       },
       {
         topic: "Finding a slow mobile page element",
+        rubric: [
+          keyPoint(
+            "Use field data to identify slow LCP on product pages.",
+            /field data|real user|crux/,
+            /largest contentful paint|\blcp\b/,
+          ),
+          keyPoint(
+            "Trace when the main image starts loading or make it discoverable in HTML.",
+            /image|photo/,
+            /initial html|starts loading|discover|waterfall|script|preload/,
+          ),
+          keyPoint(
+            "Repeat the trace or check real-user timings after release.",
+            /repeat|after release|post release|after deploy/,
+            /trace|real user|field data|timing|\blcp\b/,
+          ),
+        ],
         prompt:
           "Product pages take too long to show their main content on phones. What would you ask the engineering team to investigate?",
         notes:
@@ -227,6 +717,23 @@ export const interviews: RoleInterview[] = [
       },
       {
         topic: "Checking regional page links",
+        rubric: [
+          keyPoint(
+            "Check indexability and the canonicals of both regional pages.",
+            /indexable|indexability|indexed|indexing/,
+            /canonical/,
+          ),
+          keyPoint(
+            "Inspect hreflang and look for reciprocal links between versions.",
+            /hreflang|regional alternatives|uk version|us page/,
+            /return link|reciprocal|bidirectional|back to|links? back/,
+          ),
+          keyPoint(
+            "Verify rendered annotations on several product pairs.",
+            /rendered|live tags|rendering/,
+            /several|sample|pairs|multiple/,
+          ),
+        ],
         prompt:
           "UK shoppers keep landing on our US product page. Both country versions need to stay in search. What would you check?",
         notes:
@@ -234,6 +741,23 @@ export const interviews: RoleInterview[] = [
       },
       {
         topic: "Verifying product data",
+        rubric: [
+          keyPoint(
+            "Compare the displayed price with markup or the feed for the same item.",
+            /visible|displayed|on page|page shows|page price/,
+            /structured data|markup|shopping feed|merchant feed|schema/,
+          ),
+          keyPoint(
+            "Trace how stale sale prices get refreshed.",
+            /refresh|cache|update cycle|sync|schedule/,
+            /trace|price|source|feed|markup/,
+          ),
+          keyPoint(
+            "Validate the live markup and recheck after Google processes it.",
+            /live markup|rich results test|structured data|search result/,
+            /recheck|reprocess|recrawl|processes the update/,
+          ),
+        ],
         prompt:
           "A search result shows yesterday’s sale price, although the product page displays the regular price. How would you trace the mismatch?",
         notes:

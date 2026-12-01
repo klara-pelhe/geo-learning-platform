@@ -12,9 +12,44 @@ import {
 } from "@/components/ui/dialog";
 import { Progress } from "@/components/ui/progress";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
-import { bonusCases } from "@/lib/bonus-cases";
+import { bonusCases, bonusPoints, type BonusDecision } from "@/lib/bonus-cases";
 import { submitBonusAnswer, type QuizProgress } from "@/lib/progress";
 import { cn } from "@/lib/utils";
+
+function DecisionFeedback({ decision, choice, number, compact = false }: {
+  decision: BonusDecision;
+  choice: number;
+  number: number;
+  compact?: boolean;
+}) {
+  const points = bonusPoints(decision, choice);
+  const verdict = ["Incorrect", "Partial credit", "Correct"][points];
+  const label = `Decision ${number} · ${verdict} · ${points}/2 points`;
+  const feedback = (
+    <>
+      <p>{decision.prompt}</p>
+      {points < 2 && <p><b>Your choice:</b> {decision.options[choice]}</p>}
+      {points === 1 && <p>{decision.partialCredit?.reason}</p>}
+      <p><b>Best answer:</b> {decision.options[decision.correct]}</p>
+      <p>{decision.explanation}</p>
+    </>
+  );
+  if (compact) {
+    return (
+      <details className="bonus-last-decision">
+        <summary>{label}</summary>
+        {feedback}
+      </details>
+    );
+  }
+  const Icon = points === 2 ? Check : Lightbulb;
+  return (
+    <div className={cn("answer-explanation", points < 2 && "explanation-incorrect")}>
+      <Icon className="explanation-icon" size={17} aria-hidden="true" />
+      <div><strong>{label}</strong>{feedback}</div>
+    </div>
+  );
+}
 
 export function BonusRound({ progress }: { progress: QuizProgress }) {
   const { title, setup, decisions } = bonusCases[progress.level];
@@ -23,7 +58,9 @@ export function BonusRound({ progress }: { progress: QuizProgress }) {
   const decision = decisions[index];
   const previous = decisions[index - 1];
   const score = answers.filter((answer, i) => answer === decisions[i].correct).length;
-  const result = `Bonus complete · ${score} of ${decisions.length}`;
+  const points = answers.reduce((total, choice, i) => total + bonusPoints(decisions[i], choice), 0);
+  const result = `Bonus complete · ${score} of ${decisions.length} best choices`;
+  const quality = `Decision score · ${points}/${decisions.length * 2} points`;
   const [selection, setSelection] = useState<{ index: number; value: string }>();
   const selected = selection?.index === index ? selection.value : "";
   const heading = useRef<HTMLHeadingElement>(null);
@@ -42,7 +79,7 @@ export function BonusRound({ progress }: { progress: QuizProgress }) {
     <section className="bonus-card" aria-label="Optional bonus">
       <div className="bonus-label"><Sparkles size={15} aria-hidden="true" /> Optional bonus</div>
       <h3>{title}</h3>
-      <p>{decision ? `${decisions.length} scenario questions` : result}</p>
+      <p>{decision ? `${decisions.length} scenario questions` : quality}</p>
       <Dialog disablePointerDismissal>
         <DialogTrigger render={<Button variant="outline" />}>
           {decision ? (index ? "Resume bonus case" : "Play bonus case") : "Review bonus feedback"}
@@ -75,11 +112,11 @@ export function BonusRound({ progress }: { progress: QuizProgress }) {
             {decision ? (
               <>
                 <p>{setup}</p>
+                {previous && (
+                  <DecisionFeedback key={previous.prompt} decision={previous} choice={answers[index - 1]} number={index} compact />
+                )}
                 {decision.clue && (
                   <div className="bonus-clue">
-                    {previous && (
-                      <p>Your previous choice was <strong>{previous.options[answers[index - 1]]}</strong></p>
-                    )}
                     <h4>New clue</h4>
                     {decision.deviceBreakdown ? (
                       <table>
@@ -122,22 +159,11 @@ export function BonusRound({ progress }: { progress: QuizProgress }) {
             ) : (
               <>
                 <h3 ref={heading} tabIndex={-1}>{result}</h3>
-                {decisions.map((item, i) => {
-                  const correct = answers[i] === item.correct;
-                  const Icon = correct ? Check : Lightbulb;
-                  return (
-                    <div key={item.prompt} className={cn("answer-explanation", !correct && "explanation-incorrect")}>
-                      <Icon size={17} className="explanation-icon" aria-hidden="true" />
-                      <div>
-                        <strong>Decision {i + 1} · {correct ? "Correct" : "Incorrect"}</strong>
-                        <p>{item.prompt}</p>
-                        {!correct && <p>Your choice was {item.options[answers[i]]}</p>}
-                        <p><b>Best answer:</b> {item.options[item.correct]}</p>
-                        <p>{item.explanation}</p>
-                      </div>
-                    </div>
-                  );
-                })}
+                <p><strong>{quality}</strong></p>
+                <p>The best choice earns two points. A useful but incomplete step earns one.</p>
+                {decisions.map((item, i) => (
+                  <DecisionFeedback key={item.prompt} decision={item} choice={answers[i]} number={i + 1} />
+                ))}
                 <div className="question-actions">
                   <DialogClose render={<Button className="primary-action" />}>Back to results</DialogClose>
                 </div>

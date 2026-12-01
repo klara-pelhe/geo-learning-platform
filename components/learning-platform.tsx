@@ -1004,22 +1004,15 @@ function LevelWorkspace({
                             </span>
                             <div>
                               <strong ref={answerFeedback} tabIndex={-1}>
-                                {timedOut
-                                  ? "Time’s up. Let’s learn from this one."
-                                  : isCorrect
-                                    ? "That’s right. A strong start!"
-                                    : "One to remember. You’re here to learn."}
+                                {isCorrect
+                                  ? "That’s right. A strong start!"
+                                  : `${timedOut ? "Time’s up. " : ""}Correct answer: ${question.options[question.correct]}`}
                               </strong>
-                              {timedOut && (
-                                <p>
-                                  Correct answer:{" "}
-                                  {question.options[question.correct]}
-                                </p>
-                              )}
-                              {question.learnMore ? (
-                                <LearnMore text={question.learnMore} />
-                              ) : (
+                              {(!isCorrect || !question.learnMore) && (
                                 <p>{question.explanation}</p>
+                              )}
+                              {question.learnMore && (
+                                <LearnMore text={question.learnMore} />
                               )}
                               <a
                                 className="explanation-source"

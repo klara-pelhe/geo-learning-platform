@@ -408,7 +408,8 @@ button:not(:disabled),
   margin-bottom: 8px;
 }
 .interview-space label,
-.interview-review h4 {
+.interview-review h4,
+.interview-feedback h4 {
   display: block;
   margin: 20px 0 7px;
   font-weight: 600;
@@ -442,6 +443,39 @@ button:not(:disabled),
 .interview-transcript {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
+}
+.interview-check,
+.interview-score {
+  margin-top: 14px;
+}
+.interview-score,
+.bonus-last-decision {
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface-subtle);
+}
+.interview-score > strong {
+  display: block;
+  margin-bottom: 4px;
+  font-size: var(--type-subheading);
+}
+.interview-feedback ul {
+  display: grid;
+  gap: 6px;
+}
+.interview-feedback li {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  color: var(--text-body);
+  line-height: var(--leading-body);
+}
+.interview-feedback li svg {
+  align-self: flex-start;
+  flex-shrink: 0;
+  margin-top: 4px;
+  color: var(--text-accent);
 }
 .sidebar-course {
   border: 1px solid var(--border);
@@ -936,6 +970,16 @@ button:not(:disabled),
 .bonus-clue h4 {
   margin-block: 6px;
   font-weight: 650;
+}
+.bonus-last-decision {
+  margin-top: 16px;
+}
+.bonus-last-decision summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.bonus-last-decision p {
+  margin-top: 6px;
 }
 .bonus-clue table {
   width: 100%;

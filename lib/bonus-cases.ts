@@ -1,13 +1,19 @@
 import type { Level } from "./quiz-schema";
 
-type BonusDecision = {
+export type BonusDecision = {
   prompt: string;
   options: readonly [string, string, string];
   correct: 0 | 1 | 2;
+  partialCredit?: { option: 0 | 1 | 2; reason: string };
   explanation: string;
   clue?: string;
   deviceBreakdown?: readonly (readonly [string, string, string])[];
 };
+
+export function bonusPoints(decision: BonusDecision, choice: number) {
+  if (choice === decision.correct) return 2;
+  return choice === decision.partialCredit?.option ? 1 : 0;
+}
 
 type BonusCase = {
   title: string;
@@ -84,6 +90,10 @@ export const bonusCases: Record<Level, BonusCase> = {
           "Compare total search demand for the retailer’s biggest product categories.",
         ],
         correct: 0,
+        partialCredit: {
+          option: 2,
+          reason: "A change in demand could explain some lost clicks. Grouping the losses by page type first tells you whether to investigate demand or a part of the site that changed.",
+        },
         explanation: "The landing-page breakdown identifies where to look.",
       },
       {
@@ -106,6 +116,10 @@ export const bonusCases: Record<Level, BonusCase> = {
           "Compare the homepage’s page speed before and after.",
         ],
         correct: 1,
+        partialCredit: {
+          option: 0,
+          reason: "An accepted sitemap helps with discovery. You still need to test a product URL to confirm that Google can index it.",
+        },
         explanation: "A live test checks what Google encounters on the affected URLs now. Testing several products helps verify that the template change reached the pages you intended to fix.",
       },
       {
@@ -166,6 +180,10 @@ export const bonusCases: Record<Level, BonusCase> = {
           "Whether any edited guide gets at least one citation.",
         ],
         correct: 1,
+        partialCredit: {
+          option: 2,
+          reason: "This measures citations to edited guides, but a single citation counts as success even if the unedited guide gained just as much.",
+        },
         explanation: "A fixed prompt set makes before and after runs comparable. Comparing changes within a pair helps account for shifts that also affect the unedited guide.",
       },
       {
