@@ -36,7 +36,8 @@ Beginner questions build vocabulary and foundations; intermediate questions appl
 
 - Choose a level, a focus (SEO, GEO, Mixed, or AI in Practice), and a quiz length.
 - Each level keeps its own active quiz, cursor, answers, length, and timer preference.
-- After finishing an SEO, GEO, or Mixed quiz, select **Play bonus case** to make up to five untimed decisions in that level’s scenario. Lock in each answer to reveal the next clue. The bonus round saves your place and shows its own score and feedback.
+- After finishing an SEO, GEO, or Mixed quiz, select **Play bonus case** to make five untimed decisions. Each locked choice earns 0–2 points. Expand its feedback beside the next clue or review all five decisions at the end. The case saves your place and scores separately from the quiz.
+- In **Interview simulations**, select **Check my response** for feedback as you practice. The debrief compares each answer with its suggested response and totals the points. The estimate uses local phrase matching against three key ideas per question, so alternative wording can affect the score.
 - View the current quiz score and review its answers when complete. Per-topic results include only topics in that quiz.
 - Start another quiz through confirmation. This replaces the active quiz and its review; bank coverage and other levels remain saved.
 - Track unique questions explored across the full published bank. Latest answers determine the bank's per-topic correct counts.

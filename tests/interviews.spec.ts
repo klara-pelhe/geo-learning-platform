@@ -1,5 +1,43 @@
 import { expect, test } from "@playwright/test";
 import { interviews } from "../lib/interviews";
+import { scoreResponse } from "../lib/interview-scoring";
+
+test("interview rubrics credit the reference answers and require more than repeating the question", () => {
+  for (const { rounds } of interviews) {
+    for (const { topic, notes, prompt, rubric } of rounds) {
+      expect(scoreResponse(notes, rubric).earned, topic).toBe(rubric.length);
+      for (const point of rubric) {
+        expect(scoreResponse(point.label, [point]).earned, point.label).toBe(1);
+      }
+      for (const answer of [prompt, "", "I like ice cream."]) {
+        expect(scoreResponse(answer, rubric).earned, topic).toBe(0);
+      }
+    }
+  }
+});
+
+test("a paraphrased interview point counts once and identifies what to add", () => {
+  const { rubric } = interviews[0].rounds[0];
+  const point = "Find the queries that lost traffic in GSC.";
+  const partial = scoreResponse(point.repeat(3), rubric);
+  expect(partial.points.map((item) => item.matched)).toEqual([true, false, false]);
+  expect(scoreResponse("I wouldn't check the queries that lost traffic.", rubric).earned).toBe(0);
+  expect(scoreResponse(
+    point + " Check for ranking changes and compare demand year-over-year.",
+    rubric,
+  ).earned).toBe(3);
+
+  const geoRound = interviews[1].rounds.find((round) => round.topic === "Spotting a weak comparison")!;
+  expect(scoreResponse(
+    "Use only prompts common to both months. Report the added prompts separately. Give raw numbers as well as percentages.",
+    geoRound.rubric,
+  ).earned).toBe(3);
+  const technicalRound = interviews[2].rounds.find((round) => round.topic === "Tracing a redirect chain")!;
+  expect(scoreResponse(
+    "Trace all hops and confirm the destination returns 200. Send every old URL straight there with a 301. Update internal links and verify the original URLs.",
+    technicalRound.rubric,
+  ).earned).toBe(3);
+});
 
 test("interview practice keeps each role's answers separate from quiz progress", async ({
   page,
@@ -46,24 +84,33 @@ test("interview practice keeps each role's answers separate from quiz progress",
       });
       await field.fill("   ");
       await expect(next).toBeDisabled();
-      const answer = `My reasoning for ${round.topic}`;
+      const answer = index === 0 ? round.notes : "I would investigate further.";
       await field.fill(answer);
       if (index === 0) {
         await navigation.getByRole("button", { name: "Glossary" }).click();
         await interviewsTab.click();
         await expect(field).toHaveValue(answer);
+        await page.getByRole("button", { name: "Check my response" }).click();
+        const feedback = page.getByRole("region", { name: "Response feedback" });
+        await expect(feedback.getByText("Key points matched · 3 of 3")).toBeVisible();
+        await field.fill("I would investigate further.");
+        await expect(feedback).toBeHidden();
+        await page.getByRole("button", { name: "Check my response" }).click();
+        await expect(feedback.getByText("Key points matched · 0 of 3")).toBeVisible();
+        await field.fill(answer);
       }
       await next.click();
     }
     await expect(
       page.getByRole("heading", { name: "Interview debrief" }),
     ).toBeFocused();
-    for (const round of item.rounds) {
-      await expect(page.getByText(round.prompt, { exact: true })).toBeVisible();
-      await expect(
-        page.getByText(`My reasoning for ${round.topic}`, { exact: true }),
-      ).toBeVisible();
-      await expect(page.getByText(round.notes, { exact: true })).toBeVisible();
+    await expect(page.getByText("Estimated score · 3/30")).toBeVisible();
+    for (const [index, round] of item.rounds.entries()) {
+      const review = page.getByRole("article").filter({ has: page.getByRole("heading", { name: round.topic }) });
+      await expect(review.getByText(round.prompt, { exact: true })).toBeVisible();
+      await expect(review.locator(".interview-transcript")).toHaveText(index === 0 ? round.notes : "I would investigate further.");
+      await expect(review.locator(".interview-feedback").getByText(round.notes, { exact: true })).toBeVisible();
+      await expect(review.getByText(`Key points matched · ${index === 0 ? 3 : 0} of 3`)).toBeVisible();
     }
     await page.getByRole("button", { name: "Choose another role" }).click();
     await expect(

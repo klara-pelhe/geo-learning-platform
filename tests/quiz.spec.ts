@@ -112,29 +112,41 @@ for (const [levelIndex, { id: level }] of levels.entries()) {
     for (const [index, decision] of bonus.decisions.entries()) {
       const last = index === bonus.decisions.length - 1;
       await expect(modal.getByText(`Decision ${index + 1} of 5`)).toBeVisible();
-      await expect(modal.getByText("Best answer:")).toHaveCount(0);
+      await expect(modal.getByText("Best answer:")).toBeHidden();
       if (decision.clue) {
         await expect(modal.getByText(decision.clue, { exact: true })).toBeVisible();
       }
-      const choice = index === 1 ? (decision.correct + 1) % decision.options.length : decision.correct;
+      const choice = index === 1
+        ? (decision.correct + 1) % decision.options.length
+        : decision.partialCredit?.option ?? decision.correct;
       await modal.getByRole("radio", { name: decision.options[choice], exact: true }).click();
       await modal.getByRole("button", { name: last ? "See case feedback" : "Lock in answer" }).click();
       if (index === 0) {
         await expect(modal.getByText("New clue")).toBeVisible();
-        await expect(modal.getByText("Best answer:")).toHaveCount(0);
+        const previousFeedback = modal.locator("summary");
+        await expect(previousFeedback).toContainText(decision.partialCredit ? "Partial credit · 1/2" : "Correct · 2/2");
+        await previousFeedback.click();
+        await expect(modal.getByText(decision.explanation, { exact: true })).toBeVisible();
+        if (decision.partialCredit) {
+          await expect(modal.getByText(decision.partialCredit.reason)).toBeVisible();
+        }
         await modal.getByRole("button", { name: "Close bonus" }).click();
         await page.reload();
         await page.getByRole("button", { name: "Resume bonus case" }).click();
       }
     }
 
-    const result = "Bonus complete · 4 of 5";
+    const bestChoices = { beginner: 4, intermediate: 2, expert: 3 }[level];
+    const points = { beginner: 8, intermediate: 6, expert: 7 }[level];
+    const result = `Bonus complete · ${bestChoices} of 5 best choices`;
+    const quality = `Decision score · ${points}/10 points`;
     await expect(modal.getByRole("heading", { name: result })).toBeVisible();
+    await expect(modal.getByText(quality, { exact: true })).toBeVisible();
     await expect(modal.getByText("Best answer:")).toHaveCount(5);
     await expect(modal.getByText("Decision 2 · Incorrect")).toBeVisible();
     await modal.getByRole("button", { name: "Back to results" }).click();
     await expect(page.locator(".result-score")).toContainText(`${quizLength} / ${quizLength}`);
-    await expect(page.getByRole("region", { name: "Optional bonus" })).toContainText(result);
+    await expect(page.getByRole("region", { name: "Optional bonus" })).toContainText(quality);
     expect((await saved(page)).attempts[level].answers).toEqual(regularAnswers);
     await page.getByRole("button", { name: "Review bonus feedback" }).click();
     await expect(modal.getByRole("heading", { name: result })).toBeVisible();
@@ -289,8 +301,9 @@ test("quiz modal isolates the question and keeps the selection when closed and r
   await start(page);
   const dialog = page.getByRole("dialog", { name: "Beginner Mixed quiz" });
   const learnMore = dialog.getByRole("heading", { name: "Want to learn more?" });
+  const question = await currentQuestion(page);
   const heading = dialog.getByRole("heading", {
-    name: (await currentQuestion(page)).prompt,
+    name: question.prompt,
   });
   await expect(dialog).toHaveAttribute("aria-modal", "true");
   await expect(learnMore).toHaveCount(0);
@@ -301,8 +314,8 @@ test("quiz modal isolates the question and keeps the selection when closed and r
   await page.mouse.click(2, 2);
   await expect(dialog).toBeVisible();
 
-  const firstAnswer = dialog.getByRole("radio").first();
-  await firstAnswer.check();
+  const wrongAnswer = dialog.getByRole("radio").nth((question.correct + 1) % question.options.length);
+  await wrongAnswer.check();
   await page.keyboard.press("Escape");
   await expect(dialog).toBeHidden();
   await expect(page.getByRole("heading", { level: 2 }).first()).toHaveText(
@@ -313,10 +326,12 @@ test("quiz modal isolates the question and keeps the selection when closed and r
   await expect(resume).toBeFocused();
   await resume.click();
   await expect(heading).toBeFocused();
-  await expect(firstAnswer).toBeChecked();
+  await expect(wrongAnswer).toBeChecked();
   await dialog.getByRole("button", { name: "Check answer" }).click();
   await expect(dialog.getByRole("status")).toBeVisible();
-  await expect(learnMore).toBeInViewport();
+  await expect(dialog.getByText(`Correct answer: ${question.options[question.correct]}`, { exact: true })).toBeInViewport();
+  await expect(dialog.getByText(question.explanation, { exact: true })).toBeVisible();
+  await expect(learnMore).toBeVisible();
   await dialog.getByRole("button", { name: "Next question" }).click();
   await expect(
     dialog.getByRole("heading", { name: (await currentQuestion(page)).prompt }),
@@ -360,12 +375,14 @@ for (const mode of quizModes) {
         exact: true,
       }),
     ).toBeVisible();
-    await page.getByRole("radio").nth(firstQuestion.correct).check();
+    const wrongChoice = (firstQuestion.correct + 1) % firstQuestion.options.length;
+    await page.getByRole("radio").nth(wrongChoice).check();
     await page.getByRole("button", { name: "Check answer" }).click();
+    const feedback = page.getByRole("status");
+    await expect(feedback).toContainText(`Correct answer: ${firstQuestion.options[firstQuestion.correct]}`);
+    await expect(feedback.getByText(firstQuestion.explanation, { exact: true })).toBeVisible();
     if (firstQuestion.learnMore) {
       await expect(page.getByRole("heading", { name: "Want to learn more?" })).toBeVisible();
-    } else {
-      await expect(page.getByRole("status")).toContainText(firstQuestion.explanation);
     }
   });
 }
@@ -412,7 +429,7 @@ test("complete exactly 15 questions, review results, and start an unseen session
     await page.getByRole("radio").nth(choice).check();
     await page.getByRole("button", { name: "Check answer" }).click();
     await expect(page.getByRole("status")).toContainText(
-      index === 0 ? "One to remember" : "That’s right",
+      index === 0 ? `Correct answer: ${selected[0].options[selected[0].correct]}` : "That’s right",
     );
     await expect(learnMoreHeading).toBeVisible();
     const linkedArticle = selected[index].learnMore?.match(
@@ -430,7 +447,8 @@ test("complete exactly 15 questions, review results, and start an unseen session
       await page.getByRole("button", { name: "Resume quiz" }).click();
       await expect(page.locator(".question-counter")).toContainText("02 / 15");
       await page.getByRole("button", { name: "Previous", exact: true }).click();
-      await expect(page.getByRole("status")).toContainText("One to remember");
+      await expect(page.getByRole("status")).toContainText(`Correct answer: ${selected[0].options[selected[0].correct]}`);
+      await expect(page.getByRole("status")).toContainText(selected[0].explanation);
       await expect(learnMoreHeading).toBeVisible();
     }
     await page
@@ -683,6 +701,9 @@ test("timers start immediately and persist across reloads and glossary navigatio
     .click();
   await page.getByRole("button", { name: "Resume quiz" }).click();
   await expect(page.getByRole("status")).toContainText("Time’s up");
+  const expiredQuestion = await currentQuestion(page);
+  await expect(page.getByRole("status")).toContainText(`Correct answer: ${expiredQuestion.options[expiredQuestion.correct]}`);
+  await expect(page.getByRole("status")).toContainText(expiredQuestion.explanation);
   await expect(
     page.getByRole("heading", { name: "Want to learn more?" }),
   ).toBeVisible();

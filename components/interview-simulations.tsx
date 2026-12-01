@@ -5,11 +5,14 @@ import {
   ArrowLeft,
   ArrowRight,
   ChartNoAxesColumnIncreasing,
+  Check,
+  Lightbulb,
   MessagesSquare,
   Wrench,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { interviews } from "@/lib/interviews";
+import { interviews, type InterviewRound } from "@/lib/interviews";
+import { scoreResponse } from "@/lib/interview-scoring";
 
 type Attempt = { round: number; answers: string[] };
 
@@ -18,6 +21,57 @@ const roleIcons = {
   geo: MessagesSquare,
   "technical-seo": Wrench,
 };
+
+function ResponseFeedback({ score, notes }: {
+  score: ReturnType<typeof scoreResponse>;
+  notes: string;
+}) {
+  return (
+    <div className="interview-feedback">
+      <h4>Key points matched · {score.earned} of {score.possible}</h4>
+      <ul>
+        {score.points.map(({ label, matched }) => {
+          const Icon = matched ? Check : Lightbulb;
+          return (
+            <li key={label}>
+              <Icon size={16} aria-hidden="true" />
+              <span><strong>{matched ? "Matched" : "Review"}</strong> · {label}</span>
+            </li>
+          );
+        })}
+      </ul>
+      <h4>Suggested response</h4>
+      <p>{notes}</p>
+    </div>
+  );
+}
+
+function ResponseCheck({ answer, round }: {
+  answer: string;
+  round: InterviewRound;
+}) {
+  const [checkedAnswer, setCheckedAnswer] = useState<string | null>(null);
+  const expanded = checkedAnswer === answer;
+  return (
+    <div className="interview-check">
+      <Button
+        type="button"
+        variant="outline"
+        aria-expanded={expanded}
+        disabled={!answer.trim()}
+        onClick={() => setCheckedAnswer(expanded ? null : answer)}
+      >
+        {expanded ? "Hide feedback" : "Check my response"}
+      </Button>
+      {expanded && (
+        <section className="interview-score" aria-label="Response feedback">
+          <p>Each key point earns one point. This wording-based estimate can miss other valid approaches.</p>
+          <ResponseFeedback score={scoreResponse(answer, round.rubric)} notes={round.notes} />
+        </section>
+      )}
+    </div>
+  );
+}
 
 export function InterviewSimulations() {
   const [selectedId, setSelectedId] = useState<string | null>(null);
@@ -44,7 +98,7 @@ export function InterviewSimulations() {
         </h1>
         <p>
           Choose a role and talk through what you’d do in everyday situations
-          on the job. Compare your answers with the suggested responses at the end.
+          on the job. Check a response as you go or see your score in the debrief.
         </p>
         <div className="interview-cases">
           {interviews.map((item) => {
@@ -87,6 +141,9 @@ export function InterviewSimulations() {
   const attempt = attempts[id] ?? { round: 0, answers: [] };
   const round = rounds[attempt.round];
   const answer = attempt.answers[attempt.round] ?? "";
+  const scores = round ? [] : rounds.map((item, i) => scoreResponse(attempt.answers[i] ?? "", item.rubric));
+  const earned = scores.reduce((total, score) => total + score.earned, 0);
+  const possible = scores.reduce((total, score) => total + score.possible, 0);
   function save(next: Attempt) {
     setAttempts((previous) => ({ ...previous, [id]: next }));
   }
@@ -133,6 +190,7 @@ export function InterviewSimulations() {
               save({ ...attempt, answers });
             }}
           />
+          <ResponseCheck key={attempt.round} answer={answer} round={round} />
           <div className="interview-actions">
             {attempt.round > 0 && (
               <Button
@@ -160,18 +218,17 @@ export function InterviewSimulations() {
           <h2 ref={heading} tabIndex={-1}>
             Interview debrief
           </h2>
-          <p>
-            Compare your reasoning with the suggested responses. What evidence
-            would lead you to a different decision?
-          </p>
+          <div className="interview-score">
+            <strong>Estimated score · {earned}/{possible}</strong>
+            <p>Each key point matched in your responses earns one point. Compare your reasoning below, especially where different wording may have affected the score.</p>
+          </div>
           {rounds.map((item, index) => (
             <article className="interview-panel" key={item.topic}>
               <h3>{item.topic}</h3>
               <p>{item.prompt}</p>
               <h4>Your response</h4>
               <p className="interview-transcript">{attempt.answers[index]}</p>
-              <h4>Suggested response</h4>
-              <p>{item.notes}</p>
+              <ResponseFeedback score={scores[index]} notes={item.notes} />
             </article>
           ))}
           <div className="interview-actions">
