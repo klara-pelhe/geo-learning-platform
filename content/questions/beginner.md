@@ -89,6 +89,10 @@ A first-hand test gives readers observations they can use to evaluate a product.
 
 Which heading fits a section about tracking source links in AI answers?
 
+### Hint
+
+If you saw only the heading, could you tell what you’d learn to track?
+
 ### Answers
 
 - [ ] What you need to know
@@ -2038,6 +2042,10 @@ Save each answer in the sample and mark whether it names the brand. Record the p
 ### Question
 
 Your brand appears in 12 of 40 AI answers. What is the sample mention rate?
+
+### Hint
+
+10 out of 40 is 25%. With 12 mentions, go a little higher.
 
 ### Answers
 

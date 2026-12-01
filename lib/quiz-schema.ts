@@ -68,6 +68,7 @@ export type Question = {
   level: Level;
   topic: Topic;
   prompt: string;
+  hint?: string;
   options: [string, string, string, string];
   correct: number;
   explanation: string;

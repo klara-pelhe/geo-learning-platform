@@ -89,6 +89,10 @@ Describe the tasks, tools, and conditions you used in the test. Report the resul
 
 AI answers cite a buying guide that still shows last year's prices. What should you update?
 
+### Hint
+
+Your “best headphones under $100” now cost $120. Is that still a good pick for someone with $100?
+
 ### Answers
 
 - [ ] Change only the year in the title
@@ -1613,6 +1617,10 @@ Identify the profiles that carry the conflicting facts. Use a current record to 
 ### Question
 
 An AI answer cites your article and recommends a competitor’s product. What does the citation tell you?
+
+### Hint
+
+Who supplied the information? Whose product got the recommendation?
 
 ### Answers
 
