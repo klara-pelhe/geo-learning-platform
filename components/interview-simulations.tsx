@@ -11,6 +11,7 @@ import {
   Wrench,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { QuestionHint } from "@/components/question-hint";
 import { interviews, type InterviewRound } from "@/lib/interviews";
 import { scoreResponse } from "@/lib/interview-scoring";
 
@@ -178,6 +179,9 @@ export function InterviewSimulations() {
             {round.topic}
           </h2>
           <p id="interviewer-prompt">{round.prompt}</p>
+          <div className="question-guidance">
+            <QuestionHint key={round.prompt} text={round.hint} />
+          </div>
           <label htmlFor="interview-answer">Your response</label>
           <textarea
             id="interview-answer"

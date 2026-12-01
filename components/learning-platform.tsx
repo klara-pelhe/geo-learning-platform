@@ -1,6 +1,6 @@
 "use client";
 
-import { Activity, useEffect, useId, useRef, useState, type ReactNode } from "react";
+import { Activity, useEffect, useRef, useState, type ReactNode } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import {
@@ -49,6 +49,7 @@ import { Input } from "@/components/ui/input";
 import { Separator } from "@/components/ui/separator";
 import { ThemeSwitcher } from "@/components/theme-switcher";
 import { BonusRound } from "@/components/bonus-round";
+import { QuestionHint } from "@/components/question-hint";
 import { InterviewSimulations } from "@/components/interview-simulations";
 import {
   Accordion,
@@ -86,30 +87,6 @@ import {
 } from "@/lib/quiz-session";
 
 type View = "learn" | "interviews" | "glossary" | "progress";
-
-function QuestionHint({ text }: { text: string }) {
-  const [open, setOpen] = useState(false);
-  const hintId = useId();
-
-  return (
-    <>
-      <Button
-        type="button"
-        variant="ghost"
-        size="sm"
-        aria-expanded={open}
-        aria-controls={hintId}
-        onClick={() => setOpen(!open)}
-      >
-        <Lightbulb aria-hidden="true" />
-        {open ? "Hide hint" : "Show hint"}
-      </Button>
-      <p id={hintId} hidden={!open} className="quiz-hint-text">
-        {text}
-      </p>
-    </>
-  );
-}
 
 function LearnMore({ text }: { text: string }) {
   const content: ReactNode[] = [];

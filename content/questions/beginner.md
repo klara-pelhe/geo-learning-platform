@@ -14,6 +14,10 @@ Mark exactly one answer with `[x]`. See [the editing guide](README.md) for examp
 
 Why does SEO help a website appear in Google's AI search?
 
+### Hint
+
+Imagine you wrote the perfect guide and Google never found the page. What would need to happen first?
+
 ### Answers
 
 - [x] It helps search systems find and understand useful pages
@@ -39,6 +43,10 @@ Search engines need to find a page and understand what it covers before they can
 
 What should you focus on when answering a question people search for?
 
+### Hint
+
+Someone searches “return my order.” What would they want to do as soon as they land on the page?
+
 ### Answers
 
 - [ ] Using as many keywords as possible
@@ -63,6 +71,10 @@ Search intent is what someone wants to accomplish with a query. A person asking 
 ### Question
 
 What can you add to a product guide to give readers new information?
+
+### Hint
+
+If every guide already quotes the specs, what could you learn by actually using the product?
 
 ### Answers
 
@@ -118,6 +130,10 @@ Readers scan headings to decide where to start. A heading that names the task te
 
 What makes a statistic in a GEO article easier to verify?
 
+### Hint
+
+Imagine a reader asks, “Where did that number come from?” What would let them check it themselves?
+
 ### Answers
 
 - [x] A link to its original study and date
@@ -142,6 +158,10 @@ Link to the original study so readers can check how the figure was produced. Giv
 ### Question
 
 Why should an AI search article say who wrote it?
+
+### Hint
+
+If someone gives you advice on fixing a bike, what would you want to know about that person?
 
 ### Answers
 
@@ -168,6 +188,10 @@ A byline tells readers who is responsible for a claim. A short author bio can sh
 
 A guide describes an outdated feature. How should you update it?
 
+### Hint
+
+Try following the instructions in the current version of the product. Where do the steps stop working?
+
 ### Answers
 
 - [ ] Change only the displayed publication date
@@ -192,6 +216,10 @@ Find the affected claim and check it against a current source. Update examples, 
 ### Question
 
 Which writing habit should a GEO content editor avoid?
+
+### Hint
+
+Read the sentence aloud. Would you use the same search phrase three times when talking to a customer?
 
 ### Answers
 
@@ -218,6 +246,10 @@ Repeating the same phrase makes an explanation harder to read. Use the terms you
 
 What makes a product comparison useful?
 
+### Hint
+
+One laptop lasts longer on a charge and another weighs less. What would a buyer want the guide to explain?
+
 ### Answers
 
 - [x] Clear criteria and relevant tradeoffs
@@ -242,6 +274,10 @@ Pick criteria that matter to the decision, such as price, setup effort, and supp
 ### Question
 
 How should a guide introduce a term readers may be seeing for the first time?
+
+### Hint
+
+Imagine a reader meets the word in the first paragraph. Where would a short definition help most?
 
 ### Answers
 
@@ -268,6 +304,10 @@ Define an unfamiliar term at the point where it first matters. A short example c
 
 How long should an answer be?
 
+### Hint
+
+Could the reader act on the answer if you stopped writing here?
+
 ### Answers
 
 - [ ] Exactly 2,000 words for every topic
@@ -292,6 +332,10 @@ Let the reader’s task determine how much detail the page needs. A definition m
 ### Question
 
 What should a brand's About page explain?
+
+### Hint
+
+Someone lands on this page for the first time. Could they explain the business to a friend?
 
 ### Answers
 
@@ -318,6 +362,10 @@ An About page tells readers who runs the site and what the organization does. Na
 
 Why should a study say what it couldn’t test?
 
+### Hint
+
+A test covered only phones. What can it tell a reader who uses a laptop?
+
 ### Answers
 
 - [x] So readers know what the results can tell them
@@ -342,6 +390,10 @@ A limitation tells readers where the findings apply. If you tested English promp
 ### Question
 
 A GEO guide targets local shop owners. Which example is most useful?
+
+### Hint
+
+Which example might a customer actually ask while looking for a shop nearby?
 
 ### Answers
 
@@ -368,6 +420,10 @@ Start with a situation the audience faces. A shop owner might want to know wheth
 
 Why link an overview of AI search to a guide on tracking AI citations?
 
+### Hint
+
+A reader finishes the overview and wants to try tracking citations. How would they reach the instructions?
+
 ### Answers
 
 - [ ] To guarantee the guide appears in AI answers
@@ -392,6 +448,10 @@ An overview helps readers understand a topic quickly. A related guide can take t
 ### Question
 
 Can publishing clear, well-sourced content help your page get cited in AI answers?
+
+### Hint
+
+Who writes the page, and who makes the final choice about which sources appear?
 
 ### Answers
 
@@ -418,6 +478,10 @@ A clear answer backed by evidence gives readers a reason to trust the page. It a
 
 Where should you check Google's rules for appearing in AI search?
 
+### Hint
+
+If a blog and Google disagree about a Google rule, who sets that rule?
+
 ### Answers
 
 - [x] Current official Google Search documentation
@@ -442,6 +506,10 @@ Start with Google Search Central when checking a requirement for Google’s AI f
 ### Question
 
 Key findings appear only in a chart image. How can you make them easier to access?
+
+### Hint
+
+Imagine the chart fails to load. How could a reader still learn its main finding?
 
 ### Answers
 
@@ -468,6 +536,10 @@ Keep the chart for readers who want to see the pattern. Put its main finding in 
 
 Before publishing AI-assisted GEO content, what is essential?
 
+### Hint
+
+The draft gives a confident-sounding number. What would you check before putting your name on it?
+
 ### Answers
 
 - [ ] Assume fluent wording proves accuracy
@@ -492,6 +564,10 @@ Verify factual claims against sources you can open and check. Test any instructi
 ### Question
 
 What should a specialist business write about to help customers find it through AI search?
+
+### Hint
+
+What question do customers ask this business at the counter every week?
 
 ### Answers
 
@@ -518,6 +594,10 @@ Start with the questions your audience asks about your area of expertise. Cover 
 
 Why does an AI tool that searches the web need to be able to open a source page?
 
+### Hint
+
+Imagine trying to quote a page that never opens. What information can you get from it?
+
 ### Answers
 
 - [x] So it can find and read what the page says
@@ -542,6 +622,10 @@ A search-backed AI system may rely on a search index or fetch pages as part of a
 ### Question
 
 What has to happen before a page can appear as a source link in Google’s AI answers?
+
+### Hint
+
+Think of a library catalog. What needs to happen before a new book can turn up in a catalog search?
 
 ### Answers
 
@@ -568,6 +652,10 @@ Google indexes pages it can consider for search results. To be eligible as a sup
 
 What does robots.txt primarily manage for search crawlers?
 
+### Hint
+
+A crawler is about to visit a URL. What permission is it looking for in this file?
+
 ### Answers
 
 - [ ] Which brand every AI must recommend
@@ -592,6 +680,10 @@ A robots.txt file gives crawlers rules about which paths they may request. You c
 ### Question
 
 How can you keep a public draft out of Google Search, including its AI results?
+
+### Hint
+
+If Google cannot open the draft, how will it see the instruction about leaving it out of results?
 
 ### Answers
 
@@ -618,6 +710,10 @@ A noindex directive tells Google to keep a page out of its search index. Google 
 
 How can an XML sitemap help search engines find a new page?
 
+### Hint
+
+Imagine a new page has an address but few links yet. What could you give the search engine to help it find the address?
+
 ### Answers
 
 - [x] List its URL for search engines to discover
@@ -642,6 +738,10 @@ An XML sitemap gives search engines a list of URLs you want them to discover. Ad
 ### Question
 
 A report has several similar copies. Why choose a canonical URL?
+
+### Hint
+
+Three addresses show the same report. Which address would you want readers to land on?
 
 ### Answers
 
@@ -668,6 +768,10 @@ A canonical tag identifies the URL you prefer among duplicate or very similar pa
 
 A cited research page moves permanently. What should its old URL do?
 
+### Hint
+
+Someone follows a bookmark saved before the move. Where should it take them now?
+
 ### Answers
 
 - [ ] Serve an empty successful response
@@ -692,6 +796,10 @@ A permanent redirect sends visitors from the old URL to the new location. It als
 ### Question
 
 A source page disappears without a replacement. Which status fits?
+
+### Hint
+
+A visitor requests an old page. Which response honestly says the page is gone?
 
 ### Answers
 
@@ -718,6 +826,10 @@ A 404 response tells clients that the requested page was not found. A 410 says t
 
 Which link can Google reliably crawl?
 
+### Hint
+
+Look for a link whose destination is written in the page code.
+
 ### Answers
 
 - [x] An HTML anchor with an href URL
@@ -742,6 +854,10 @@ An HTML link with an href gives Google a URL it can follow. Descriptive link tex
 ### Question
 
 Why should the main answer on a page also appear on phones?
+
+### Hint
+
+Imagine opening the page as a phone user. Is the answer in the version Google usually sees?
 
 ### Answers
 
@@ -768,6 +884,10 @@ Google primarily uses the mobile version of a page for indexing. Check that mobi
 
 Why check a page after its JavaScript has run?
 
+### Hint
+
+A page can start out empty and then fill in. At what point could you tell whether the answer appeared?
+
 ### Answers
 
 - [ ] To count how many animations it has
@@ -792,6 +912,10 @@ JavaScript can add important text after the initial HTML loads. Inspect the rend
 ### Question
 
 A firewall returns 403 to a search crawler. What does this mean?
+
+### Hint
+
+A 403 response means “forbidden.” What did the crawler get to see?
 
 ### Answers
 
@@ -818,6 +942,10 @@ A 403 response means the server refused the request. The crawler cannot read the
 
 Which Google tool can tell you whether a specific page is in its search index?
 
+### Hint
+
+You have one exact page address. Which tool lets you submit that address for a check?
+
 ### Answers
 
 - [x] URL Inspection in Google Search Console
@@ -842,6 +970,10 @@ URL Inspection shows information about the version of a URL Google knows about. 
 ### Question
 
 What should a page's structured data describe?
+
+### Hint
+
+If the markup lists a recipe time, where could a visitor confirm that time?
 
 ### Answers
 
@@ -868,6 +1000,10 @@ Structured data describes the information on a page in a machine-readable format
 
 What special schema does Google require for AI Overviews?
 
+### Hint
+
+Think about whether an ordinary page that meets Google’s search requirements can be considered.
+
 ### Answers
 
 - [ ] A paid GEO schema on every page
@@ -892,6 +1028,10 @@ Google’s AI features use its existing search eligibility requirements. A suppo
 ### Question
 
 A guide has no incoming internal links. How can you help readers find it?
+
+### Hint
+
+Imagine you start on a related article. What would give you a path from there to the guide?
 
 ### Answers
 
@@ -918,6 +1058,10 @@ A page can be difficult to discover if no other page on the site links to it. Fi
 
 How can nosnippet affect a page's use as a Google AI source link?
 
+### Hint
+
+Google needs permission to show a text preview for this use. What does “no snippet” tell it?
+
 ### Answers
 
 - [x] It can make the page ineligible
@@ -942,6 +1086,10 @@ Google requires snippet eligibility for a page to appear as a supporting link in
 ### Question
 
 A research page repeatedly returns a 500 error. What should you check first?
+
+### Hint
+
+A 500 error happens before anyone can read the page. Would editing the wording get the page to load?
 
 ### Answers
 
@@ -968,6 +1116,10 @@ A 500 status reports a server-side failure. If it keeps happening, visitors and 
 
 How should you show an important explanation so people and search engines can read it?
 
+### Hint
+
+Imagine the image is missing and the video is paused. Can you still read the explanation?
+
 ### Answers
 
 - [ ] Put it only in a screenshot
@@ -992,6 +1144,10 @@ Visible HTML text makes the key explanation available to readers and assistive t
 ### Question
 
 What does a successful Google live URL test confirm?
+
+### Hint
+
+Think about the moment the test ran. What could it observe about that URL right then?
 
 ### Answers
 
@@ -1018,6 +1174,10 @@ A successful live URL test shows that Google could access the page at the time o
 
 What is the main goal of answer engine optimization (AEO)?
 
+### Hint
+
+Someone came with a specific question. How quickly could they find the sentence that resolves it?
+
 ### Answers
 
 - [x] Make clear, useful answers easy to find
@@ -1042,6 +1202,10 @@ AEO stands for Answer Engine Optimization. It starts with the question someone w
 ### Question
 
 Which opening best answers 'What is an AI citation?'
+
+### Hint
+
+If a reader asked “What does that word mean?”, which opening would let them stop after one sentence?
 
 ### Answers
 
@@ -1068,6 +1232,10 @@ Start with a sentence that defines the term in plain language. For a citation, e
 
 What makes a section easier to understand when quoted in an AI answer?
 
+### Hint
+
+Imagine someone copies just this section into a message. Would the recipient know what “it” refers to?
+
 ### Answers
 
 - [ ] It begins with 'as mentioned above'
@@ -1092,6 +1260,10 @@ Name the subject in the passage so a reader knows what it refers to. Include any
 ### Question
 
 What format best explains how to audit AI citations?
+
+### Hint
+
+Could someone doing their first audit tell what to do first and what comes next?
 
 ### Answers
 
@@ -1118,6 +1290,10 @@ Put the steps in the order someone will perform them. For a citation audit, choo
 
 When does a table make an answer easier to understand?
 
+### Hint
+
+Picture checking the weight and price of three laptops. What would you put in the rows and columns?
+
 ### Answers
 
 - [x] When it compares the same features across several options
@@ -1142,6 +1318,10 @@ A table helps when readers need to compare the same attributes across options. L
 ### Question
 
 Which answer about an AI visibility audit is most precise?
+
+### Hint
+
+Could another person tell exactly what was tested, in which language, and when?
 
 ### Answers
 
@@ -1168,6 +1348,10 @@ Include the number of prompts, their language, and when you ran them. Name the p
 
 How should an answer to 'Is GEO worth it?' handle different businesses?
 
+### Hint
+
+A local bakery and a global retailer may want different outcomes. What would you need to know before advising either?
+
 ### Answers
 
 - [ ] Promise identical results for all companies
@@ -1192,6 +1376,10 @@ Start by naming the conditions that make GEO useful for that business. Consider 
 ### Question
 
 Which FAQ belongs on an AI citation measurement guide?
+
+### Hint
+
+What might someone get stuck on when deciding which AI answers to count?
 
 ### Answers
 
@@ -1218,6 +1406,10 @@ Choose questions that help the reader do the task described on the page. In a ci
 
 How can you shorten an answer without losing accuracy?
 
+### Hint
+
+Try removing a repeated sentence, then try removing the word “only.” Which cut could change the meaning?
+
 ### Answers
 
 - [x] Keep the main answer and essential details
@@ -1242,6 +1434,10 @@ Put the core answer in the first sentence. Follow it with the conditions or evid
 ### Question
 
 A service does not support a requested feature. What should its answer page say?
+
+### Hint
+
+Imagine a buyer needs the missing feature today. What would help them decide what to do next?
 
 ### Answers
 
@@ -1268,6 +1464,10 @@ State what the service supports in plain language. Name the missing feature and 
 
 Why show a calculation example when explaining AI citation rate?
 
+### Hint
+
+If the reader had five answers and one citation, could they use your example to work out the rate?
+
 ### Answers
 
 - [ ] To replace a clear definition
@@ -1292,6 +1492,10 @@ A worked example shows exactly what goes into the calculation. Suppose 8 of 40 v
 ### Question
 
 Which heading states a specific question the section will answer?
+
+### Hint
+
+Could a reader predict the question this section settles just by scanning its heading?
 
 ### Answers
 
@@ -1318,6 +1522,10 @@ A question heading can show readers exactly what the next section will answer. H
 
 The sentence “It improves visibility” is vague. How can you make it clearer?
 
+### Hint
+
+Underline “it.” If someone read this one sentence alone, what would they think “it” refers to?
+
 ### Answers
 
 - [x] Name what helps and say what people can find and where
@@ -1342,6 +1550,10 @@ Name the subject in the same sentence as the result. Replace “it improves visi
 ### Question
 
 A tactic promises guaranteed AI recommendations. What should you check?
+
+### Hint
+
+“Guaranteed” includes every case. What would the seller have to show to justify that promise?
 
 ### Answers
 
@@ -1368,6 +1580,10 @@ A claim about guaranteed recommendations needs evidence strong enough to establi
 
 When you list a product’s price, what else should you include?
 
+### Hint
+
+Two customers may pay different prices for this product. How could each tell whether your figure applies?
+
 ### Answers
 
 - [ ] A label that says “cheap”
@@ -1392,6 +1608,10 @@ Price information is tied to a specific plan and time. State the plan name, the 
 ### Question
 
 How can a glossary help people learn GEO?
+
+### Hint
+
+Imagine a beginner gets stuck on “retrieval” halfway through a guide. What would help them keep reading?
 
 ### Answers
 
@@ -1418,6 +1638,10 @@ A glossary gives learners a quick place to check unfamiliar terms. A useful entr
 
 Where should a section's main answer appear?
 
+### Hint
+
+Imagine someone reads only the first two lines. Where would they look for the answer?
+
 ### Answers
 
 - [x] Near the start, followed by useful context
@@ -1442,6 +1666,10 @@ Lead with the sentence that directly answers the question. Give the reader conte
 ### Question
 
 If your advice is based on Google’s AI Overviews, what should you tell readers?
+
+### Hint
+
+Could a reader mistake a finding about one Google feature for a finding about every AI tool?
 
 ### Answers
 
@@ -1468,6 +1696,10 @@ Name Google AI Overviews when describing its requirements or behavior. Publisher
 
 Which layout helps people and search systems understand an answer?
 
+### Hint
+
+Try scanning the page for one fact and following its source. Which layout makes both easy?
+
 ### Answers
 
 - [ ] Tiny text containing hundreds of keywords
@@ -1492,6 +1724,10 @@ Use visible text for the answer and descriptive headings to divide the page. Cho
 ### Question
 
 Does placing an answer in a short paragraph guarantee AI citation?
+
+### Hint
+
+If two clear paragraphs answer the same question, can both authors promise their paragraph will be picked?
 
 ### Answers
 
@@ -1518,6 +1754,10 @@ A short paragraph can make an answer quicker to understand. Keep any condition o
 
 What does GEO mean in the context of AI search?
 
+### Hint
+
+The G describes AI tools that can write a new answer. What kind of engine does that suggest?
+
 ### Answers
 
 - [x] Generative Engine Optimization
@@ -1542,6 +1782,10 @@ GEO stands for Generative Engine Optimization. It covers work that helps a brand
 ### Question
 
 Which is a citation in an AI-generated answer?
+
+### Hint
+
+Imagine asking “Where did that fact come from?” Which part of the answer could you follow?
 
 ### Answers
 
@@ -1568,6 +1812,10 @@ In this quiz, a citation is a link to a source that supports an AI answer. Follo
 
 An AI answer names your brand without a link. What have you observed?
 
+### Hint
+
+You could count the brand’s name on the screen. Could you also follow it to a source?
+
 ### Answers
 
 - [ ] A confirmed website visit
@@ -1592,6 +1840,10 @@ A brand mention is an appearance of the brand’s name in the answer. Record wha
 ### Question
 
 How does GEO build on SEO?
+
+### Hint
+
+Think about what both a search engine and an AI answer tool need before they can use a page.
 
 ### Answers
 
@@ -1618,6 +1870,10 @@ Both SEO and GEO benefit from pages that people and search systems can access an
 
 In AI search, what does “retrieval” mean?
 
+### Hint
+
+Picture a librarian gathering books before writing a reply. Which part is retrieval?
+
 ### Answers
 
 - [x] Finding information that can help answer the question
@@ -1642,6 +1898,10 @@ Retrieval is the step where a search-backed system looks for relevant informatio
 ### Question
 
 In AI search, what does “generation” mean?
+
+### Hint
+
+The tool has already found relevant passages. What does it do to turn them into a reply?
 
 ### Answers
 
@@ -1668,6 +1928,10 @@ Generation is the step where the system produces the response. Its available con
 
 What is the difference between qualifying for AI search and being chosen?
 
+### Hint
+
+Having a ticket gets you into a raffle. Does it tell you whose ticket will be drawn?
+
 ### Answers
 
 - [ ] They always mean the same thing
@@ -1692,6 +1956,10 @@ Eligibility means the page meets the conditions to be considered. For a Google A
 ### Question
 
 Why review each AI platform's publisher guidance separately?
+
+### Hint
+
+If you change a setting for one service, who decides whether another service recognizes it?
 
 ### Answers
 
@@ -1718,6 +1986,10 @@ Each platform can have its own crawlers and publisher settings. Check which prod
 
 What is an entity in GEO?
 
+### Hint
+
+“Paris” could mean a city or a person. What would make it clear which one the page describes?
+
 ### Answers
 
 - [x] A clearly identifiable person, organization, place, or thing
@@ -1742,6 +2014,10 @@ An entity is an identifiable subject, such as a person, brand, place, or product
 ### Question
 
 Why use the same organization name across public profiles?
+
+### Hint
+
+Imagine two directories list slightly different names. Could a reader tell they describe the same business?
 
 ### Answers
 
@@ -1768,6 +2044,10 @@ Use a recognizable organization name across your site and important profiles. Ad
 
 How can you make your website a source people can trust?
 
+### Hint
+
+If a reader questions a claim, what on the page would let them check it?
+
 ### Answers
 
 - [ ] Invent quotes from experts
@@ -1792,6 +2072,10 @@ Publish facts readers can verify and explain how you arrived at them. Include an
 ### Question
 
 Can a GEO agency guarantee that you appear in every AI answer?
+
+### Hint
+
+Once the agency publishes your page, who actually writes the answer that a customer sees?
 
 ### Answers
 
@@ -1818,6 +2102,10 @@ AI platforms decide which sources appear for a given prompt. Those choices can c
 
 What does query fan-out mean in Google's AI search?
 
+### Hint
+
+A question about a hiking trip might lead to separate searches for weather, routes, and equipment. What happened to the original question?
+
 ### Answers
 
 - [x] Running related searches across subtopics
@@ -1842,6 +2130,10 @@ Google describes query fan-out as issuing related searches to explore parts of a
 ### Question
 
 How should you answer someone comparing products by price, battery life, and weight?
+
+### Hint
+
+The lightest product also has the shortest battery life. What would a traveler need to decide between them?
 
 ### Answers
 
@@ -1868,6 +2160,10 @@ Break the comparison into the decisions a reader needs to make. A software buyer
 
 Is finding a page for an AI answer the same as training the model?
 
+### Hint
+
+You can look up a fact while writing a reply. Is that the same as learning it during a course months earlier?
+
 ### Answers
 
 - [ ] Yes; every search retrains the model
@@ -1892,6 +2188,10 @@ Training uses data to adjust the model before it answers a question. Retrieval l
 ### Question
 
 An AI answer repeats an obsolete fact from your site. What can you control directly?
+
+### Hint
+
+Which can you edit today, your product page or an answer someone else already received?
 
 ### Answers
 
@@ -1918,6 +2218,10 @@ Correct the obsolete fact on the page you control. Check related pages and profi
 
 How should reports handle paid placements and organic AI citations?
 
+### Hint
+
+If one brand bought its placement, what would a single combined count hide?
+
 ### Answers
 
 - [x] Track and label them separately
@@ -1942,6 +2246,10 @@ A paid placement is exposure purchased through advertising or sponsorship. An or
 ### Question
 
 What is a zero-click answer?
+
+### Hint
+
+Imagine the whole answer appears on the search screen. Does the reader have to open a website?
 
 ### Answers
 
@@ -1968,6 +2276,10 @@ A zero-click answer gives the person enough information to continue without open
 
 Why open the cited source when reviewing an AI answer?
 
+### Hint
+
+A link can open perfectly and still lead to the wrong study. What would you compare on the page?
+
 ### Answers
 
 - [ ] To assume a link guarantees correctness
@@ -1993,6 +2305,10 @@ Open the link and find the passage that relates to the claim. Check that the sou
 
 What should remain central to a GEO strategy?
 
+### Hint
+
+Picture a customer choosing between two products. What would help them make that choice confidently?
+
 ### Answers
 
 - [ ] Writing only for an imagined machine preference
@@ -2017,6 +2333,10 @@ Start with a decision your audience needs to make. Give them the facts, examples
 ### Question
 
 What can an AI visibility audit directly record?
+
+### Hint
+
+You can inspect the answers you saved. What can you count directly in those answers?
 
 ### Answers
 
@@ -2072,6 +2392,10 @@ Count the 12 answers that mention your brand. Divide by the 40 answers you check
 
 A report says the AI citation rate was 50%. What do you need to know to understand that number?
 
+### Hint
+
+One out of two and 500 out of 1,000 both equal half. What details would help a reader interpret “50%”?
+
 ### Answers
 
 - [ ] Which logo the brand uses
@@ -2096,6 +2420,10 @@ State what qualifies as a citation before you count. For example, count an answe
 ### Question
 
 Why run the same AI visibility prompt several times?
+
+### Hint
+
+If you ask again tomorrow, must the tool give the same wording and links?
 
 ### Answers
 
@@ -2122,6 +2450,10 @@ Run the same prompt several times under similar conditions. Record which brands 
 
 What is a baseline for a GEO improvement project?
 
+### Hint
+
+If you want to measure a change, when would you take the first reading?
+
 ### Answers
 
 - [x] A measurement taken before the change
@@ -2146,6 +2478,10 @@ Record the metric before making the change you want to evaluate. Keep the prompt
 ### Question
 
 Which questions should you test to see how customers might find a brand through AI search?
+
+### Hint
+
+Think about what a shopper would type before they even knew the brand’s name.
 
 ### Answers
 
@@ -2172,6 +2508,10 @@ Choose prompts based on real questions customers ask. Include several tasks, suc
 
 What should you record with each AI answer?
 
+### Hint
+
+What details would a teammate need to repeat your search under similar conditions?
+
 ### Answers
 
 - [ ] Only whether the team liked the answer
@@ -2196,6 +2536,10 @@ Save the exact prompt, platform, and date for each observation. Record the langu
 ### Question
 
 What shows that someone visited your site from an AI source?
+
+### Hint
+
+A link can appear without anyone following it. Where would a visit leave a record?
 
 ### Answers
 
@@ -2222,6 +2566,10 @@ A referral visit is recorded when someone arrives and analytics can identify the
 
 Why check what an AI answer says about your brand?
 
+### Hint
+
+Imagine the answer gives your shop the wrong closing time. What might a customer do?
+
 ### Answers
 
 - [x] Wrong details can mislead customers
@@ -2246,6 +2594,10 @@ A brand can appear often while being described inaccurately. Check claims about 
 ### Question
 
 How can you fairly compare how often two brands appear in AI answers?
+
+### Hint
+
+If one brand gets easy questions and the other gets hard ones, what else could explain the gap?
 
 ### Answers
 
@@ -2272,6 +2624,10 @@ Run the same prompts for every brand in the comparison. Keep the platform, local
 
 How can you connect a report on AI search visibility to business goals?
 
+### Hint
+
+A sales team wants to know what people did after seeing the brand. Which numbers would help?
+
 ### Answers
 
 - [ ] Track mentions in answers unrelated to the business
@@ -2296,6 +2652,10 @@ Start with a business outcome such as qualified enquiries. Track whether the bra
 ### Question
 
 You tested five questions in AI search. How should you describe the results?
+
+### Hint
+
+Could those five questions tell you what happened on a sixth question you never tried?
 
 ### Answers
 
@@ -2322,6 +2682,10 @@ List the five prompts and the platform where you ran them. Explain why you chose
 
 You’re counting AI answers that link to your site as a source. What counts?
 
+### Hint
+
+Imagine clicking the reference. Which website would it need to open for your count?
+
 ### Answers
 
 - [x] A source link in the answer that leads to your site
@@ -2346,6 +2710,10 @@ Open the source link and confirm it leads to the domain you are measuring. Decid
 ### Question
 
 An answer warns that a product lacks a feature. How should the mention be reviewed?
+
+### Hint
+
+If a product really has that limit, could mentioning it help someone choose?
 
 ### Answers
 
@@ -2372,6 +2740,10 @@ Read the warning in the context of the person’s question. Check the product do
 
 One favorable AI answer appears after a content update. What can you conclude?
 
+### Hint
+
+Imagine running the same prompt again tomorrow. What would one result tell you about the usual pattern?
+
 ### Answers
 
 - [ ] The update caused all future citations
@@ -2396,6 +2768,10 @@ Record the favorable answer and the date it appeared. Other sources, platform be
 ### Question
 
 Why record the language and region of an AI visibility test?
+
+### Hint
+
+Would you expect a search for a nearby shop to look identical in two countries?
 
 ### Answers
 
@@ -2422,6 +2798,10 @@ Language and region can affect which sources and businesses appear in an answer.
 
 An AI test fails to return an answer. How should you record it?
 
+### Hint
+
+An error screen and an answer that omits your brand are two different observations. Which one occurred?
+
 ### Answers
 
 - [x] As a failed test, following a clear counting rule
@@ -2446,6 +2826,10 @@ Log the attempt as a failed test when the platform produces no usable response. 
 ### Question
 
 What does a prompt coverage map show in an AI visibility audit?
+
+### Hint
+
+If your list includes prices and reviews, how would you notice that nobody tested setup questions?
 
 ### Answers
 
@@ -2472,6 +2856,10 @@ A coverage map lists the customer topics represented in your prompt set. It migh
 
 Your brand appeared in 18 of the 60 AI answers you checked. Which dashboard label reports that accurately?
 
+### Hint
+
+Can someone reading the label tell both how many answers named you and how many you checked?
+
 ### Answers
 
 - [ ] Brand appeared in 30% of all AI answers
@@ -2496,6 +2884,10 @@ Include the observed count and the number of answers checked. A label such as �
 ### Question
 
 A brand rarely appears for a relevant customer topic. What should you check next?
+
+### Hint
+
+Try the customer’s question yourself. Could you reach a page on the brand’s site that answers it well?
 
 ### Answers
 
@@ -2522,6 +2914,10 @@ Look at the answers and sources for the topic where visibility was weak. Check w
 
 Which AI model is made by Google?
 
+### Hint
+
+Think of Google’s AI assistant. Its name is also the constellation of the twins.
+
 ### Answers
 
 - [ ] Claude
@@ -2542,6 +2938,10 @@ Google makes Gemini.
 ### Question
 
 Which AI model comes from Anthropic?
+
+### Hint
+
+Anthropic’s assistant has a person’s first name. Which of the options fits?
 
 ### Answers
 
@@ -2564,6 +2964,10 @@ Anthropic makes Claude. Haiku and Opus are two models in the Claude family.
 
 Which model would you call a frontier model?
 
+### Hint
+
+A frontier marks the edge of what is possible. Which option measures ability on a tough job?
+
 ### Answers
 
 - [x] One that matches the best models on difficult tasks
@@ -2584,6 +2988,10 @@ Which model would you call a frontier model?
 ### Question
 
 Which name belongs to OpenAI’s model family?
+
+### Hint
+
+Look at the last three letters of “ChatGPT.” Which family name do they spell?
 
 ### Answers
 
@@ -2606,6 +3014,10 @@ GPT is the name OpenAI uses for several of its models.
 
 Who introduced the Llama family of AI models?
 
+### Hint
+
+Llama comes from the company behind Facebook and Instagram. What is that company called?
+
 ### Answers
 
 - [ ] Google
@@ -2626,6 +3038,10 @@ Meta publishes Llama models, including versions that follow instructions.
 ### Question
 
 Who makes the Gemma family of open models?
+
+### Hint
+
+Gemma and Gemini share more than the first three letters. Who develops Gemini?
 
 ### Answers
 
@@ -2648,6 +3064,10 @@ Google provides Gemma model files for developers to use under its terms.
 
 Which two names both belong to Claude?
 
+### Hint
+
+Claude’s names include kinds of poems and musical works. Which pair follows that pattern?
+
 ### Answers
 
 - [x] Haiku and Opus
@@ -2668,6 +3088,10 @@ Haiku and Opus are both names Anthropic uses for Claude models.
 ### Question
 
 Who makes the Command family of AI models?
+
+### Hint
+
+Command comes from the same company as Embed and Rerank. Look for the company whose name starts like “Command.”
 
 ### Answers
 
@@ -2690,6 +3114,10 @@ Command is one of Cohere’s model families.
 
 Which file would you give Whisper to type up an interview?
 
+### Hint
+
+A typist needs to hear what the guests said. Which file contains their voices?
+
 ### Answers
 
 - [ ] A photo of the guests
@@ -2710,6 +3138,10 @@ Whisper listens to speech in a recording and turns it into written words.
 ### Question
 
 What kind of task was DeepSeek-R1 designed to help with?
+
+### Hint
+
+Imagine a puzzle where one clue helps you use the next. Which choice describes that kind of work?
 
 ### Answers
 
@@ -2732,6 +3164,10 @@ R1 was developed for reasoning tasks such as mathematics.
 
 In the model name Qwen3-8B, what does “B” stand for?
 
+### Hint
+
+Model sizes often use M for million. What comes after a thousand million?
+
 ### Answers
 
 - [ ] Byte
@@ -2752,6 +3188,10 @@ This part of a model name describes its approximate number of parameters in bill
 ### Question
 
 What can Meta’s SAM 2 do with a dog in a video?
+
+### Hint
+
+Imagine tapping the dog in one frame and wanting the same dog selected in the next.
 
 ### Answers
 
@@ -2774,6 +3214,10 @@ SAM 2 can keep the dog selected as it moves from one frame to the next.
 
 Which task is OCR used for?
 
+### Hint
+
+A scanner gives you a picture of a page. Which task would turn its printed letters into usable text?
+
 ### Answers
 
 - [ ] Playing a voice message
@@ -2794,6 +3238,10 @@ OCR turns marks on a page into text you can work with.
 ### Question
 
 A team has two equally accurate models. Which fits a task that needs an instant reply?
+
+### Hint
+
+Both models already give equally good answers. Which remaining difference would a waiting customer notice?
 
 ### Answers
 
@@ -2816,6 +3264,10 @@ When both models give equally accurate answers, the faster reply keeps the team 
 
 Which name belongs beside Claude Haiku on a list of Claude models?
 
+### Hint
+
+Haiku is a kind of poem. Which other model name is also a kind of poem?
+
 ### Answers
 
 - [ ] Google Veo
@@ -2836,6 +3288,10 @@ Sonnet is a member of the Claude family.
 ### Question
 
 You’re comparing models for solving puzzles. Which test helps most?
+
+### Hint
+
+How would you organize a fair puzzle contest between two people?
 
 ### Answers
 
@@ -2858,6 +3314,10 @@ Using the same puzzles gives both models the same test. Checking the solutions s
 
 You need an illustration for a birthday card. Which tool fits?
 
+### Hint
+
+The finished birthday card needs a picture you can print. What must the tool produce?
+
 ### Answers
 
 - [ ] A speech reader
@@ -2878,6 +3338,10 @@ An image generator can turn a description of your birthday card into a picture.
 ### Question
 
 What does Google’s Lyria create?
+
+### Hint
+
+The name sounds like “lyre,” a stringed instrument. Which output could you listen to?
 
 ### Answers
 
@@ -2900,6 +3364,10 @@ Lyria is Google’s music generation family.
 
 What kind of material was Voxtral built to understand?
 
+### Hint
+
+“Vox” means voice. Which kind of input could contain someone speaking?
+
 ### Answers
 
 - [ ] Maps
@@ -2920,6 +3388,10 @@ Voxtral is the audio family in Mistral’s lineup.
 ### Question
 
 What does Google’s Veo generate?
+
+### Hint
+
+Imagine describing a scene where the camera follows a cyclist. Which output could show that movement?
 
 ### Answers
 
@@ -2942,6 +3414,10 @@ Veo makes moving images from prompts.
 
 What does a reranking tool do with search results?
 
+### Hint
+
+The search has already found the pages. What can still change about the list you see?
+
 ### Answers
 
 - [ ] Turns the results into audio
@@ -2962,6 +3438,10 @@ A reranking tool compares each result with the search and puts closer matches fi
 ### Question
 
 Which feature lets you talk back and forth with AI?
+
+### Hint
+
+You want an answer out loud and the chance to interrupt with another question. Which feature fits?
 
 ### Answers
 
@@ -2984,6 +3464,10 @@ A live voice model can take part in a spoken exchange.
 
 What was Mistral’s Codestral built to help write?
 
+### Hint
+
+Read the first four letters of “Codestral.” What would a programmer ask it to finish?
+
 ### Answers
 
 - [ ] Music tracks
@@ -3004,6 +3488,10 @@ Codestral is designed for programming tasks.
 ### Question
 
 What is a prompt?
+
+### Hint
+
+In a chat, which part do you type before the model starts replying?
 
 ### Answers
 
@@ -3026,6 +3514,10 @@ A prompt can be a simple instruction such as “Summarize this note.”
 
 What does “multimodal” mean?
 
+### Hint
+
+Imagine asking about a photo and a written note in the same request. How many kinds of input are involved?
+
 ### Answers
 
 - [ ] Able to reply only in rhyme
@@ -3046,6 +3538,10 @@ Text, images, and audio are different kinds of content.
 ### Question
 
 You ask AI for a shopping list. What is the output in this example?
+
+### Hint
+
+Picture the exchange as two messages. Which message came back from the AI?
 
 ### Answers
 
@@ -3068,6 +3564,10 @@ Your request goes in. The shopping list the AI writes is its output.
 
 What is a text token?
 
+### Hint
+
+A long word can be broken into several pieces before the model reads it. What is one piece called?
+
 ### Answers
 
 - [ ] A score for a good answer
@@ -3088,6 +3588,10 @@ A token can be part of a word, a word, or punctuation.
 ### Question
 
 What does a model’s context window tell you?
+
+### Hint
+
+Imagine the model has a desk for the material it is reading right now. What would the size of that desk limit?
 
 ### Answers
 
@@ -3110,6 +3614,10 @@ The window limits the amount of information available for a response.
 
 What does a model’s knowledge cutoff tell you?
 
+### Hint
+
+A model learned from material gathered up to a certain point. What would that date tell you?
+
 ### Answers
 
 - [ ] When your subscription ends
@@ -3130,6 +3638,10 @@ A model may need another source for events after that date.
 ### Question
 
 What can you download from an open-weight model?
+
+### Hint
+
+Think of the settings inside the model that changed while it was learning. What would you need to run that trained model yourself?
 
 ### Answers
 
@@ -3152,6 +3664,10 @@ The weights are the learned values needed to run the model.
 
 What is a model card?
 
+### Hint
+
+Before using an unfamiliar model, where would you look up its intended tasks and limitations in one place?
+
 ### Answers
 
 - [ ] A bill for one chat
@@ -3172,6 +3688,10 @@ A model card can explain capabilities, limits, and license terms.
 ### Question
 
 What is an AI benchmark?
+
+### Hint
+
+Think of giving several runners the same course. What would serve as the common course for models?
 
 ### Answers
 
@@ -3194,6 +3714,10 @@ Models can be scored on the same tasks to make a comparison.
 
 What does “latency” mean in an AI chat?
 
+### Hint
+
+Start a stopwatch when you send a message. What would you be measuring when the reply arrives?
+
 ### Answers
 
 - [ ] How many words you type
@@ -3214,6 +3738,10 @@ A shorter wait generally means lower latency.
 ### Question
 
 You want the main points of a long email. What should you ask AI to do?
+
+### Hint
+
+You have time for three bullet points before a meeting. What would you ask the model to pull out?
 
 ### Answers
 
@@ -3236,6 +3764,10 @@ A summary keeps the central ideas and leaves out detail.
 
 You have a note in Italian. What would make it readable to an English speaker?
 
+### Hint
+
+The reader needs the same message in a different language. What kind of change is that?
+
 ### Answers
 
 - [ ] Shorten it in Italian
@@ -3256,6 +3788,10 @@ Translation carries the meaning from one language into another.
 ### Question
 
 AI labels emails “billing” or “delivery.” What did it do?
+
+### Hint
+
+Imagine putting each email into one of two labeled folders. What task did you just perform?
 
 ### Answers
 
@@ -3278,6 +3814,10 @@ Giving an item one of a set of labels is called classification.
 
 A ticket says “Seat 12A, Gate 4.” You ask AI for the seat. What should it return?
 
+### Hint
+
+Look for the value immediately after “Seat.” The gate is a separate detail.
+
 ### Answers
 
 - [ ] Gate 4
@@ -3298,6 +3838,10 @@ The ticket lists two details. The seat number is 12A.
 ### Question
 
 Your note sounds too formal. Which request changes its tone?
+
+### Hint
+
+Picture saying the same thing to a friend. What would you want to change about how it sounds?
 
 ### Answers
 
@@ -3320,6 +3864,10 @@ Tone describes how the words sound to a reader.
 
 What does AI need to draft a useful party invitation?
 
+### Hint
+
+Could a guest tell what they’re invited to and put the event in their calendar?
+
 ### Answers
 
 - [ ] Just your favorite greeting
@@ -3340,6 +3888,10 @@ The event, audience, date, and place give the draft something to say.
 ### Question
 
 You’re naming a café and want several options. What should you ask?
+
+### Hint
+
+Would the request tell the model both what you’re naming and how many ideas you want back?
 
 ### Answers
 
@@ -3362,6 +3914,10 @@ Asking for five names gives you several ideas to compare.
 
 You want a shopping list you can check as you go. Which request is clearest?
 
+### Hint
+
+Picture marking off milk while leaving eggs on the list. What would each item need?
+
 ### Answers
 
 - [ ] Describe shopping in a paragraph
@@ -3382,6 +3938,10 @@ A checkbox beside each item lets you mark what you’ve already picked up.
 ### Question
 
 You want to explain a new rule to parents. Which instruction identifies the audience?
+
+### Hint
+
+Which instruction tells the model who will be reading the message?
 
 ### Answers
 
@@ -3404,6 +3964,10 @@ Knowing the reader helps the model choose suitable words.
 
 AI gives you five dinner ideas. How can you ask for more detail about one?
 
+### Hint
+
+The ideas are numbered. How could you point to just one and say what you need next?
+
 ### Answers
 
 - [x] Give me the recipe for the second idea
@@ -3424,6 +3988,10 @@ A follow-up builds on something already said in the conversation.
 ### Question
 
 Which ability lets AI describe what’s in a picture?
+
+### Hint
+
+Could the model do this job if it only received the photo’s filename?
 
 ### Answers
 
@@ -3446,6 +4014,10 @@ The photo itself supplies the visual details.
 
 You want to remove a bin from a holiday photo. What kind of tool fits?
 
+### Hint
+
+You already have the holiday photo. Which tool could change just one part of it?
+
 ### Answers
 
 - [ ] A text reader
@@ -3466,6 +4038,10 @@ Editing changes the picture you supplied.
 ### Question
 
 What is a reference image?
+
+### Hint
+
+If “make it look like this” is hard to put into words, what could you show the model?
 
 ### Answers
 
@@ -3488,6 +4064,10 @@ A reference can show the shape, colors, or style you want.
 
 Which feature can read a typed story aloud?
 
+### Hint
+
+A story starts as words on a page. What do you want coming from the speakers?
+
 ### Answers
 
 - [ ] Speech-to-text
@@ -3508,6 +4088,10 @@ Text-to-speech turns written words into spoken audio.
 ### Question
 
 You want AI to tell whether a crowd clapped. Which file would help?
+
+### Hint
+
+Close your eyes at the event. What recording would still let you decide whether people clapped?
 
 ### Answers
 
@@ -3530,6 +4114,10 @@ The sound is evidence in the recording.
 
 Which question needs more than one still picture?
 
+### Hint
+
+Look for a question that asks which of two events happened first.
+
 ### Answers
 
 - [ ] What color is the door in this picture?
@@ -3550,6 +4138,10 @@ The order of events depends on what happens over time.
 ### Question
 
 What do you give a text-to-video tool to describe a scene?
+
+### Hint
+
+Think about the part of “text-to-video” before the word “to.” What input goes there?
 
 ### Answers
 
@@ -3572,6 +4164,10 @@ The description guides the moving scene the model creates.
 
 What does a photo caption usually tell you?
 
+### Hint
+
+Imagine telling a friend what’s in the photo in one sentence. What would you describe?
+
 ### Answers
 
 - [ ] How much the camera cost
@@ -3592,6 +4188,10 @@ A caption says in words what the picture shows.
 ### Question
 
 A report has a chart. What should you include so AI can read the bars?
+
+### Hint
+
+A tall bar could mean euros, people, or minutes. What needs to be visible beside the bars?
 
 ### Answers
 
@@ -3614,6 +4214,10 @@ The labels tell you what each bar represents and how to read its value.
 
 What does a timestamp like 02:15 tell you in a transcript?
 
+### Hint
+
+If you wanted to hear that sentence again, where would you move the playback slider?
+
 ### Answers
 
 - [ ] How many words were spoken
@@ -3634,6 +4238,10 @@ A timestamp lets you jump to that moment in the recording.
 ### Question
 
 AI wrote five paragraphs and you need one. Which follow-up is clearest?
+
+### Hint
+
+What exact length would let you paste the reply into the space you have?
 
 ### Answers
 
@@ -3656,6 +4264,10 @@ Asking for one paragraph gives the AI a specific length to aim for.
 
 Why might you show AI a sample reply?
 
+### Hint
+
+If you struggle to describe the tone you want, what could the model copy from a good example?
+
 ### Answers
 
 - [ ] To set the time on your phone
@@ -3676,6 +4288,10 @@ A sample demonstrates what a suitable answer looks like.
 ### Question
 
 AI changed a word inside a direct quote. What should you ask it to do?
+
+### Hint
+
+Quotation marks promise the speaker’s own words. Where could you find those words again?
 
 ### Answers
 
@@ -3698,6 +4314,10 @@ Asking for an exact copy tells the model to preserve the wording.
 
 You’re cooking for two. What should your recipe request include?
 
+### Hint
+
+A recipe for eight would leave a lot of leftovers. What number would prevent that?
+
 ### Answers
 
 - [ ] The shop’s name
@@ -3718,6 +4338,10 @@ The serving count helps set the ingredient amounts.
 ### Question
 
 What makes “Write an email” easier for AI to act on?
+
+### Hint
+
+Imagine giving a colleague the same task. What would they ask about the recipient and the message?
 
 ### Answers
 
@@ -3740,6 +4364,10 @@ The recipient and purpose guide the draft.
 
 A table has columns called “Item” and “Price.” Where should “€5” go?
 
+### Hint
+
+The euro sign tells you what kind of value €5 is. Which column holds amounts of money?
+
 ### Answers
 
 - [ ] Item
@@ -3760,6 +4388,10 @@ A table has columns called “Item” and “Price.” Where should “€5” g
 ### Question
 
 You ask for directions but leave out your starting point. What should the assistant ask?
+
+### Hint
+
+Even if you know the destination, what would a map need to plot your route?
 
 ### Answers
 
@@ -3782,6 +4414,10 @@ To give directions, the assistant needs to know where your trip begins.
 
 You want a reply in Hungarian. What should you type?
 
+### Hint
+
+Would the model know your preferred reply language just from the topic of the question?
+
 ### Answers
 
 - [ ] Mention Budapest
@@ -3802,6 +4438,10 @@ You want a reply in Hungarian. What should you type?
 ### Question
 
 You want a message to sound warmer but keep the same deadline. What should you say?
+
+### Hint
+
+Which part may change, and which date must the reader still see?
 
 ### Answers
 
@@ -3824,6 +4464,10 @@ This asks the AI to change the tone while keeping the deadline in place.
 
 Which instruction helps stop AI guessing when filling a form?
 
+### Hint
+
+Think of a blank field for a phone number. What should appear there if nobody supplied one?
+
 ### Answers
 
 - [ ] Fill every blank with something
@@ -3844,6 +4488,10 @@ A missing value should stay visibly missing.
 ### Question
 
 Which tool helps AI find today’s news?
+
+### Hint
+
+Which tool could look up something that happened after the model was trained?
 
 ### Answers
 
@@ -3866,6 +4514,10 @@ Search can find material published after the model was trained.
 
 You uploaded a handbook. Which tool can look for passages inside it?
 
+### Hint
+
+Where is the answer most likely to be, inside your uploaded document or on the public web?
+
 ### Answers
 
 - [ ] Music generation
@@ -3886,6 +4538,10 @@ File search looks through documents you make available.
 ### Question
 
 What is a citation in an AI answer?
+
+### Hint
+
+If someone asks “How do you know?”, what part of the reply points them to evidence?
 
 ### Answers
 
@@ -3908,6 +4564,10 @@ A citation gives the reader somewhere to check a claim.
 
 AI links to a page as evidence. What should you check?
 
+### Hint
+
+Read the sentence beside the link and then open the page. Could you point to the passage it relies on?
+
 ### Answers
 
 - [ ] Whether the page has a large logo
@@ -3928,6 +4588,10 @@ A link is useful when the source actually backs the statement.
 ### Question
 
 What is a tool in an AI app?
+
+### Hint
+
+Think about the difference between writing “I’ll look that up” and actually looking it up.
 
 ### Answers
 
@@ -3950,6 +4614,10 @@ For example, a weather tool can return a forecast.
 
 Which tool should AI use to add 200 prices exactly?
 
+### Hint
+
+If you had to add the same 200 amounts by hand, which tool would you reach for?
+
 ### Answers
 
 - [ ] An image editor
@@ -3970,6 +4638,10 @@ Arithmetic tools can calculate from the supplied numbers.
 ### Question
 
 AI wrote an email. What does the app need to send it for you?
+
+### Hint
+
+A draft is sitting on the screen. What connection and permission are needed for it to reach the inbox?
 
 ### Answers
 
@@ -3992,6 +4664,10 @@ Writing text and sending a message require different capabilities.
 
 Why share your team handbook before asking about its rules?
 
+### Hint
+
+Two companies can have different leave policies. How would the model know which one applies here?
+
 ### Answers
 
 - [ ] So AI can guess what most teams do
@@ -4012,6 +4688,10 @@ The relevant passage provides evidence for the answer.
 ### Question
 
 Which evidence tells you most about what a model can do?
+
+### Hint
+
+If you were hiring someone for a job, what would you learn from watching them try several real tasks?
 
 ### Answers
 
@@ -4034,6 +4714,10 @@ Testing different kinds of problems shows which tasks a model handles well.
 
 The host moved a talk from May 3 to May 4. Which date should AI give?
 
+### Hint
+
+Which message came from the person who can actually change the event, and which message is newer?
+
 ### Answers
 
 - [ ] May 3, from the old flyer
@@ -4054,6 +4738,10 @@ The host’s update gives May 4 as the new date.
 ### Question
 
 In “input tokens,” what does “input” refer to?
+
+### Hint
+
+Imagine an arrow going from you to the model. Which text is traveling in that direction?
 
 ### Answers
 
@@ -4076,6 +4764,10 @@ Input tokens count the material the model receives.
 
 An AI keeps cutting a long story short at its reply limit. What would allow more words at once?
 
+### Hint
+
+The model understands the story but runs out of room while writing. Which side of the exchange needs more space?
+
 ### Answers
 
 - [x] A higher output limit
@@ -4096,6 +4788,10 @@ The output limit caps how much the model can write.
 ### Question
 
 You search for “a place to sleep.” Which result is closest in meaning?
+
+### Hint
+
+What might someone book for the night, even if the listing never uses the word “sleep”?
 
 ### Answers
 
@@ -4118,6 +4814,10 @@ Both phrases describe somewhere you can stay overnight.
 
 What can you do in a live AI voice chat?
 
+### Hint
+
+Imagine adding “wait, I meant tomorrow” while you are speaking. Which feature could handle that exchange?
+
 ### Answers
 
 - [ ] Only send a finished recording
@@ -4138,6 +4838,10 @@ Live audio supports an ongoing exchange.
 ### Question
 
 What is it called when an AI reply appears a few words at a time?
+
+### Hint
+
+Think of watching the words arrive while the rest of the answer is still being written.
 
 ### Answers
 
@@ -4160,6 +4864,10 @@ Streaming displays pieces of the response as they arrive.
 
 What is a batch of AI requests?
 
+### Hint
+
+Picture handing in a stack of forms in one go. What did you do with the individual requests?
+
 ### Answers
 
 - [ ] A single word in a prompt
@@ -4180,6 +4888,10 @@ A batch suits work that can be collected and processed later.
 ### Question
 
 Which example is a rate limit?
+
+### Hint
+
+Look for a rule with both a number of requests and a time period.
 
 ### Answers
 
@@ -4202,6 +4914,10 @@ Which example is a rate limit?
 
 What does a model’s version tell you?
 
+### Hint
+
+Two releases can have the same family name. What does the version number help you tell apart?
+
 ### Answers
 
 - [ ] Who typed the last prompt
@@ -4222,6 +4938,10 @@ Versions distinguish releases within the same model family.
 ### Question
 
 A provider retires a model from its service. What happens there?
+
+### Hint
+
+Imagine choosing that model for a new request the day after retirement. Can the service still accept it?
 
 ### Answers
 
@@ -4244,6 +4964,10 @@ Apps using a retired model need a supported replacement.
 
 Which document tells you whether you can share a downloaded model?
 
+### Hint
+
+Downloading a file and having permission to redistribute it are separate steps. Where are the permissions written?
+
 ### Answers
 
 - [ ] Its speed test
@@ -4264,6 +4988,10 @@ The license describes what use and redistribution are allowed.
 ### Question
 
 Which task needs the quickest reply?
+
+### Hint
+
+Which task has someone waiting for the next sentence so they can take their turn?
 
 ### Answers
 
@@ -4286,6 +5014,10 @@ A slow response can interrupt a live exchange.
 
 Which job needs the most reasoning?
 
+### Hint
+
+Which task asks you to combine several facts to work out something you weren’t told directly?
+
 ### Answers
 
 - [ ] Copy a phone number
@@ -4306,6 +5038,10 @@ Combining clues takes more reasoning than copying text.
 ### Question
 
 What helps you estimate the cost of an AI request billed by the token?
+
+### Hint
+
+Think of a bill as quantity times price. Which quantities does this provider charge for?
 
 ### Answers
 
@@ -4328,6 +5064,10 @@ The bill depends on both usage and the rates for that usage.
 
 Your report is too long to fit in one request. What is one way to review it?
 
+### Hint
+
+If three chapters fit but twelve do not, how could you change what you send each time?
+
 ### Answers
 
 - [ ] Rename the file
@@ -4348,6 +5088,10 @@ Taking one section at a time keeps each request within the amount the model can 
 ### Question
 
 An AI can describe a logo but you need a new picture of it. Which feature do you need?
+
+### Hint
+
+Imagine the output file you need to hand a designer. Is a paragraph enough?
 
 ### Answers
 
@@ -4370,6 +5114,10 @@ Image generation lets the AI create the picture you want to use.
 
 You want to ask a question without typing. Which app feature should you look for?
 
+### Hint
+
+Which feature would use the microphone for your question?
+
 ### Answers
 
 - [ ] Photo cropping
@@ -4390,6 +5138,10 @@ A voice question reaches the model as sound.
 ### Question
 
 What does “multilingual” mean?
+
+### Hint
+
+Someone asks in Hungarian and a colleague asks in Italian. What ability would help with both?
 
 ### Answers
 
@@ -4412,6 +5164,10 @@ A multilingual model can handle language tasks in more than one language.
 
 Which mix of tasks shows a model has a broad range?
 
+### Hint
+
+Look for three jobs that use genuinely different skills.
+
 ### Answers
 
 - [x] Drafting an email, explaining a concept, and sorting reviews
@@ -4432,6 +5188,10 @@ A general-purpose model can be used for varied work such as writing and analysis
 ### Question
 
 How do you check whether AI fixed a typo correctly?
+
+### Hint
+
+You can settle the spelling yourself. What would you compare the edited word against?
 
 ### Answers
 
@@ -4454,6 +5214,10 @@ A known correction lets you judge the result.
 
 What does an embedding model turn text into?
 
+### Hint
+
+Think about what a search system could compare mathematically for two sentences with similar meanings.
+
 ### Answers
 
 - [ ] A recorded voice
@@ -4474,6 +5238,10 @@ The numbers help software compare the text with other material.
 ### Question
 
 AI gives you a quote from an article. How can you check the exact words?
+
+### Hint
+
+Would reading a second summary tell you whether every word in the quote is exact?
 
 ### Answers
 
@@ -4496,6 +5264,10 @@ The original passage is the direct check for a quotation.
 
 AI spelled one name correctly. What should you do before trusting it with a whole list?
 
+### Hint
+
+One easy name gives you little evidence about an unfamiliar one. What could you try next?
+
 ### Answers
 
 - [ ] Assume the whole list is correct
@@ -4516,6 +5288,10 @@ Checking several names gives you more evidence about how reliably the AI spells 
 ### Question
 
 AI can’t read the price in a blurry photo. What would help most?
+
+### Hint
+
+Zoom in on the price tag. If the digits still blend together, what new input would help?
 
 ### Answers
 
@@ -4538,6 +5314,10 @@ A clearer image supplies the missing visual detail.
 
 A transcript may have misspelled a guest’s name. What should you ask the guest?
 
+### Hint
+
+Who can give you the exact letters in the guest’s own name?
+
 ### Answers
 
 - [ ] Could you speak louder next time?
@@ -4558,6 +5338,10 @@ Audio may leave more than one plausible spelling.
 ### Question
 
 Which check would catch an incorrect date in an AI-made table?
+
+### Hint
+
+A neat-looking table can still say Tuesday when the event is Wednesday. Which document settles it?
 
 ### Answers
 
@@ -4580,6 +5364,10 @@ Comparing each date with the schedule lets you spot a date that was copied incor
 
 You requested exactly four names. AI listed five. What should you ask?
 
+### Hint
+
+The mistake is the number of entries. What specific limit should the follow-up repeat?
+
 ### Answers
 
 - [x] Give me exactly four names
@@ -4600,6 +5388,10 @@ An exact count is a simple requirement you can verify.
 ### Question
 
 An AI summary leaves out the deadline. Which follow-up would fix the omission?
+
+### Hint
+
+What date does the reader need to act on, and where can the model find it?
 
 ### Answers
 
