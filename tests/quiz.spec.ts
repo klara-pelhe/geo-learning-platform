@@ -465,12 +465,15 @@ test("complete exactly 15 questions, review results, and start an unseen session
     page.getByRole("heading", { name: "You’re sending strong signals." }),
   ).toBeFocused();
   await expect(page.locator(".result-score")).toContainText("14 / 15");
+  const completedAt = (await saved(page)).attempts.beginner.completedAt;
+  expect(completedAt).toBeGreaterThan(0);
   await expect(page.getByRole("button", { name: "Play bonus case" })).toBeVisible();
   await expect(page.locator(".path-summary")).toContainText(
     "15 of 200 explored",
   );
   await page.reload();
   await expect(page.locator(".result-score")).toContainText("14 / 15");
+  expect((await saved(page)).attempts.beginner.completedAt).toBe(completedAt);
   await page.getByRole("button", { name: "Review your answers" }).click();
   await page
     .getByRole("button", { name: `1. ${selected[0].prompt}`, exact: true })
@@ -753,6 +756,27 @@ test("expired saved deadline locks immediately and timeout counts in 30-question
   );
   await expect(page.locator(".topic-breakdown")).toContainText("SEO");
   await expect(page.locator(".topic-breakdown")).not.toContainText("NaN");
+});
+
+test("older completed quizzes can personalize and download both PDFs, even at zero percent", async ({ page }) => {
+  const base = attempt("beginner", "seo");
+  await seed(page, "beginner", {
+    beginner: { ...base, complete: true, answers: base.questionIds.map(() => -1) },
+  });
+  await page.goto("/");
+  await expect(page.locator(".result-score strong")).toHaveText("0%");
+  await page.getByRole("button", { name: "Add your name" }).click();
+  await page.getByLabel("Name on certificate").fill("Ana Petrović 李");
+  await page.getByRole("button", { name: "Save name" }).click();
+  await page.reload();
+  await expect(page.getByRole("img", { name: /Certificate of Completion, Ana Petrović 李, Beginner SEO quiz$/ })).toBeVisible();
+  for (const kind of ["results", "certificate"]) {
+    const file = page.waitForEvent("download");
+    await page.getByRole("button", { name: `Download ${kind} PDF` }).click();
+    const download = await file;
+    expect(await download.failure()).toBeNull();
+    expect(download.suggestedFilename()).toMatch(new RegExp(`Beginner SEO quiz - ${kind}\\.pdf$`, "i"));
+  }
 });
 
 test("glossary search and keyboard topic and answer choices work", async ({

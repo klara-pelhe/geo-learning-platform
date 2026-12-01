@@ -26,6 +26,8 @@ export type QuizProgress = {
   questionRevisions?: Record<string, string>;
   cursor: number;
   complete: boolean;
+  completedAt?: number;
+  certificateName?: string;
   bonusAnswers?: number[];
   timeLimit: number | null;
   deadline: number | null;
@@ -219,7 +221,17 @@ function readProgress(raw: string | null): LearningProgress {
         }
         const seen = recoverSeen(saved?.seen, id, saved?.questionRevisions);
         state.attempts[id] = validAttempt(saved, id)
-          ? { ...saved, seen, bonusAnswers: recoverBonusAnswers(saved) }
+          ? {
+              ...saved,
+              seen,
+              bonusAnswers: recoverBonusAnswers(saved),
+              completedAt:
+                typeof saved.completedAt === "number" && Number.isFinite(new Date(saved.completedAt).getTime())
+                  ? saved.completedAt
+                  : undefined,
+              certificateName:
+                typeof saved.certificateName === "string" ? saved.certificateName.trim() : undefined,
+            }
           : { ...freshProgress(id), seen };
       }
     }
@@ -248,6 +260,13 @@ export function saveProgress(progress: QuizProgress) {
     seen,
     questionRevisions: currentRevisions(progress.level),
   };
+  writeProgress(state);
+}
+export function setCertificateName(level: Level, sessionId: string, name: string) {
+  const state = readProgress(snapshot());
+  const attempt = state.attempts[level];
+  if (attempt.sessionId !== sessionId || !attempt.complete) return;
+  state.attempts[level] = { ...attempt, certificateName: name.trim() };
   writeProgress(state);
 }
 export function beginSession(

@@ -4,7 +4,6 @@ import { Activity, useEffect, useRef, useState, type ReactNode } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import {
-  ArrowDown,
   ArrowLeft,
   ArrowRight,
   ArrowUpRight,
@@ -29,7 +28,6 @@ import {
   Sparkles,
   Sprout,
   Target,
-  Trophy,
   X,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -51,6 +49,7 @@ import { ThemeSwitcher } from "@/components/theme-switcher";
 import { BonusRound } from "@/components/bonus-round";
 import { QuestionHint } from "@/components/question-hint";
 import { InterviewSimulations } from "@/components/interview-simulations";
+import { QuizResults } from "@/components/quiz-results";
 import {
   Accordion,
   AccordionContent,
@@ -429,6 +428,7 @@ function LevelWorkspace({
   const [helpOpen, setHelpOpen] = useState(false);
   const [restartOpen, setRestartOpen] = useState(false);
   const hasUnfinishedQuiz = progress.sessionId !== null && !progress.complete;
+  const showingResults = view === "learn" && progress.complete;
   const questionHeading = useRef<HTMLHeadingElement>(null);
   const questionContent = useRef<HTMLDivElement>(null);
   const answerFeedback = useRef<HTMLElement>(null);
@@ -521,7 +521,7 @@ function LevelWorkspace({
   }
   function nextQuestion() {
     if (answeredCount === questions.length)
-      saveProgress({ ...progress, complete: true });
+      saveProgress({ ...progress, complete: true, completedAt: progress.completedAt ?? Date.now() });
     else if (progress.cursor === questions.length - 1)
       moveTo(progress.answers.findIndex((answer) => answer === null));
     else moveTo(progress.cursor + 1);
@@ -696,7 +696,11 @@ function LevelWorkspace({
           <Activity mode={view === "interviews" ? "visible" : "hidden"}>
             <InterviewSimulations />
           </Activity>
-          {view !== "interviews" && <section className="hero">
+          {showingResults && (
+            <QuizResults key={progress.sessionId} progress={progress} questions={questions}
+              correct={correctCount} level={level.label} mode={modeLabel} headingRef={resultsHeading} />
+          )}
+          {view !== "interviews" && !showingResults && <section className="hero">
             <div className="hero-copy">
               <div className="eyebrow">
                 <span /> THE HAPPY CHAMELEON LEARNING SPACE
@@ -774,12 +778,12 @@ function LevelWorkspace({
               onStart={setOpenQuizSessionId}
             />
           ) : (
-            (view === "learn" || view === "progress") && renderLevelPicker(progress.mode)
+            (view === "learn" || view === "progress") && !showingResults && renderLevelPicker(progress.mode)
           )}
 
           {view === "learn" && (
             <>
-              {progress.sessionId !== null && (
+              {progress.sessionId !== null && !progress.complete && (
                 <>
                   <div className="section-heading">
                     <div>
@@ -821,43 +825,11 @@ function LevelWorkspace({
               >
                 <div className="quiz-column" hidden={!progress.complete}>
                   {progress.sessionId !== null && progress.complete && (
-                    <Card className="quiz-card results-card">
+                    <Card className="quiz-card results-details">
                       <CardContent>
-                        <div className="result-symbol">
-                          <Trophy size={29} strokeWidth={1.5} />
-                        </div>
-                        <div className="eyebrow">
-                          {level.label.toUpperCase()} ·{" "}
-                          {modeLabel.toUpperCase()} QUIZ COMPLETE
-                        </div>
-                        <h2 ref={resultsHeading} tabIndex={-1}>
-                          {correctCount / questions.length >= 0.8
-                            ? "You’re sending strong signals."
-                            : "A little wiser. A step ahead."}
-                        </h2>
-                        <p>
-                          You’ve completed this {questions.length}-question quiz.
-                          Keep exploring the bank in another session.
-                        </p>
-                        <div className="result-score">
-                          <strong>
-                            {correctCount}
-                            <span> / {questions.length}</span>
-                          </strong>
-                          <span>questions answered correctly</span>
-                        </div>
+                        <h2>Your results by topic</h2>
                         <TopicBreakdown progress={progress} />
                         {progress.mode !== "ai-practice" && <BonusRound progress={progress} />}
-                        <Button
-                          className="primary-action"
-                          onClick={() =>
-                            document
-                              .getElementById("answer-review")
-                              ?.scrollIntoView()
-                          }
-                        >
-                          Review your answers <ArrowDown size={16} />
-                        </Button>
                         <Button
                           variant="ghost"
                           onClick={() => setRestartOpen(true)}
@@ -1217,7 +1189,7 @@ function LevelWorkspace({
                 </aside>
               </div>
               {progress.complete && (
-                <Card id="answer-review" className="review-card">
+                <Card id="answer-review" tabIndex={-1} className="review-card">
                   <CardContent>
                     <div className="review-heading">
                       <h2>A little reflection goes a long way.</h2>
@@ -1435,6 +1407,7 @@ function LevelWorkspace({
             </section>
           )}
 
+          {showingResults && renderLevelPicker(progress.mode)}
           <footer className="main-footer">
             <span>Built for the way we search now.</span>
             <span>
