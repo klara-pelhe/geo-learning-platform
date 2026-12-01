@@ -2508,18 +2508,18 @@ Look at the answers and sources for the topic where visibility was weak. Check w
 
 - Status: published
 - Topic: AI in Practice
-- Source: [Google’s Gemini models](https://ai.google.dev/gemini-api/docs/models)
+- Source: [Google DeepMind on Gemini](https://deepmind.google/models/gemini/)
 
 ### Question
 
-Which AI model family does Google make?
+Which AI model is made by Google?
 
 ### Answers
 
 - [ ] Claude
+- [ ] Llama
 - [x] Gemini
 - [ ] GPT
-- [ ] Llama
 
 ### Explanation
 
@@ -2529,22 +2529,22 @@ Google makes Gemini.
 
 - Status: published
 - Topic: AI in Practice
-- Source: [Anthropic’s model guide](https://platform.claude.com/docs/en/models/overview)
+- Source: [Anthropic on the Claude family](https://www.anthropic.com/news/claude-3-family)
 
 ### Question
 
-Who makes Claude?
+Which AI model comes from Anthropic?
 
 ### Answers
 
-- [ ] Meta
-- [ ] Google
-- [ ] OpenAI
-- [x] Anthropic
+- [ ] Gemma
+- [ ] GPT
+- [ ] Llama
+- [x] Claude
 
 ### Explanation
 
-Haiku, Sonnet, and Opus are all members of Anthropic’s Claude family.
+Anthropic makes Claude. Haiku and Opus are two models in the Claude family.
 
 ## beginner-ai-frontier-model
 
@@ -2554,14 +2554,14 @@ Haiku, Sonnet, and Opus are all members of Anthropic’s Claude family.
 
 ### Question
 
-What does “frontier model” mean?
+Which model would you call a frontier model?
 
 ### Answers
 
-- [x] One of the most capable AI models available
-- [ ] A model still being tested in private
-- [ ] The newest model from any company
-- [ ] A model that can search the web
+- [x] One that matches the best models on difficult tasks
+- [ ] One with the most downloads
+- [ ] One released this morning
+- [ ] One with the highest price
 
 ### Explanation
 
@@ -2571,18 +2571,18 @@ What does “frontier model” mean?
 
 - Status: published
 - Topic: AI in Practice
-- Source: [OpenAI’s model catalog](https://developers.openai.com/api/docs/models/all)
+- Source: [OpenAI on GPT-4](https://openai.com/index/gpt-4-research/)
 
 ### Question
 
-Which company develops the GPT family?
+Which name belongs to OpenAI’s model family?
 
 ### Answers
 
-- [ ] Mistral AI
-- [ ] Anthropic
-- [x] OpenAI
-- [ ] Meta
+- [ ] Claude
+- [x] GPT
+- [ ] Llama
+- [ ] Gemma
 
 ### Explanation
 
@@ -2592,18 +2592,18 @@ GPT is the name OpenAI uses for several of its models.
 
 - Status: published
 - Topic: AI in Practice
-- Source: [Meta Llama model card](https://huggingface.co/meta-llama/Llama-3.3-70B-Instruct)
+- Source: [Meta on Llama](https://ai.meta.com/blog/large-language-model-llama-meta-ai/)
 
 ### Question
 
-Which animal name is also a family of AI models from Meta?
+Who introduced the Llama family of AI models?
 
 ### Answers
 
-- [ ] Falcon
-- [x] Llama
-- [ ] Panda
-- [ ] Python
+- [ ] Google
+- [x] Meta
+- [ ] Anthropic
+- [ ] OpenAI
 
 ### Explanation
 
@@ -2613,18 +2613,18 @@ Meta publishes Llama models, including versions that follow instructions.
 
 - Status: published
 - Topic: AI in Practice
-- Source: [Google’s Gemma models](https://ai.google.dev/gemma/docs)
+- Source: [Google DeepMind on Gemma](https://deepmind.google/models/gemma/)
 
 ### Question
 
-Which family of open models does Google publish for people to run themselves?
+Who makes the Gemma family of open models?
 
 ### Answers
 
-- [ ] Llama
-- [ ] Claude
-- [ ] Command
-- [x] Gemma
+- [ ] Meta
+- [ ] Anthropic
+- [x] Google
+- [ ] OpenAI
 
 ### Explanation
 
@@ -2634,22 +2634,22 @@ Google provides Gemma model files for developers to use under its terms.
 
 - Status: published
 - Topic: AI in Practice
-- Source: [Anthropic’s model catalog](https://platform.claude.com/docs/en/models/overview)
+- Source: [Anthropic on Claude model names](https://www.anthropic.com/news/claude-3-family)
 
 ### Question
 
-Which set of names belongs to the Claude family?
+Which two names both belong to Claude?
 
 ### Answers
 
-- [ ] Command, Embed, Rerank
-- [ ] Gemma, Gemini, Lyria
-- [x] Haiku, Sonnet, Opus
-- [ ] GPT, Whisper, Codex
+- [x] Haiku and Opus
+- [ ] Haiku and Gemma
+- [ ] Opus and Whisper
+- [ ] Sonnet and Llama
 
 ### Explanation
 
-Anthropic uses names drawn from poetry and music for these Claude models.
+Haiku and Opus are both names Anthropic uses for Claude models.
 
 ## beginner-ai-b008
 
@@ -2659,18 +2659,18 @@ Anthropic uses names drawn from poetry and music for these Claude models.
 
 ### Question
 
-Which company publishes models named Command and Rerank?
+Who makes the Command family of AI models?
 
 ### Answers
 
-- [ ] Google
 - [x] Cohere
 - [ ] OpenAI
+- [ ] Google
 - [ ] Meta
 
 ### Explanation
 
-These are names in Cohere’s model catalog.
+Command is one of Cohere’s model families.
 
 ## beginner-ai-b009
 
@@ -2680,18 +2680,18 @@ These are names in Cohere’s model catalog.
 
 ### Question
 
-What was OpenAI’s Whisper built to recognize?
+Which file would you give Whisper to type up an interview?
 
 ### Answers
 
-- [ ] Faces in photos
-- [ ] Rows in a table
-- [x] Spoken words
-- [ ] Objects in videos
+- [ ] A photo of the guests
+- [ ] The seating plan
+- [x] The interview recording
+- [ ] The event logo
 
 ### Explanation
 
-Whisper learns from audio paired with written text.
+Whisper listens to speech in a recording and turns it into written words.
 
 ## beginner-ai-b010
 
@@ -2701,14 +2701,14 @@ Whisper learns from audio paired with written text.
 
 ### Question
 
-What kind of task is DeepSeek-R1 known for?
+What kind of task was DeepSeek-R1 designed to help with?
 
 ### Answers
 
-- [ ] Editing photographs
-- [x] Reasoning through problems
-- [ ] Generating songs
-- [ ] Cloning a speaking voice
+- [ ] Making music
+- [ ] Editing photos
+- [x] Solving problems that take several steps
+- [ ] Recording voices
 
 ### Explanation
 
@@ -2722,14 +2722,14 @@ R1 was developed for reasoning tasks such as mathematics.
 
 ### Question
 
-On the model card for Qwen3-8B, what does the B in 8B stand for?
+In the model name Qwen3-8B, what does “B” stand for?
 
 ### Answers
 
-- [ ] Batch
 - [ ] Byte
-- [x] Billion
+- [ ] Batch
 - [ ] Browser
+- [x] Billion
 
 ### Explanation
 
@@ -2739,39 +2739,39 @@ This part of a model name describes its approximate number of parameters in bill
 
 - Status: published
 - Topic: AI in Practice
-- Source: [Meta’s Segment Anything](https://ai.meta.com/sam2/)
+- Source: [Meta on SAM 2](https://ai.meta.com/research/sam2/)
 
 ### Question
 
-What can Meta’s Segment Anything Model 2 help you do?
+What can Meta’s SAM 2 do with a dog in a video?
 
 ### Answers
 
-- [ ] Write the video’s music
-- [ ] Read the credits aloud
-- [ ] Translate the video’s dialogue
-- [x] Outline an object in a video
+- [x] Mark the dog’s outline as it moves
+- [ ] Translate its bark into words
+- [ ] Name its owner
+- [ ] Write music for the scene
 
 ### Explanation
 
-It can mark the pixels that belong to a selected object across frames.
+SAM 2 can keep the dog selected as it moves from one frame to the next.
 
 ## beginner-ai-b013
 
 - Status: published
 - Topic: AI in Practice
-- Source: [Mistral document reader](https://docs.mistral.ai/studio/document-processing/basic-ocr)
+- Source: [Mistral on reading scanned documents](https://mistral.ai/news/mistral-ocr/)
 
 ### Question
 
-What is Mistral OCR designed to read?
+Which task is OCR used for?
 
 ### Answers
 
-- [ ] Motion sensors
-- [x] Scanned documents
-- [ ] Voice messages
-- [ ] Music tracks
+- [ ] Playing a voice message
+- [x] Reading text from a scanned page
+- [ ] Translating speech live
+- [ ] Writing a melody
 
 ### Explanation
 
@@ -2781,39 +2781,39 @@ OCR turns marks on a page into text you can work with.
 
 - Status: published
 - Topic: AI in Practice
-- Source: [Anthropic’s model catalog](https://platform.claude.com/docs/en/models/overview)
+- Source: [Anthropic on Claude 3 Haiku](https://www.anthropic.com/news/claude-3-family)
 
 ### Question
 
-In the Claude family, which model would you try first for very fast, simple labeling?
+A team has two equally accurate models. Which fits a task that needs an instant reply?
 
 ### Answers
 
-- [ ] Gemini Pro
-- [ ] Opus
-- [ ] Fable
-- [x] Haiku
+- [ ] The one with the longer name
+- [ ] The one released first
+- [x] The one that replies faster
+- [ ] The one with the bigger download
 
 ### Explanation
 
-Anthropic positions Haiku for quick tasks such as assigning labels.
+When both models give equally accurate answers, the faster reply keeps the team waiting for less time.
 
 ## beginner-ai-b015
 
 - Status: published
 - Topic: AI in Practice
-- Source: [Anthropic’s model catalog](https://platform.claude.com/docs/en/models/overview)
+- Source: [Anthropic on Claude Sonnet](https://www.anthropic.com/news/claude-3-family)
 
 ### Question
 
-Which name completes the model name “Claude ___” in Anthropic’s catalog?
+Which name belongs beside Claude Haiku on a list of Claude models?
 
 ### Answers
 
-- [x] Sonnet
-- [ ] Whisper
-- [ ] Llama
-- [ ] Gemma
+- [ ] Google Veo
+- [x] Claude Sonnet
+- [ ] Meta Llama
+- [ ] OpenAI Whisper
 
 ### Explanation
 
@@ -2823,60 +2823,60 @@ Sonnet is a member of the Claude family.
 
 - Status: published
 - Topic: AI in Practice
-- Source: [Google’s model catalog](https://ai.google.dev/gemini-api/docs/models)
+- Source: [Google on reasoning tasks](https://ai.google.dev/gemini-api/docs/thinking)
 
 ### Question
 
-Which Gemini 4 model does Google describe as its strongest for reasoning?
+You’re comparing models for solving puzzles. Which test helps most?
 
 ### Answers
 
-- [ ] Gemma
-- [ ] Flash-Lite
-- [ ] Hydrogen
-- [x] Carbon
+- [ ] Compare their logos
+- [ ] Count the words in their names
+- [x] Give them the same puzzles and check their answers
+- [ ] Pick the newest release date
 
 ### Explanation
 
-Google points to Carbon for difficult work that takes several steps.
+Using the same puzzles gives both models the same test. Checking the solutions shows which model solved more of them.
 
 ## beginner-ai-b017
 
 - Status: published
 - Topic: AI in Practice
-- Source: [OpenAI’s model catalog](https://developers.openai.com/api/docs/models/all)
+- Source: [OpenAI on image generation](https://openai.com/index/image-generation-api/)
 
 ### Question
 
-GPT-Image produces which kind of result?
+You need an illustration for a birthday card. Which tool fits?
 
 ### Answers
 
-- [x] A picture
-- [ ] A music track
-- [ ] A video transcript
-- [ ] A voice recording
+- [ ] A speech reader
+- [ ] A music generator
+- [x] An image generator
+- [ ] A file search tool
 
 ### Explanation
 
-OpenAI lists GPT-Image in its image creation and editing family.
+An image generator can turn a description of your birthday card into a picture.
 
 ## beginner-ai-b018
 
 - Status: published
 - Topic: AI in Practice
-- Source: [Google’s model catalog](https://ai.google.dev/gemini-api/docs/models)
+- Source: [Google DeepMind on Lyria](https://deepmind.google/models/lyria/)
 
 ### Question
 
-What kind of content is Google’s Lyria designed to create?
+What does Google’s Lyria create?
 
 ### Answers
 
+- [ ] Spreadsheets
 - [ ] Maps
 - [x] Music
-- [ ] Spreadsheets
-- [ ] Transcripts
+- [ ] Photo captions
 
 ### Explanation
 
@@ -2886,18 +2886,18 @@ Lyria is Google’s music generation family.
 
 - Status: published
 - Topic: AI in Practice
-- Source: [Mistral model catalog](https://docs.mistral.ai/models)
+- Source: [Mistral on Voxtral](https://mistral.ai/news/voxtral/)
 
 ### Question
 
-Which name in Mistral’s catalog points to speech and audio models?
+What kind of material was Voxtral built to understand?
 
 ### Answers
 
-- [x] Voxtral
-- [ ] Mistral OCR
-- [ ] Devstral
-- [ ] Codestral
+- [ ] Maps
+- [ ] Spreadsheets
+- [ ] Photo albums
+- [x] Audio
 
 ### Explanation
 
@@ -2907,18 +2907,18 @@ Voxtral is the audio family in Mistral’s lineup.
 
 - Status: published
 - Topic: AI in Practice
-- Source: [Generating video](https://ai.google.dev/gemini-api/docs/video)
+- Source: [Google DeepMind on Veo](https://deepmind.google/models/veo/)
 
 ### Question
 
-What kind of result would you expect from a Google Veo model?
+What does Google’s Veo generate?
 
 ### Answers
 
-- [x] A video clip
-- [ ] A list of text labels
-- [ ] A voice transcript
-- [ ] A search ranking
+- [x] Video clips
+- [ ] Sheet music
+- [ ] Spreadsheets
+- [ ] Search results
 
 ### Explanation
 
@@ -2932,35 +2932,35 @@ Veo makes moving images from prompts.
 
 ### Question
 
-What does a model named Cohere Rerank help arrange?
+What does a reranking tool do with search results?
 
 ### Answers
 
-- [ ] Audio clips by volume
-- [ ] Words in alphabetical order
-- [ ] Tasks by due date
-- [x] Search results
+- [ ] Turns the results into audio
+- [x] Moves the best matches toward the top
+- [ ] Translates every result
+- [ ] Adds a new web page
 
 ### Explanation
 
-Rerank orders candidate results by their relevance to a query.
+A reranking tool compares each result with the search and puts closer matches first.
 
 ## beginner-ai-b022
 
 - Status: published
 - Topic: AI in Practice
-- Source: [OpenAI’s model catalog](https://developers.openai.com/api/docs/models/all)
+- Source: [Google on live conversations](https://ai.google.dev/gemini-api/docs/live)
 
 ### Question
 
-Which OpenAI model name points to a model for live voice conversations?
+Which feature lets you talk back and forth with AI?
 
 ### Answers
 
-- [ ] GPT-Transcribe
-- [ ] GPT-Image
-- [ ] GPT-Image Flare
-- [x] GPT-Live
+- [ ] Photo editing
+- [ ] File search
+- [x] Live voice chat
+- [ ] Image generation
 
 ### Explanation
 
@@ -2970,18 +2970,18 @@ A live voice model can take part in a spoken exchange.
 
 - Status: published
 - Topic: AI in Practice
-- Source: [Mistral model catalog](https://docs.mistral.ai/models)
+- Source: [Mistral on Codestral](https://mistral.ai/news/codestral/)
 
 ### Question
 
-Which Mistral model name suggests a tool for writing code?
+What was Mistral’s Codestral built to help write?
 
 ### Answers
 
-- [ ] Mistral OCR
-- [ ] Voxtral
-- [ ] Lyria
-- [x] Codestral
+- [ ] Music tracks
+- [ ] Voice recordings
+- [ ] Picture captions for an album
+- [x] Computer code
 
 ### Explanation
 
@@ -2999,10 +2999,10 @@ What is a prompt?
 
 ### Answers
 
-- [ ] The speed of its reply
-- [ ] The name of its maker
-- [ ] The model’s price
-- [x] The request you give a model
+- [x] A question or instruction you give an AI
+- [ ] The answer an AI gives you
+- [ ] The name of an AI model
+- [ ] A rating you give an answer
 
 ### Explanation
 
@@ -3016,14 +3016,14 @@ A prompt can be a simple instruction such as “Summarize this note.”
 
 ### Question
 
-What does multimodal mean?
+What does “multimodal” mean?
 
 ### Answers
 
-- [ ] The model has several owners
-- [ ] The model always gives several answers
-- [x] The model can work with more than one kind of content
-- [ ] The model has several prices
+- [ ] Able to reply only in rhyme
+- [x] Able to work with different kinds of content
+- [ ] Able to run only on a phone
+- [ ] Able to give only one answer
 
 ### Explanation
 
@@ -3037,18 +3037,18 @@ Text, images, and audio are different kinds of content.
 
 ### Question
 
-A model page lists text as its output. What is the output?
+You ask AI for a shopping list. What is the output in this example?
 
 ### Answers
 
-- [ ] What the model costs
-- [x] What the model gives back
-- [ ] What you type before starting
-- [ ] What you upload
+- [x] The list it writes
+- [ ] Your request
+- [ ] The app icon
+- [ ] Your keyboard
 
 ### Explanation
 
-For example, a written caption can be the output for an uploaded photo.
+Your request goes in. The shopping list the AI writes is its output.
 
 ## beginner-ai-b027
 
@@ -3058,14 +3058,14 @@ For example, a written caption can be the output for an uploaded photo.
 
 ### Question
 
-What is a token in a text model?
+What is a text token?
 
 ### Answers
 
-- [x] A unit the model uses to process text
-- [ ] A link to a source
-- [ ] A minute of computing time
-- [ ] A score for a correct answer
+- [ ] A score for a good answer
+- [ ] A second of waiting
+- [ ] A saved chat
+- [x] A small piece of text an AI works with
 
 ### Explanation
 
@@ -3079,14 +3079,14 @@ A token can be part of a word, a word, or punctuation.
 
 ### Question
 
-What is a context window?
+What does a model’s context window tell you?
 
 ### Answers
 
+- [x] How much information it can use at once
+- [ ] How large the chat looks on screen
 - [ ] How long the app stays open
-- [ ] How soon a reply appears
-- [x] How much material a model can consider at once
-- [ ] How big the chat looks on screen
+- [ ] How quickly you can type
 
 ### Explanation
 
@@ -3100,14 +3100,14 @@ The window limits the amount of information available for a response.
 
 ### Question
 
-A model has a knowledge cutoff. What does that date describe?
+What does a model’s knowledge cutoff tell you?
 
 ### Answers
 
-- [x] How recent its training knowledge is
-- [ ] When your subscription renews
-- [ ] When your chat closes
-- [ ] When its next version arrives
+- [ ] When your subscription ends
+- [x] How recent its training information is
+- [ ] When a chat disappears
+- [ ] When the app closes each day
 
 ### Explanation
 
@@ -3121,14 +3121,14 @@ A model may need another source for events after that date.
 
 ### Question
 
-What can you download when a model has open weights?
+What can you download from an open-weight model?
 
 ### Answers
 
-- [ ] Every computer used to train it
-- [x] The learned numbers used by the model
-- [ ] The private account of its maker
-- [ ] Every chat that trained it
+- [ ] Every user’s chats
+- [ ] Every computer used in training
+- [x] Files containing the values the model learned
+- [ ] A copy of the whole internet
 
 ### Explanation
 
@@ -3146,10 +3146,10 @@ What is a model card?
 
 ### Answers
 
-- [ ] A picture made by a model
-- [ ] A password for a chat app
-- [ ] A bill for one conversation
-- [x] A page describing a model and its intended uses
+- [ ] A bill for one chat
+- [ ] A card used to sign in
+- [ ] A saved answer
+- [x] A page explaining a model’s uses and limits
 
 ### Explanation
 
@@ -3163,14 +3163,14 @@ A model card can explain capabilities, limits, and license terms.
 
 ### Question
 
-What is a benchmark for AI models?
+What is an AI benchmark?
 
 ### Answers
 
-- [ ] A list of monthly prices
-- [ ] A name for a chat window
-- [x] A set of tasks used to compare performance
-- [ ] A model’s release date
+- [x] A set of tasks used to compare models
+- [ ] A monthly subscription
+- [ ] A chat setting
+- [ ] A model’s nickname
 
 ### Explanation
 
@@ -3184,14 +3184,14 @@ Models can be scored on the same tasks to make a comparison.
 
 ### Question
 
-What does latency tell you about a model?
+What does “latency” mean in an AI chat?
 
 ### Answers
 
+- [ ] How many words you type
 - [x] How long you wait for a response
-- [ ] How many users gave it a rating
-- [ ] How many languages it knows
-- [ ] How much data trained it
+- [ ] How many chats you save
+- [ ] How much the app costs
 
 ### Explanation
 
@@ -3205,14 +3205,14 @@ A shorter wait generally means lower latency.
 
 ### Question
 
-Which request asks a model to summarize?
+You want the main points of a long email. What should you ask AI to do?
 
 ### Answers
 
-- [ ] Translate this into Spanish
-- [x] Give me the three main points
-- [ ] Copy every word exactly
-- [ ] List every comma
+- [ ] Draft a reply
+- [ ] Check the spelling
+- [x] Summarize the email in three bullets
+- [ ] Suggest a subject line
 
 ### Explanation
 
@@ -3226,14 +3226,14 @@ A summary keeps the central ideas and leaves out detail.
 
 ### Question
 
-Which request asks for a translation?
+You have a note in Italian. What would make it readable to an English speaker?
 
 ### Answers
 
-- [ ] Shorten this Italian note
-- [x] Write this Italian note in English
-- [ ] Check its spelling
-- [ ] Count its sentences
+- [ ] Shorten it in Italian
+- [ ] Correct its Italian spelling
+- [ ] Read it aloud in Italian
+- [x] Translate it into English
 
 ### Explanation
 
@@ -3247,14 +3247,14 @@ Translation carries the meaning from one language into another.
 
 ### Question
 
-A model puts each email into “billing” or “delivery.” What is it doing?
+AI labels emails “billing” or “delivery.” What did it do?
 
 ### Answers
 
-- [x] Sorting messages into categories
-- [ ] Translating messages
-- [ ] Correcting spelling
-- [ ] Writing a summary
+- [x] Sorted them into groups
+- [ ] Translated them
+- [ ] Replied to them
+- [ ] Counted their words
 
 ### Explanation
 
@@ -3268,18 +3268,18 @@ Giving an item one of a set of labels is called classification.
 
 ### Question
 
-A model copies the invoice number from a receipt. What is it doing?
+A ticket says “Seat 12A, Gate 4.” You ask AI for the seat. What should it return?
 
 ### Answers
 
-- [ ] Ranking the products
-- [ ] Estimating the total
-- [x] Picking out a specific detail
-- [ ] Rewriting the receipt
+- [ ] Gate 4
+- [ ] 4A
+- [ ] Seat 4
+- [x] 12A
 
 ### Explanation
 
-Finding a named piece of information is called extraction.
+The ticket lists two details. The seat number is 12A.
 
 ## beginner-ai-b038
 
@@ -3289,14 +3289,14 @@ Finding a named piece of information is called extraction.
 
 ### Question
 
-Which request asks a model to change the tone of a note?
+Your note sounds too formal. Which request changes its tone?
 
 ### Answers
 
-- [ ] Find the date in it
-- [x] Make it sound friendlier
-- [ ] Count the names in it
 - [ ] Translate it into French
+- [ ] Count its sentences
+- [x] Make it sound friendlier
+- [ ] Find the date
 
 ### Explanation
 
@@ -3310,14 +3310,14 @@ Tone describes how the words sound to a reader.
 
 ### Question
 
-You want a first draft of an invitation. What should you give the model?
+What does AI need to draft a useful party invitation?
 
 ### Answers
 
-- [ ] Only a greeting you like
-- [ ] Only the closing signature
-- [x] The event details
-- [ ] Only a suggested subject line
+- [ ] Just your favorite greeting
+- [ ] Just the envelope color
+- [ ] Just the word “party”
+- [x] What the party is, when it is, and where it is
 
 ### Explanation
 
@@ -3331,18 +3331,18 @@ The event, audience, date, and place give the draft something to say.
 
 ### Question
 
-Which task asks for ideas rather than a single fact?
+You’re naming a café and want several options. What should you ask?
 
 ### Answers
 
-- [ ] Find the author on this page
-- [x] Suggest names for our book club
-- [ ] Copy the title on this cover
-- [ ] Read the date on this ticket
+- [ ] Spell the word café
+- [x] Give me five possible café names
+- [ ] Copy this café’s address
+- [ ] Count the letters in café
 
 ### Explanation
 
-Many different book club names could fit the request.
+Asking for five names gives you several ideas to compare.
 
 ## beginner-ai-b041
 
@@ -3352,18 +3352,18 @@ Many different book club names could fit the request.
 
 ### Question
 
-Which answer format works best for a packing checklist?
+You want a shopping list you can check as you go. Which request is clearest?
 
 ### Answers
 
-- [x] One item per line
-- [ ] A photo caption
-- [ ] A greeting and signature
-- [ ] A paragraph about travel
+- [ ] Describe shopping in a paragraph
+- [ ] Write a story about the shop
+- [x] Give each item its own checkbox
+- [ ] Explain what a list is
 
 ### Explanation
 
-Separate lines make individual items easy to check off.
+A checkbox beside each item lets you mark what you’ve already picked up.
 
 ## beginner-ai-b042
 
@@ -3373,14 +3373,14 @@ Separate lines make individual items easy to check off.
 
 ### Question
 
-You ask for a rewrite “for an eight-year-old.” What did you specify?
+You want to explain a new rule to parents. Which instruction identifies the audience?
 
 ### Answers
 
-- [ ] The time limit
-- [ ] The file type
-- [x] The audience
-- [ ] The source language
+- [x] Write this for parents
+- [ ] Write two paragraphs
+- [ ] Start with a question
+- [ ] Use bullet points
 
 ### Explanation
 
@@ -3394,14 +3394,14 @@ Knowing the reader helps the model choose suitable words.
 
 ### Question
 
-What is an example of a follow-up request?
+AI gives you five dinner ideas. How can you ask for more detail about one?
 
 ### Answers
 
-- [x] Make your last answer shorter
-- [ ] Check the subscription price
-- [ ] Open a new account
-- [ ] Change the app icon
+- [x] Give me the recipe for the second idea
+- [ ] What is the date today?
+- [ ] Name five planets
+- [ ] Translate the word “table”
 
 ### Explanation
 
@@ -3415,14 +3415,14 @@ A follow-up builds on something already said in the conversation.
 
 ### Question
 
-You want a description of a photo. What should a model be able to accept?
+Which ability lets AI describe what’s in a picture?
 
 ### Answers
 
-- [ ] Only a website name
-- [ ] Only a date
-- [x] An image
-- [ ] Only sound
+- [ ] Reading text aloud
+- [x] Understanding images
+- [ ] Generating music
+- [ ] Searching chat titles
 
 ### Explanation
 
@@ -3436,14 +3436,14 @@ The photo itself supplies the visual details.
 
 ### Question
 
-Which request asks a model to edit an existing image?
+You want to remove a bin from a holiday photo. What kind of tool fits?
 
 ### Answers
 
-- [ ] Count its wheels
-- [ ] Read the label on the bicycle
-- [x] Give the bicycle in this photo a blue frame
-- [ ] Describe the bicycle
+- [ ] A text reader
+- [ ] An audio player
+- [x] An image editor
+- [ ] A file search tool
 
 ### Explanation
 
@@ -3461,10 +3461,10 @@ What is a reference image?
 
 ### Answers
 
-- [ ] A link to a pricing page
-- [ ] The time the picture was made
-- [ ] The final written caption
-- [x] A picture supplied to guide the result
+- [ ] The price of an image
+- [ ] A list of image sizes
+- [x] A picture that shows AI what you want
+- [ ] The title of a drawing
 
 ### Explanation
 
@@ -3478,14 +3478,14 @@ A reference can show the shape, colors, or style you want.
 
 ### Question
 
-Which feature reads a typed story aloud?
+Which feature can read a typed story aloud?
 
 ### Answers
 
-- [x] Text-to-speech
-- [ ] File search
-- [ ] Image recognition
 - [ ] Speech-to-text
+- [ ] File search
+- [ ] Image cropping
+- [x] Text-to-speech
 
 ### Explanation
 
@@ -3499,14 +3499,14 @@ Text-to-speech turns written words into spoken audio.
 
 ### Question
 
-Which file would help a model identify the sound of applause?
+You want AI to tell whether a crowd clapped. Which file would help?
 
 ### Answers
 
-- [x] A recording of the room
-- [ ] The guest list
+- [x] An audio recording of the crowd
 - [ ] A seating chart
-- [ ] The ticket price
+- [ ] A ticket receipt
+- [ ] A list of guests
 
 ### Explanation
 
@@ -3520,14 +3520,14 @@ The sound is evidence in the recording.
 
 ### Question
 
-Which question needs a sequence of video frames?
+Which question needs more than one still picture?
 
 ### Answers
 
-- [x] Did the dog sit before or after the door opened?
-- [ ] What color is this still image?
-- [ ] What word is on this sign?
-- [ ] How many legs does this chair have?
+- [ ] What color is the door in this picture?
+- [x] Did the dog sit before the door opened?
+- [ ] How many chairs are visible?
+- [ ] What word is on the sign?
 
 ### Explanation
 
@@ -3541,14 +3541,14 @@ The order of events depends on what happens over time.
 
 ### Question
 
-What does a text-to-video model use as its starting point?
+What do you give a text-to-video tool to describe a scene?
 
 ### Answers
 
-- [x] A written description of a scene
-- [ ] A finished video only
-- [ ] A spoken transcript only
-- [ ] A file of prices
+- [ ] A finished soundtrack alone
+- [ ] A receipt
+- [x] A written description
+- [ ] A list of file sizes
 
 ### Explanation
 
@@ -3562,14 +3562,14 @@ The description guides the moving scene the model creates.
 
 ### Question
 
-What does an image caption usually do?
+What does a photo caption usually tell you?
 
 ### Answers
 
-- [ ] Show when every object was made
-- [x] Describe what is visible
-- [ ] Prove who owns the photo
-- [ ] Play the sounds in the photo
+- [ ] How much the camera cost
+- [ ] Who owns every object
+- [ ] How long the file took to upload
+- [x] What the picture shows
 
 ### Explanation
 
@@ -3583,18 +3583,18 @@ A caption says in words what the picture shows.
 
 ### Question
 
-A PDF has a chart and a paragraph. Which feature helps a model use both?
+A report has a chart. What should you include so AI can read the bars?
 
 ### Answers
 
-- [ ] Changing the voice speed
-- [x] Reading the page layout and images
-- [ ] Sorting by filename
-- [ ] Generating music
+- [x] A clear view of the chart and its labels
+- [ ] Only the report title
+- [ ] Only the page number
+- [ ] Only the author’s name
 
 ### Explanation
 
-The visual layout may carry details that plain text misses.
+The labels tell you what each bar represents and how to read its value.
 
 ## beginner-ai-b053
 
@@ -3604,14 +3604,14 @@ The visual layout may carry details that plain text misses.
 
 ### Question
 
-In a transcript, what is a timestamp?
+What does a timestamp like 02:15 tell you in a transcript?
 
 ### Answers
 
-- [ ] The number of words spoken
-- [ ] The file’s price
-- [x] A time showing when something was said
-- [ ] A guess at the speaker’s age
+- [ ] How many words were spoken
+- [x] When those words were spoken in the recording
+- [ ] Who wrote the transcript
+- [ ] How loud the speech was
 
 ### Explanation
 
@@ -3625,18 +3625,18 @@ A timestamp lets you jump to that moment in the recording.
 
 ### Question
 
-Which prompt says exactly how long the answer should be?
+AI wrote five paragraphs and you need one. Which follow-up is clearest?
 
 ### Answers
 
-- [ ] Tell me something interesting
-- [x] Explain it in two sentences
-- [ ] Give me your thoughts
-- [ ] Explain it well
+- [x] Shorten that to one paragraph
+- [ ] Use a nicer tone
+- [ ] Change the title
+- [ ] Add an example
 
 ### Explanation
 
-Two sentences is a clear length target.
+Asking for one paragraph gives the AI a specific length to aim for.
 
 ## beginner-ai-b055
 
@@ -3646,14 +3646,14 @@ Two sentences is a clear length target.
 
 ### Question
 
-A prompt includes a sample reply. What can the model learn from it?
+Why might you show AI a sample reply?
 
 ### Answers
 
-- [ ] The date of your next meeting
-- [ ] The password for your account
-- [ ] The exact speed of your connection
-- [x] The style and format you want
+- [ ] To set the time on your phone
+- [ ] To check the app’s price
+- [ ] To change how fast you type
+- [x] To show the style or format you want
 
 ### Explanation
 
@@ -3667,14 +3667,14 @@ A sample demonstrates what a suitable answer looks like.
 
 ### Question
 
-You want the model to keep a quotation word for word. What should you ask?
+AI changed a word inside a direct quote. What should you ask it to do?
 
 ### Answers
 
-- [x] Copy the quotation exactly
-- [ ] Shorten the quotation
-- [ ] Make the quotation more vivid
-- [ ] Write the quotation from memory
+- [ ] Choose a more colorful word
+- [ ] Change the quote’s meaning
+- [x] Restore the wording from the source
+- [ ] Add a stronger ending
 
 ### Explanation
 
@@ -3688,14 +3688,14 @@ Asking for an exact copy tells the model to preserve the wording.
 
 ### Question
 
-You need a recipe for two people. Which detail matters most in your request?
+You’re cooking for two. What should your recipe request include?
 
 ### Answers
 
-- [ ] The length of the recipe title
-- [ ] The name of the dish
-- [ ] The order of the cooking steps
+- [ ] The shop’s name
 - [x] The number of servings
+- [ ] The plate color
+- [ ] The kitchen clock time
 
 ### Explanation
 
@@ -3709,14 +3709,14 @@ The serving count helps set the ingredient amounts.
 
 ### Question
 
-What makes “Write an email” clearer?
+What makes “Write an email” easier for AI to act on?
 
 ### Answers
 
-- [ ] Leave out the subject
-- [x] Say who will read it and what they should know
-- [ ] Use only capital letters
-- [ ] Repeat “email” three times
+- [ ] Type “email” twice
+- [ ] Use all capital letters
+- [x] Say who it is for and what you want to say
+- [ ] Leave the topic blank
 
 ### Explanation
 
@@ -3730,18 +3730,18 @@ The recipient and purpose guide the draft.
 
 ### Question
 
-You ask for a table. What do its column headings tell the model?
+A table has columns called “Item” and “Price.” Where should “€5” go?
 
 ### Answers
 
-- [x] Which details belong together in each row
-- [ ] How quickly to answer
-- [ ] Which voice to use
-- [ ] How recent the model is
+- [ ] Item
+- [x] Price
+- [ ] The table title
+- [ ] The file name
 
 ### Explanation
 
-Headings such as “item” and “price” define the table’s fields.
+€5 is an amount of money, so it belongs under “Price.”
 
 ## beginner-ai-b060
 
@@ -3751,18 +3751,18 @@ Headings such as “item” and “price” define the table’s fields.
 
 ### Question
 
-When might the model need to ask you a question first?
+You ask for directions but leave out your starting point. What should the assistant ask?
 
 ### Answers
 
-- [ ] When you ask it to copy one word
-- [ ] When you supply a complete date and venue
-- [ ] When you ask for two bullet points
-- [x] When “book it for Friday” leaves the event unclear
+- [ ] What music do you like?
+- [x] Where are you starting from?
+- [ ] How many words should I use?
+- [ ] What is your favorite color?
 
 ### Explanation
 
-Clarifying which event you mean avoids a guess.
+To give directions, the assistant needs to know where your trip begins.
 
 ## beginner-ai-b061
 
@@ -3772,18 +3772,18 @@ Clarifying which event you mean avoids a guess.
 
 ### Question
 
-You want a reply in Hungarian. Which instruction is clearest?
+You want a reply in Hungarian. What should you type?
 
 ### Answers
 
-- [ ] Use a Hungarian name
-- [x] Answer in Hungarian
-- [ ] Write about Hungary
 - [ ] Mention Budapest
+- [x] Answer in Hungarian
+- [ ] Use a Hungarian name
+- [ ] Write about Hungary
 
 ### Explanation
 
-A topic or place name does not specify the answer language.
+“Answer in Hungarian” tells the AI exactly which language to use.
 
 ## beginner-ai-b062
 
@@ -3793,18 +3793,18 @@ A topic or place name does not specify the answer language.
 
 ### Question
 
-Which instruction keeps a rewrite close to the source?
+You want a message to sound warmer but keep the same deadline. What should you say?
 
 ### Answers
 
-- [ ] Change the ending
-- [ ] Replace all numbers with estimates
-- [x] Keep the names, dates, and amounts as written
-- [ ] Add colorful examples
+- [x] Make it friendlier and keep the deadline
+- [ ] Remove the date
+- [ ] Pick a more convenient date
+- [ ] Make the deadline less specific
 
 ### Explanation
 
-Listing the details to preserve makes the editing boundary clear.
+This asks the AI to change the tone while keeping the deadline in place.
 
 ## beginner-ai-b063
 
@@ -3814,14 +3814,14 @@ Listing the details to preserve makes the editing boundary clear.
 
 ### Question
 
-A form asks for a phone number, but the note has none. What is a useful answer?
+Which instruction helps stop AI guessing when filling a form?
 
 ### Answers
 
-- [ ] The first date in the note
-- [ ] A made-up number
-- [ ] The sender’s street number
-- [x] No phone number given
+- [ ] Fill every blank with something
+- [x] If a detail is missing, mark it as missing
+- [ ] Use a common value for every gap
+- [ ] Copy the value from the row above
 
 ### Explanation
 
@@ -3835,14 +3835,14 @@ A missing value should stay visibly missing.
 
 ### Question
 
-Which tool helps an AI answer a question about today’s news?
+Which tool helps AI find today’s news?
 
 ### Answers
 
-- [ ] Text-to-speech
-- [ ] Image cropping
 - [x] Web search
-- [ ] Voice selection
+- [ ] A spelling checker
+- [ ] A photo cropper
+- [ ] Text-to-speech
 
 ### Explanation
 
@@ -3856,14 +3856,14 @@ Search can find material published after the model was trained.
 
 ### Question
 
-Which tool helps an AI find an answer in your uploaded handbook?
+You uploaded a handbook. Which tool can look for passages inside it?
 
 ### Answers
 
-- [ ] Image editing
 - [ ] Music generation
-- [ ] Voice recording
 - [x] File search
+- [ ] Image cropping
+- [ ] Voice selection
 
 ### Explanation
 
@@ -3881,10 +3881,10 @@ What is a citation in an AI answer?
 
 ### Answers
 
-- [ ] A second answer in another language
-- [ ] The model’s nickname
-- [x] A reference to a source
-- [ ] The length of the answer
+- [ ] The assistant’s greeting
+- [ ] A guess about the topic
+- [x] A reference to the source of a claim
+- [ ] A measure of reply speed
 
 ### Explanation
 
@@ -3898,14 +3898,14 @@ A citation gives the reader somewhere to check a claim.
 
 ### Question
 
-An answer links to a page. What should you check on that page?
+AI links to a page as evidence. What should you check?
 
 ### Answers
 
-- [ ] Whether the page looks professional
-- [ ] Whether it mentions the same general topic
-- [ ] Whether it repeats the headline
-- [x] Whether it supports the claim
+- [ ] Whether the page has a large logo
+- [ ] Whether the link text is blue
+- [ ] Whether the reply sounds confident
+- [x] Whether the page supports the specific claim
 
 ### Explanation
 
@@ -3923,10 +3923,10 @@ What is a tool in an AI app?
 
 ### Answers
 
-- [ ] A set of training examples
-- [ ] An example answer in a prompt
-- [ ] A record of previous replies
-- [x] A capability the model can call to do a task
+- [ ] The app’s nickname
+- [x] A feature the AI can use to perform a task
+- [ ] A score for a reply
+- [ ] An opening greeting
 
 ### Explanation
 
@@ -3940,14 +3940,14 @@ For example, a weather tool can return a forecast.
 
 ### Question
 
-Which tool fits an exact sum of 200 prices?
+Which tool should AI use to add 200 prices exactly?
 
 ### Answers
 
-- [ ] A speech generator
-- [x] A calculator or code tool
-- [ ] A voice selector
-- [ ] A picture editor
+- [ ] An image editor
+- [x] A calculator
+- [ ] A voice recorder
+- [ ] A spelling checker
 
 ### Explanation
 
@@ -3961,14 +3961,14 @@ Arithmetic tools can calculate from the supplied numbers.
 
 ### Question
 
-A model writes a draft email. What would it need to actually send it?
+AI wrote an email. What does the app need to send it for you?
 
 ### Answers
 
 - [ ] A longer subject line
-- [ ] A second draft
-- [x] Access to an email-sending tool
 - [ ] A more formal greeting
+- [x] A connected email tool with permission to send
+- [ ] A second copy of the draft
 
 ### Explanation
 
@@ -3982,14 +3982,14 @@ Writing text and sending a message require different capabilities.
 
 ### Question
 
-An assistant answers from your handbook. Why give it the handbook?
+Why share your team handbook before asking about its rules?
 
 ### Answers
 
-- [x] To base its answer on your actual rules
-- [ ] To change every model in the world
-- [ ] To train a new voice
-- [ ] To publish the handbook online
+- [ ] So AI can guess what most teams do
+- [ ] So the handbook gets published online
+- [ ] So your question becomes shorter
+- [x] So AI can use your team’s actual rules
 
 ### Explanation
 
@@ -4003,18 +4003,18 @@ The relevant passage provides evidence for the answer.
 
 ### Question
 
-Which fact would help most in deciding whether a model is at the frontier?
+Which evidence tells you most about what a model can do?
 
 ### Answers
 
-- [ ] How recently it was announced
-- [x] How it performs across demanding tasks
-- [ ] How many people use the chat app
-- [ ] How much a subscription costs
+- [ ] How many ads mention it
+- [ ] How recently its web page changed
+- [x] How well it solves a range of problems
+- [ ] How large its logo is
 
 ### Explanation
 
-Frontier status concerns capabilities compared with leading models.
+Testing different kinds of problems shows which tasks a model handles well.
 
 ## beginner-ai-b073
 
@@ -4024,18 +4024,18 @@ Frontier status concerns capabilities compared with leading models.
 
 ### Question
 
-A model gives two different dates for an event. What should you consult?
+The host moved a talk from May 3 to May 4. Which date should AI give?
 
 ### Answers
 
-- [ ] The date mentioned first
-- [ ] The date in the most confident reply
-- [x] The organizer’s dated announcement
-- [ ] The date in the longest reply
+- [ ] May 3, from the old flyer
+- [ ] May 1, the start of the month
+- [ ] May 5, the next day
+- [x] May 4, from the host’s update
 
 ### Explanation
 
-The organizer is in a position to state the event date.
+The host’s update gives May 4 as the new date.
 
 ## beginner-ai-b074
 
@@ -4045,14 +4045,14 @@ The organizer is in a position to state the event date.
 
 ### Question
 
-What does an input token measure?
+In “input tokens,” what does “input” refer to?
 
 ### Answers
 
-- [ ] One full conversation
-- [x] Part of what you send to the model
-- [ ] One correct answer
-- [ ] A second of waiting
+- [ ] Content it generates in reply
+- [ ] How fast the screen refreshes
+- [ ] Your monthly bill
+- [x] Content the model receives
 
 ### Explanation
 
@@ -4066,14 +4066,14 @@ Input tokens count the material the model receives.
 
 ### Question
 
-A model allows a longer output. What can it return in one reply?
+An AI keeps cutting a long story short at its reply limit. What would allow more words at once?
 
 ### Answers
 
-- [x] More generated text
-- [ ] More accurate prices by default
-- [ ] Newer training facts
-- [ ] A faster internet connection
+- [x] A higher output limit
+- [ ] A newer profile photo
+- [ ] A shorter chat title
+- [ ] A louder speaker
 
 ### Explanation
 
@@ -4087,18 +4087,18 @@ The output limit caps how much the model can write.
 
 ### Question
 
-Which search feature can match “fix a bike” with “repair a bicycle”?
+You search for “a place to sleep.” Which result is closest in meaning?
 
 ### Answers
 
-- [ ] Sort by title length
-- [ ] Search by exact phrase only
-- [ ] Sort by file date
-- [x] Search by meaning
+- [ ] How to set an alarm
+- [ ] Where to buy a reading lamp
+- [x] Rooms for overnight stays
+- [ ] How to pack a suitcase
 
 ### Explanation
 
-An embedding can represent similar ideas even when the words differ.
+Both phrases describe somewhere you can stay overnight.
 
 ## beginner-ai-b077
 
@@ -4108,14 +4108,14 @@ An embedding can represent similar ideas even when the words differ.
 
 ### Question
 
-What makes a live voice conversation different from uploading a recording?
+What can you do in a live AI voice chat?
 
 ### Answers
 
-- [x] You can talk back and forth as it happens
-- [ ] It returns only a text file
-- [ ] It requires a printed script
-- [ ] It always creates a video
+- [ ] Only send a finished recording
+- [x] Talk back and forth as you go
+- [ ] Only read a transcript
+- [ ] Only upload written questions
 
 ### Explanation
 
@@ -4129,14 +4129,14 @@ Live audio supports an ongoing exchange.
 
 ### Question
 
-The answer appears a few words at a time. What is that called?
+What is it called when an AI reply appears a few words at a time?
 
 ### Answers
 
 - [ ] Training
-- [ ] Batching
-- [ ] Ranking
+- [ ] Sorting
 - [x] Streaming
+- [ ] Translating
 
 ### Explanation
 
@@ -4150,14 +4150,14 @@ Streaming displays pieces of the response as they arrive.
 
 ### Question
 
-What is a batch job?
+What is a batch of AI requests?
 
 ### Answers
 
-- [ ] A single image crop
-- [x] A group of requests processed together
-- [ ] A type of microphone
-- [ ] One sentence in a chat
+- [ ] A single word in a prompt
+- [ ] A live voice conversation
+- [ ] A score for one reply
+- [x] A group of requests submitted together
 
 ### Explanation
 
@@ -4171,18 +4171,18 @@ A batch suits work that can be collected and processed later.
 
 ### Question
 
-What is a rate limit?
+Which example is a rate limit?
 
 ### Answers
 
-- [x] A cap on usage in a period of time
-- [ ] The word limit on one sentence
-- [ ] The date a model was released
-- [ ] The model’s test score
+- [ ] Up to 50 words in one title
+- [ ] A model released in May
+- [x] Up to 50 requests per hour
+- [ ] A reply written in English
 
 ### Explanation
 
-A service might limit how many requests you can make per minute.
+“Per hour” sets the time period. You can send up to 50 requests during that period.
 
 ## beginner-ai-b081
 
@@ -4192,14 +4192,14 @@ A service might limit how many requests you can make per minute.
 
 ### Question
 
-What does a model version help you identify?
+What does a model’s version tell you?
 
 ### Answers
 
-- [x] Which release you are using
-- [ ] Which microphone is connected
-- [ ] Who owns the file you upload
-- [ ] Who read your last chat
+- [ ] Who typed the last prompt
+- [x] Which release you’re using
+- [ ] What time it is
+- [ ] How loud the speaker is
 
 ### Explanation
 
@@ -4213,14 +4213,14 @@ Versions distinguish releases within the same model family.
 
 ### Question
 
-What does it mean when an API model is retired?
+A provider retires a model from its service. What happens there?
 
 ### Answers
 
+- [ ] Every old answer changes
 - [ ] The model becomes free
-- [ ] All old answers disappear
-- [ ] The model gets a longer name
-- [x] The provider stops serving that model there
+- [x] New requests can no longer use that model
+- [ ] Your account is renamed
 
 ### Explanation
 
@@ -4234,13 +4234,13 @@ Apps using a retired model need a supported replacement.
 
 ### Question
 
-Where should you look for the terms for sharing a downloaded model?
+Which document tells you whether you can share a downloaded model?
 
 ### Answers
 
-- [ ] Its sample prompts
-- [ ] Its file-size listing
-- [ ] Its performance scores
+- [ ] Its speed test
+- [ ] Its file name
+- [ ] Its demo prompt
 - [x] Its license
 
 ### Explanation
@@ -4255,14 +4255,14 @@ The license describes what use and redistribution are allowed.
 
 ### Question
 
-You need replies during a live chat. Which property matters most for the wait?
+Which task needs the quickest reply?
 
 ### Answers
 
-- [ ] Number of input formats
-- [ ] Training cutoff date
-- [x] Response speed
-- [ ] Maximum reply length
+- [ ] Labeling last month’s receipts overnight
+- [ ] Summarizing archived reports by Friday
+- [x] Answering someone in a live conversation
+- [ ] Preparing a list for next week
 
 ### Explanation
 
@@ -4276,14 +4276,14 @@ A slow response can interrupt a live exchange.
 
 ### Question
 
-Which task is a good reason to use a reasoning model?
+Which job needs the most reasoning?
 
 ### Answers
 
-- [x] Work out how several clues fit together
+- [ ] Copy a phone number
+- [x] Work out who sits where using four clues
 - [ ] Repeat a greeting
-- [ ] Read one printed word
-- [ ] Copy one email address
+- [ ] Read a title aloud
 
 ### Explanation
 
@@ -4297,14 +4297,14 @@ Combining clues takes more reasoning than copying text.
 
 ### Question
 
-Two models meet your needs. What tells you which costs less for each request?
+What helps you estimate the cost of an AI request billed by the token?
 
 ### Answers
 
-- [ ] Only the model name
-- [x] The rates and how much input and output you use
-- [ ] Only the release date
-- [ ] Only the chat title
+- [ ] The model’s logo
+- [ ] The chat title
+- [x] The rates and how much text goes in and out
+- [ ] The user’s name
 
 ### Explanation
 
@@ -4318,18 +4318,18 @@ The bill depends on both usage and the rates for that usage.
 
 ### Question
 
-You need to compare several long reports in one request. Which limit matters?
+Your report is too long to fit in one request. What is one way to review it?
 
 ### Answers
 
-- [ ] How many requests you can send per minute
-- [x] How much input the model can read
-- [ ] How many image styles it offers
-- [ ] How many languages its voice speaks
+- [ ] Rename the file
+- [x] Work through it in sections
+- [ ] Change the color of its cover
+- [ ] Type the same request twice
 
 ### Explanation
 
-The reports must fit into the available context.
+Taking one section at a time keeps each request within the amount the model can read.
 
 ## beginner-ai-b088
 
@@ -4339,18 +4339,18 @@ The reports must fit into the available context.
 
 ### Question
 
-You need an actual picture for a poster. Which output should you look for?
+An AI can describe a logo but you need a new picture of it. Which feature do you need?
 
 ### Answers
 
-- [ ] Audio output only
-- [ ] Text output only
-- [ ] Number labels only
-- [x] Image output
+- [ ] Text summarizing
+- [ ] Audio transcription
+- [x] Image generation
+- [ ] File search
 
 ### Explanation
 
-A written description alone is not a picture file.
+Image generation lets the AI create the picture you want to use.
 
 ## beginner-ai-b089
 
@@ -4360,14 +4360,14 @@ A written description alone is not a picture file.
 
 ### Question
 
-Which input does a voice assistant need to hear your question?
+You want to ask a question without typing. Which app feature should you look for?
 
 ### Answers
 
-- [ ] Only an image
-- [x] Audio input
-- [ ] Only a date
-- [ ] Only typed text
+- [ ] Photo cropping
+- [ ] Image output
+- [ ] File sorting
+- [x] Voice input
 
 ### Explanation
 
@@ -4381,14 +4381,14 @@ A voice question reaches the model as sound.
 
 ### Question
 
-A model is described as multilingual. What does that mean?
+What does “multilingual” mean?
 
 ### Answers
 
-- [ ] It produces only translations
-- [ ] It always knows your location
-- [x] It works with multiple languages
-- [ ] It speaks in every recorded voice
+- [ ] Able to speak louder
+- [ ] Able to draw pictures
+- [x] Able to work in more than one language
+- [ ] Able to read only one file type
 
 ### Explanation
 
@@ -4402,14 +4402,14 @@ A multilingual model can handle language tasks in more than one language.
 
 ### Question
 
-A model is called general-purpose. What does that suggest?
+Which mix of tasks shows a model has a broad range?
 
 ### Answers
 
-- [ ] It is the cheapest option
-- [x] It can help with many kinds of tasks
-- [ ] It gives only short answers
-- [ ] It is limited to one file type
+- [x] Drafting an email, explaining a concept, and sorting reviews
+- [ ] Cropping three photos to the same size
+- [ ] Reading the same sentence three times
+- [ ] Counting rows in three similar tables
 
 ### Explanation
 
@@ -4423,14 +4423,14 @@ A general-purpose model can be used for varied work such as writing and analysis
 
 ### Question
 
-You want to check a spelling model. Which example gives you a known answer?
+How do you check whether AI fixed a typo correctly?
 
 ### Answers
 
-- [ ] A blank page
-- [ ] A random model name
-- [x] A misspelled word and its correct spelling
-- [ ] A word nobody can read
+- [ ] Count the letters without reading them
+- [x] Compare its answer with the known correct spelling
+- [ ] Look at the size of the font
+- [ ] Ask whether the answer looks confident
 
 ### Explanation
 
@@ -4444,14 +4444,14 @@ A known correction lets you judge the result.
 
 ### Question
 
-What does an embedding model typically return for a piece of text?
+What does an embedding model turn text into?
 
 ### Answers
 
-- [ ] A finished translation
-- [ ] A new photo of the text
-- [ ] A spoken version of every word
-- [x] A list of numbers representing its meaning
+- [ ] A recorded voice
+- [x] A list of numbers that represents features such as meaning
+- [ ] A new photo
+- [ ] A corrected spelling every time
 
 ### Explanation
 
@@ -4465,14 +4465,14 @@ The numbers help software compare the text with other material.
 
 ### Question
 
-A model quotes page 8 of a report. Where can you verify the wording?
+AI gives you a quote from an article. How can you check the exact words?
 
 ### Answers
 
-- [ ] In a summary written from memory
-- [ ] In the model’s release notes
-- [ ] In the table of contents alone
-- [x] On page 8 of that report
+- [ ] Ask AI how sure it is
+- [ ] Ask another AI for the same quote
+- [x] Find the quote in the original article
+- [ ] Check whether it sounds familiar
 
 ### Explanation
 
@@ -4486,18 +4486,18 @@ The original passage is the direct check for a quotation.
 
 ### Question
 
-The same model answers a question correctly once. What have you learned?
+AI spelled one name correctly. What should you do before trusting it with a whole list?
 
 ### Answers
 
-- [x] It got that example right
-- [ ] It will always be right
-- [ ] It beats all other models
-- [ ] It works equally well in every language
+- [ ] Assume the whole list is correct
+- [x] Check more names against their correct spellings
+- [ ] Change the font for all names
+- [ ] Sort by length and stop checking
 
 ### Explanation
 
-One example gives evidence about one answer.
+Checking several names gives you more evidence about how reliably the AI spells them.
 
 ## beginner-ai-b096
 
@@ -4507,14 +4507,14 @@ One example gives evidence about one answer.
 
 ### Question
 
-A price tag is blurry in a photo. What would help the model read it?
+AI can’t read the price in a blurry photo. What would help most?
 
 ### Answers
 
-- [x] A clearer photo of the tag
-- [ ] A longer description of the shop
-- [ ] The model’s best guess at the price
-- [ ] A different name for the image file
+- [x] Take a clearer photo of the price tag
+- [ ] Rename the picture
+- [ ] Ask for its best guess
+- [ ] Describe the rest of the shop
 
 ### Explanation
 
@@ -4528,14 +4528,14 @@ A clearer image supplies the missing visual detail.
 
 ### Question
 
-A transcript spells a guest’s name incorrectly. What could confirm the spelling?
+A transcript may have misspelled a guest’s name. What should you ask the guest?
 
 ### Answers
 
-- [ ] The file extension
-- [ ] The length of the recording
-- [x] The guest’s written name on the event program
-- [ ] The loudest word
+- [ ] Could you speak louder next time?
+- [ ] How long was the event?
+- [ ] What microphone did you use?
+- [x] How do you spell your name?
 
 ### Explanation
 
@@ -4549,18 +4549,18 @@ Audio may leave more than one plausible spelling.
 
 ### Question
 
-An answer is neatly organized as a table. What still needs checking?
+Which check would catch an incorrect date in an AI-made table?
 
 ### Answers
 
-- [x] Whether the values are correct
-- [ ] Whether the model can type
-- [ ] Whether a table has rows
-- [ ] Whether the file has a name
+- [x] Compare each date with the original schedule
+- [ ] Change the table color
+- [ ] Sort the names alphabetically
+- [ ] Make the column wider
 
 ### Explanation
 
-Good formatting is separate from factual accuracy.
+Comparing each date with the schedule lets you spot a date that was copied incorrectly.
 
 ## beginner-ai-b099
 
@@ -4570,14 +4570,14 @@ Good formatting is separate from factual accuracy.
 
 ### Question
 
-You asked for exactly three ideas. Which check tests that instruction?
+You requested exactly four names. AI listed five. What should you ask?
 
 ### Answers
 
-- [ ] Count the words in the answer
-- [ ] Check whether the ideas rhyme
-- [x] Count the ideas
-- [ ] Count the sentences in the prompt
+- [x] Give me exactly four names
+- [ ] Use a bigger font
+- [ ] Add another name
+- [ ] Translate the heading
 
 ### Explanation
 
@@ -4591,15 +4591,15 @@ An exact count is a simple requirement you can verify.
 
 ### Question
 
-Which feedback helps someone improve an AI answer?
+An AI summary leaves out the deadline. Which follow-up would fix the omission?
 
 ### Answers
 
-- [ ] Try harder
-- [ ] I did not like it
-- [x] It says Tuesday, but the invitation says Thursday
-- [ ] It felt strange
+- [ ] Use a different greeting
+- [ ] Make the title bold
+- [x] Add the Friday deadline from the original note
+- [ ] Use a more cheerful tone
 
 ### Explanation
 
-Specific feedback identifies the error and points to the evidence.
+Naming the missing deadline tells the AI which detail to put back.
