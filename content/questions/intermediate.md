@@ -2508,60 +2508,60 @@ Verify the safety claim against the applicable product evidence. Save examples o
 
 - Status: published
 - Topic: AI in Practice
-- Source: [Anthropic’s model capabilities](https://platform.claude.com/docs/en/models/overview)
+- Source: [Google on image understanding](https://ai.google.dev/gemini-api/docs/image-understanding)
 
 ### Question
 
-You send an AI a photo of a menu and ask which dishes contain rice. What does the model need to be able to do?
+Which model could read a menu photo and tell you which soup costs £5?
 
 ### Answers
 
-- [ ] Create a new image
-- [ ] Search the web
-- [x] Read text in an image
-- [ ] Read its answer aloud
+- [x] Gemini with image input
+- [ ] Whisper for speech
+- [ ] Cohere Rerank for search results
+- [ ] Lyria for music
 
 ### Explanation
 
-The information it needs is in the photo.
+Gemini can read the dish names and prices in the photo and match £5 to the soup on the same line.
 
 ## intermediate-ai-speech-to-text
 
 - Status: published
 - Topic: AI in Practice
-- Source: [OpenAI’s audio models](https://developers.openai.com/api/docs/models/all)
+- Source: [OpenAI on Whisper](https://openai.com/index/whisper/)
 
 ### Question
 
-You have a recording of an interview. Which AI feature turns it into a written transcript?
+Whisper finishes transcribing a call. What can a text model now do with its output?
 
 ### Answers
 
-- [ ] Text-to-speech
-- [x] Speech-to-text
-- [ ] Translation
-- [ ] Summarization
+- [x] Summarize the caller's request
+- [ ] Identify who else was in the room
+- [ ] Recreate the caller's exact voice
+- [ ] Recover words lost in static
 
 ### Explanation
 
-Speech-to-text writes down what people said. A summary gives you the main points.
+Whisper turns the call into written words. A text model can read that transcript and summarize what the caller asked for.
 
 ## intermediate-ai-flash-lite
 
 - Status: published
 - Topic: AI in Practice
-- Source: [Google’s Gemini model guide](https://ai.google.dev/gemini-api/docs/pricing)
+- Source: [Google's Gemini model guide](https://ai.google.dev/gemini-api/docs/models)
 
 ### Question
 
-Which job is Gemini Flash-Lite designed for?
+Which job would you give Flash-Lite to make use of its speed at scale?
 
 ### Answers
 
-- [ ] Creating a song from a description
-- [ ] Making a video from a photo
-- [ ] Solving a new research problem
-- [x] Sorting thousands of short messages by topic
+- [ ] Prove one difficult theorem
+- [ ] Compose a piano soundtrack
+- [x] Tag 5,000 short reviews
+- [ ] Animate one character
 
 ### Explanation
 
@@ -2575,14 +2575,14 @@ Google designs Flash-Lite for simple tasks that need to be repeated many times a
 
 ### Question
 
-Your team wants a Gemini model aimed at fast everyday coding. Which Gemini 4 model does Google describe that way?
+A developer wants quick suggestions for everyday code. Which Gemini 4 model was built with that job in mind?
 
 ### Answers
 
+- [ ] Lyria
+- [ ] Carbon
 - [x] Hydrogen
-- [ ] Carbon for the hardest reasoning
-- [ ] Lyria for music
-- [ ] Gemini Embedding for search
+- [ ] Veo
 
 ### Explanation
 
@@ -2592,18 +2592,18 @@ Google describes Hydrogen as a fast option for everyday coding and related workf
 
 - Status: published
 - Topic: AI in Practice
-- Source: [Choosing a Claude model](https://platform.claude.com/docs/en/about-claude/models/choosing-a-model)
+- Source: [Anthropic on Claude Sonnet](https://www.anthropic.com/claude/sonnet)
 
 ### Question
 
-A team wants a Claude model that balances speed with ability for daily work. Which one fits that description?
+A team wants a Claude model for capable, quick everyday writing. Which family does Anthropic position for that balance?
 
 ### Answers
 
+- [ ] Opus
 - [x] Sonnet
-- [ ] Whisper for speech recognition
-- [ ] Fable for the hardest problems
-- [ ] Haiku for the lowest wait
+- [ ] Haiku
+- [ ] Fable
 
 ### Explanation
 
@@ -2617,14 +2617,14 @@ Anthropic describes Sonnet as balancing speed and intelligence.
 
 ### Question
 
-A designer needs quick variations of a GPT-Image draft. Which option does OpenAI describe for fast iteration?
+A designer needs several GPT-Image drafts during a call. Which option targets fast edits?
 
 ### Answers
 
-- [ ] Sunburst
-- [ ] Transcribe
+- [ ] GPT-Transcribe
 - [x] Flare
-- [ ] Realtime Translate
+- [ ] Sunburst
+- [ ] GPT-Realtime-Translate
 
 ### Explanation
 
@@ -2634,18 +2634,18 @@ Flare is positioned for trying image changes quickly.
 
 - Status: published
 - Topic: AI in Practice
-- Source: [Generating video](https://ai.google.dev/gemini-api/docs/video)
+- Source: [Google DeepMind on Veo](https://deepmind.google/models/veo/)
 
 ### Question
 
-You need a short clip showing a paper boat on a stream. Which Google family would you try?
+You have a sentence about a train leaving a station. Which Google model can turn it into a video?
 
 ### Answers
 
-- [ ] Gemma for text
 - [x] Veo
-- [ ] Gemini Embedding
+- [ ] Gemma's text model
 - [ ] Lyria
+- [ ] Gemini Embedding
 
 ### Explanation
 
@@ -2655,18 +2655,18 @@ Veo can turn a scene description into moving footage.
 
 - Status: published
 - Topic: AI in Practice
-- Source: [Mistral model catalog](https://docs.mistral.ai/models)
+- Source: [Mistral on code completion with Codestral](https://mistral.ai/news/codestral/)
 
 ### Question
 
-A developer wants a model that suggests the next lines of a program. Which Mistral family fits?
+Which Mistral model could finish a half-written function in your code editor?
 
 ### Answers
 
 - [x] Codestral
-- [ ] Mistral OCR
 - [ ] Voxtral
-- [ ] Cohere Rerank
+- [ ] Mistral OCR
+- [ ] Cohere Embed
 
 ### Explanation
 
@@ -2680,18 +2680,18 @@ Code completion is one of Codestral’s intended jobs.
 
 ### Question
 
-An editor needs to select the same runner across frames of a race. Which model fits?
+SAM 2 outlines the wrong dog after two dogs cross. What input would help correct its choice?
 
 ### Answers
 
-- [x] SAM 2
-- [ ] Lyria
-- [ ] Cohere Embed
-- [ ] Whisper
+- [ ] A new name for the video
+- [x] A click on the right dog in that frame
+- [ ] The video's soundtrack
+- [ ] A longer description of both breeds
 
 ### Explanation
 
-SAM 2 can carry an object selection through a video.
+A click on the right dog gives SAM 2 a fresh cue about which outline to track after the dogs cross.
 
 ## intermediate-ai-i010
 
@@ -2701,14 +2701,14 @@ SAM 2 can carry an object selection through a video.
 
 ### Question
 
-A help center wants a numeric representation for every article. Which Cohere family should it try?
+Which Cohere model turns help articles into numbers you can compare by meaning?
 
 ### Answers
 
-- [ ] Rerank
+- [ ] Command for writing replies
+- [ ] A speech model
 - [x] Embed
-- [ ] Voxtral
-- [ ] Command
+- [ ] Rerank
 
 ### Explanation
 
@@ -2722,14 +2722,14 @@ Embed turns content into vectors that software can compare.
 
 ### Question
 
-You want to run Qwen3-8B on your own machine. What should you check before downloading?
+You plan to run Qwen3-8B on a laptop. Which spec matters most for loading it?
 
 ### Answers
 
-- [ ] Whether the online demo loads quickly
-- [ ] Whether another Qwen model fitted on a friend’s device
-- [ ] Whether your browser displays the model card
-- [x] Whether your hardware can run that model
+- [ ] Screen size
+- [ ] Battery age
+- [x] Available working memory
+- [ ] Internet download speed
 
 ### Explanation
 
@@ -2743,14 +2743,14 @@ Running model weights locally takes enough memory and compatible software.
 
 ### Question
 
-A company wants to test a Google model on its own hardware. Which option directly supports that goal?
+A school wants a Google model it can run offline. Which starting point fits?
 
 ### Answers
 
-- [ ] Use an image-search link
-- [ ] Choose a different chat voice
-- [x] Download a suitable Gemma model
-- [ ] Change the Gemini chat title
+- [ ] Bookmark a hosted chat
+- [ ] Save an online API key
+- [x] Download suitable Gemma weights
+- [ ] Install a browser shortcut
 
 ### Explanation
 
@@ -2764,14 +2764,14 @@ Gemma weights are distributed for developers to run themselves.
 
 ### Question
 
-Your team wants to try an open-weight reasoning model from DeepSeek. Which model card is relevant?
+A lab wants DeepSeek's open-weight reasoning model for logic puzzles. Which release fits?
 
 ### Answers
 
+- [ ] Claude Sonnet
 - [x] DeepSeek-R1
 - [ ] Gemma
-- [ ] Llama 3.3 Instruct
-- [ ] Claude Haiku
+- [ ] Codestral
 
 ### Explanation
 
@@ -2785,18 +2785,18 @@ The DeepSeek-R1 card describes its reasoning model and released weights.
 
 ### Question
 
-You need six labels to stay exactly as written. What should you include in the prompt?
+Claude calls urgent mail “High”. Your app requires “Urgent”. What should the prompt supply?
 
 ### Answers
 
-- [ ] A rough idea of the topic
-- [ ] Six examples with different labels
-- [x] The full list of allowed labels
-- [ ] A request to invent shorter names
+- [x] The exact allowed labels
+- [ ] More ways to say urgent
+- [ ] A sample greeting
+- [ ] The average message length
 
 ### Explanation
 
-An explicit list defines which labels the model can choose.
+Listing “Urgent” among the allowed labels gives Claude the exact word the app expects.
 
 ## intermediate-ai-i015
 
@@ -2806,18 +2806,18 @@ An explicit list defines which labels the model can choose.
 
 ### Question
 
-A model keeps rewriting the instructions along with the article. What would help?
+You show Claude a sample and a draft. It edits the sample. Which pair of labels helps?
 
 ### Answers
 
-- [ ] Put everything in one paragraph
-- [ ] Repeat the article twice
-- [ ] Remove the editing instruction
-- [x] Mark where the article starts and ends
+- [ ] Text A / Text B
+- [x] Example / Draft to edit
+- [ ] Short / Long
+- [ ] First half / Second half
 
 ### Explanation
 
-Clear boundaries separate the material to edit from the task.
+“Example” shows Claude what to imitate. “Draft to edit” identifies the passage it should change.
 
 ## intermediate-ai-i016
 
@@ -2827,18 +2827,18 @@ Clear boundaries separate the material to edit from the task.
 
 ### Question
 
-A reply to a customer sounds too formal. Which follow-up is most specific?
+Claude writes “Kindly furnish your receipt.” Which prompt makes the tone friendlier and clearer?
 
 ### Answers
 
-- [ ] Improve it somehow
-- [ ] Give it a better title
-- [ ] Start the whole project again
-- [x] Use everyday words and address the reader as “you”
+- [x] Use everyday words and speak to the customer directly
+- [ ] Add more formal detail
+- [ ] Include the company's full name
+- [ ] Make the receipt sound optional
 
 ### Explanation
 
-The requested changes describe what a friendlier tone should sound like.
+“Please send your receipt” uses familiar words and tells the customer directly what to do.
 
 ## intermediate-ai-i017
 
@@ -2848,18 +2848,18 @@ The requested changes describe what a friendlier tone should sound like.
 
 ### Question
 
-You want a model to copy your house style. Which example would help most?
+Claude copies a sample's old price into a fresh ad. Which instruction fixes that?
 
 ### Answers
 
-- [ ] A draft you consider off-brand
-- [ ] A list of competitors’ names
-- [x] A short piece that already uses that style
-- [ ] A page of unrelated prices
+- [x] Match the style and use today's price
+- [ ] Copy only the price from the sample
+- [ ] Average the old and new prices
+- [ ] Keep every detail from the sample
 
 ### Explanation
 
-A representative sample shows sentence length, word choice, and tone.
+The sample shows Claude how the ad should sound. Today's price supplies the fact to use in the new ad.
 
 ## intermediate-ai-i018
 
@@ -2869,14 +2869,14 @@ A representative sample shows sentence length, word choice, and tone.
 
 ### Question
 
-A contact record must have a city and postal code in separate fields. Which output fits?
+A model puts a town and postal code in one box. What should you change in its output format?
 
 ### Answers
 
-- [ ] A paragraph about the neighborhood
-- [ ] A single unlabeled address field
-- [x] Two named fields
-- [ ] A city name without its code
+- [ ] Sort addresses by length
+- [ ] Ask for a shorter address
+- [ ] Ask for a complete sentence
+- [x] Give each value its own field
 
 ### Explanation
 
@@ -2890,18 +2890,18 @@ Separate fields can be read directly by the contact system.
 
 ### Question
 
-A model translated the product name along with the instructions. How can you avoid that next time?
+“Mint” is an app name in one line and an herb in another. What should you tell the model?
 
 ### Answers
 
-- [ ] Translate the product name twice
-- [ ] Ask for a more formal translation
-- [x] List the product names to keep as written
-- [ ] Replace the name with a description
+- [x] Keep the app name and translate the herb
+- [ ] Replace the herb with the app name
+- [ ] Translate both as herbs
+- [ ] Leave both lines in English
 
 ### Explanation
 
-An explicit exception helps preserve proper names.
+“Mint” names the app in one sentence. In the other, it means the herb and should be translated as an ordinary word.
 
 ## intermediate-ai-i020
 
@@ -2911,18 +2911,18 @@ An explicit exception helps preserve proper names.
 
 ### Question
 
-You want a summary focused on customer complaints. What should you ask the model to leave out?
+Which model output turns a page of complaints into a useful summary?
 
 ### Answers
 
-- [ ] Examples of the problems
-- [x] Details unrelated to the complaints
-- [ ] The products affected
-- [ ] The most frequent complaints
+- [ ] A translation of the café name
+- [ ] A word-for-word copy of every review
+- [ ] A score with no reasons
+- [x] Six reviews mention cold meals and long waits.
 
 ### Explanation
 
-A focus narrows the summary to material that serves the reader.
+The summary names the recurring problems and says how many reviews mention them.
 
 ## intermediate-ai-i021
 
@@ -2932,14 +2932,14 @@ A focus narrows the summary to material that serves the reader.
 
 ### Question
 
-“Polish this” led to a completely new argument. Which instruction narrows the edit?
+You want Claude to proofread a grant application. Which request protects your argument?
 
 ### Answers
 
-- [ ] Add another point of view
-- [ ] Make the argument more original
-- [ ] Rewrite freely
-- [x] Fix grammar and keep my claims
+- [x] Fix errors and keep my claims
+- [ ] Make the case more ambitious
+- [ ] Rewrite the project's goals
+- [ ] Add a stronger prediction
 
 ### Explanation
 
@@ -2953,14 +2953,14 @@ Naming the allowed edit helps preserve the author’s meaning.
 
 ### Question
 
-You need to import task owners into a spreadsheet. Which reply is easiest to import?
+Which model output lets you sort meeting tasks by owner?
 
 ### Answers
 
-- [ ] A list of first names only
-- [ ] A poem about the team
-- [x] One row per task with an owner column
-- [ ] A paragraph about all owners
+- [ ] A list of names without tasks
+- [x] A table with Task and Owner columns
+- [ ] An image of the notes
+- [ ] A paragraph about the meeting
 
 ### Explanation
 
@@ -2974,18 +2974,18 @@ A consistent row ties each owner to the right task.
 
 ### Question
 
-Two teams use “launch” to mean different dates. What should the prompt define?
+Gemini finds two “release” dates in your notes. What should you define first?
 
 ### Answers
 
+- [ ] Which team writes shorter notes
 - [ ] How long the answer should be
-- [ ] How many stages the project has
-- [x] Which event counts as launch
-- [ ] Who will present the results
+- [ ] Which date looks more recent
+- [x] Which event counts as release
 
 ### Explanation
 
-A definition makes the time reference clear.
+Release could mean a test rollout or public access. Defining the milestone tells Gemini which date to extract.
 
 ## intermediate-ai-i024
 
@@ -2995,18 +2995,18 @@ A definition makes the time reference clear.
 
 ### Question
 
-A model confuses two items in a crowded shelf photo. Which input would help identify the one you mean?
+A model sees a close-up of a cup. You ask where it sits on the shelf. What's missing?
 
 ### Answers
 
-- [x] A crop around the item plus the original photo
-- [ ] The same photo with a new filename
-- [ ] A photo of a different shelf
-- [ ] The shop’s opening hours
+- [x] A wider view showing the cup's position
+- [ ] A closer view of the glaze
+- [ ] The shop's street address
+- [ ] A second photo of the cup handle
 
 ### Explanation
 
-The crop singles out the target while the full frame keeps its context.
+The close-up shows the cup. A wider photo shows where that cup sits relative to the rest of the shelf.
 
 ## intermediate-ai-i025
 
@@ -3016,18 +3016,18 @@ The crop singles out the target while the full frame keeps its context.
 
 ### Question
 
-You have scanned pages and need searchable text. Which first step fits?
+You want to search the words on a scanned poster. Which model would you try first?
 
 ### Answers
 
-- [x] Run OCR on the pages
-- [ ] Read the title aloud
-- [ ] Generate a new cover
-- [ ] Translate the filenames
+- [ ] Cohere Rerank
+- [ ] Whisper
+- [x] Mistral OCR
+- [ ] Lyria
 
 ### Explanation
 
-OCR extracts text from the page images.
+Mistral OCR turns the printed words in a scan into text you can search.
 
 ## intermediate-ai-i026
 
@@ -3037,39 +3037,39 @@ OCR extracts text from the page images.
 
 ### Question
 
-You need a value from a table with two columns labeled “Total.” What detail should you include?
+The model returns 12 from a row labeled “May”. You meant May's budget, not spending. What was unclear?
 
 ### Answers
 
-- [ ] The filename without the heading
-- [x] The section or column group you mean
-- [ ] The table’s last value
-- [ ] The total number of rows
+- [x] Which column to read
+- [ ] Which month to read
+- [ ] Which model made the table
+- [ ] Which row came first
 
 ### Explanation
 
-The surrounding headings distinguish the two totals.
+“May” identifies the row. The Budget column tells the model which value in that row to read.
 
 ## intermediate-ai-i027
 
 - Status: published
 - Topic: AI in Practice
-- Source: [Generating and editing images](https://ai.google.dev/gemini-api/docs/image-generation)
+- Source: [OpenAI's model catalog](https://developers.openai.com/api/docs/models/all)
 
 ### Question
 
-You like a poster’s layout but want a different sky. Which request fits an image editor?
+You want the blue wall in a photo to turn green. Which model would you use?
 
 ### Answers
 
-- [ ] Create an unrelated poster
-- [ ] Translate the slogan only
-- [ ] Describe the original sky
-- [x] Change the sky and keep the layout
+- [ ] Cohere Embed
+- [ ] Whisper
+- [ ] Mistral OCR
+- [x] GPT-Image Flare
 
 ### Explanation
 
-The instruction identifies both the change and what to preserve.
+GPT-Image Flare can edit an existing photo, including changing the color of a wall.
 
 ## intermediate-ai-i028
 
@@ -3079,18 +3079,18 @@ The instruction identifies both the change and what to preserve.
 
 ### Question
 
-An assistant must compare two product photos. What should you provide?
+Gemini sees the fronts of two bags. You ask which has a back zipper. What should it request?
 
 ### Answers
 
-- [ ] Only the photo you like
-- [ ] Only their file sizes
-- [ ] A description of a third product
-- [x] Both photos with clear names
+- [ ] A higher price estimate
+- [ ] A sharper front view only
+- [ ] The color of each front pocket
+- [x] A back view of each bag
 
 ### Explanation
 
-The model needs both images to compare visible features.
+The zipper would be on the side hidden from view. Back photos give Gemini the evidence to compare both bags.
 
 ## intermediate-ai-i029
 
@@ -3100,18 +3100,18 @@ The model needs both images to compare visible features.
 
 ### Question
 
-You already selected a person in a photo. What does a selection mask tell an editor?
+SAM 2 outlines a shoe for an image editor. What does the resulting mask identify?
 
 ### Answers
 
-- [ ] Who took the photo
-- [ ] The person’s name
-- [x] Which pixels belong to that person
-- [ ] Which lens was used
+- [ ] The shoe's size
+- [x] The shoe's pixels
+- [ ] The shoe's brand
+- [ ] The shoe's material
 
 ### Explanation
 
-A mask marks the area that an edit should affect.
+The mask records which pixels belong to the selected shoe, so the editor can limit changes to that area.
 
 ## intermediate-ai-i030
 
@@ -3121,18 +3121,18 @@ A mask marks the area that an edit should affect.
 
 ### Question
 
-A report says “see the blue line.” Which version preserves that clue?
+Gemini needs to identify the green route on a transit map. Which input preserves that clue?
 
 ### Answers
 
-- [ ] A transcript without the chart
-- [ ] Only the page number
-- [ ] Only the document title
-- [x] The original page with the color chart
+- [ ] A black-and-white map with identical lines
+- [ ] A summary of the map title
+- [ ] The stop names alone
+- [x] The color map with its key
 
 ### Explanation
 
-Color connects the written reference to the plotted line.
+The color shows which line is green. The map key connects that color to the route name.
 
 ## intermediate-ai-i031
 
@@ -3142,14 +3142,14 @@ Color connects the written reference to the plotted line.
 
 ### Question
 
-You want the same illustrated character in another scene. What should guide the new image?
+Which input helps an image model draw your mascot in a new pose?
 
 ### Answers
 
-- [ ] A different character without instructions
-- [ ] A list of image sizes
-- [x] A reference image of the character
-- [ ] Only the file creation date
+- [x] A clear reference of the mascot
+- [ ] A photo of the new background only
+- [ ] A sketch of another character
+- [ ] A list of popular mascots
 
 ### Explanation
 
@@ -3163,18 +3163,18 @@ The reference supplies distinctive features to preserve.
 
 ### Question
 
-You ask a model to count chairs, but half the room is outside the photo. What can it count from the image?
+Gemini reports six boxes from two photos. The same two boxes appear in both. What should it check?
 
 ### Answers
 
-- [x] The visible chairs
-- [ ] Seats already reserved
-- [ ] All chairs in the building
-- [ ] Chairs behind the camera
+- [ ] Whether all boxes share a color
+- [ ] Whether six is an even number
+- [x] Whether it counted a box twice
+- [ ] Whether both photos have titles
 
 ### Explanation
 
-A photo only supplies evidence about what it shows.
+Boxes visible in both photos can appear twice in a combined count. Matching those boxes across the views avoids double-counting them.
 
 ## intermediate-ai-i033
 
@@ -3184,18 +3184,18 @@ A photo only supplies evidence about what it shows.
 
 ### Question
 
-A model reads a chart as “50 dollars” when the axis says “thousands of dollars.” Which detail should it inspect?
+A chart model reads 20% as 20 people. Which part of the chart did it miss?
 
 ### Answers
 
-- [ ] The chart’s title alone
-- [x] The unit printed on the axis
-- [ ] The length of the blue line
-- [ ] The number of grid lines
+- [ ] The chart's date
+- [ ] The page number
+- [x] The axis unit
+- [ ] The bar color
 
 ### Explanation
 
-The axis unit changes the meaning of every value.
+The percent sign means the value is a share of a group. A headcount also requires the group's size.
 
 ## intermediate-ai-i034
 
@@ -3205,39 +3205,39 @@ The axis unit changes the meaning of every value.
 
 ### Question
 
-You need to know who said each sentence in a meeting. Which transcript feature helps?
+A transcript says “Speaker 2 will call.” Can the model name Speaker 2 from that label alone?
 
 ### Answers
 
-- [ ] Word count
-- [ ] Automatic translation
-- [x] Speaker labels
-- [ ] File compression
+- [ ] It must be the meeting host.
+- [ ] It must be the second invitee.
+- [ ] It can use the file owner's name.
+- [x] It needs a reliable match to a name.
 
 ### Explanation
 
-Speaker labels separate each participant’s turns.
+“Speaker 2” keeps one person's turns together. Naming that person requires evidence linking the label to their identity.
 
 ## intermediate-ai-i035
 
 - Status: published
 - Topic: AI in Practice
-- Source: [Speech generation](https://ai.google.dev/gemini-api/docs/speech-generation)
+- Source: [Google's model catalog](https://ai.google.dev/gemini-api/docs/models)
 
 ### Question
 
-You want a tour guide recording from a finished script. Which step comes next?
+A museum has a script ready to record. Which Google model converts it to a voice track?
 
 ### Answers
 
-- [ ] Translate the script
-- [x] Generate speech from the script
-- [ ] Transcribe the finished audio
-- [ ] Find similar scripts
+- [x] Gemini 3.8 Flash TTS
+- [ ] Veo
+- [ ] Gemini Embedding
+- [ ] Lyria
 
 ### Explanation
 
-Speech generation uses written text as the content to read.
+TTS stands for text-to-speech. Gemini 3.8 Flash TTS takes the written script and produces a spoken recording.
 
 ## intermediate-ai-i036
 
@@ -3247,18 +3247,18 @@ Speech generation uses written text as the content to read.
 
 ### Question
 
-An interview contains both speech and birdsong. You want the background sounds described. What should you request?
+An audio model hears barking but no speech. Which caption fits the evidence?
 
 ### Answers
 
-- [ ] A spelling check
-- [x] An audio description that includes non-speech sounds
-- [ ] Only a transcript of the words
-- [ ] Only the interview title
+- [ ] A dog sees its owner.
+- [x] A dog barks.
+- [ ] The speaker says “dog.”
+- [ ] A dog asks for food.
 
 ### Explanation
 
-A word transcript can leave out sounds that matter to the scene.
+Barking is audible evidence. The sound alone does not reveal what the dog wants or sees.
 
 ## intermediate-ai-i037
 
@@ -3268,14 +3268,14 @@ A word transcript can leave out sounds that matter to the scene.
 
 ### Question
 
-A coach wants to jump to the first goal in a match recording. What should the answer include?
+A video model spots a finish-line crossing. What should it return so you can replay it?
 
 ### Answers
 
-- [x] The goal’s timestamp
-- [ ] The video’s filename only
-- [ ] The number of players only
-- [ ] The last line of commentary
+- [ ] Only the runner's name
+- [x] The time in the recording
+- [ ] The file creation date
+- [ ] The race's length in meters
 
 ### Explanation
 
@@ -3285,43 +3285,43 @@ A timestamp locates the event in the recording.
 
 - Status: published
 - Topic: AI in Practice
-- Source: [Generating music](https://ai.google.dev/gemini-api/docs/music-generation)
+- Source: [Google DeepMind on Lyria](https://deepmind.google/models/lyria/)
 
 ### Question
 
-You want gentle background music for a reading. Which prompt gives the music model useful direction?
+You want soft music under a bedtime story. Which model family makes music from a brief?
 
 ### Answers
 
-- [x] Slow instrumental piano with a soft rhythm
-- [ ] Use a larger page size
-- [ ] Show the notes as a table
-- [ ] Make the text more formal
+- [ ] Whisper
+- [x] Lyria
+- [ ] Codestral
+- [ ] SAM 2
 
 ### Explanation
 
-Instrument, pace, and mood describe the sound you want.
+Lyria generates music from a description. A brief can specify the instruments, pace, and mood for the bedtime story.
 
 ## intermediate-ai-i039
 
 - Status: published
 - Topic: AI in Practice
-- Source: [Generating video](https://ai.google.dev/gemini-api/docs/video)
+- Source: [Google DeepMind on Veo](https://deepmind.google/models/veo/)
 
 ### Question
 
-A video prompt says “a cyclist on a bridge.” What addition specifically asks for camera motion?
+A Veo clip shows a bus driving past a still camera. You want to travel with it. What should you add?
 
 ### Answers
 
-- [ ] Set the scene at dawn
-- [x] Follow the cyclist from behind
-- [ ] Give the cyclist a yellow jacket
-- [ ] Make the bridge wooden
+- [ ] Make the bus go faster
+- [ ] Add another bus stop
+- [ ] Paint the bus bright yellow
+- [x] Track beside the moving bus
 
 ### Explanation
 
-Following the cyclist describes how the camera moves.
+Tracking beside the bus makes the camera travel with it, keeping the moving bus in view.
 
 ## intermediate-ai-i040
 
@@ -3331,18 +3331,18 @@ Following the cyclist describes how the camera moves.
 
 ### Question
 
-A language tutor must respond when a learner interrupts mid-sentence. Which capability matters?
+You interrupt a voice model mid-answer. Which behavior shows it can take turns live?
 
 ### Answers
 
-- [ ] Overnight transcription
-- [x] Live audio turn-taking
-- [ ] Batch document sorting
-- [ ] Poster generation
+- [ ] It finishes before opening the microphone
+- [x] It pauses and listens to you
+- [ ] It saves your voice for tomorrow
+- [ ] It repeats the answer faster
 
 ### Explanation
 
-The tutor must notice new speech and yield its turn.
+A live voice model can detect your interruption, pause its reply, and listen to your new turn.
 
 ## intermediate-ai-i041
 
@@ -3352,14 +3352,14 @@ The tutor must notice new speech and yield its turn.
 
 ### Question
 
-A Spanish recording needs an English transcript. How does that differ from a Spanish transcript?
+A French voice note needs English text. What must the audio model do beyond hearing the words?
 
 ### Answers
 
-- [ ] It only adds timestamps
-- [ ] It only changes the punctuation
-- [ ] It keeps every word in Spanish
-- [x] It also translates what was said
+- [ ] Speak them faster
+- [ ] Group them by speaker
+- [ ] Count the pauses
+- [x] Translate them into English
 
 ### Explanation
 
@@ -3373,14 +3373,14 @@ The output language changes as well as the medium.
 
 ### Question
 
-You need subtitles aligned with a clip. Which pair of details belongs in each subtitle entry?
+A speech model gives you every word of a film. What must it add for subtitles?
 
 ### Answers
 
-- [ ] Speaker name and word count
-- [ ] Clip title and language
-- [ ] Font size and number of lines
-- [x] Text and the time it appears
+- [ ] A title for each actor
+- [ ] The recording date
+- [x] When each line starts and ends
+- [ ] A summary of the plot
 
 ### Explanation
 
@@ -3394,14 +3394,14 @@ Timing connects each line to the right moment.
 
 ### Question
 
-You want a model to describe a silent film. What evidence should it rely on?
+You want a model to describe a silent dance rehearsal. Which input contains the evidence?
 
 ### Answers
 
-- [ ] A dialogue track it imagines
-- [ ] A transcript of another film
-- [ ] The uploader’s email address
-- [x] The visible actions and scene changes
+- [ ] An empty audio track
+- [ ] An unrelated music track
+- [ ] The file name alone
+- [x] The sequence of video frames
 
 ### Explanation
 
@@ -3415,14 +3415,14 @@ The frames contain evidence even when there is no sound.
 
 ### Question
 
-A user asks whether a local museum is open on a public holiday. Which source is most useful?
+A model knows a zoo's usual hours. You ask about a holiday. Which ability would help most?
 
 ### Answers
 
-- [ ] A visitor’s post from last winter
-- [ ] An undated city slogan
-- [x] The museum’s holiday notice for that date
-- [ ] A model’s old travel summary
+- [ ] Writing a longer answer
+- [ ] Recalling last year's hours
+- [ ] Reading its answer aloud
+- [x] Looking up the zoo's dated notice
 
 ### Explanation
 
@@ -3436,18 +3436,18 @@ A current notice can account for holiday exceptions.
 
 ### Question
 
-A support bot must answer from internal repair notes. Where should it search first?
+A company adds a private repair manual after Claude was trained. How can Claude use it?
 
 ### Answers
 
-- [ ] A catalog of public product photos
-- [ ] A customer review forum
-- [x] The approved repair-note collection
-- [ ] The company’s public marketing page
+- [ ] Ask for a longer answer
+- [ ] Use a louder voice setting
+- [x] Retrieve the relevant page for its answer
+- [ ] Ask Claude to remember the update
 
 ### Explanation
 
-The collection contains the procedures the answer must reflect.
+File search can bring the manual's relevant page into Claude's current request, even though it was written after training.
 
 ## intermediate-ai-i046
 
@@ -3457,14 +3457,14 @@ The collection contains the procedures the answer must reflect.
 
 ### Question
 
-A chatbot quotes an old return policy. What should you check first?
+Claude quotes an expired policy after searching your files. What should you inspect first?
 
 ### Answers
 
-- [ ] Whether the result was streamed
-- [x] Which policy version its search returned
-- [ ] Whether the refund answer used bullets
-- [ ] Whether the reply included a greeting
+- [ ] The length of the greeting
+- [ ] The search result's word count
+- [x] The passage its search supplied
+- [ ] The number of users online
 
 ### Explanation
 
@@ -3478,18 +3478,18 @@ A model can faithfully repeat outdated information if that is what search found.
 
 ### Question
 
-A shop assistant needs the exact stock of a blue jacket in size M. Which tool fits?
+Gemini sees a shoe in a catalog photo. What would establish that a pair is available to buy?
 
 ### Answers
 
-- [x] The shop’s inventory lookup
-- [ ] A general grammar checker
-- [ ] An image generator
-- [ ] A voice synthesizer
+- [ ] A longer product name
+- [x] Stock for that shoe and size
+- [ ] Another photo of the shoe
+- [ ] A higher-resolution photo
 
 ### Explanation
 
-Stock is a changing value held in the inventory system.
+A catalog photo identifies the shoe. The inventory system holds the available quantity for that shoe and size.
 
 ## intermediate-ai-i048
 
@@ -3499,18 +3499,18 @@ Stock is a changing value held in the inventory system.
 
 ### Question
 
-A user asks for the average of a column. What should the model pass to a calculation tool?
+Claude sends a calculator four values for three bills. It included the total. What should it remove?
 
 ### Answers
 
-- [x] The numeric values in that column
-- [ ] Only the count of rows
-- [ ] Only the column heading
-- [ ] Only its largest and smallest values
+- [ ] The smallest bill
+- [ ] The largest bill
+- [x] The total row
+- [ ] One random bill
 
 ### Explanation
 
-The tool needs the actual numbers being averaged.
+The total already includes all three bills. Counting it as a fourth bill would count the same money twice.
 
 ## intermediate-ai-i049
 
@@ -3520,18 +3520,18 @@ The tool needs the actual numbers being averaged.
 
 ### Question
 
-A search answer lists a ticket price without a date. What should you check before planning a visit?
+A model quotes a museum price from an old blog. What lookup would check today's adult fare?
 
 ### Answers
 
-- [ ] Whether the reply rhymes
-- [ ] Whether the answer is short
-- [ ] Whether the number is rounded
-- [x] Whether the price is current for your visit
+- [ ] Another old blog
+- [x] The museum's ticket page for today
+- [ ] The museum's first ticket price
+- [ ] The cost of a nearby museum
 
 ### Explanation
 
-A correct historical price can be out of date.
+The museum's own ticket page gives the adult rate for the date you plan to visit.
 
 ## intermediate-ai-i050
 
@@ -3541,14 +3541,14 @@ A correct historical price can be out of date.
 
 ### Question
 
-A booking assistant has a proposed date but no party size. What should it do before checking table availability?
+A booking tool requires date, time, and party size. The model has “Friday at noon.” What's missing?
 
 ### Answers
 
-- [ ] Report that the table is booked
-- [x] Ask how many people are coming
-- [ ] Assume it is a party of ten
-- [ ] Send a blank confirmation
+- [x] Number of guests
+- [ ] Meal price
+- [ ] Restaurant rating
+- [ ] Booking reference
 
 ### Explanation
 
@@ -3562,14 +3562,14 @@ Availability depends on the number of seats needed.
 
 ### Question
 
-A long handbook contains several chapters on leave. How can a response help a reader verify the rule?
+What should a handbook model give alongside “You have ten days to appeal”?
 
 ### Answers
 
-- [ ] Quote the handbook cover
-- [ ] List unrelated benefits
-- [ ] Repeat the rule in larger type
-- [x] Name the chapter and quote the relevant passage
+- [x] The section that states the ten-day rule
+- [ ] The date the user opened the chat
+- [ ] The most common word in the chapter
+- [ ] The number of handbook pages
 
 ### Explanation
 
@@ -3583,18 +3583,18 @@ A location and passage make the answer traceable.
 
 ### Question
 
-A customer says “my parcel vanished.” Which article might a meaning-based search find?
+Keyword search misses “the screen froze” in an article called “Fix an unresponsive display.” What should you try?
 
 ### Answers
 
-- [ ] The history of postage stamps
-- [ ] How to update your profile photo
-- [ ] How to wrap a birthday present
-- [x] What to do about a missing delivery
+- [ ] Sorting titles by length
+- [x] A search model that compares meanings
+- [ ] Restricting results to exact phrases
+- [ ] Searching only for “froze” again
 
 ### Explanation
 
-“Missing delivery” expresses the same problem using different words.
+“Screen froze” and “unresponsive display” describe the same problem. A meaning-based search can match the phrases despite their different wording.
 
 ## intermediate-ai-i053
 
@@ -3604,14 +3604,14 @@ A customer says “my parcel vanished.” Which article might a meaning-based se
 
 ### Question
 
-Search found twenty possible articles. What does a reranking model do next?
+Search found six help pages. Which model can rank them by relevance to your question?
 
 ### Answers
 
-- [ ] Translates every article by default
-- [x] Moves the most relevant candidates toward the top
-- [ ] Writes twenty new articles
-- [ ] Deletes the original question
+- [ ] Whisper
+- [ ] Lyria
+- [ ] SAM 2
+- [x] Cohere Rerank
 
 ### Explanation
 
@@ -3625,14 +3625,14 @@ Reranking compares candidates with the user’s question.
 
 ### Question
 
-Your app bills for tokens. Which change directly reduces the input for a single request?
+Your model receives the same receipt twice in one prompt. Which edit reduces what it must read?
 
 ### Answers
 
-- [ ] Read the answer faster
-- [ ] Change the title of the chat only
-- [ ] Ask for a different voice without changing the text
-- [x] Remove a repeated page from the prompt
+- [ ] Ask for a shorter answer
+- [ ] Ask it to read faster
+- [ ] Stream its reply
+- [x] Send the receipt once
 
 ### Explanation
 
@@ -3646,18 +3646,18 @@ Removing duplicate content reduces what the model must read.
 
 ### Question
 
-A 600-page document is too large for the chosen model. You only need the refund policy. What is a practical next step?
+A model answers from a short excerpt but misses a linked exception. What should retrieval add?
 
 ### Answers
 
-- [ ] Ask the model to guess the page
-- [ ] Remove the word “refund”
-- [x] Find and send the refund section
-- [ ] Send the entire document twice
+- [ ] A longer answer limit
+- [x] The passage containing the exception
+- [ ] A second copy of the excerpt
+- [ ] The manual's author biography
 
 ### Explanation
 
-The relevant section can fit even when the whole document cannot.
+The linked passage may change how the rule applies. Retrieving it gives the model both the rule and its exception.
 
 ## intermediate-ai-i056
 
@@ -3667,14 +3667,14 @@ The relevant section can fit even when the whole document cannot.
 
 ### Question
 
-The reply ends halfway through a list because it hit the output limit. Which adjustment addresses the cause?
+Claude stops at chapter 6 of 10. Its log says “output limit reached.” What should you increase?
 
 ### Answers
 
-- [x] Allow a longer reply or request smaller parts
-- [ ] Add more unrelated examples
-- [ ] Pick a different microphone
-- [ ] Upload a clearer photo
+- [ ] The search history
+- [x] The allowed reply length
+- [ ] The size of the font
+- [ ] The number of source copies
 
 ### Explanation
 
@@ -3684,43 +3684,43 @@ The model ran out of room for its answer.
 
 - Status: published
 - Topic: AI in Practice
-- Source: [Batch jobs](https://ai.google.dev/gemini-api/docs/batch-api)
+- Source: [Anthropic on batch processing](https://platform.claude.com/docs/en/build-with-claude/batch-processing)
 
 ### Question
 
-You need descriptions for 5,000 catalog items by tomorrow. Which way of submitting the jobs fits?
+You have 900 separate tickets for Claude to classify by morning. Which feature fits?
 
 ### Answers
 
-- [ ] Send them as one giant photo
-- [x] Submit them as a batch
-- [ ] Use a voice call for every item
-- [ ] Read each result aloud live
+- [ ] Text-to-speech
+- [x] Message batches
+- [ ] Live voice mode
+- [ ] Streaming one answer
 
 ### Explanation
 
-The jobs are independent and do not need immediate replies.
+Each ticket can be labeled independently. Claude's message batches let the team submit those jobs together and collect the results later.
 
 ## intermediate-ai-i058
 
 - Status: published
 - Topic: AI in Practice
-- Source: [Reusing a prompt](https://ai.google.dev/gemini-api/docs/caching)
+- Source: [Anthropic on prompt caching](https://platform.claude.com/docs/en/build-with-claude/prompt-caching)
 
 ### Question
 
-Every question repeats the same long handbook. Which material is a good candidate for a prompt cache?
+Each request to Claude starts with the same manual. Which part is a good prompt-cache candidate?
 
 ### Answers
 
-- [ ] A random answer from yesterday
-- [ ] The most recent typo
-- [ ] Only each new question
-- [x] The shared handbook text
+- [ ] The changing order number
+- [x] The repeated manual
+- [ ] The model's next reply
+- [ ] Each new user's question
 
 ### Explanation
 
-Repeated input can be reused across requests.
+The manual forms an identical opening to each request, which Claude can reuse through prompt caching.
 
 ## intermediate-ai-i059
 
@@ -3730,14 +3730,14 @@ Repeated input can be reused across requests.
 
 ### Question
 
-A chat user wants to start reading before a long reply finishes. Which feature helps?
+Which model feature lets a reader see the opening words before the whole answer is ready?
 
 ### Answers
 
-- [x] Stream the response
-- [ ] Run it as an overnight batch
-- [ ] Wait to show all words together
-- [ ] Hide the first paragraph
+- [ ] Batch processing
+- [ ] Reranking
+- [ ] Prompt caching
+- [x] Streaming
 
 ### Explanation
 
@@ -3751,18 +3751,18 @@ Streaming delivers the first part as soon as it is available.
 
 ### Question
 
-An app may send 60 requests per minute. It already sent 60 this minute. Which plan respects the limit?
+A model API allows five calls per fixed minute. Four have been sent. How many more fit now?
 
 ### Answers
 
-- [ ] Submit identical requests until one succeeds
-- [x] Queue the rest for the next available window
-- [ ] Send the next 60 immediately
-- [ ] Send the rest with shorter prompts immediately
+- [x] 1
+- [ ] 4
+- [ ] 9
+- [ ] 5
 
 ### Explanation
 
-Pacing requests keeps the app within the allowed rate.
+Four of the five calls have been used. One more call fits before the minute resets.
 
 ## intermediate-ai-i061
 
@@ -3772,18 +3772,18 @@ Pacing requests keeps the app within the allowed rate.
 
 ### Question
 
-A model charges one rate to read text and another to write it. Which figures do you need for an estimate?
+A model charges 1 credit to read your prompt and 2 to write the reply. What's the total?
 
 ### Answers
 
-- [ ] Only the number of users
-- [x] Input and output token counts
-- [ ] Only the file names
-- [ ] The number of page headings
+- [ ] 4 credits
+- [ ] 1 credit
+- [x] 3 credits
+- [ ] 2 credits
 
 ### Explanation
 
-Separate counts let you apply each rate to the right amount.
+Add the two charges for this request. Reading costs 1 credit and writing costs 2, for a total of 3.
 
 ## intermediate-ai-i062
 
@@ -3793,39 +3793,39 @@ Separate counts let you apply each rate to the right amount.
 
 ### Question
 
-A chat answer is slow because it writes a long introduction. Which change addresses that delay?
+Sonnet opens every sports result with a long introduction. Which prompt gets the score to fans sooner?
 
 ### Answers
 
-- [ ] Double the requested length
-- [x] Ask it to start with the answer and keep it brief
-- [ ] Add another introduction
-- [ ] Add more sample greetings
+- [x] Give the score first
+- [ ] Explain the league rules first
+- [ ] Build suspense before the result
+- [ ] Repeat the question first
 
 ### Explanation
 
-Generating fewer unnecessary words can shorten the response.
+Putting the score first lets fans see the result as soon as the reply starts.
 
 ## intermediate-ai-i063
 
 - Status: published
 - Topic: AI in Practice
-- Source: [Choosing a Claude model](https://platform.claude.com/docs/en/about-claude/models/choosing-a-model)
+- Source: [DeepSeek-R1 model card](https://huggingface.co/deepseek-ai/DeepSeek-R1)
 
 ### Question
 
-A fast model does routine work well but struggles with one hard puzzle. What is a reasonable next trial for that puzzle?
+Flash-Lite tags tickets well but misses linked clues. Which model family is designed for a reasoning trial?
 
 ### Answers
 
-- [x] A model suited to deeper reasoning
-- [ ] A voice with a slower speaking pace
-- [ ] The same puzzle without its clues
-- [ ] An image model with a bigger canvas
+- [ ] Cohere Embed
+- [ ] SAM 2
+- [ ] Whisper
+- [x] DeepSeek-R1
 
 ### Explanation
 
-Changing reasoning capability addresses the difficulty of the task.
+DeepSeek-R1 is designed for reasoning tasks such as working through clues that depend on one another.
 
 ## intermediate-ai-i064
 
@@ -3835,14 +3835,14 @@ Changing reasoning capability addresses the difficulty of the task.
 
 ### Question
 
-An order form accepts only “small,” “medium,” or “large.” What should the response format specify?
+Your app accepts only yes or no. What rule should a model use for the answer field?
 
 ### Answers
 
-- [ ] Any adjective about size
-- [ ] Only the order date
-- [x] Those three allowed values
-- [ ] A paragraph about sizing
+- [ ] Add a confidence score to the word
+- [ ] Write a full paragraph
+- [ ] Choose any positive word
+- [x] Choose exactly yes or no
 
 ### Explanation
 
@@ -3856,14 +3856,14 @@ A fixed set of values limits the model to choices the form accepts.
 
 ### Question
 
-A report says the quantity is zero. How should that differ from a missing quantity?
+Gemini reads “0” for Monday and a blank for Tuesday. Which day has a recorded count?
 
 ### Answers
 
-- [ ] Write 1 for both
-- [ ] Leave both blank
-- [ ] Delete both records
-- [x] Record 0 for zero and mark missing separately
+- [ ] Tuesday only
+- [x] Monday only
+- [ ] Neither day
+- [ ] Both days
 
 ### Explanation
 
@@ -3877,14 +3877,14 @@ Zero is a known amount. Missing means the amount was not supplied.
 
 ### Question
 
-A recipe lists three ingredients. How should a model represent them if an app needs to count them?
+You want a model to return toppings an app can count. Which format fits?
 
 ### Answers
 
-- [x] As three separate entries in a list
-- [ ] As one photo caption
-- [ ] As a single number without names
-- [ ] As the recipe title
+- [ ] One photo of the pizza
+- [ ] One sentence about its flavor
+- [ ] One field for the total price
+- [x] One list entry per topping
 
 ### Explanation
 
@@ -3898,18 +3898,18 @@ Separate entries can be counted and processed individually.
 
 ### Question
 
-An OCR result reads “B0B” where the scan might say “BOB.” What should a reviewer do?
+One OCR model guesses unclear digits. Another flags them. Which feature helps a clerk find codes to review?
 
 ### Answers
 
-- [ ] Replace every 0 in the file
-- [x] Compare those characters with the scan
-- [ ] Choose the longer spelling
-- [ ] Delete the entire page
+- [ ] A total count of all tickets
+- [ ] A summary of the order
+- [ ] A guess that always looks complete
+- [x] A flag on the uncertain digit
 
 ### Explanation
 
-Similar-looking letters and digits can be misread.
+Flagging an uncertain digit tells the clerk exactly where to compare the code with the original scan.
 
 ## intermediate-ai-i068
 
@@ -3919,14 +3919,14 @@ Similar-looking letters and digits can be misread.
 
 ### Question
 
-A table continues onto the next page without repeating its headings. What should the model see?
+A table continues on page two without column titles. Which pages should a reading model see?
 
 ### Answers
 
-- [ ] Only the final cell
-- [ ] An unrelated table with more columns
-- [ ] The cover and bibliography
-- [x] Both consecutive pages with the original headings
+- [ ] Only page two
+- [ ] Only the cover
+- [ ] The table of contents
+- [x] Both pages in order
 
 ### Explanation
 
@@ -3940,18 +3940,18 @@ The earlier page tells you what each later column means.
 
 ### Question
 
-A form needs a date in year-month-day order. Which example shows that format clearly?
+A model must return July 4, 2027 as year-month-day. Which answer fits?
 
 ### Answers
 
-- [ ] End of November
-- [x] 2026-11-30
-- [ ] Monday morning
-- [ ] 30 Nov
+- [ ] 04-07-2027
+- [ ] 2027-04-07
+- [x] 2027-07-04
+- [ ] 07-04-2027
 
 ### Explanation
 
-The example shows the order and the number of digits.
+The year comes first, followed by the two-digit month and day. July 4 becomes 07-04 after the year.
 
 ## intermediate-ai-i070
 
@@ -3961,18 +3961,18 @@ The example shows the order and the number of digits.
 
 ### Question
 
-A model writes “Sam will call” although the note says “Sam might call.” Which detail needs fixing?
+Claude writes “Lena promised to help” from “Lena offered to try.” What did the model change?
 
 ### Answers
 
-- [ ] The speaker’s name
-- [x] How certain the action is
-- [ ] The type of file
-- [ ] The length of the sentence
+- [ ] Who might help
+- [x] How certain the help is
+- [ ] The date of the offer
+- [ ] The language of the note
 
 ### Explanation
 
-Changing “might” to “will” changes the meaning.
+Offering to try leaves the outcome open. Calling it a promise makes Lena's commitment sound firmer than her words support.
 
 ## intermediate-ai-i071
 
@@ -3982,14 +3982,14 @@ Changing “might” to “will” changes the meaning.
 
 ### Question
 
-You need all the safety steps in their original order. Which instruction fits?
+You need a model to copy a checklist without changing the sequence. What should you ask for?
 
 ### Answers
 
-- [x] Extract the numbered steps in the order shown
-- [ ] Summarize them in one sentence
-- [ ] List only the shortest step
-- [ ] Alphabetize the steps
+- [x] Every numbered step in source order
+- [ ] Steps sorted by length
+- [ ] Only the main idea
+- [ ] Steps grouped by topic
 
 ### Explanation
 
@@ -4003,18 +4003,18 @@ Order can be part of the procedure you need to preserve.
 
 ### Question
 
-An action item is mentioned in a meeting but nobody accepts it. Which owner should a summary record?
+Ari asks who can print badges. Bo says “I can.” Which owner should the model record?
 
 ### Answers
 
-- [x] Unassigned
-- [ ] The first speaker
-- [ ] The meeting organizer
-- [ ] The last speaker
+- [ ] Both of them
+- [x] Bo
+- [ ] Unassigned
+- [ ] Ari
 
 ### Explanation
 
-Being present does not show that someone owns the action.
+Bo volunteers to print the badges. Ari's question invites someone to take the task.
 
 ## intermediate-ai-i073
 
@@ -4024,18 +4024,18 @@ Being present does not show that someone owns the action.
 
 ### Question
 
-A model returns the right fields, but a date falls on February 31. What needs checking?
+Mistral OCR reads “February 30.” Which check tests whether the date itself is possible?
 
 ### Answers
 
-- [x] Whether the value is a real date
-- [ ] Whether the answer arrived quickly
-- [ ] Whether all field names are lowercase
-- [ ] Whether the model used bullets
+- [x] Check it against a calendar
+- [ ] Check its text color
+- [ ] Compare the font with the original
+- [ ] Count its characters
 
 ### Explanation
 
-A value can fit a text pattern and still be impossible.
+February has at most 29 days. A calendar check catches the error even if OCR copied the printed characters accurately.
 
 ## intermediate-ai-i074
 
@@ -4045,18 +4045,18 @@ A value can fit a text pattern and still be impossible.
 
 ### Question
 
-Your test report says only “Claude.” What additional detail would help someone repeat the test?
+Yesterday and today an app used “latest”. Its answers changed. What should you compare first?
 
 ### Answers
 
-- [ ] The app’s display name alone
-- [ ] Only the word count of the reply
-- [ ] The number of turns in a different chat
-- [x] The exact model ID used
+- [ ] The length of the test name
+- [ ] The order of the screenshots
+- [ ] The spelling of “latest”
+- [x] The model version behind each run
 
 ### Explanation
 
-The family name alone does not identify the release.
+A “latest” alias can point to different versions over time. The version behind each run tells you whether the model changed.
 
 ## intermediate-ai-i075
 
@@ -4066,18 +4066,18 @@ The family name alone does not identify the release.
 
 ### Question
 
-A model card lists “intended uses.” Which question does that section help answer?
+You find the Codestral model card. Which section explains why you'd try it in a code editor?
 
 ### Answers
 
-- [ ] When was my last chat?
-- [ ] What files are open on my laptop?
-- [ ] What is the user’s account balance?
-- [x] What jobs was the model designed for?
+- [ ] Release date
+- [ ] Citation format
+- [ ] File size
+- [x] Intended uses
 
 ### Explanation
 
-The maker can describe the kinds of work it had in mind.
+The intended uses section explains what the maker designed the model to do. Codestral's uses include completing code.
 
 ## intermediate-ai-i076
 
@@ -4087,18 +4087,18 @@ The maker can describe the kinds of work it had in mind.
 
 ### Question
 
-Your app’s model is scheduled for retirement. What should you try before the cutoff?
+The Claude version behind your help desk will retire. How should you evaluate its replacement?
 
 ### Answers
 
-- [ ] Delete your test examples
-- [x] Run your usual tasks on a supported replacement
-- [ ] Rename the old model in your notes
-- [ ] Wait for all requests to fail
+- [ ] Switch after one greeting
+- [x] Compare both on real help tickets
+- [ ] Pick by release date alone
+- [ ] Compare the model names
 
 ### Explanation
 
-Testing a replacement shows what may change for users.
+Running both versions on the same help tickets shows whether the replacement still handles the questions customers actually ask.
 
 ## intermediate-ai-i077
 
@@ -4108,18 +4108,18 @@ Testing a replacement shows what may change for users.
 
 ### Question
 
-A Llama model has “Instruct” in its name. What does that suggest?
+Your Llama Instruct answer uses the requested table. What has that demonstrated?
 
 ### Answers
 
-- [ ] It accepts only school assignments
-- [ ] It is limited to one-word answers
-- [x] It was tuned to respond to instructions
-- [ ] It always gives directions aloud
+- [ ] It searched the web
+- [ ] It stored the table in your database
+- [ ] Every fact in the table is true
+- [x] It followed the format instruction
 
 ### Explanation
 
-Instruction tuning adapts a model to answer requests more usefully.
+Producing the requested table shows that Llama followed the format instruction. The facts in the cells still need checking.
 
 ## intermediate-ai-i078
 
@@ -4129,18 +4129,18 @@ Instruction tuning adapts a model to answer requests more usefully.
 
 ### Question
 
-A model page lists audio under inputs and text under outputs. Which task fits those listed abilities?
+Gemini Flash TTS turns text into speech. Which kiosk task fits?
 
 ### Answers
 
-- [ ] Produce a silent movie
-- [ ] Generate a spoken reply
-- [ ] Create an instrumental track
-- [x] Write a description of a recording
+- [ ] Photograph the ticket
+- [x] Read out the next ticket number
+- [ ] Write down a customer's spoken number
+- [ ] Summarize yesterday's calls
 
 ### Explanation
 
-Reading audio and returning words matches the stated input and output.
+Flash TTS takes a written ticket number and turns it into speech the kiosk can play.
 
 ## intermediate-ai-i079
 
@@ -4150,18 +4150,18 @@ Reading audio and returning words matches the stated input and output.
 
 ### Question
 
-A model card reports a good score on English examples. What should a French-language team check?
+Your team uses Qwen for English help tickets. Which test tells you whether to use it for Polish too?
 
 ### Answers
 
-- [ ] Whether the model can name French cities
-- [ ] Whether the model has a French menu
-- [x] Its performance on French examples
-- [ ] Whether the English examples are short
+- [ ] Translate its English scorecard
+- [x] Score its replies to real Polish tickets
+- [ ] Ask it which language it prefers
+- [ ] Count how many Polish words it recognizes
 
 ### Explanation
 
-English results alone do not measure the team’s language.
+Scoring Polish replies on real support requests tests whether Qwen can handle the language and the team's work together.
 
 ## intermediate-ai-i080
 
@@ -4171,14 +4171,14 @@ English results alone do not measure the team’s language.
 
 ### Question
 
-Your app has to translate a live voice conversation as people speak. Which OpenAI model name points directly to that job?
+A caller speaks Spanish. A listener needs live spoken English. Which model is built for this?
 
 ### Answers
 
-- [ ] GPT-Transcribe
-- [ ] GPT-6 Luna
 - [x] GPT-Realtime-Translate
-- [ ] GPT-Image
+- [ ] Cohere Embed
+- [ ] GPT-Image Flare
+- [ ] GPT-Transcribe
 
 ### Explanation
 
@@ -4192,18 +4192,18 @@ OpenAI lists a realtime translation model for streaming speech-to-speech transla
 
 ### Question
 
-Gemini 4 Neon and Gemini 4 Carbon appear in the same catalog. What can their individual pages help you compare?
+Your team tests Neon and Carbon on the same puzzles. Carbon solves more within your time limit. Which fits this job?
 
 ### Answers
 
-- [ ] The number of letters in Google’s name
-- [ ] The date of your next invoice
-- [x] Their strengths for your task
-- [ ] The owner of your uploaded file
+- [ ] Both must perform equally
+- [ ] Neon
+- [x] Carbon
+- [ ] Whichever has the shorter name
 
 ### Explanation
 
-Members of one model family can have different strengths.
+In this trial, Carbon solves more of the team's puzzles before time runs out.
 
 ## intermediate-ai-i082
 
@@ -4213,14 +4213,14 @@ Members of one model family can have different strengths.
 
 ### Question
 
-A Gemma download is described as a smaller model. Which local constraint could make that useful?
+A tablet has limited memory. Why try a smaller Gemma model first?
 
 ### Answers
 
-- [x] Limited device memory
-- [ ] A missing document title
-- [ ] A short email subject
-- [ ] A large monitor
+- [ ] It needs no model runner
+- [x] It may fit on the device
+- [ ] It automatically works online
+- [ ] It always knows more facts
 
 ### Explanation
 
@@ -4234,14 +4234,14 @@ Smaller model files can be easier to fit on available hardware.
 
 ### Question
 
-A developer publishes model weights. What else should you check before redistributing a modified copy?
+You want to share modified model weights. Where should you look for permission?
 
 ### Answers
 
-- [ ] The highest benchmark score
-- [x] The terms attached to those weights
-- [ ] Whether the filename is short
-- [ ] The number of demo prompts
+- [ ] A user's review
+- [ ] The speed benchmark
+- [ ] The chat welcome message
+- [x] The license for those weights
 
 ### Explanation
 
@@ -4255,18 +4255,18 @@ The license governs permitted redistribution and conditions.
 
 ### Question
 
-You are testing a model that extracts deadlines. What makes a good answer key?
+Claude and Gemini extract different dates from “Draft Tuesday, final Friday.” Which date should count for the final?
 
 ### Answers
 
-- [ ] A record of how fast you typed
-- [x] The correct deadline for each sample
-- [ ] A list of model names
-- [ ] The longest sentence in each sample
+- [ ] The midpoint
+- [x] Friday
+- [ ] Both dates
+- [ ] Tuesday
 
 ### Explanation
 
-The answer key gives a known value to compare with the output.
+Tuesday is the deadline for the draft. The word “final” links the requested deadline to Friday.
 
 ## intermediate-ai-i085
 
@@ -4276,18 +4276,18 @@ The answer key gives a known value to compare with the output.
 
 ### Question
 
-You test a travel assistant only on flights, but it also handles hotels. What examples are missing?
+Most travelers ask a model about delays. Which test mix best reflects its job?
 
 ### Answers
 
-- [ ] Only questions about airports
-- [ ] Only airline cancellation notices
-- [x] Hotel questions people actually ask
-- [ ] More copies of the same flight question
+- [ ] Repeat one easy delay question
+- [ ] Use only rare routing puzzles
+- [x] Include common delay questions and some other requests
+- [ ] Use only greetings
 
 ### Explanation
 
-A test set should cover the work the assistant handles.
+Including common delay questions and a mix of other requests makes the test reflect what travelers actually ask.
 
 ## intermediate-ai-i086
 
@@ -4297,18 +4297,18 @@ A test set should cover the work the assistant handles.
 
 ### Question
 
-An answer is correct but far too long for a phone alert. Which requirement did it miss?
+Model A fits a phone alert but gives the wrong gate. Model B is accurate but too long. Which passes both checks?
 
 ### Answers
 
-- [ ] The model’s input format
-- [ ] The target language
-- [ ] The source date
-- [x] The length limit
+- [x] Neither
+- [ ] A only
+- [ ] Both
+- [ ] B only
 
 ### Explanation
 
-Accuracy and fit for the display are separate requirements.
+A gives the wrong gate. B exceeds the length limit. A passing alert has to name the right gate and fit the display.
 
 ## intermediate-ai-i087
 
@@ -4318,18 +4318,18 @@ Accuracy and fit for the display are separate requirements.
 
 ### Question
 
-The receipt total is 19.90 euros. Which numeric value is a copying error?
+Mistral OCR reads 48. A second model reads 84. What should settle the total?
 
 ### Answers
 
-- [x] 19.09
-- [ ] 19.900
-- [ ] 19.90
-- [ ] 19.9
+- [ ] The larger amount
+- [ ] The faster reply
+- [ ] Their average
+- [x] The printed total on the bill
 
 ### Explanation
 
-The trailing zero does not change the amount. Swapping the 9 and 0 after the decimal does.
+The bill is the source of the total. Comparing both readings with the printed digits settles whether they say 48 or 84.
 
 ## intermediate-ai-i088
 
@@ -4339,18 +4339,18 @@ The trailing zero does not change the amount. Swapping the 9 and 0 after the dec
 
 ### Question
 
-A poster description misses a wheelchair ramp that users need to find. Which problem does this illustrate?
+Model A describes the lobby. Model B also locates the ramp you asked for. Both are accurate. Which better answers you?
 
 ### Answers
 
-- [ ] Inventing a detail
-- [ ] Misreading a date
-- [x] Leaving out a required detail
-- [ ] Confusing two locations
+- [ ] A, because lobby is a broader term
+- [ ] Both, because every sentence is true
+- [ ] A, because it uses fewer words
+- [x] B, because it includes the requested detail
 
 ### Explanation
 
-An answer can be fluent while omitting the information the reader needs.
+B tells the reader where to find the ramp. An accurate description of the lobby can still leave that question unanswered.
 
 ## intermediate-ai-i089
 
@@ -4360,18 +4360,18 @@ An answer can be fluent while omitting the information the reader needs.
 
 ### Question
 
-A model lists an extra attendee who was never mentioned. How should you mark that addition?
+The only source says “A demo is planned.” Which model summary adds an unsupported date?
 
 ### Answers
 
-- [x] An unsupported detail
-- [ ] A helpful translation
-- [ ] An acceptable spelling variant
-- [ ] A formatting change
+- [ ] There are plans for a demo.
+- [ ] The team plans a demo.
+- [x] The demo is planned for Friday.
+- [ ] A demo is being planned.
 
 ### Explanation
 
-The source does not show that the person attended.
+The source says the demo is planned but gives no day. Adding Friday introduces a date the source cannot support.
 
 ## intermediate-ai-i090
 
@@ -4381,14 +4381,14 @@ The source does not show that the person attended.
 
 ### Question
 
-You must test whether a bot can say “I can’t tell.” Which sample belongs in the test?
+You want a model to say when an answer is missing. Which test should you include?
 
 ### Answers
 
-- [ ] Only documents that print the fact twice
-- [ ] Only examples from the tutorial
-- [x] A document that leaves out the requested fact
-- [ ] A list containing every possible answer
+- [ ] A menu with a bold opening time
+- [ ] A menu that states its hours twice
+- [x] A menu with no opening time, asked about hours
+- [ ] A menu plus a clear hours notice
 
 ### Explanation
 
@@ -4402,18 +4402,18 @@ Missing information gives the bot a chance to show appropriate uncertainty.
 
 ### Question
 
-Two models both pass your quality check for quick replies. What should you measure next for a live chat?
+Haiku and Sonnet both pass your chat test. Haiku starts in 1 second, Sonnet in 3. What favors Haiku?
 
 ### Answers
 
-- [ ] How many words are in its longest reply
-- [x] How long users wait
-- [ ] How many sample prompts are on its website
-- [ ] How long the model has been available
+- [ ] Proof that it handles harder questions
+- [ ] A guaranteed shorter total reply time
+- [ ] More correct replies in this test
+- [x] Less waiting before the reply begins
 
 ### Explanation
 
-Speed is a practical difference once the replies meet the quality target.
+Both models meet the quality target in this trial. Haiku starts two seconds sooner, so the user waits less for the opening words.
 
 ## intermediate-ai-i092
 
@@ -4423,18 +4423,18 @@ Speed is a practical difference once the replies meet the quality target.
 
 ### Question
 
-You changed both the model and the prompt and got a better result. Which fact is still unclear?
+One model scores higher after you give it easier questions. What should you do before naming a winner?
 
 ### Answers
 
-- [ ] Whether two things changed
-- [ ] Whether you changed the prompt
-- [ ] Whether the latest result improved
-- [x] Which change caused the improvement
+- [x] Test both on the same questions
+- [ ] Count the longest answers
+- [ ] Keep the higher score
+- [ ] Give the winner fewer questions
 
 ### Explanation
 
-Changing two things together makes their individual effects hard to tell.
+Easier questions could explain the higher score. Testing both models on the same set makes their results comparable.
 
 ## intermediate-ai-i093
 
@@ -4444,14 +4444,14 @@ Changing two things together makes their individual effects hard to tell.
 
 ### Question
 
-A team disagrees on whether a summary is good. What would help before scoring more?
+You compare two summary models. What should reviewers agree on first?
 
 ### Answers
 
-- [ ] Accept whichever answer is longest
-- [x] Agree on which facts a good summary must include
-- [ ] Grade the tone without reading the source
-- [ ] Let each reviewer use a private definition
+- [ ] Which answer should win
+- [x] Which facts a good summary must include
+- [ ] Which answer sounds more formal
+- [ ] Which model they already prefer
 
 ### Explanation
 
@@ -4465,18 +4465,18 @@ Shared criteria give reviewers a consistent target.
 
 ### Question
 
-A model must fit three meetings between two train rides. Which input makes the reasoning possible?
+You ask a model to fit lunch between trains. It knows the train times. What else does it need?
 
 ### Answers
 
-- [ ] Only each meeting title
-- [ ] Only the day of the week
-- [x] All meeting lengths and train times
-- [ ] Only the station names
+- [ ] The ticket number
+- [ ] The restaurant's rating
+- [x] How long lunch and walking take
+- [ ] The train's paint color
 
 ### Explanation
 
-A workable schedule must fit the actual time constraints.
+The train times define the available gap. The model also needs the time spent walking and eating to see whether lunch fits.
 
 ## intermediate-ai-i095
 
@@ -4486,18 +4486,18 @@ A workable schedule must fit the actual time constraints.
 
 ### Question
 
-An assistant says an exhibition “opens tomorrow.” What do you need to interpret that phrase in an old article?
+On July 10 you ask Claude about a July 1 message saying “in two days.” What date did the writer mean?
 
 ### Answers
 
-- [ ] How many images it contains
-- [ ] How many people shared it
-- [ ] The model’s answer length
-- [x] When the article was published
+- [ ] July 12
+- [ ] July 1
+- [ ] July 10
+- [x] July 3
 
 ### Explanation
 
-“Tomorrow” depends on the date the source was written.
+The writer counted from July 1. Two days later is July 3, regardless of when Claude reads the message.
 
 ## intermediate-ai-i096
 
@@ -4507,14 +4507,14 @@ An assistant says an exhibition “opens tomorrow.” What do you need to interp
 
 ### Question
 
-An image model describes a product as leather based only on a photo. What would confirm the material?
+A vision model calls a shiny ring “silver.” What evidence would confirm the metal?
 
 ### Answers
 
-- [x] The product’s material label
-- [ ] Another guess from the same view
-- [ ] The model’s confidence alone
-- [ ] A larger view of the same texture alone
+- [ ] Another guess from the same photo
+- [ ] Its color on screen
+- [x] The ring's material specification
+- [ ] A brighter photo
 
 ### Explanation
 
@@ -4528,18 +4528,18 @@ Similar-looking materials may need a label or specification to distinguish them.
 
 ### Question
 
-A travel bot can search flights but has no purchase tool. What can it offer after finding a fare?
+Gemini finds a flight through a search tool. What would justify its saying “ticket issued”?
 
 ### Answers
 
-- [x] The fare details for the user to review
-- [ ] A guaranteed seat assignment
-- [ ] An issued ticket number
-- [ ] A confirmed purchase
+- [ ] A second search result
+- [ ] A price estimate
+- [x] A successful purchase confirmation
+- [ ] A preferred seat number
 
 ### Explanation
 
-Searching returns options. Completing a purchase needs another capability.
+A search result shows a flight is listed. A successful purchase confirmation gives Gemini evidence that a ticket was issued.
 
 ## intermediate-ai-i098
 
@@ -4549,18 +4549,18 @@ Searching returns options. Completing a purchase needs another capability.
 
 ### Question
 
-A model compares two menus and finds a new price. What should it name so the change is clear?
+The menus swap the order of soup and salad. What should Gemini match before comparing prices?
 
 ### Answers
 
-- [ ] Only the average price across dishes
-- [ ] Only the highest price on each menu
-- [ ] Only the new menu’s date
-- [x] The dish and its price on each menu
+- [x] The dish names and sizes
+- [ ] The text colors
+- [ ] The row numbers
+- [ ] The order of the prices
 
 ### Explanation
 
-Matching the same item across versions makes the difference meaningful.
+Match the same dish and portion on both menus before comparing its prices. A row number can refer to a different dish after the order changes.
 
 ## intermediate-ai-i099
 
@@ -4570,36 +4570,36 @@ Matching the same item across versions makes the difference meaningful.
 
 ### Question
 
-A handbook assistant finds a rule that applies only to contractors. What must it establish before applying it?
+Claude retrieves a Paris-only rule for a Rome office worker. Which change would help it answer?
 
 ### Answers
 
-- [x] Whether the question is about a contractor
-- [ ] Whether the handbook is long
-- [ ] Whether the answer has a title
-- [ ] Whether another rule is shorter
+- [ ] Translate the Paris rule into Italian
+- [ ] Shorten the Paris rule
+- [ ] Rewrite the question in French
+- [x] Search for the policy covering Rome
 
 ### Explanation
 
-The scope of the rule matters as much as its wording.
+Office location determines which rule applies here. A policy covering Rome can support an answer for the Rome worker.
 
 ## intermediate-ai-i100
 
 - Status: published
 - Topic: AI in Practice
-- Source: [Generating and editing images](https://ai.google.dev/gemini-api/docs/image-generation)
+- Source: [OpenAI’s image models](https://developers.openai.com/api/docs/models/all)
 
 ### Question
 
-A generated poster looks good but the event time reads “7:80.” What should you do before sharing it?
+GPT-Image makes a poster that says “June 31.” What should you check before another edit?
 
 ### Answers
 
-- [ ] Publish the first draft
-- [ ] Remove the date instead
-- [x] Check and correct the time against the event details
-- [ ] Assume it means 8:20
+- [ ] The date the image was generated
+- [ ] How many drafts you made
+- [ ] The poster's color palette
+- [x] The approved event date
 
 ### Explanation
 
-Generated text in an image can contain mistakes with practical consequences.
+June has only 30 days. The approved event details give the intended date to put on the corrected poster.
