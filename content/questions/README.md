@@ -16,7 +16,7 @@ There must be four answer choices, with exactly one marked `[x]`. The other thre
 
 Sources are normal Markdown links. You can edit both the label and URL or use a new source without changing code.
 
-To offer a clue before the learner checks an answer, add an optional `### Hint` section after `### Question`. Its text appears when the learner selects **Show hint**. Editing a hint preserves saved quiz progress.
+Each published question needs an approved clue under `### Hint`. Learners can select **Show hint** before checking their answer. Editing a hint preserves saved quiz progress.
 
 To add a longer explanation after a submitted answer, add an optional `### Want to learn more` section after `### Explanation`. Write four or five short sentences. Use inline Markdown links such as `[AI Dictionary](https://klarapelhe.rs/en/ai-dictionary)` when they fit the explanation. Edits to this section preserve saved quiz answers.
 
@@ -34,6 +34,10 @@ Copy this block into the matching level file. Use a unique ID beginning with `be
 ### Question
 
 Does meeting Google's requirements guarantee a citation in an AI answer?
+
+### Hint
+
+[Add the approved hint here.]
 
 ### Answers
 

@@ -14,6 +14,10 @@ Mark exactly one answer with `[x]`. See [the editing guide](README.md) for examp
 
 AI answers link to general guides and skip your detailed report. What should you check first?
 
+### Hint
+
+Put the user’s exact question beside both pages. How far into each page do you have to read to find a supported answer?
+
 ### Answers
 
 - [x] Whether the report clearly answers users' questions with evidence
@@ -39,6 +43,10 @@ Find the exact question the cited guides answer. Check whether your report gives
 
 Two GEO guides answer the same question differently. What should you do?
 
+### Hint
+
+Imagine a reader follows both guides on the same day. Which instruction would they trust, and why?
+
 ### Answers
 
 - [ ] Publish a third guide with both answers
@@ -63,6 +71,10 @@ Read both guides as if you needed to follow their advice today. Check whether th
 ### Question
 
 What makes a product review easier for readers and AI tools to verify?
+
+### Hint
+
+If you wanted to repeat the reviewer’s test, would a star rating tell you enough?
 
 ### Answers
 
@@ -118,6 +130,10 @@ Verify prices and availability using current product information. Update any rec
 
 A setup guide is for home users and companies with strict security rules. How should it present the setup steps?
 
+### Hint
+
+A company user reaches a step that needs IT approval. How could they tell whether that step also applies at home?
+
 ### Answers
 
 - [x] Give each group its own steps and explain when they differ.
@@ -142,6 +158,10 @@ Name each audience in a separate heading. Explain which constraints change the r
 ### Question
 
 You want to reuse a survey statistic you found in a blog post. What should you check first?
+
+### Hint
+
+Suppose the blog says “half of all shoppers.” Did the survey actually ask all kinds of shoppers?
 
 ### Answers
 
@@ -168,6 +188,10 @@ Find the original survey and read its method and results. Check who answered, ho
 
 Which case study would best help someone improve AI visibility?
 
+### Hint
+
+Look for a case you could learn from even if the result was smaller than the headline suggests.
+
 ### Answers
 
 - [ ] One showing only a large percentage increase
@@ -192,6 +216,10 @@ Describe the change precisely enough that a reader could try it. Show the before
 ### Question
 
 You tested a product with small teams. What should replace “best for all teams”?
+
+### Hint
+
+Who actually took part in your test? Would a team of 500 recognize its own situation in that group?
 
 ### Answers
 
@@ -218,6 +246,10 @@ Replace the broad claim with the result you actually observed in small teams. St
 
 An AI-written GEO guide is accurate but repeats existing advice. How could you improve it?
 
+### Hint
+
+If a reader has already seen the usual advice, what could this author show them for the first time?
+
 ### Answers
 
 - [x] Add your own tests, experience, or useful analysis
@@ -242,6 +274,10 @@ Find a point in the guide where existing articles leave a practical question una
 ### Question
 
 You find an error in research that AI answers cite. What should you do?
+
+### Hint
+
+Imagine someone saved a quote with the old number. How would they learn what changed and why?
 
 ### Answers
 
@@ -268,6 +304,10 @@ Update the number on the report and in any tables that use it. Add a dated corre
 
 A local business wants AI answers to describe it accurately. Which details should it keep up to date?
 
+### Hint
+
+Someone is choosing a shop to visit this afternoon. Which inaccurate facts could waste them a trip?
+
 ### Answers
 
 - [ ] Pages for cities it does not serve
@@ -292,6 +332,10 @@ Check service areas, opening hours, and available services on the site and manag
 ### Question
 
 An article uses a survey of US respondents to say what people worldwide prefer. What should change?
+
+### Hint
+
+Imagine someone in Japan asks whether they were represented in the data. What could the author honestly say?
 
 ### Answers
 
@@ -318,6 +362,10 @@ A survey describes the people it sampled under its stated method. Put the countr
 
 A resource page discusses a study. What’s the clearest way to link to it?
 
+### Hint
+
+If a reader wants to check one study, which words would they naturally try clicking?
+
 ### Answers
 
 - [x] Link the study’s name where you discuss it.
@@ -342,6 +390,10 @@ Link to the research from the resource page and any closely related guides. Use 
 ### Question
 
 A writer gives GEO advice on a topic they know little about. What would help?
+
+### Hint
+
+Who could spot advice that sounds plausible but would fail in practice?
 
 ### Answers
 
@@ -368,6 +420,10 @@ Choose someone with practical or research experience in the subject. Ask them to
 
 How can a comparison with affiliate links remain a useful source?
 
+### Hint
+
+Think like a buyer. What would you want to know about both the reviewer’s incentive and the test behind the rating?
+
 ### Answers
 
 - [ ] Always rank the highest-paying product first
@@ -392,6 +448,10 @@ Tell readers how affiliate links are used in the comparison. Describe the test c
 ### Question
 
 Software features can change. What should a guide include so readers know whether the advice applies to them?
+
+### Hint
+
+You follow the same steps on an older release and a button is missing. What information would explain the difference?
 
 ### Answers
 
@@ -418,6 +478,10 @@ Put the software version and verification date next to the relevant claim. Ident
 
 A brand asks only its loyal customers which features they prefer. How should the report describe the results?
 
+### Hint
+
+Imagine a shopper who tried the brand once and never came back. Were they asked?
+
 ### Answers
 
 - [x] Feature preferences among the loyal customers surveyed.
@@ -442,6 +506,10 @@ Describe the respondents as the loyal customers you surveyed. Explain how you se
 ### Question
 
 You’re translating a guide for readers in another country. How should you handle prices and laws?
+
+### Hint
+
+A sentence can translate perfectly while the price at the local checkout is different. What needs checking?
 
 ### Answers
 
@@ -468,6 +536,10 @@ Check the country and currency for each price example. Confirm whether rules and
 
 A specialist brand wants to be found through AI search. Which topic should it cover next?
 
+### Hint
+
+Which topic could the business answer using things it has actually done for customers?
+
 ### Answers
 
 - [ ] A trending topic outside its field.
@@ -492,6 +564,10 @@ Start with a customer question that affects a real decision. Check whether your 
 ### Question
 
 Why record the source behind each key claim in an article?
+
+### Hint
+
+A source changes a figure six months later. How would the editor find the sentences that depend on it?
 
 ### Answers
 
@@ -518,6 +594,10 @@ Record each claim alongside its source, date, and scope. Note the relevant page 
 
 A draft uses noindex, but robots.txt blocks Google from crawling it. What can go wrong?
 
+### Hint
+
+Imagine hanging a note inside a locked room. Can someone read it if they cannot enter?
+
 ### Answers
 
 - [x] Google may not see the noindex instruction
@@ -542,6 +622,10 @@ Google needs to request the page to see its noindex directive. A robots.txt bloc
 ### Question
 
 A report's canonical tag points to a different article. What should you check?
+
+### Hint
+
+Follow the address in the tag. Is that really the page someone searching for this report should find?
 
 ### Answers
 
@@ -568,6 +652,10 @@ Inspect the canonical on the report and confirm that its destination is the pref
 
 Google's page test cannot see text that appears in your browser. What should you check?
 
+### Hint
+
+What did you have to do in your browser before the text appeared? Would the page test do that too?
+
 ### Answers
 
 - [ ] The number of author links
@@ -592,6 +680,10 @@ Compare the initial HTML with the rendered output from Google’s test. Check fa
 ### Question
 
 What happens if a page uses `nosnippet` and you want Google to link to it in AI Overviews?
+
+### Hint
+
+Start with the permission Google needs to show a supporting link. What permission does this setting take away?
 
 ### Answers
 
@@ -618,6 +710,10 @@ Google requires a page to be eligible for a search snippet before it can appear 
 
 One page has several URLs with different tracking codes. Which URL belongs in the sitemap?
 
+### Hint
+
+Strip off the campaign label. Which address still opens the same page for everyone?
+
 ### Answers
 
 - [x] The main URL without tracking codes.
@@ -642,6 +738,10 @@ List the preferred URL for each page in the sitemap. Tracking parameters commonl
 ### Question
 
 An old report link goes through three redirects. How should you shorten the route?
+
+### Hint
+
+Imagine forwarding mail through three old addresses. Where could each address forward it in one step?
 
 ### Answers
 
@@ -668,6 +768,10 @@ Map each old URL directly to the current version of its report. Check that the f
 
 A deleted GEO report shows 'not found,' but the server returns 200 OK. Why is that a problem?
 
+### Hint
+
+The visitor reads “not found.” What does the number 200 tell software about that same request?
+
 ### Answers
 
 - [ ] It is guaranteed to improve AI visibility
@@ -692,6 +796,10 @@ A success status on a missing page sends conflicting signals about whether the r
 ### Question
 
 A study shows its findings on desktop. On mobile, visitors see only a signup message. What might Google index?
+
+### Hint
+
+Open the page on a phone and try to read the result. Which version is Google likely to see?
 
 ### Answers
 
@@ -718,6 +826,10 @@ Google primarily uses the mobile version of a page for indexing. If the findings
 
 Google’s URL Inspection tool shows your update in the live test and an older page in the indexed view. Why?
 
+### Hint
+
+Think of looking out the window now versus looking at a photo taken yesterday.
+
 ### Answers
 
 - [x] The live test checks the page now. The indexed view shows what Google stored earlier.
@@ -742,6 +854,10 @@ The indexed view reflects information from a previous crawl and indexing decisio
 ### Question
 
 You use `robots.txt` to block one crawler. How can you tell which AI features this affects?
+
+### Hint
+
+Find the exact crawler name in the rule. Does the provider use it for search, training, or another job?
 
 ### Answers
 
@@ -768,6 +884,10 @@ Read the publisher documentation for the service you want to control. Identify t
 
 How can a server tell Google to keep a PDF report out of its index?
 
+### Hint
+
+A PDF has no HTML head for a meta tag. Where else can the server send indexing instructions?
+
 ### Answers
 
 - [ ] A meta tag on an unrelated HTML page
@@ -792,6 +912,10 @@ Send an X-Robots-Tag header with noindex on the PDF response. Google must be abl
 ### Question
 
 A product page says “discontinued,” while its structured data says “in stock.” What should you do?
+
+### Hint
+
+What would happen if someone ordered the product based on the machine-readable version?
 
 ### Answers
 
@@ -818,6 +942,10 @@ Verify the current product status against your catalog. Update the visible page 
 
 A GEO resource page links to a study with the text 'more.' What would be a clearer link label?
 
+### Hint
+
+Imagine the reader sees only a list of links. Would the word “more” tell them which study to open?
+
 ### Answers
 
 - [x] A short description of the research
@@ -842,6 +970,10 @@ Choose a short label that identifies the study topic or finding. Readers should 
 ### Question
 
 Readers must sign in to see the full report. What does this mean for search and AI discovery?
+
+### Hint
+
+Open the report while signed out. How much of the evidence can you actually read?
 
 ### Answers
 
@@ -868,6 +1000,10 @@ A login limits the full report to people and systems with access. A public summa
 
 A site is briefly down for repairs. Which HTTP status code should it return?
 
+### Hint
+
+The page should return after maintenance. Which response tells a visitor to try again later?
+
 ### Answers
 
 - [ ] 200 OK with made-up research
@@ -892,6 +1028,10 @@ A 503 response tells clients the service is temporarily unavailable. Return it o
 ### Question
 
 You want Google to leave one section out of search previews. Which setting should you look at?
+
+### Hint
+
+The rest of the page may appear in previews. Which option can you attach to just the sensitive passage?
 
 ### Answers
 
@@ -918,6 +1058,10 @@ Google supports data-nosnippet on elements such as span, div, and section. Apply
 
 A search crawler repeatedly receives 429 errors. What should you check?
 
+### Hint
+
+429 means “too many requests.” What rule might have triggered even for a legitimate crawler?
+
 ### Answers
 
 - [x] Whether rate limits are blocking legitimate crawl requests
@@ -942,6 +1086,10 @@ A 429 means a request exceeded a limit. Check timestamps, rate-limit logs, and t
 ### Question
 
 A page starts with `noindex` and removes it with JavaScript. Why might Google still leave the page out of search?
+
+### Hint
+
+Read the instructions in the first version of the page. Would Google have a reason to wait for a later change?
 
 ### Answers
 
@@ -968,6 +1116,10 @@ Google may encounter noindex before it decides whether to render the page. If it
 
 Another site publishes the same research. What can point search engines to your preferred copy?
 
+### Hint
+
+If a reader could land on either copy, which address do you want search engines to recognize as the main one?
+
 ### Answers
 
 - [ ] A guarantee that only your copy will be cited
@@ -992,6 +1144,10 @@ A canonical can express a preferred URL when two copies carry substantially the 
 ### Question
 
 Your research page isn't in Google's index. What should you check before rewriting it?
+
+### Hint
+
+A rewrite cannot help a crawler that cannot reach the page. How could you establish where the process stopped?
 
 ### Answers
 
@@ -1018,6 +1174,10 @@ Start with the exact URL and check its status, access rules, and indexing direct
 
 What should a guide include so readers can calculate a brand’s mention rate?
 
+### Hint
+
+Could two people use the guide on the same ten answers and get the same result?
+
 ### Answers
 
 - [x] What counts as a mention, the formula, and a worked example.
@@ -1042,6 +1202,10 @@ Define a mention as one qualifying brand appearance per answer for this calculat
 ### Question
 
 AI may quote a recommendation from your comparison table. What details should sit next to it?
+
+### Hint
+
+Imagine someone copies only the row that says “best.” What information would stop them choosing a poor fit?
 
 ### Answers
 
@@ -1068,6 +1232,10 @@ Put the intended audience, reason, and main limitation in the same row as the re
 
 An answer says, “They work better when it’s on.” How can you make it clear on its own?
 
+### Hint
+
+Circle “they” and “it.” What names would a reader need if this sentence were quoted by itself?
+
 ### Answers
 
 - [ ] Make the sentence bold.
@@ -1092,6 +1260,10 @@ Replace vague pronouns with the names of the product and feature. Say which resu
 ### Question
 
 An AI answer mistakes a monthly per-user price for the yearly price for a whole company. How should you write the price?
+
+### Hint
+
+Could a buyer use your price line to calculate the bill for two people over two months?
 
 ### Answers
 
@@ -1118,6 +1290,10 @@ Keep the currency, plan, billing period, and unit beside the amount. Say whether
 
 How should a guide answer 'Which AI visibility tool is best?'
 
+### Hint
+
+Would a solo consultant and a team tracking ten markets need the same tool?
+
 ### Answers
 
 - [x] Match the tool to the user's needs and limits
@@ -1142,6 +1318,10 @@ Start with the job the buyer needs the tool to do. Compare the features that mat
 ### Question
 
 A team copies one FAQ onto every GEO landing page. What would be better?
+
+### Hint
+
+Think of a visitor on the pricing page and another on the setup page. What is each likely to ask?
 
 ### Answers
 
@@ -1168,6 +1348,10 @@ Collect the questions people actually ask when using each page. Keep answers tha
 
 A guide says, 'This setting blocks AI.' What details are missing?
 
+### Hint
+
+Could the setting stop a training crawler while still allowing a search crawler to read the page?
+
 ### Answers
 
 - [ ] The same claim in larger text
@@ -1192,6 +1376,10 @@ Identify the platform and the exact activity affected by the setting. A crawler 
 ### Question
 
 A glossary treats every brand mention as a citation. What distinction should it make?
+
+### Hint
+
+Look at an answer that names a company but links to someone else. Which event happened for that company?
 
 ### Answers
 
@@ -1218,6 +1406,10 @@ Record a brand mention when the answer names the brand. Record a linked citation
 
 Some AI citation tests return no answer. What should the checklist cover?
 
+### Hint
+
+Imagine the screen times out on test 7. Could two testers following the checklist handle it the same way?
+
 ### Answers
 
 - [x] When to retry a test and how to record failures.
@@ -1242,6 +1434,10 @@ Decide which failures qualify for a retry and how many attempts you will make. R
 ### Question
 
 Where should you put a source for the main statistic in an AEO answer?
+
+### Hint
+
+If someone copies the statistic into a note, how easy would it be to take its source along?
 
 ### Answers
 
@@ -1268,6 +1464,10 @@ Place the link in the sentence with the statistic or immediately after it. Name 
 
 Two sections define share of voice differently. What should you do?
 
+### Hint
+
+Try applying both definitions to the same ten answers. Could you compare the resulting figures fairly?
+
 ### Answers
 
 - [ ] Leave both for AI to choose
@@ -1292,6 +1492,10 @@ Decide whether share of voice counts brand mentions, cited links, or some other 
 ### Question
 
 How can one answer serve readers who want a quick reply and readers who want the details?
+
+### Hint
+
+One reader has ten seconds and another wants to check the evidence. What should each encounter first?
 
 ### Answers
 
@@ -1318,6 +1522,10 @@ Open with the answer the reader needs to act. Follow it with a short explanation
 
 What should readers know before they start following an AI audit guide?
 
+### Hint
+
+Someone reaches step three and discovers they need an account they cannot access. What should they have known earlier?
+
 ### Answers
 
 - [x] What access and information they need, and how to check that the audit worked.
@@ -1342,6 +1550,10 @@ List the accounts, data, and tools the reader needs before starting. Specify the
 ### Question
 
 An AI visibility metric ranged from 10% to 40% across tests. How should you summarize it?
+
+### Hint
+
+If you wrote only “40%,” what would a reader miss about the runs that gave 10%?
 
 ### Answers
 
@@ -1368,6 +1580,10 @@ Report the low and high results using the same units. Say whether the difference
 
 Why show an example of a visit that doesn’t count as an AI referral?
 
+### Hint
+
+A visit arrives from an ordinary search result. How would a worked example help a reader classify the next visit?
+
 ### Answers
 
 - [ ] To estimate visits your analytics missed.
@@ -1392,6 +1608,10 @@ Give an example that clearly meets the counting rule and one that almost does. A
 ### Question
 
 A team adds FAQ markup but leaves its answers unclear. What is the problem?
+
+### Hint
+
+Hide the markup and read the page as a customer. Can you actually get a clear answer?
 
 ### Answers
 
@@ -1418,6 +1638,10 @@ Make the visible answer specific and easy to follow first. Structured data shoul
 
 How should a long guide cover several related AI-search questions?
 
+### Hint
+
+If someone needs just one answer, which heading should they be able to jump to?
+
 ### Answers
 
 - [x] Give each related question its own section
@@ -1442,6 +1666,10 @@ Group related questions by what the reader is trying to do. Use a descriptive he
 ### Question
 
 You have no evidence that a suggested GEO tactic works. How should you describe it?
+
+### Hint
+
+A colleague asks, “What happened when you tried it?” What can you honestly say at this stage?
 
 ### Answers
 
@@ -1468,6 +1696,10 @@ State that the tactic is a hypothesis and explain why it might help. Specify the
 
 An answer says 'the feature launched last month.' How can it stay clear later?
 
+### Hint
+
+Imagine reading the sentence next February. Could you still work out when the launch happened?
+
 ### Answers
 
 - [ ] Repeat 'last month' twice
@@ -1492,6 +1724,10 @@ State the launch month and year beside the feature name. Add the region or accou
 ### Question
 
 How can you check whether a section answers a question on its own?
+
+### Hint
+
+Copy the section into an empty note. Can you understand every reference without scrolling back?
 
 ### Answers
 
@@ -1518,6 +1754,10 @@ Copy the section into a blank document and read it with the original question. C
 
 An AI answer cites a competitor on a topic you also cover. What should you compare?
 
+### Hint
+
+Read the passage the AI cited beside your own. Which one settles the question the user actually asked?
+
 ### Answers
 
 - [x] Whether the competitor answers that specific question better
@@ -1542,6 +1782,10 @@ Record the exact prompt and open the competitor’s cited page. Compare how dire
 ### Question
 
 How should Google's related searches shape your content plan?
+
+### Hint
+
+Which related search raises a new customer question that your existing page does not yet settle?
 
 ### Answers
 
@@ -1568,6 +1812,10 @@ List the related questions someone would ask to make the decision. Cover each qu
 
 AI mixes up two companies with the same name. What could help?
 
+### Hint
+
+What detail would distinguish two same-named shops if one were in Paris and the other in Lyon?
+
 ### Answers
 
 - [ ] Repeat the shared name without details
@@ -1592,6 +1840,10 @@ State the business’s location, official website, and main products in the plac
 ### Question
 
 Public profiles give different facts about your brand. What should you do?
+
+### Hint
+
+A customer finds two different opening times. Which listings would you check and correct?
 
 ### Answers
 
@@ -1647,6 +1899,10 @@ Record the article URL and the claim it supports. A separate part of the answer 
 
 An AI answer may quote your page alongside other sources. What helps readers verify each claim?
 
+### Hint
+
+If someone quotes just one sentence, can the reader still find what supports it and when it applies?
+
 ### Answers
 
 - [ ] A list of links at the end with no labels.
@@ -1671,6 +1927,10 @@ Put the evidence close to the factual statement it supports. Keep the date, unit
 ### Question
 
 A GEO checklist says Google requires an llms.txt file. How should you check that claim?
+
+### Hint
+
+Who could actually make that file a requirement for Google Search?
 
 ### Answers
 
@@ -1697,6 +1957,10 @@ Use Google’s publisher guidance to verify what its AI search features require.
 
 An AI answer gives your business's old opening hours. What can you update directly?
 
+### Hint
+
+Think about which listings you can sign into and edit today.
+
 ### Answers
 
 - [ ] Every external AI answer instantly
@@ -1721,6 +1985,10 @@ Correct the hours on the page for the affected location. Update the business pro
 ### Question
 
 An AI platform changes how it displays answers halfway through your study. What should you do?
+
+### Hint
+
+Mark the date the display changed. Does a count from either side of that date still mean the same thing?
 
 ### Answers
 
@@ -1747,6 +2015,10 @@ Note when the answer format changed and which prompts were affected. Check wheth
 
 How can your website and independent reviews both help people learn about your product?
 
+### Hint
+
+Who knows the official specifications, and who can describe what happened when they tried the product?
+
 ### Answers
 
 - [ ] Publish customer opinions on both and leave product details out.
@@ -1771,6 +2043,10 @@ Use your site to publish accurate specifications, policies, and evidence. Indepe
 ### Question
 
 A page hides a message asking AI tools to recommend its brand. How should a GEO team treat it?
+
+### Hint
+
+If the hidden request vanished, what evidence would remain for recommending the brand?
 
 ### Answers
 
@@ -1797,6 +2073,10 @@ Treat hidden instructions as a content integrity problem. They attempt to influe
 
 You want your findings to appear in AI search. The findings are based on private customer records. What should you publish?
 
+### Hint
+
+Can you describe the overall finding without exposing an individual customer’s record?
+
 ### Answers
 
 - [ ] The raw records on a page you leave out of the sitemap.
@@ -1821,6 +2101,10 @@ Publish only findings that are approved for public release. Use group-level summ
 ### Question
 
 AI repeats an old product fact after your website is updated. What might explain this?
+
+### Hint
+
+Imagine the tool last looked on Monday and you edited the page on Tuesday. Which version could it know?
 
 ### Answers
 
@@ -1847,6 +2131,10 @@ Check the answer’s cited URLs and the publication dates of the facts they cont
 
 An AI answer cites your research for a claim your study never tested. What should you record?
 
+### Hint
+
+Write the AI’s claim beside the question your research actually tested. Do they match?
+
 ### Answers
 
 - [ ] A correct citation because the link works.
@@ -1871,6 +2159,10 @@ Save the answer, the linked URL, and the exact unsupported statement. Read the r
 ### Question
 
 You’re launching a product people may be unfamiliar with. What should your content explain?
+
+### Hint
+
+A buyer has never heard the product name. What would they need to know to decide whether to try it?
 
 ### Answers
 
@@ -1897,6 +2189,10 @@ Explain the product in terms of the task it helps people accomplish. Identify th
 
 A log confirms that a bot fetched your page. Does that prove AI will cite it?
 
+### Hint
+
+A delivery receipt says a report arrived. Does it show someone quoted it in their final answer?
+
 ### Answers
 
 - [ ] Every fetch must lead to a citation
@@ -1921,6 +2217,10 @@ A verified request in a server log shows that a crawler fetched a URL. Check the
 ### Question
 
 An AI answer correctly points out a product problem. What should the brand do?
+
+### Hint
+
+If a customer bought the product today, would changing the wording fix the problem they experienced?
 
 ### Answers
 
@@ -1947,6 +2247,10 @@ Verify the issue using customer reports and the relevant product evidence. Fix t
 
 An AI answer cites a small specialist site for a narrow question. What can you conclude?
 
+### Hint
+
+What does this one citation show about the fit between this source and this question?
+
 ### Answers
 
 - [ ] Small sites are more accurate than large sites.
@@ -1971,6 +2275,10 @@ A specialist site may cover a narrow question with more useful evidence than a g
 ### Question
 
 A global brand tests AI answers only in English. What does it still need to learn?
+
+### Hint
+
+Imagine a customer asks the same question in Spanish in Mexico. Was that situation covered?
 
 ### Answers
 
@@ -1997,6 +2305,10 @@ An English test tells you how the brand appears for the prompts and settings you
 
 Which plan makes it easiest to tell whether a GEO update helped?
 
+### Hint
+
+Before making an edit, could you finish the sentence “We’ll know it helped if…”?
+
 ### Answers
 
 - [ ] Edit several pages and decide afterward what to measure.
@@ -2021,6 +2333,10 @@ Choose one change, such as adding the study method beside its findings. Define t
 ### Question
 
 Your brand is mentioned in 45 of 150 AI answers. What percentage of those answers mention it?
+
+### Hint
+
+Divide both 45 and 150 by 15. What fraction of ten answers is that?
 
 ### Answers
 
@@ -2047,6 +2363,10 @@ Count the 45 valid answers that name the brand. Divide that count by the 150 ans
 
 One answer links to your site three times. How many answers with a link should you count?
 
+### Hint
+
+Picture a tally sheet with one row per answer. How many rows did those three links come from?
+
 ### Answers
 
 - [ ] Three
@@ -2071,6 +2391,10 @@ The unit here is an answer that contains at least one qualifying link. Once an a
 ### Question
 
 Across all brands you track, AI mentions them 80 times. Your brand gets 20 of those mentions. What share is yours?
+
+### Hint
+
+How many groups of 20 fit into the 80 total mentions?
 
 ### Answers
 
@@ -2097,6 +2421,10 @@ Add up the 80 mentions of all tracked brands for the denominator. Divide your br
 
 How can you make weekly AI visibility results easier to compare?
 
+### Hint
+
+If the prompts, region, and model all change next week, how will you know what moved the number?
+
 ### Answers
 
 - [ ] Use each week’s most successful questions.
@@ -2121,6 +2449,10 @@ Keep a core list of prompts and rerun it each week. Use comparable platform sett
 ### Question
 
 Why report questions that name your brand separately from questions that leave it out?
+
+### Hint
+
+Compare “Is Brand X good?” with “What should I buy?” In which one did you already supply the brand name?
 
 ### Answers
 
@@ -2147,6 +2479,10 @@ A branded prompt supplies the name to the system. An unbranded prompt can show w
 
 You run 100 tests. Of the 80 that return an answer, 24 mention your brand. What should you report?
 
+### Hint
+
+Use 80 as the starting group for mentions. For failures, start with all 100 attempts.
+
 ### Answers
 
 - [ ] A 24% mention rate among returned answers and a 20% failure rate.
@@ -2171,6 +2507,10 @@ Use the 80 returned answers as the denominator for the mention rate. The 24 ment
 ### Question
 
 Your brand appears in 60% of tested answers in the US and 10% in France. What should the report show?
+
+### Hint
+
+Imagine one country supplied ten answers and the other supplied a thousand. What would a combined rate hide?
 
 ### Answers
 
@@ -2197,6 +2537,10 @@ Show the count and denominator for the US and France alongside their rates. The 
 
 AI mentions your brand more often, but tracked visits from AI answers stay the same. How can both be true?
 
+### Hint
+
+Picture a customer who sees the brand name, reads the full AI answer, and closes the app.
+
 ### Answers
 
 - [ ] Every new brand mention counts as a website visit.
@@ -2221,6 +2565,10 @@ People can see your brand in an answer and continue without visiting the website
 ### Question
 
 You track 300 visits from AI answers. Fifteen become qualified leads. What percentage became leads?
+
+### Hint
+
+Ten percent of 300 is 30. Fifteen leads is what fraction of that?
 
 ### Answers
 
@@ -2247,6 +2595,10 @@ Divide 15 qualified leads by 300 tracked visits. The result is 5% of those visit
 
 AI mentions rise after you update your website and run a press campaign in the same week. Why is the cause unclear?
 
+### Hint
+
+Mark both events on a calendar. Is there any week where you can see the effect of just one of them?
+
 ### Answers
 
 - [ ] Press coverage can only affect site visits.
@@ -2271,6 +2623,10 @@ The site update and press campaign occurred during the same period. Either could
 ### Question
 
 An AI answer links to a source. What should you save so you can check whether the source supports the claim?
+
+### Hint
+
+A homepage link alone may not bring you back to the evidence. What two things would you want to read side by side?
 
 ### Answers
 
@@ -2297,6 +2653,10 @@ Save the full URL for every linked source. Record the statement or recommendatio
 
 AI names a product only to warn that it is unsuitable. How should it be counted?
 
+### Hint
+
+The product name is present. Now ask what the sentence is actually telling the customer to do.
+
 ### Answers
 
 - [ ] As a positive recommendation
@@ -2321,6 +2681,10 @@ Count the product name if it meets the mention rule. Record the warning and the 
 ### Question
 
 Before using Google Search Console in an AI visibility report, what should you check about its data?
+
+### Hint
+
+Before labeling a number “AI visits,” could you explain precisely what the underlying report counted?
 
 ### Answers
 
@@ -2347,6 +2711,10 @@ Read the documentation for the specific Search Console report you plan to use. C
 
 You expand your weekly AI test from 20 questions to 100. How can you keep comparing week to week?
 
+### Hint
+
+Which questions have results for both this week and last week?
+
 ### Answers
 
 - [ ] Compare mention totals from all questions each week.
@@ -2371,6 +2739,10 @@ Continue reporting the original 20 prompts as a stable series. Start an addition
 ### Question
 
 When should you choose the questions for an AI visibility audit to avoid picking only favorable results?
+
+### Hint
+
+At what point could you still choose the questions without knowing which ones make the brand look good?
 
 ### Answers
 
@@ -2397,6 +2769,10 @@ Choose topics and prompts using customer questions before running the audit. Sav
 
 Why save the AI answers and the links they cite?
 
+### Hint
+
+Imagine someone challenges a count next month. What would let them repeat your judgment?
+
 ### Answers
 
 - [ ] So the AI tool gives the same answers next time.
@@ -2421,6 +2797,10 @@ Save the response text, source links, prompt, and run conditions together. That 
 ### Question
 
 Your AI citation rate goes from 20% to 30%. How many percentage points did it rise?
+
+### Hint
+
+Picture the two marks on a scale from 0 to 100. How far apart are 20 and 30?
 
 ### Answers
 
@@ -2447,6 +2827,10 @@ Subtract 20% from 30% to get a rise of 10 percentage points. The two values are 
 
 Two of four AI answers cite your brand. What should you report with the 50% citation rate?
 
+### Hint
+
+If one more answer had included a citation, how much would that small sample’s percentage change?
+
 ### Answers
 
 - [ ] The 50% rate applies to every market.
@@ -2471,6 +2855,10 @@ Report the result as two citations in four answers. Changing the outcome of just
 ### Question
 
 How can you test whether a content update helped pages earn more AI citations?
+
+### Hint
+
+If every page gains citations that week, what comparison would help you see an extra gain from editing?
 
 ### Answers
 
@@ -2497,6 +2885,10 @@ Compare the edited pages with similar pages left unchanged during the same perio
 
 An AI audit finds four changes. Which one should you verify first?
 
+### Hint
+
+Which possible error could cause the most harm to someone who acts on the answer today?
+
 ### Answers
 
 - [ ] The answer lists sources in a different order.
@@ -2522,6 +2914,10 @@ Verify the safety claim against the applicable product evidence. Save examples o
 
 Which model could read a menu photo and tell you which soup costs £5?
 
+### Hint
+
+The £5 price is printed in a picture. Which option can take that picture as input and answer a question about it?
+
 ### Answers
 
 - [x] Gemini with image input
@@ -2542,6 +2938,10 @@ Gemini can read the dish names and prices in the photo and match £5 to the soup
 ### Question
 
 Whisper finishes transcribing a call. What can a text model now do with its output?
+
+### Hint
+
+The call is already written down. What could you do with that text to help a support agent see the main issue?
 
 ### Answers
 
@@ -2564,6 +2964,10 @@ Whisper turns the call into written words. A text model can read that transcript
 
 Which job would you give Flash-Lite to make use of its speed at scale?
 
+### Hint
+
+Think of work you can finish one short item at a time, thousands of times over.
+
 ### Answers
 
 - [ ] Prove one difficult theorem
@@ -2584,6 +2988,10 @@ Google designs Flash-Lite for simple tasks that need to be repeated many times a
 ### Question
 
 A developer wants quick suggestions for everyday code. Which Gemini 4 model was built with that job in mind?
+
+### Hint
+
+The Gemini 4 family uses chemical names. For everyday coding, think of the lightest element.
 
 ### Answers
 
@@ -2606,6 +3014,10 @@ Google describes Hydrogen as a fast option for everyday coding and related workf
 
 A team wants a Claude model for capable, quick everyday writing. Which family does Anthropic position for that balance?
 
+### Hint
+
+Think of the Claude family that sits between the quick Haiku and the more demanding Opus.
+
 ### Answers
 
 - [ ] Opus
@@ -2626,6 +3038,10 @@ Anthropic describes Sonnet as balancing speed and intelligence.
 ### Question
 
 A designer needs several GPT-Image drafts during a call. Which option targets fast edits?
+
+### Hint
+
+A designer wants another variation before the call ends. Which image option is named for a quick burst of light?
 
 ### Answers
 
@@ -2648,6 +3064,10 @@ Flare is positioned for trying image changes quickly.
 
 You have a sentence about a train leaving a station. Which Google model can turn it into a video?
 
+### Hint
+
+The train should move in the result. Which Google family makes moving scenes?
+
 ### Answers
 
 - [x] Veo
@@ -2668,6 +3088,10 @@ Veo can turn a scene description into moving footage.
 ### Question
 
 Which Mistral model could finish a half-written function in your code editor?
+
+### Hint
+
+The next thing the editor needs is a line of code. Which model’s name suggests that specialty?
 
 ### Answers
 
@@ -2690,6 +3114,10 @@ Code completion is one of Codestral’s intended jobs.
 
 SAM 2 outlines the wrong dog after two dogs cross. What input would help correct its choice?
 
+### Hint
+
+Pause at the frame where the mix-up happened. How could you point out exactly which dog to follow?
+
 ### Answers
 
 - [ ] A new name for the video
@@ -2710,6 +3138,10 @@ A click on the right dog gives SAM 2 a fresh cue about which outline to track af
 ### Question
 
 Which Cohere model turns help articles into numbers you can compare by meaning?
+
+### Hint
+
+You need a reusable number list for each article before comparing them. What is that representation called?
 
 ### Answers
 
@@ -2732,6 +3164,10 @@ Embed turns content into vectors that software can compare.
 
 You plan to run Qwen3-8B on a laptop. Which spec matters most for loading it?
 
+### Hint
+
+A file may fit on disk but still be too large to use. Where do its weights need to fit while it runs?
+
 ### Answers
 
 - [ ] Screen size
@@ -2752,6 +3188,10 @@ Running model weights locally takes enough memory and compatible software.
 ### Question
 
 A school wants a Google model it can run offline. Which starting point fits?
+
+### Hint
+
+After disconnecting the network, what would need to be stored on the school’s own machine?
 
 ### Answers
 
@@ -2774,6 +3214,10 @@ Gemma weights are distributed for developers to run themselves.
 
 A lab wants DeepSeek's open-weight reasoning model for logic puzzles. Which release fits?
 
+### Hint
+
+Look for the reasoning release in DeepSeek’s family. Its name has an R followed by a number.
+
 ### Answers
 
 - [ ] Claude Sonnet
@@ -2794,6 +3238,10 @@ The DeepSeek-R1 card describes its reasoning model and released weights.
 ### Question
 
 Claude calls urgent mail “High”. Your app requires “Urgent”. What should the prompt supply?
+
+### Hint
+
+“High” and “Urgent” mean similar things to a person. How will the model know which spelling the app accepts?
 
 ### Answers
 
@@ -2816,6 +3264,10 @@ Listing “Urgent” among the allowed labels gives Claude the exact word the ap
 
 You show Claude a sample and a draft. It edits the sample. Which pair of labels helps?
 
+### Hint
+
+Give each piece of text a job. Which one shows what good writing looks like, and which one may change?
+
 ### Answers
 
 - [ ] Text A / Text B
@@ -2836,6 +3288,10 @@ You show Claude a sample and a draft. It edits the sample. Which pair of labels 
 ### Question
 
 Claude writes “Kindly furnish your receipt.” Which prompt makes the tone friendlier and clearer?
+
+### Hint
+
+Imagine saying “furnish your receipt” across a shop counter. What words would you use in person?
 
 ### Answers
 
@@ -2858,6 +3314,10 @@ Claude writes “Kindly furnish your receipt.” Which prompt makes the tone fri
 
 Claude copies a sample's old price into a fresh ad. Which instruction fixes that?
 
+### Hint
+
+Which part of yesterday’s ad is still useful as a pattern, and which fact has expired?
+
 ### Answers
 
 - [x] Match the style and use today's price
@@ -2878,6 +3338,10 @@ The sample shows Claude how the ad should sound. Today's price supplies the fact
 ### Question
 
 A model puts a town and postal code in one box. What should you change in its output format?
+
+### Hint
+
+Picture sorting contacts by postal code alone. Could you do that easily with the current single box?
 
 ### Answers
 
@@ -2900,6 +3364,10 @@ Separate fields can be read directly by the contact system.
 
 “Mint” is an app name in one line and an herb in another. What should you tell the model?
 
+### Hint
+
+Look at what “Mint” names in each sentence. Would someone expect the name on an app icon to change?
+
 ### Answers
 
 - [x] Keep the app name and translate the herb
@@ -2920,6 +3388,10 @@ Separate fields can be read directly by the contact system.
 ### Question
 
 Which model output turns a page of complaints into a useful summary?
+
+### Hint
+
+Which reply would tell the restaurant what kept going wrong across several reviews?
 
 ### Answers
 
@@ -2942,6 +3414,10 @@ The summary names the recurring problems and says how many reviews mention them.
 
 You want Claude to proofread a grant application. Which request protects your argument?
 
+### Hint
+
+If a sentence is already accurate but the model disagrees with it, should proofreading change its meaning?
+
 ### Answers
 
 - [x] Fix errors and keep my claims
@@ -2962,6 +3438,10 @@ Naming the allowed edit helps preserve the author’s meaning.
 ### Question
 
 Which model output lets you sort meeting tasks by owner?
+
+### Hint
+
+Imagine clicking “sort by owner” in a spreadsheet. Which piece of information needs its own column?
 
 ### Answers
 
@@ -2984,6 +3464,10 @@ A consistent row ties each owner to the right task.
 
 Gemini finds two “release” dates in your notes. What should you define first?
 
+### Hint
+
+Is “release” the date staff tested it or the date customers got access? Decide what the field means.
+
 ### Answers
 
 - [ ] Which team writes shorter notes
@@ -3004,6 +3488,10 @@ Release could mean a test rollout or public access. Defining the milestone tells
 ### Question
 
 A model sees a close-up of a cup. You ask where it sits on the shelf. What's missing?
+
+### Hint
+
+You can see the cup itself. What else would need to be in the frame to tell whether it is on the top shelf?
 
 ### Answers
 
@@ -3026,6 +3514,10 @@ The close-up shows the cup. A wider photo shows where that cup sits relative to 
 
 You want to search the words on a scanned poster. Which model would you try first?
 
+### Hint
+
+A scan is an image until a tool recognizes the letters. Which option specializes in that step?
+
 ### Answers
 
 - [ ] Cohere Rerank
@@ -3046,6 +3538,10 @@ Mistral OCR turns the printed words in a scan into text you can search.
 ### Question
 
 The model returns 12 from a row labeled “May”. You meant May's budget, not spending. What was unclear?
+
+### Hint
+
+With a finger on the May row, what second label would guide you to the correct cell?
 
 ### Answers
 
@@ -3068,6 +3564,10 @@ The model returns 12 from a row labeled “May”. You meant May's budget, not s
 
 You want the blue wall in a photo to turn green. Which model would you use?
 
+### Hint
+
+You already have the photo. Look for an image model that can edit a selected detail.
+
 ### Answers
 
 - [ ] Cohere Embed
@@ -3088,6 +3588,10 @@ GPT-Image Flare can edit an existing photo, including changing the color of a wa
 ### Question
 
 Gemini sees the fronts of two bags. You ask which has a back zipper. What should it request?
+
+### Hint
+
+Would the fronts look any different if one bag had a zipper on its back?
 
 ### Answers
 
@@ -3110,6 +3614,10 @@ The zipper would be on the side hidden from view. Back photos give Gemini the ev
 
 SAM 2 outlines a shoe for an image editor. What does the resulting mask identify?
 
+### Hint
+
+Imagine the editor applies red paint only inside the mask. Which part of the image would change color?
+
 ### Answers
 
 - [ ] The shoe's size
@@ -3130,6 +3638,10 @@ The mask records which pixels belong to the selected shoe, so the editor can lim
 ### Question
 
 Gemini needs to identify the green route on a transit map. Which input preserves that clue?
+
+### Hint
+
+If the map were photocopied in gray, what information linking the route to its name might disappear?
 
 ### Answers
 
@@ -3152,6 +3664,10 @@ The color shows which line is green. The map key connects that color to the rout
 
 Which input helps an image model draw your mascot in a new pose?
 
+### Hint
+
+What would show the model the mascot’s exact markings, even when its arms and legs move?
+
 ### Answers
 
 - [x] A clear reference of the mascot
@@ -3172,6 +3688,10 @@ The reference supplies distinctive features to preserve.
 ### Question
 
 Gemini reports six boxes from two photos. The same two boxes appear in both. What should it check?
+
+### Hint
+
+Imagine labeling each physical box with a sticker. Would the same sticker appear in both photos?
 
 ### Answers
 
@@ -3194,6 +3714,10 @@ Boxes visible in both photos can appear twice in a combined count. Matching thos
 
 A chart model reads 20% as 20 people. Which part of the chart did it miss?
 
+### Hint
+
+Look next to the scale. What tells you whether a bar measures people, percent, or dollars?
+
 ### Answers
 
 - [ ] The chart's date
@@ -3214,6 +3738,10 @@ The percent sign means the value is a share of a group. A headcount also require
 ### Question
 
 A transcript says “Speaker 2 will call.” Can the model name Speaker 2 from that label alone?
+
+### Hint
+
+“Speaker 2” separates a voice from the others. What evidence would connect that voice to an actual person?
 
 ### Answers
 
@@ -3236,6 +3764,10 @@ A transcript says “Speaker 2 will call.” Can the model name Speaker 2 from t
 
 A museum has a script ready to record. Which Google model converts it to a voice track?
 
+### Hint
+
+The museum already has the words. Look for the model name whose initials mean “text to speech.”
+
 ### Answers
 
 - [x] Gemini 3.8 Flash TTS
@@ -3256,6 +3788,10 @@ TTS stands for text-to-speech. Gemini 3.8 Flash TTS takes the written script and
 ### Question
 
 An audio model hears barking but no speech. Which caption fits the evidence?
+
+### Hint
+
+Which caption could a listener support without seeing what the animal looks like?
 
 ### Answers
 
@@ -3278,6 +3814,10 @@ Barking is audible evidence. The sound alone does not reveal what the dog wants 
 
 A video model spots a finish-line crossing. What should it return so you can replay it?
 
+### Hint
+
+If you wanted a video player to jump straight to the crossing, what value would you type?
+
 ### Answers
 
 - [ ] Only the runner's name
@@ -3298,6 +3838,10 @@ A timestamp locates the event in the recording.
 ### Question
 
 You want soft music under a bedtime story. Which model family makes music from a brief?
+
+### Hint
+
+You need something people can listen to under the narration. Which family specializes in composing it?
 
 ### Answers
 
@@ -3320,6 +3864,10 @@ Lyria generates music from a description. A brief can specify the instruments, p
 
 A Veo clip shows a bus driving past a still camera. You want to travel with it. What should you add?
 
+### Hint
+
+Whose movement is missing from the description, the bus’s or the camera’s?
+
 ### Answers
 
 - [ ] Make the bus go faster
@@ -3340,6 +3888,10 @@ Tracking beside the bus makes the camera travel with it, keeping the moving bus 
 ### Question
 
 You interrupt a voice model mid-answer. Which behavior shows it can take turns live?
+
+### Hint
+
+Keep speaking while the model talks. What would a good conversation partner do when you take a turn?
 
 ### Answers
 
@@ -3362,6 +3914,10 @@ A live voice model can detect your interruption, pause its reply, and listen to 
 
 A French voice note needs English text. What must the audio model do beyond hearing the words?
 
+### Hint
+
+Writing down the French words would still leave the listener with French. What further change is needed?
+
 ### Answers
 
 - [ ] Speak them faster
@@ -3382,6 +3938,10 @@ The output language changes as well as the medium.
 ### Question
 
 A speech model gives you every word of a film. What must it add for subtitles?
+
+### Hint
+
+The viewer must see each line when it is spoken. What information is missing from plain text?
 
 ### Answers
 
@@ -3404,6 +3964,10 @@ Timing connects each line to the right moment.
 
 You want a model to describe a silent dance rehearsal. Which input contains the evidence?
 
+### Hint
+
+With the sound turned off, where would you look to see the steps and their order?
+
 ### Answers
 
 - [ ] An empty audio track
@@ -3424,6 +3988,10 @@ The frames contain evidence even when there is no sound.
 ### Question
 
 A model knows a zoo's usual hours. You ask about a holiday. Which ability would help most?
+
+### Hint
+
+What source could tell you that the usual opening time changes on this particular date?
 
 ### Answers
 
@@ -3446,6 +4014,10 @@ A current notice can account for holiday exceptions.
 
 A company adds a private repair manual after Claude was trained. How can Claude use it?
 
+### Hint
+
+The manual was written later. How could the model read the right paragraph while answering today?
+
 ### Answers
 
 - [ ] Ask for a longer answer
@@ -3466,6 +4038,10 @@ File search can bring the manual's relevant page into Claude's current request, 
 ### Question
 
 Claude quotes an expired policy after searching your files. What should you inspect first?
+
+### Hint
+
+Imagine reading over the model’s shoulder. Which version of the policy was put in front of it?
 
 ### Answers
 
@@ -3488,6 +4064,10 @@ A model can faithfully repeat outdated information if that is what search found.
 
 Gemini sees a shoe in a catalog photo. What would establish that a pair is available to buy?
 
+### Hint
+
+A picture can remain in a catalog after the last pair sells. What record would settle whether you can order your size?
+
 ### Answers
 
 - [ ] A longer product name
@@ -3508,6 +4088,10 @@ A catalog photo identifies the shoe. The inventory system holds the available qu
 ### Question
 
 Claude sends a calculator four values for three bills. It included the total. What should it remove?
+
+### Hint
+
+If the three individual bills are already listed, what would happen if you added their sum again?
 
 ### Answers
 
@@ -3530,6 +4114,10 @@ The total already includes all three bills. Counting it as a fourth bill would c
 
 A model quotes a museum price from an old blog. What lookup would check today's adult fare?
 
+### Hint
+
+Which page could a visitor use to buy today’s adult ticket at the actual price?
+
 ### Answers
 
 - [ ] Another old blog
@@ -3550,6 +4138,10 @@ The museum's own ticket page gives the adult rate for the date you plan to visit
 ### Question
 
 A booking tool requires date, time, and party size. The model has “Friday at noon.” What's missing?
+
+### Hint
+
+Imagine calling the restaurant with that request. What would they need to know to choose a table?
 
 ### Answers
 
@@ -3572,6 +4164,10 @@ Availability depends on the number of seats needed.
 
 What should a handbook model give alongside “You have ten days to appeal”?
 
+### Hint
+
+If an employee asks “Where does it say that?”, what could take them straight to the rule?
+
 ### Answers
 
 - [x] The section that states the ten-day rule
@@ -3592,6 +4188,10 @@ A location and passage make the answer traceable.
 ### Question
 
 Keyword search misses “the screen froze” in an article called “Fix an unresponsive display.” What should you try?
+
+### Hint
+
+“Froze” and “unresponsive” describe the same problem using different words. What could connect the two?
 
 ### Answers
 
@@ -3614,6 +4214,10 @@ Keyword search misses “the screen froze” in an article called “Fix an unre
 
 Search found six help pages. Which model can rank them by relevance to your question?
 
+### Hint
+
+All six pages have already been found. Which tool would move the strongest match to the top?
+
 ### Answers
 
 - [ ] Whisper
@@ -3634,6 +4238,10 @@ Reranking compares candidates with the user’s question.
 ### Question
 
 Your model receives the same receipt twice in one prompt. Which edit reduces what it must read?
+
+### Hint
+
+Look for two copies of the same information. Would removing one change any facts the model needs?
 
 ### Answers
 
@@ -3656,6 +4264,10 @@ Removing duplicate content reduces what the model must read.
 
 A model answers from a short excerpt but misses a linked exception. What should retrieval add?
 
+### Hint
+
+Which part of the handbook would change the answer for a person who meets the exception?
+
 ### Answers
 
 - [ ] A longer answer limit
@@ -3676,6 +4288,10 @@ The linked passage may change how the rule applies. Retrieving it gives the mode
 ### Question
 
 Claude stops at chapter 6 of 10. Its log says “output limit reached.” What should you increase?
+
+### Hint
+
+The log tells you where the model ran out of space. Was it reading the prompt or writing its response?
 
 ### Answers
 
@@ -3698,6 +4314,10 @@ The model ran out of room for its answer.
 
 You have 900 separate tickets for Claude to classify by morning. Which feature fits?
 
+### Hint
+
+The tickets can be handled independently and nobody needs each result right away. How could you send them together?
+
 ### Answers
 
 - [ ] Text-to-speech
@@ -3718,6 +4338,10 @@ Each ticket can be labeled independently. Claude's message batches let the team 
 ### Question
 
 Each request to Claude starts with the same manual. Which part is a good prompt-cache candidate?
+
+### Hint
+
+Which block of text stays exactly the same when the next customer asks a different question?
 
 ### Answers
 
@@ -3740,6 +4364,10 @@ The manual forms an identical opening to each request, which Claude can reuse th
 
 Which model feature lets a reader see the opening words before the whole answer is ready?
 
+### Hint
+
+Think of seeing the first line while the model is still writing the last one.
+
 ### Answers
 
 - [ ] Batch processing
@@ -3760,6 +4388,10 @@ Streaming delivers the first part as soon as it is available.
 ### Question
 
 A model API allows five calls per fixed minute. Four have been sent. How many more fit now?
+
+### Hint
+
+Picture five boxes for this minute. Four already have a check mark. How many are empty?
 
 ### Answers
 
@@ -3782,6 +4414,10 @@ Four of the five calls have been used. One more call fits before the minute rese
 
 A model charges 1 credit to read your prompt and 2 to write the reply. What's the total?
 
+### Hint
+
+Think of two lines on a receipt, one for reading and one for writing. What would the bill show?
+
 ### Answers
 
 - [ ] 4 credits
@@ -3802,6 +4438,10 @@ Add the two charges for this request. Reading costs 1 credit and writing costs 2
 ### Question
 
 Sonnet opens every sports result with a long introduction. Which prompt gets the score to fans sooner?
+
+### Hint
+
+Imagine a fan reads only the first line. What information should that line contain?
 
 ### Answers
 
@@ -3824,6 +4464,10 @@ Putting the score first lets fans see the result as soon as the reply starts.
 
 Flash-Lite tags tickets well but misses linked clues. Which model family is designed for a reasoning trial?
 
+### Hint
+
+Try a family built for working through several connected clues. Which DeepSeek name signals reasoning?
+
 ### Answers
 
 - [ ] Cohere Embed
@@ -3844,6 +4488,10 @@ DeepSeek-R1 is designed for reasoning tasks such as working through clues that d
 ### Question
 
 Your app accepts only yes or no. What rule should a model use for the answer field?
+
+### Hint
+
+Anything extra will fail the app’s check. What exact values is the field allowed to contain?
 
 ### Answers
 
@@ -3866,6 +4514,10 @@ A fixed set of values limits the model to choices the form accepts.
 
 Gemini reads “0” for Monday and a blank for Tuesday. Which day has a recorded count?
 
+### Hint
+
+An empty register and a register with a written zero mean different things. Which day has an entry?
+
 ### Answers
 
 - [ ] Tuesday only
@@ -3886,6 +4538,10 @@ Zero is a known amount. Missing means the amount was not supplied.
 ### Question
 
 You want a model to return toppings an app can count. Which format fits?
+
+### Hint
+
+Imagine counting olives, onions, and peppers in code. Could your app count the entries directly?
 
 ### Answers
 
@@ -3908,6 +4564,10 @@ Separate entries can be counted and processed individually.
 
 One OCR model guesses unclear digits. Another flags them. Which feature helps a clerk find codes to review?
 
+### Hint
+
+A confident-looking wrong digit can slip past a clerk. What would draw their eye to the place that needs checking?
+
 ### Answers
 
 - [ ] A total count of all tickets
@@ -3928,6 +4588,10 @@ Flagging an uncertain digit tells the clerk exactly where to compare the code wi
 ### Question
 
 A table continues on page two without column titles. Which pages should a reading model see?
+
+### Hint
+
+When the second page says “42,” where could you find the heading that tells you what 42 means?
 
 ### Answers
 
@@ -3950,6 +4614,10 @@ The earlier page tells you what each later column means.
 
 A model must return July 4, 2027 as year-month-day. Which answer fits?
 
+### Hint
+
+The format starts with four digits for the year and uses two digits for both smaller parts.
+
 ### Answers
 
 - [ ] 04-07-2027
@@ -3970,6 +4638,10 @@ The year comes first, followed by the two-digit month and day. July 4 becomes 07
 ### Question
 
 Claude writes “Lena promised to help” from “Lena offered to try.” What did the model change?
+
+### Hint
+
+Could Lena still try and fail to help? Which version leaves that possibility open?
 
 ### Answers
 
@@ -3992,6 +4664,10 @@ Offering to try leaves the outcome open. Calling it a promise makes Lena's commi
 
 You need a model to copy a checklist without changing the sequence. What should you ask for?
 
+### Hint
+
+Picture using the copy to assemble something. What part of the original order matters for that job?
+
 ### Answers
 
 - [x] Every numbered step in source order
@@ -4012,6 +4688,10 @@ Order can be part of the procedure you need to preserve.
 ### Question
 
 Ari asks who can print badges. Bo says “I can.” Which owner should the model record?
+
+### Hint
+
+Who asked for a volunteer, and who actually volunteered?
 
 ### Answers
 
@@ -4034,6 +4714,10 @@ Bo volunteers to print the badges. Ari's question invites someone to take the ta
 
 Mistral OCR reads “February 30.” Which check tests whether the date itself is possible?
 
+### Hint
+
+Even if every letter was copied correctly, could that date occur in any February?
+
 ### Answers
 
 - [x] Check it against a calendar
@@ -4054,6 +4738,10 @@ February has at most 29 days. A calendar check catches the error even if OCR cop
 ### Question
 
 Yesterday and today an app used “latest”. Its answers changed. What should you compare first?
+
+### Hint
+
+“Latest” is a label that can move. Which exact release did it point to each day?
 
 ### Answers
 
@@ -4076,6 +4764,10 @@ A “latest” alias can point to different versions over time. The version behi
 
 You find the Codestral model card. Which section explains why you'd try it in a code editor?
 
+### Hint
+
+A code editor is a particular place to use a model. Which part of the card describes the jobs it was built for?
+
 ### Answers
 
 - [ ] Release date
@@ -4096,6 +4788,10 @@ The intended uses section explains what the maker designed the model to do. Code
 ### Question
 
 The Claude version behind your help desk will retire. How should you evaluate its replacement?
+
+### Hint
+
+What examples from yesterday’s support queue could you give to both versions and score the same way?
 
 ### Answers
 
@@ -4118,6 +4814,10 @@ Running both versions on the same help tickets shows whether the replacement sti
 
 Your Llama Instruct answer uses the requested table. What has that demonstrated?
 
+### Hint
+
+Look at the specific instruction you can verify by looking at the layout of the reply.
+
 ### Answers
 
 - [ ] It searched the web
@@ -4138,6 +4838,10 @@ Producing the requested table shows that Llama followed the format instruction. 
 ### Question
 
 Gemini Flash TTS turns text into speech. Which kiosk task fits?
+
+### Hint
+
+The kiosk already knows the next number. What could its speakers do with the written number?
 
 ### Answers
 
@@ -4160,6 +4864,10 @@ Flash TTS takes a written ticket number and turns it into speech the kiosk can p
 
 Your team uses Qwen for English help tickets. Which test tells you whether to use it for Polish too?
 
+### Hint
+
+Think about the language of the customers whose experience you want to predict. Which tickets should appear in the trial?
+
 ### Answers
 
 - [ ] Translate its English scorecard
@@ -4180,6 +4888,10 @@ Scoring Polish replies on real support requests tests whether Qwen can handle th
 ### Question
 
 A caller speaks Spanish. A listener needs live spoken English. Which model is built for this?
+
+### Hint
+
+You need to change the language while keeping a live conversation going. Which name describes both jobs?
 
 ### Answers
 
@@ -4202,6 +4914,10 @@ OpenAI lists a realtime translation model for streaming speech-to-speech transla
 
 Your team tests Neon and Carbon on the same puzzles. Carbon solves more within your time limit. Which fits this job?
 
+### Hint
+
+Use the result for your own puzzles. Which model met the deadline and got more of them right?
+
 ### Answers
 
 - [ ] Both must perform equally
@@ -4222,6 +4938,10 @@ In this trial, Carbon solves more of the team's puzzles before time runs out.
 ### Question
 
 A tablet has limited memory. Why try a smaller Gemma model first?
+
+### Hint
+
+Before checking a model’s speed, what has to fit in the tablet for it to run at all?
 
 ### Answers
 
@@ -4244,6 +4964,10 @@ Smaller model files can be easier to fit on available hardware.
 
 You want to share modified model weights. Where should you look for permission?
 
+### Hint
+
+The files can be edited technically. Which document tells you whether you may give the edited files to someone else?
+
 ### Answers
 
 - [ ] A user's review
@@ -4264,6 +4988,10 @@ The license governs permitted redistribution and conditions.
 ### Question
 
 Claude and Gemini extract different dates from “Draft Tuesday, final Friday.” Which date should count for the final?
+
+### Hint
+
+Follow the label attached to each day. Which one marks the finished version?
 
 ### Answers
 
@@ -4286,6 +5014,10 @@ Tuesday is the deadline for the draft. The word “final” links the requested 
 
 Most travelers ask a model about delays. Which test mix best reflects its job?
 
+### Hint
+
+Imagine sampling a typical day of travel questions. What kind would appear often, and what else would still show up?
+
 ### Answers
 
 - [ ] Repeat one easy delay question
@@ -4306,6 +5038,10 @@ Including common delay questions and a mix of other requests makes the test refl
 ### Question
 
 Model A fits a phone alert but gives the wrong gate. Model B is accurate but too long. Which passes both checks?
+
+### Hint
+
+Test each model twice on paper. Is its gate correct, and does its answer fit the alert?
 
 ### Answers
 
@@ -4328,6 +5064,10 @@ A gives the wrong gate. B exceeds the length limit. A passing alert has to name 
 
 Mistral OCR reads 48. A second model reads 84. What should settle the total?
 
+### Hint
+
+Rather than voting between the two readings, where could you see the number the customer was charged?
+
 ### Answers
 
 - [ ] The larger amount
@@ -4348,6 +5088,10 @@ The bill is the source of the total. Comparing both readings with the printed di
 ### Question
 
 Model A describes the lobby. Model B also locates the ramp you asked for. Both are accurate. Which better answers you?
+
+### Hint
+
+What location did you ask the model to point out? Check whether each answer actually gives it.
 
 ### Answers
 
@@ -4370,6 +5114,10 @@ B tells the reader where to find the ramp. An accurate description of the lobby 
 
 The only source says “A demo is planned.” Which model summary adds an unsupported date?
 
+### Hint
+
+Underline the time information in the original sentence. Could you recover a weekday from those words?
+
 ### Answers
 
 - [ ] There are plans for a demo.
@@ -4390,6 +5138,10 @@ The source says the demo is planned but gives no day. Adding Friday introduces a
 ### Question
 
 You want a model to say when an answer is missing. Which test should you include?
+
+### Hint
+
+Does your test ever ask for a fact that genuinely isn’t in the material? What should happen on that example?
 
 ### Answers
 
@@ -4412,6 +5164,10 @@ Missing information gives the bot a chance to show appropriate uncertainty.
 
 Haiku and Sonnet both pass your chat test. Haiku starts in 1 second, Sonnet in 3. What favors Haiku?
 
+### Hint
+
+Imagine pressing Send and waiting for the first word. Which difference would you actually notice?
+
 ### Answers
 
 - [ ] Proof that it handles harder questions
@@ -4432,6 +5188,10 @@ Both models meet the quality target in this trial. Haiku starts two seconds soon
 ### Question
 
 One model scores higher after you give it easier questions. What should you do before naming a winner?
+
+### Hint
+
+If two runners race over different distances, what would they need to do before comparing times?
 
 ### Answers
 
@@ -4454,6 +5214,10 @@ Easier questions could explain the higher score. Testing both models on the same
 
 You compare two summary models. What should reviewers agree on first?
 
+### Hint
+
+Give two reviewers the same summary. What shared list would help them judge whether something important is missing?
+
 ### Answers
 
 - [ ] Which answer should win
@@ -4474,6 +5238,10 @@ Shared criteria give reviewers a consistent target.
 ### Question
 
 You ask a model to fit lunch between trains. It knows the train times. What else does it need?
+
+### Hint
+
+Draw the gap between the two trains. Which activities besides eating must fit inside that gap?
 
 ### Answers
 
@@ -4496,6 +5264,10 @@ The train times define the available gap. The model also needs the time spent wa
 
 On July 10 you ask Claude about a July 1 message saying “in two days.” What date did the writer mean?
 
+### Hint
+
+Put your finger on the day the original message was written, then move forward two days.
+
 ### Answers
 
 - [ ] July 12
@@ -4516,6 +5288,10 @@ The writer counted from July 1. Two days later is July 3, regardless of when Cla
 ### Question
 
 A vision model calls a shiny ring “silver.” What evidence would confirm the metal?
+
+### Hint
+
+The photo shows color and shine. What record would tell you what the ring is made of?
 
 ### Answers
 
@@ -4538,6 +5314,10 @@ Similar-looking materials may need a label or specification to distinguish them.
 
 Gemini finds a flight through a search tool. What would justify its saying “ticket issued”?
 
+### Hint
+
+A flight listing can appear before anyone pays. What event would create a ticket for this traveler?
+
 ### Answers
 
 - [ ] A second search result
@@ -4558,6 +5338,10 @@ A search result shows a flight is listed. A successful purchase confirmation giv
 ### Question
 
 The menus swap the order of soup and salad. What should Gemini match before comparing prices?
+
+### Hint
+
+The first row in one menu may be the second row in the other. What identifies the same order on both?
 
 ### Answers
 
@@ -4580,6 +5364,10 @@ Match the same dish and portion on both menus before comparing its prices. A row
 
 Claude retrieves a Paris-only rule for a Rome office worker. Which change would help it answer?
 
+### Hint
+
+The employee’s office determines which rule applies. What location should the next search include?
+
 ### Answers
 
 - [ ] Translate the Paris rule into Italian
@@ -4600,6 +5388,10 @@ Office location determines which rule applies here. A policy covering Rome can s
 ### Question
 
 GPT-Image makes a poster that says “June 31.” What should you check before another edit?
+
+### Hint
+
+A calendar can tell you the printed day is impossible. Who or what tells you the day the organizer actually chose?
 
 ### Answers
 

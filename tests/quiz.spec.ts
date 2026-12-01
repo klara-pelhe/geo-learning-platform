@@ -112,6 +112,8 @@ for (const [levelIndex, { id: level }] of levels.entries()) {
     for (const [index, decision] of bonus.decisions.entries()) {
       const last = index === bonus.decisions.length - 1;
       await expect(modal.getByText(`Decision ${index + 1} of 5`)).toBeVisible();
+      await modal.getByRole("button", { name: "Show hint" }).click();
+      await expect(modal.getByText(decision.hint, { exact: true })).toBeVisible();
       await expect(modal.getByText("Best answer:")).toBeHidden();
       if (decision.clue) {
         await expect(modal.getByText(decision.clue, { exact: true })).toBeVisible();
@@ -816,15 +818,15 @@ test("setup, sessions, and results fit small and medium screens", async ({
   }
 });
 
-test("learners can reveal a hint before answering and continue to a question without one", async ({ page }) => {
-  const pool = getQuestions("beginner").filter((item) => item.topic.startsWith("SEO"));
-  const first = pool.find((item) => item.hint)!;
-  const second = pool.find((item) => !item.hint)!;
+test("an Intermediate Mixed question shows its hint after selection and the next hint starts closed", async ({ page }) => {
+  const pool = getQuestions("intermediate").filter((item) => getModeTopics("mixed").includes(item.topic));
+  const first = pool.find((item) => item.id === "intermediate-language")!;
+  const second = pool.find((item) => item.id !== first.id)!;
   const questionIds = [first, second, ...pool.filter((item) => item !== first && item !== second)]
     .slice(0, 15)
     .map((item) => item.id);
-  await seed(page, "beginner", {
-    beginner: attempt("beginner", "seo", {
+  await seed(page, "intermediate", {
+    intermediate: attempt("intermediate", "mixed", {
       quizLength: 15,
       questionIds,
       answers: questionIds.map(() => null),
@@ -838,11 +840,13 @@ test("learners can reveal a hint before answering and continue to a question wit
   const show = dialog.getByRole("button", { name: "Show hint" });
   const check = dialog.getByRole("button", { name: "Check answer" });
   await expect(clue).toBeHidden();
+  await expect(check).toBeDisabled();
+  const choice = dialog.getByRole("radio", { name: first.options[3], exact: true });
+  await choice.click();
   await show.focus();
   await page.keyboard.press("Enter");
   await expect(clue).toBeVisible();
-  await expect(check).toBeDisabled();
-  await dialog.getByRole("radio", { name: first.options[first.correct], exact: true }).click();
+  await expect(choice).toBeChecked();
   await dialog.getByRole("button", { name: "Hide hint" }).click();
   await expect(clue).toBeHidden();
   await check.click();
@@ -850,7 +854,9 @@ test("learners can reveal a hint before answering and continue to a question wit
   await expect(show).toHaveCount(0);
   await dialog.getByRole("button", { name: "Next question" }).click();
   await expect(dialog.getByRole("heading", { name: second.prompt })).toBeVisible();
-  await expect(show).toHaveCount(0);
+  await expect(show).toHaveAttribute("aria-expanded", "false");
+  await show.click();
+  await expect(dialog.getByText(second.hint!, { exact: true })).toBeVisible();
 });
 
 test("long quiz text stays readable and fits the dialog on narrow screens", async ({

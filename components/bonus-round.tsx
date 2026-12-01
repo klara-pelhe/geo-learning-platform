@@ -3,6 +3,7 @@
 import { useRef, useState } from "react";
 import { ArrowRight, Check, Lightbulb, Sparkles, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { QuestionHint } from "@/components/question-hint";
 import {
   Dialog,
   DialogClose,
@@ -134,6 +135,9 @@ export function BonusRound({ progress }: { progress: QuizProgress }) {
                   </div>
                 )}
                 <h3 ref={heading} tabIndex={-1}>{decision.prompt}</h3>
+                <div className="question-guidance">
+                  <QuestionHint key={decision.prompt} text={decision.hint} />
+                </div>
                 <RadioGroup
                   key={index}
                   aria-label={decision.prompt}

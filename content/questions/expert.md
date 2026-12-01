@@ -14,6 +14,10 @@ Mark exactly one answer with `[x]`. See [the editing guide](README.md) for examp
 
 Two reliable studies disagree about AI search. What should you compare first?
 
+### Hint
+
+One study might count links and another might count names. Before comparing percentages, could both teams have observed the same event?
+
 ### Answers
 
 - [x] Their participants, dates, methods, and conclusions
@@ -38,6 +42,10 @@ Check that both studies measured the same outcome. Compare the platforms, prompt
 ### Question
 
 Which project gives your site new evidence of its own?
+
+### Hint
+
+Which project would produce a finding that nobody could have copied from an existing article?
 
 ### Answers
 
@@ -64,6 +72,10 @@ Say you want to know how often AI answers link to repair guides. Run the same re
 
 Your review recommends a tool that deletes records after 30 days. Some buyers must keep records longer. What should you change?
 
+### Hint
+
+Imagine the buyer reads only the sentence saying “We recommend this tool.” Which detail could reverse their decision?
+
 ### Answers
 
 - [ ] Shorten the review by dropping the retention limit
@@ -88,6 +100,10 @@ Try 'A good fit if you can delete records after 30 days.' Then explain who needs
 ### Question
 
 A company pays for a study about its own AI visibility tool. How should you judge the results?
+
+### Hint
+
+Would a reader know both how the tests were chosen and who benefited if the tool won?
 
 ### Answers
 
@@ -114,6 +130,10 @@ Suppose a study reports a 30% gain. Check which questions it tested and whether 
 
 A report you cite changes a key figure from 40% to 25%. What should you check?
 
+### Hint
+
+Find a sentence in your article that relied on 40%. Would you still write it after seeing 25%?
+
 ### Answers
 
 - [x] Your claims that use the figure and the report's new date and version
@@ -138,6 +158,10 @@ Find every page that used the 40% figure. Check whether the new figure covers th
 ### Question
 
 Five customers say they got more leads from AI referrals. What can you conclude?
+
+### Hint
+
+Imagine 95 other customers never spoke to the researchers. Whose experience can those five stories describe?
 
 ### Answers
 
@@ -164,6 +188,10 @@ A vendor might publish five success stories from 200 customers. Some of the othe
 
 A site plans 1,000 AI-assisted expert articles each month. What quality check matters most?
 
+### Hint
+
+Pick one of the thousand pages at random. How would you know a reader needed it and could trust it?
+
 ### Answers
 
 - [ ] Only a minimum word count
@@ -188,6 +216,10 @@ Set a review standard that applies to every article. Verify whether each page se
 ### Question
 
 Citations rose after a table update, but only edited pages were tracked. Which headline fits the evidence?
+
+### Hint
+
+Suppose unedited pages also gained citations that week. Did this test collect anything that would let you find out?
 
 ### Answers
 
@@ -214,6 +246,10 @@ The before-and-after pattern establishes when citations changed. Other events du
 
 One answer is split across several thin pages. What should the editor consider?
 
+### Hint
+
+Try answering the reader’s question using just one of the pages. Where do they have to click away to finish the task?
+
 ### Answers
 
 - [x] Combine overlapping pages into useful, complete answers
@@ -238,6 +274,10 @@ Map the pages to the questions they actually answer. Combine fragments when read
 ### Question
 
 Your site explains how to format a spreadsheet and how much money to set aside for tax. Which advice needs more review?
+
+### Hint
+
+Think about what happens if a reader follows the wrong advice in each case. Which mistake costs more to undo?
 
 ### Answers
 
@@ -264,6 +304,10 @@ A bad formatting tip may waste a few minutes. A bad tax estimate could leave som
 
 Ten articles repeat a statistic from the same press release. Is that ten separate checks of the statistic?
 
+### Hint
+
+Trace the footnotes backward. How many groups actually collected the figure?
+
 ### Answers
 
 - [ ] Yes, ten separate studies
@@ -288,6 +332,10 @@ Trace the statistic in each article back to its origin. If they all quote one pr
 ### Question
 
 A vendor rewrites pages to suit the exact questions in its test. Why might a higher score be misleading?
+
+### Hint
+
+Imagine a customer phrases the same problem in a way the vendor never tested. What evidence do you have about that case?
 
 ### Answers
 
@@ -314,6 +362,10 @@ Suppose a page is tuned for 'best invoicing app for freelancers.' Test it with a
 
 AI combines two product descriptions and invents a feature. What page edit could help?
 
+### Hint
+
+Try copying a feature sentence without its heading. Would someone still know which model has that feature?
+
 ### Answers
 
 - [x] State clearly which features belong to each product
@@ -338,6 +390,10 @@ Tie each feature to the exact product, plan, or version that supports it. Use pr
 ### Question
 
 You want AI search users to find a customer survey. What should go on the public page?
+
+### Hint
+
+What could a reader learn from group totals without seeing any one customer’s answers?
 
 ### Answers
 
@@ -364,6 +420,10 @@ You might publish that 60% of 200 customers chose email support. Explain how you
 
 Your report says 'AI visibility rose' and uses that phrase for brand mentions, source links, and leads. How can you make it clearer?
 
+### Hint
+
+Could you get a source link without a lead? Decide what event each number actually counted.
+
 ### Answers
 
 - [ ] Combine all three without defining the score
@@ -388,6 +448,10 @@ An answer can name your brand without linking to it. It can link to your guide w
 ### Question
 
 AI links to the specs for two versions of the same product. How can the pages prevent confusion?
+
+### Hint
+
+Imagine saving a link to last year’s model. What on the page would tell you that newer specifications exist?
 
 ### Answers
 
@@ -414,6 +478,10 @@ Version 1 may hold 50 files while version 2 holds 200. Put the version beside th
 
 You translate a GEO report that uses a survey from another country. What should readers know about the survey?
 
+### Hint
+
+The language changed, but did the people who answered the survey change?
+
 ### Answers
 
 - [x] Who took part in the survey and where they lived
@@ -438,6 +506,10 @@ Name the country, respondents, and survey period near the translated result. Exp
 ### Question
 
 A GEO team is rewarded only for getting citations. What else should it track?
+
+### Hint
+
+A confidently wrong citation still earns a point under this reward. What would reveal the problem?
 
 ### Answers
 
@@ -464,6 +536,10 @@ Pair citation counts with checks of how accurately a source was used. Track whet
 
 A test measures how fast a tool opens its logo screen. Customers care about how fast it finishes their work. What would make the test more useful?
 
+### Hint
+
+Start the stopwatch when the customer begins their job. At what point would the customer say “done”?
+
 ### Answers
 
 - [ ] Keep the test because the data is new
@@ -488,6 +564,10 @@ A video editor might open quickly and take a long time to export. Time a typical
 ### Question
 
 An AI answer often cites your setup guide. How do you keep the guide accurate as the product changes?
+
+### Hint
+
+Who would notice that the steps stopped working on the day a product update ships?
 
 ### Answers
 
@@ -514,6 +594,10 @@ Say a product update moves the export button. The guide owner can check the step
 
 Google has indexed your report, but your settings block all text previews. What must you allow for the report to qualify as a link in Google's AI answers?
 
+### Hint
+
+Indexing gets the page into search. Which separate permission would let Google show some of its text?
+
 ### Answers
 
 - [x] A short text preview in Search
@@ -538,6 +622,10 @@ A page can be in Google's index while a nosnippet rule blocks its text preview. 
 ### Question
 
 Redirects, sitemap entries, and canonical tags each point to different versions of the same report. How should you fix this?
+
+### Hint
+
+Follow each of the three signals as if it were a signpost. Do they send you to the same destination?
 
 ### Answers
 
@@ -564,6 +652,10 @@ Choose a preferred URL that serves the complete report. Point redirects and dupl
 
 Anyone with the link can open a confidential report, even though it uses noindex. How should you protect it?
 
+### Hint
+
+Imagine forwarding the link to someone outside the company. What would actually stop them opening it?
+
 ### Answers
 
 - [ ] A robots.txt block as its only protection
@@ -588,6 +680,10 @@ Require authentication and grant access only to approved users. Check that the u
 ### Question
 
 Your server sends a page saying the product supports 50 users. After JavaScript runs, it says 100. What should you fix?
+
+### Hint
+
+Open the page before and after its scripts run. What should the buyer be able to trust in both views?
 
 ### Answers
 
@@ -614,6 +710,10 @@ Find where each version gets the user limit. Use the same verified number in bot
 
 You block Google-Extended and still see your site in Google's AI search answers. Why?
 
+### Hint
+
+Look at the name and purpose of the control you changed. Does it govern the service where the link appeared?
+
 ### Answers
 
 - [x] Google Search has separate controls for its AI features
@@ -638,6 +738,10 @@ Use Googlebot rules to manage crawling for Google Search. Check the Search contr
 ### Question
 
 You want to hide one paragraph from Google text previews on one page and block all text previews for another. Which rules fit?
+
+### Hint
+
+Think about the size of what you want to protect in each case. A paragraph and a whole page need different scopes.
 
 ### Answers
 
@@ -664,6 +768,10 @@ For one paragraph, put it in a supported element such as a span with data-nosnip
 
 After a site move, a link in an AI answer sends readers to a missing report. What should you do first?
 
+### Hint
+
+Test the address in the AI answer as if you had saved it in an old email. Where should it take you today?
+
 ### Answers
 
 - [ ] Publish another report on a related topic
@@ -688,6 +796,10 @@ Say the report moved from /research to /reports. Match its old address to its ne
 ### Question
 
 Your browser gets 200 OK, but a verified crawler gets a cached 403. What should you check?
+
+### Hint
+
+The page works for you, so what changes when the requester is a crawler or receives a cached copy?
 
 ### Answers
 
@@ -714,6 +826,10 @@ Compare the browser and verified crawler requests across the security and cachin
 
 Your menus link to copies of a report, and nothing links to your preferred URL. What should you change?
 
+### Hint
+
+Follow the report link in the main menu. Does it take visitors to the address you want search engines to favor?
+
 ### Answers
 
 - [x] Internal links and canonical tags should point to the preferred URL
@@ -738,6 +854,10 @@ Make the preferred report URL discoverable from related pages and menus. Point d
 ### Question
 
 You want Google to index a page, but the server sends noindex and JavaScript removes it later. What's the safest fix?
+
+### Hint
+
+Think about a crawler that acts on the first response. Where must the instruction be correct for that crawler?
 
 ### Answers
 
@@ -764,6 +884,10 @@ Remove noindex from the initial response for pages intended to be indexed. Check
 
 A PDF has an X-Robots-Tag: noindex header; its linking page does not. What does the header apply to?
 
+### Hint
+
+Which file was the server sending when it attached that header?
+
 ### Answers
 
 - [ ] Every page on the website
@@ -788,6 +912,10 @@ The X-Robots-Tag directive applies to the response that carries it. In this case
 ### Question
 
 A page gives Google two preview rules, max-snippet:50 and nosnippet. Which one takes effect?
+
+### Hint
+
+One rule permits up to 50 characters. How many characters could Google show while also obeying the other rule?
 
 ### Answers
 
@@ -814,6 +942,10 @@ Google applies the more restrictive instruction when applicable preview rules co
 
 The live URL test shows your fix, but Google still has the old page in its index. What can you report?
 
+### Hint
+
+Which view did you check today, and which view records a visit made before the fix?
+
 ### Answers
 
 - [x] The live page is fixed; the indexed copy is still old
@@ -838,6 +970,10 @@ State that the live test shows the corrected content or directive. Record that t
 ### Question
 
 One public page names a customer. Its canonical tag points to a copy that removes the name. Can someone still read the original?
+
+### Hint
+
+Try opening the original address directly. What part of the setup would require the visitor to sign in?
 
 ### Answers
 
@@ -864,6 +1000,10 @@ Open the original address directly to check what a visitor sees. Remove the name
 
 On a phone, your report loads its findings only after someone taps 'Show results.' What should you test?
 
+### Hint
+
+Put the phone down after the page opens. Are the findings already there before anyone touches the screen?
+
 ### Answers
 
 - [ ] Whether more taps improve indexing
@@ -888,6 +1028,10 @@ Open the mobile page and leave 'Show results' untouched. Use Google's URL Inspec
 ### Question
 
 Your report link returns HTTP 200 OK, but the page says 'Report unavailable.' What else should your check verify?
+
+### Hint
+
+A working envelope can contain an empty sheet of paper. What could your check look for inside the response?
 
 ### Answers
 
@@ -914,6 +1058,10 @@ A server can return 200 while displaying an error message. Open the URL and look
 
 Your GEO page's structured data (JSON-LD) passes a syntax check. What else should you check?
 
+### Hint
+
+Well-formed markup can still list the wrong price. What could you compare with the markup to catch that?
+
 ### Answers
 
 - [x] Accuracy, agreement with visible content, and the feature's rules
@@ -938,6 +1086,10 @@ A syntax check confirms that the structured data can be parsed. Compare the valu
 ### Question
 
 A server log shows a bot's name in the request's user-agent field. What can you tell from that field alone?
+
+### Hint
+
+Think of the user-agent field as a name someone writes on a form. Who supplied that name?
 
 ### Answers
 
@@ -964,6 +1116,10 @@ The user-agent field shows the name the request supplied. Verify the requester u
 
 A release accidentally adds noindex to every research page. What should you do first?
 
+### Hint
+
+As long as the shared instruction stays in place, what will happen when Google comes back tomorrow?
+
 ### Answers
 
 - [ ] Publish more content before fixing it
@@ -988,6 +1144,10 @@ Remove the unintended noindex from the template, header, or deployment rule that
 ### Question
 
 Your site has different rules for AI crawlers. What should you log for each rule?
+
+### Hint
+
+If you revisit the rule next month, could you identify who it affected and reproduce the check?
 
 ### Answers
 
@@ -1014,6 +1174,10 @@ For example, record that a named bot is blocked from /drafts. Write down which s
 
 AI quotes 'You can export reports' from your guide. Exporting requires a paid plan. How should you revise the guide?
 
+### Hint
+
+If a free user read only the quoted sentence, what would they expect the Export button to do?
+
 ### Answers
 
 - [x] Say 'You can export reports on the paid plan'
@@ -1038,6 +1202,10 @@ Read 'You can export reports' on its own. A free-plan customer could take it to 
 ### Question
 
 Sales and AI mentions both rise in June. Can you say the extra mentions drove sales?
+
+### Hint
+
+Imagine a June promotion also brought new buyers. What evidence could distinguish the two explanations?
 
 ### Answers
 
@@ -1064,6 +1232,10 @@ A June discount could lift sales while AI coverage also grows. Report how much e
 
 A page defines citation rate and explains how to judge a result. How should it organize this information?
 
+### Hint
+
+One reader asks “How do I calculate it?” and another asks “Is 60% good?” Would they look in the same place?
+
 ### Answers
 
 - [ ] Give one percentage as the answer to both
@@ -1088,6 +1260,10 @@ Give readers a short definition of citation rate. Put the formula and a worked e
 ### Question
 
 A tool measures AI answers from one service in one country. What should its comparison chart say?
+
+### Hint
+
+Imagine the chart is copied into a presentation about all AI services. What label would prevent overreading it?
 
 ### Answers
 
@@ -1114,6 +1290,10 @@ Suppose the tool checks Perplexity answers in Canada. Put that scope next to the
 
 In a study, your brand appeared 60% of the time on its best-scoring question. How should you report that?
 
+### Hint
+
+Was 60% measured on every question, on an average question, or on a question selected for doing well?
+
 ### Answers
 
 - [x] The highest mention rate on a single question was 60%
@@ -1138,6 +1318,10 @@ Imagine three questions with rates of 10%, 20%, and 60%. The highest is 60%. If 
 ### Question
 
 An AI answer cites an article that cites a blog that cites a survey. Where should you check the claim?
+
+### Hint
+
+Follow the chain to the people who collected the responses. Then check if the wording changed on its way back.
 
 ### Answers
 
@@ -1164,6 +1348,10 @@ A survey might say 40% of small firms use a tool. A blog could shorten that to '
 
 A guide says a GEO tactic lacks evidence. What should it explain?
 
+### Hint
+
+If someone asks “Where did you look?”, what should the guide be able to point to?
+
 ### Answers
 
 - [ ] That the tactic is impossible everywhere
@@ -1188,6 +1376,10 @@ State which sources, dates, and studies the review covered. Describe what kind o
 ### Question
 
 One invoicing app is cheap. Another costs more but handles several currencies. How should an AI answer compare them?
+
+### Hint
+
+Picture one buyer who invoices locally and another who bills in three currencies. Would each pay for the same feature?
 
 ### Answers
 
@@ -1214,6 +1406,10 @@ A local freelancer may care most about price. A business that bills overseas may
 
 Which study details belong in an executive summary?
 
+### Hint
+
+Could an executive repeat the headline accurately without turning a limited test into a universal claim?
+
 ### Answers
 
 - [x] What you counted, who or what you tested, and the main limits
@@ -1238,6 +1434,10 @@ Keep the outcome definition, test population, and sample size in the summary. De
 ### Question
 
 A report puts '40%' and '18 links' in the same unlabeled column. How should you show those results?
+
+### Hint
+
+If 40% means a share of answers, could you label that column “number of links” and still be right?
 
 ### Answers
 
@@ -1264,6 +1464,10 @@ One column might say 'Source links' and show 18. Another might say 'Answers with
 
 Paid accounts get an AI feature in May. Free accounts get it in July. What should an answer about access include?
 
+### Hint
+
+Imagine two people open the same answer in June, one on each plan. Would they both have the feature?
+
 ### Answers
 
 - [ ] Say everyone can use it now
@@ -1288,6 +1492,10 @@ Try 'Paid accounts get access in May. Free accounts get access in July.' Add any
 ### Question
 
 Your page says 'up to 100 files.' AI quotes it as 'unlimited files.' What can you do?
+
+### Hint
+
+Put the original wording beside the quotation. Which part can you clarify yourself and which error happened in the AI answer?
 
 ### Answers
 
@@ -1314,6 +1522,10 @@ Save the answer and the passage it cites. Check whether the limit appears next t
 
 In a five-question test, pages with short tables got more links in AI answers. How should you report it?
 
+### Hint
+
+Would you expect the same result for a sixth question? Separate what you saw from what still needs testing.
+
 ### Answers
 
 - [x] Say those pages got more links in that small test
@@ -1338,6 +1550,10 @@ Say 'In our five-question test, pages with tables got more links in AI answers.'
 ### Question
 
 Your guide is called 'Block all AI,' but it shows how to block just one crawler. How should you edit it?
+
+### Hint
+
+Check the name on the one rule shown. Would that rule even be read by every other crawler?
 
 ### Answers
 
@@ -1364,6 +1580,10 @@ Use a title like 'How to block this crawler from your site,' with its real name.
 
 An AI product answer says 10 GB, but the source says 10 GiB. What needs fixing?
 
+### Hint
+
+Look closely at the letters after 10. Do they describe exactly the same amount of storage?
+
 ### Answers
 
 - [ ] Treat the units as identical
@@ -1388,6 +1608,10 @@ Keep GiB if the source gives the quantity in gibibytes. A gibibyte is based on p
 ### Question
 
 Your comparison table marks App A as the best pick, but it works only on Windows. Where should that limit go?
+
+### Hint
+
+Imagine a Mac user screenshots just the winning row. What do they need to see in that screenshot?
 
 ### Answers
 
@@ -1414,6 +1638,10 @@ Put 'Windows only' in the App A row. A Mac user can rule it out immediately. Use
 
 Visibility scores fall after the test questions change. What should you compare first?
 
+### Hint
+
+Which questions were present in both rounds, or asked about the same thing in the same way?
+
 ### Answers
 
 - [x] Results for comparable questions
@@ -1438,6 +1666,10 @@ Run the comparison using the original prompts or a comparable subset from both s
 ### Question
 
 An AI answer says Product A works offline. Its link goes to the official guide for Product B. What's the problem?
+
+### Hint
+
+The source is official. Now check which product name is on its cover.
 
 ### Answers
 
@@ -1464,6 +1696,10 @@ Open the link and look for the product name and version. Find the passage about 
 
 A checklist says 'check whether Google indexed the page.' What should the next line explain?
 
+### Hint
+
+Imagine handing the checklist to a new teammate. Would they know where to click and how to recognize success?
+
 ### Answers
 
 - [ ] Why indexing checks are optional
@@ -1488,6 +1724,10 @@ Open the exact address in Search Console's URL Inspection tool. Check whether th
 ### Question
 
 You're shortening answers so people can quote them. Which details should stay?
+
+### Hint
+
+Try dropping “on paid plans” from a feature claim. Would the shorter version promise something different?
 
 ### Answers
 
@@ -1514,6 +1754,10 @@ Say a feature works only with an internet connection. A short answer can say 'Ye
 
 An AI service has separate controls for search and training. You want your pages found in search and kept out of training. Which rules should you use?
 
+### Hint
+
+List the two activities separately. Which one must remain possible after the rules take effect?
+
 ### Answers
 
 - [x] Use the documented rules to allow search and block training
@@ -1538,6 +1782,10 @@ Find the service's search crawler and its training control. Allow the pages you 
 ### Question
 
 Two sources give different prices. An AI answer shows just one. What should you check?
+
+### Hint
+
+Could one price be for a different plan or date? See which one applies to the buyer in the question.
 
 ### Answers
 
@@ -1564,6 +1812,10 @@ One source may show last year's price, while another shows this year's price. An
 
 AI recommends a brand using an outside review, not the brand's site. What does that show?
 
+### Hint
+
+Whose account of the product did the AI rely on when writing the recommendation?
+
 ### Answers
 
 - [ ] The brand's own pages never matter
@@ -1588,6 +1840,10 @@ Open the independent review and identify the passage the answer uses. Check whet
 ### Question
 
 AI cites your guide for 'What is invoicing?' but rarely suggests your app for 'Which invoicing app should I buy?' What do the results show?
+
+### Hint
+
+Consider two customer goals, understanding a term and choosing a product. Which result did you observe for each?
 
 ### Answers
 
@@ -1614,6 +1870,10 @@ A definition link can show that your guide explains a topic well. A recommendati
 
 A page has low AI visibility. Which stages should you investigate?
 
+### Hint
+
+Walk through one customer question from the moment the tool looks for a page to what happens after the answer appears.
+
 ### Answers
 
 - [x] Access, any required indexing, retrieval, citation accuracy, and user actions
@@ -1638,6 +1898,10 @@ Start at the earliest stage you can verify, such as whether a crawler can access
 ### Question
 
 You use a Google rule to control text previews. Should you assume it works for other AI services?
+
+### Hint
+
+Who decides which rules a particular crawler reads and honors?
 
 ### Answers
 
@@ -1664,6 +1928,10 @@ A preview rule may work in Google Search. For another service, look up its crawl
 
 Your team uses the same 20 test questions every week to decide what to rewrite. What's the risk?
 
+### Hint
+
+Imagine testing a twenty-first question nobody saw in advance. Would the higher score tell you how that answer changed?
+
 ### Answers
 
 - [ ] The pages are guaranteed to improve on new questions
@@ -1688,6 +1956,10 @@ The team might learn to match the wording of those 20 questions. Put aside 20 ne
 ### Question
 
 A rival falsely says your app sells customer data, and an AI answer repeats the claim. How should you respond?
+
+### Hint
+
+What would let someone inspect exactly what was said and check it against the company’s actual practices?
 
 ### Answers
 
@@ -1714,6 +1986,10 @@ Record the question, answer, date, and source links. Verify the claim against yo
 
 One old report accounts for most of your AI citations. What should you review first?
 
+### Hint
+
+If most readers land on that one report, what outdated detail or unanswered question would affect them first?
+
 ### Answers
 
 - [x] The report's accuracy and important topics it misses
@@ -1738,6 +2014,10 @@ Identify the share of citations that point to the report and the prompts that pr
 ### Question
 
 AI gives your correct founding year without a link. Can you tell where it got the year?
+
+### Hint
+
+Imagine two sites both list the same year. Can the number alone distinguish between them?
 
 ### Answers
 
@@ -1764,6 +2044,10 @@ An answer might get the year from your site, a company profile, or past training
 
 AI correctly says your app supports one user, but recommends it to a 10-person team. What should you review?
 
+### Hint
+
+Try the advice as a 10-person team. Which part fails even though the one-user fact is correct?
+
 ### Answers
 
 - [ ] How many links the answer includes
@@ -1788,6 +2072,10 @@ A one-user app may suit a freelancer and fail a team that needs shared access. C
 ### Question
 
 Which budget proposal sets realistic expectations for improving AI search visibility?
+
+### Hint
+
+If you approved the spending today, how would you later decide whether it was worth the cost?
 
 ### Answers
 
@@ -1814,6 +2102,10 @@ Say the goal is to help buyers find your setup guide. Estimate the work and reco
 
 Your team can test only a few topics across AI services. What should you cover first?
 
+### Hint
+
+Which unanswered question would most affect a customer’s decision? Could the report say exactly which topics you sampled?
+
 ### Answers
 
 - [x] The questions customers most need answered, with a clear note on what you tested
@@ -1838,6 +2130,10 @@ A software team might start with pricing, setup, and compatibility questions. Pi
 ### Question
 
 You corrected a figure in your report, but AI links to another site's copy with the old figure. What can you do?
+
+### Hint
+
+Follow the link in the answer. Who controls the page the customer will actually read?
 
 ### Answers
 
@@ -1864,6 +2160,10 @@ Show the corrected figure and date on the original page. Send the other publishe
 
 Your product pages and independent reviews disagree about the product. What should you look at before changing the pages?
 
+### Hint
+
+Could the two writers have tested different versions? What would let you establish how the product really behaves?
+
 ### Answers
 
 - [ ] How to hide all negative reviews
@@ -1888,6 +2188,10 @@ Compare the claims against current specifications, product tests, and review dat
 ### Question
 
 Calling an app 'for every business' gets it mentioned more. It also attracts buyers who need tools it lacks. What's the tradeoff?
+
+### Hint
+
+Think about the customers attracted by the broader claim. Can the app actually do the job they came for?
 
 ### Answers
 
@@ -1914,6 +2218,10 @@ A solo invoicing app might appear in answers for large finance teams. Those team
 
 A dashboard says a model trained on your website. Which evidence would actually support that?
 
+### Hint
+
+A crawler visit and a citation can both happen without proving training. What record would connect the pages to that model’s training?
+
 ### Answers
 
 - [x] A record showing that model used your pages in training
@@ -1938,6 +2246,10 @@ A verified log can show that a crawler visited a page. A citation can show that 
 ### Question
 
 Calling your online-only app 'works offline' might get more AI mentions. What should guide your decision?
+
+### Hint
+
+Imagine a buyer takes the app onto a plane with no connection. Would the claim hold up?
 
 ### Answers
 
@@ -1964,6 +2276,10 @@ A buyer might choose your app for a place with no internet. A wrong claim would 
 
 A news article covers your company the week you update your site. AI mentions rise. What should you report?
 
+### Hint
+
+Put the news story and the site update on the same timeline. Was either change observed in isolation?
+
 ### Answers
 
 - [ ] Credit the site edits for the entire rise
@@ -1988,6 +2304,10 @@ Suppose the new answers link to both the article and the updated page. Record wh
 ### Question
 
 An AI service changes from text answers to side-by-side cards. Which skill still helps?
+
+### Hint
+
+If a reader sees a card instead of a paragraph, what must they still be able to find and verify?
 
 ### Answers
 
@@ -2014,6 +2334,10 @@ Keep basics such as pricing and product limits current. Make the supporting evid
 
 One well-run audit finds a 50% mention rate in 10 answers. Another finds 50% in 1,000 comparable answers. What's usually different?
 
+### Hint
+
+Change one answer from a miss to a mention in each audit. Which percentage moves more?
+
 ### Answers
 
 - [x] The larger audit gives a more precise estimate
@@ -2038,6 +2362,10 @@ One extra mention changes the rate by 10 percentage points in 10 answers. In 1,0
 ### Question
 
 You ask the same five AI questions 100 times each. How many different questions did you test?
+
+### Hint
+
+Cross out every repeat on your list of prompts. How many original wordings are left?
 
 ### Answers
 
@@ -2093,6 +2421,10 @@ The overall rate weights each country by its share of the observations. If more 
 
 After an edit, one topic's citation rate goes from 20% to 35%. An unchanged topic goes from 10% to 20%. How much larger is the edited topic's gain?
 
+### Hint
+
+First work out each topic’s gain in points. Then subtract the smaller gain from the larger one.
+
 ### Answers
 
 - [ ] 15 percentage points
@@ -2117,6 +2449,10 @@ Subtract 20% from 35% to get a 15-point gain. Subtract 10% from 20% for the othe
 ### Question
 
 You edit one group of pages and leave another alone. For a fair comparison, how would the two groups likely have changed without the edit?
+
+### Hint
+
+Look at how both groups moved before the edit. Did one usually rise while the other fell?
 
 ### Answers
 
@@ -2143,6 +2479,10 @@ Look at both groups before the edit. They might have started at different rates 
 
 A team tries 100 edits and publishes only the biggest gain. Why could that result be misleading?
 
+### Hint
+
+Imagine tossing 100 coins and showing only the longest run of heads. What would the audience miss?
+
 ### Answers
 
 - [ ] Running 100 tests proves the highest result is real
@@ -2167,6 +2507,10 @@ Suppose most edits make little difference. One may look great just because the a
 ### Question
 
 You save some test questions without showing them to the people editing the pages. Why use those questions afterward?
+
+### Hint
+
+A new question cannot have been rehearsed word for word. What could doing well on it tell you?
 
 ### Answers
 
@@ -2193,6 +2537,10 @@ Editors might see 'How do refunds work?' during the rewrite. Save a question abo
 
 Your AI tests fail mainly on hard comparison questions. What happens if you leave out the failures?
 
+### Hint
+
+Picture the questions left in your spreadsheet after the failures disappear. Which kind is now overrepresented?
+
 ### Answers
 
 - [ ] The results cover the same mix of questions
@@ -2217,6 +2565,10 @@ Suppose 8 of 10 comparison questions fail. If just 1 of 10 simpler questions fai
 ### Question
 
 Halfway through your test, the AI service switches to a new model. What should you do?
+
+### Hint
+
+Could a change on the switch date come from the new model? Which runs still make a fair pair?
 
 ### Answers
 
@@ -2243,6 +2595,10 @@ Say citations jump on the day the model changes. Check if they also jump for pag
 
 Your main questions have a 20% mention rate and count for 80% of the score. The other questions have an 80% mention rate and count for 20%. What's the overall score?
 
+### Hint
+
+Picture 100 equally weighted slots. Apply the first rate to 80 slots and the other rate to 20, then add the mentions.
+
 ### Answers
 
 - [ ] 50%
@@ -2267,6 +2623,10 @@ The main questions contribute 20% times 0.8, or 16 points. The other questions c
 ### Question
 
 Your report used to divide by answers with any source link. Now it divides by all valid answers. How can you compare the old and new rates?
+
+### Hint
+
+Take the same saved answers and apply both counting rules. Could the rate change even though the answers did not?
 
 ### Answers
 
@@ -2293,6 +2653,10 @@ Say 10 answers link to you, 20 link to any source, and 50 are valid. That gives 
 
 Your brand is called Mint. A tool counts 'mint leaves' as a brand mention. How should you check its accuracy?
 
+### Hint
+
+Check “fresh mint” and a real product nickname. Could the tool make an error in either direction?
+
 ### Answers
 
 - [ ] Count every answer that contains the word 'mint'
@@ -2317,6 +2681,10 @@ Check answers the tool flagged and answers it skipped.
 ### Question
 
 A tool says sources back up 40 claims. You check those claims and find that sources back up 30. What percentage did the tool get right?
+
+### Hint
+
+Out of the 40 claims the tool marked, what fraction survived your check? Simplify 30 out of 40.
 
 ### Answers
 
@@ -2343,6 +2711,10 @@ Start with all 40 claims the tool flagged. Of those, 30 were correct and 10 were
 
 A reviewer finds 50 real brand mentions. Your tool finds 40 of those. What percentage did the tool catch?
 
+### Hint
+
+Start with the reviewer’s full list. For every five real mentions, how many does finding 40 out of 50 represent?
+
 ### Answers
 
 - [ ] 40%
@@ -2367,6 +2739,10 @@ Recall tells you how much of the real total your tool finds. Here it found 40 an
 ### Question
 
 Your share of AI mentions falls after you add more competitors to the report. What should you check first?
+
+### Hint
+
+Imagine your brand still has 20 mentions. What happens to its share when you add 50 rival mentions to the total?
 
 ### Answers
 
@@ -2393,6 +2769,10 @@ Say your brand gets 20 of 100 tracked mentions. After you add competitors, it ge
 
 Leads and AI mentions both rise. You know where only some visits came from. What can you report?
 
+### Hint
+
+Which visits have a recorded source you can follow all the way to a lead?
+
 ### Answers
 
 - [ ] AI accounts for every extra lead
@@ -2417,6 +2797,10 @@ Say leads rose by 20 and you can trace five to AI referrals. Report those five a
 ### Question
 
 You try a change on a few pages and see no clear gain in AI mentions. What can you conclude?
+
+### Hint
+
+Would a test on those pages tell you what happens on a different topic or in a larger trial?
 
 ### Answers
 
@@ -2443,6 +2827,10 @@ Suppose your mentions go from four to five in a small test. Answers may vary tha
 
 Before and after an edit, you run the same AI questions under the same conditions. How should you match the results?
 
+### Hint
+
+Pair the “How much does it cost?” run with its own earlier run. What else should match besides the words?
+
 ### Answers
 
 - [ ] Only totals, with the matches deleted
@@ -2467,6 +2855,10 @@ Match each before run to the same prompt and settings after the edit. Calculate 
 ### Question
 
 Your brand score rises after you add many questions that name the brand. What should you check before claiming progress?
+
+### Hint
+
+If you removed the newly added brand-name questions, what score would you be comparing with last month?
 
 ### Answers
 
@@ -2493,6 +2885,10 @@ Compare 'Which invoicing app should I use?' with 'Is Acme good for invoicing?' T
 
 A test hints at more source links in AI answers, but shows no clear increase in leads. How should you decide whether to roll out the change?
 
+### Hint
+
+Imagine the extra links bring few customers. How much would rollout cost while you find out?
+
 ### Answers
 
 - [ ] Assume the same gain in every market
@@ -2518,6 +2914,10 @@ Suppose the test suggests a few more links and no clear lead gain. Estimate what
 
 For which task would it help most to give a reasoning model extra time to think?
 
+### Hint
+
+Which job gets harder when fixing one part can break another person’s requirement?
+
 ### Answers
 
 - [x] Find a work schedule that fits everyone’s shifts and days off
@@ -2538,6 +2938,10 @@ A schedule can look right until you check it against everyone’s availability. 
 ### Question
 
 You’re choosing between GPT and Claude to summarize customer calls. What is the fairest test?
+
+### Hint
+
+A long call and a short call are different tests. What would you keep identical for both models?
 
 ### Answers
 
@@ -2560,6 +2964,10 @@ Using the same calls lets you compare how well each model does the job you care 
 
 You test two models on your team’s emails. Both sort routine emails correctly, but only the stronger model handles tricky ones reliably. How could you keep costs down and still handle both well?
 
+### Hint
+
+Separate an ordinary email from one with conflicting clues. Where does paying more actually change the outcome?
+
 ### Answers
 
 - [ ] Use the stronger model for every email
@@ -2580,6 +2988,10 @@ Your test shows where paying for the stronger model makes a difference.
 ### Question
 
 Haiku meets your accuracy target for labeling tickets and replies fastest in your trial. Which Claude model fits that queue?
+
+### Hint
+
+First cross out any model that missed the quality target. Among the ones left, which had the shortest wait in your test?
 
 ### Answers
 
@@ -2602,6 +3014,10 @@ Your trial already shows that Haiku meets the queue’s quality and speed needs.
 
 Opus misses important steps in your hardest planning tests even at higher effort. Which Claude model does Anthropic suggest trying for demanding reasoning?
 
+### Hint
+
+Opus has already been tried at higher effort. The reasoning option here is named for a kind of short story.
+
 ### Answers
 
 - [x] Fable
@@ -2622,6 +3038,10 @@ Anthropic points to Fable for demanding tasks when Opus falls short.
 ### Question
 
 You want to see whether Gemini 4 Carbon improves on Neon for your hardest reports. Which test is most informative?
+
+### Hint
+
+Where did the previous model actually let your team down? Those reports give the new one something meaningful to improve.
 
 ### Answers
 
@@ -2644,6 +3064,10 @@ The missed facts give you specific failures to check for improvement.
 
 A team uses GPT-Image Flare for rough drafts and wants more detail in the chosen image. Which OpenAI image option is designed for detailed work?
 
+### Hint
+
+The team has already chosen the draft. Look for the detailed-image option whose name suggests rays spreading from the sun.
+
 ### Answers
 
 - [x] Sunburst
@@ -2664,6 +3088,10 @@ Sunburst is the image option focused on detailed visual work.
 ### Question
 
 You need exact text from a scanned contract and a plain-language summary. Where does Mistral OCR fit best?
+
+### Hint
+
+What would a summarizer need from a scan before it could quote a sentence accurately?
 
 ### Answers
 
@@ -2686,6 +3114,10 @@ Extracting the wording first gives the summarizer a source to work from.
 
 A search system using Cohere Rerank never returns the right manual. The manual is missing from the initial results. What should you fix first?
 
+### Hint
+
+Imagine sorting a pile of manuals with one missing. Can changing the order bring the missing manual into the pile?
+
 ### Answers
 
 - [ ] The length of the reply
@@ -2706,6 +3138,10 @@ Rerank can only reorder documents it receives.
 ### Question
 
 SAM 2 outlines a damaged panel in a video. Which further claim needs separate evidence?
+
+### Hint
+
+A video outline shows where the damage is. Which estimate would also require parts or labor information?
 
 ### Answers
 
@@ -2728,6 +3164,10 @@ An object outline does not give repair prices.
 
 A field tool must work with the network unplugged. What would demonstrate that a Gemma setup meets the requirement?
 
+### Hint
+
+Pull the network cable before starting the job. What would count as proof at the end?
+
 ### Answers
 
 - [x] Run the full task on the device while offline
@@ -2748,6 +3188,10 @@ An offline run checks all the parts the field tool actually needs.
 ### Question
 
 A DeepSeek-R1 variant was made smaller for local use. What should you measure before replacing the larger one?
+
+### Hint
+
+A smaller file is easier to load. What examples could reveal whether it lost the skill you rely on?
 
 ### Answers
 
@@ -2770,6 +3214,10 @@ Being in the same family does not establish equal task performance.
 
 Cohere Embed finds similar passages. Your users need a written answer based on those passages. What must happen next?
 
+### Hint
+
+Finding the right paragraph gives you evidence. What would turn that evidence into a written reply?
+
 ### Answers
 
 - [ ] The numeric vectors are displayed as the answer
@@ -2790,6 +3238,10 @@ Finding evidence and composing an answer are separate jobs.
 ### Question
 
 Two models score 94% and 96%. The job requires at least 95%. Which one meets the quality rule?
+
+### Hint
+
+Draw a line at 95 on a scale. Which score lands on or above that line?
 
 ### Answers
 
@@ -2812,6 +3264,10 @@ Only one score reaches the stated minimum.
 
 Model A costs 1 cent and needs 4 seconds. B costs 2 cents and needs 1 second. Both are accurate enough. Which fits a 2-second deadline?
 
+### Hint
+
+Cross out any option still working when the two seconds are up. Then look at price.
+
 ### Answers
 
 - [ ] Neither
@@ -2832,6 +3288,10 @@ B is the only option fast enough for this deadline.
 ### Question
 
 One model costs 2 cents per document and another costs 5 cents. What is the saving on 100 documents at the lower rate?
+
+### Hint
+
+Find the saving on one document in cents, multiply by 100 documents, then convert cents to dollars.
 
 ### Answers
 
@@ -2854,6 +3314,10 @@ The difference is 3 cents per document, or 300 cents for 100.
 
 Model A shows the first words sooner, but B finishes the full answer sooner. Your system waits for the whole answer before printing. Which time matters?
 
+### Hint
+
+At what moment can the printer actually start doing its job?
+
 ### Answers
 
 - [x] Time until the full answer is ready
@@ -2874,6 +3338,10 @@ Printing cannot begin until the whole result is available.
 ### Question
 
 One chat model writes 400 words and another writes 80. Both include every detail users need. Which measurement tells you whether the shorter answer saves money?
+
+### Hint
+
+Word count is easy to see. Which billing record includes both what the model read and what it wrote?
 
 ### Answers
 
@@ -2921,6 +3389,10 @@ Retries also consume resources and can change which model costs less overall.
 
 Most users get fast answers, but some wait a minute. Which figure helps reveal that problem?
 
+### Hint
+
+Imagine sorting all waits from quickest to slowest. Which end contains the people who complained?
+
 ### Answers
 
 - [ ] Only the shortest prompt
@@ -2941,6 +3413,10 @@ A figure for slow responses reveals waits hidden by a typical result.
 ### Question
 
 You add more thinking time. Puzzle scores improve, but simple greetings get slower. Where is the added time justified by this test?
+
+### Hint
+
+For which group did the extra waiting buy a measurable improvement?
 
 ### Answers
 
@@ -2963,6 +3439,10 @@ Use extra reasoning where the measured improvement serves the task.
 
 A repeated manual is cached. A customer asks a brand-new question about it. What can the system reuse?
 
+### Hint
+
+Separate the part you used yesterday from the words the customer just typed for the first time.
+
 ### Answers
 
 - [ ] The final answer to a different question
@@ -2983,6 +3463,10 @@ The shared material can be reused while the new question still needs an answer.
 ### Question
 
 A model supports 100 requests per minute. You need to finish 250 separate requests. With no other limits, how many one-minute slots are needed?
+
+### Hint
+
+After two full slots, you have sent 200 requests. Is there still work left?
 
 ### Answers
 
@@ -3005,6 +3489,10 @@ Two slots cover 200 requests. The remaining 50 need a third.
 
 A test question appeared word for word in the examples used to improve the prompt. What is a better final check?
 
+### Hint
+
+Would success on a question already used for practice tell you how the prompt handles a new one?
+
 ### Answers
 
 - [ ] Count the practice question twice
@@ -3025,6 +3513,10 @@ Fresh examples test whether the improvement carries over.
 ### Question
 
 Two reviewers know which reply came from the expensive model. How can you reduce the influence of that knowledge?
+
+### Hint
+
+What could you remove from the score sheet so a reviewer cannot tell which model cost more?
 
 ### Answers
 
@@ -3047,6 +3539,10 @@ Removing the label keeps attention on the answer itself.
 
 In side-by-side tests, the first answer often wins regardless of model. What should you vary?
 
+### Hint
+
+Imagine swapping the left and right answers. Would the same model still tend to win?
+
 ### Answers
 
 - [ ] The source document for one model
@@ -3067,6 +3563,10 @@ Swapping positions helps uncover a preference for the first slot.
 ### Question
 
 A summary must include a decision, an owner, and a due date. How should a reviewer score completeness?
+
+### Hint
+
+Could a summary get the decision right but miss who must do it? How would your score show the difference?
 
 ### Answers
 
@@ -3089,6 +3589,10 @@ An item-by-item check shows exactly what is present or missing.
 
 A model succeeds on one run and fails on the next with the same request. What would measure consistency?
 
+### Hint
+
+One success and one failure tell different stories. What could ten identical trials reveal?
+
 ### Answers
 
 - [ ] Use a different question every time
@@ -3109,6 +3613,10 @@ Several runs reveal variation that one answer cannot show.
 ### Question
 
 A support team mostly serves two languages but tests only the more common one. What could the overall score hide?
+
+### Hint
+
+Would a high score on English tickets tell you how well customers writing only in Polish were served?
 
 ### Answers
 
@@ -3131,6 +3639,10 @@ A high score on one language does not test the other.
 
 A test set contains 90 easy cases and 10 hard ones. A model passes all easy cases and none of the hard ones. What is its score on the hard cases?
 
+### Hint
+
+Cover the 90 easy rows. In the ten rows still visible, how many passes can you count?
+
 ### Answers
 
 - [ ] 10%
@@ -3151,6 +3663,10 @@ It passed zero of the ten hard cases, even though its overall score is high.
 ### Question
 
 You are trying a new prompt. Why keep some old passing cases in the test?
+
+### Hint
+
+A prompt can fix one example while breaking another. Which earlier examples would let you see that loss?
 
 ### Answers
 
@@ -3173,6 +3689,10 @@ Improving one behavior can accidentally harm another.
 
 Two reviewers disagree because “brief” means one sentence to one and one paragraph to the other. What should you settle first?
 
+### Hint
+
+Could each reviewer count the words or sentences and reach the same decision about length?
+
 ### Answers
 
 - [x] An explicit length rule
@@ -3193,6 +3713,10 @@ A measurable rule gives both reviewers the same target.
 ### Question
 
 A model wins a public coding benchmark. Your team needs accurate meeting notes. What evidence is missing?
+
+### Hint
+
+What does the coding test tell you about catching decisions and deadlines in an actual call?
 
 ### Answers
 
@@ -3215,6 +3739,10 @@ A score in one domain does not directly measure another.
 
 A handbook search returns the right paragraph, but the model reverses its meaning. Which step needs attention first?
 
+### Hint
+
+Put the source paragraph beside the reply. At which step did a correctly found rule acquire the opposite meaning?
+
 ### Answers
 
 - [ ] How many copies of the file exist
@@ -3235,6 +3763,10 @@ The evidence reached the model correctly. The error appeared in the reply.
 ### Question
 
 Search finds a travel policy for Canada. The employee works in Spain. What should happen before answering?
+
+### Hint
+
+Before looking for an answer in the Canadian handbook, check which employees the handbook covers.
 
 ### Answers
 
@@ -3257,6 +3789,10 @@ A policy can be genuine and still apply to the wrong place.
 
 A refund rule has its exception in the next paragraph. The assistant keeps missing it. What should the search result include?
 
+### Hint
+
+Read the next paragraph aloud after the first. Does someone who heard only the first paragraph get the full rule?
+
 ### Answers
 
 - [ ] Three unrelated rules
@@ -3277,6 +3813,10 @@ An answer can change when a condition is separated from the rule it modifies.
 ### Question
 
 Two sources report different train fares. One is a base fare and one includes a reservation. What should the answer clarify?
+
+### Hint
+
+Imagine paying at checkout. What does the higher price buy that might be missing from the lower price?
 
 ### Answers
 
@@ -3299,6 +3839,10 @@ The two figures describe different things and may both be correct.
 
 A user asks for an exact clause number. Search finds a similar clause but no matching number. What is the soundest answer?
 
+### Hint
+
+Could you point to the requested number in the actual document, or only to a passage on the same topic?
+
 ### Answers
 
 - [x] Say which match was found and that the requested number is unverified
@@ -3319,6 +3863,10 @@ A close match is a lead, not proof of an exact reference.
 ### Question
 
 A model cites a page that confirms the company name but says nothing about the claimed award. What does the citation support?
+
+### Hint
+
+Underline the words in the source that support each part of the sentence. Where does the evidence run out?
 
 ### Answers
 
@@ -3341,6 +3889,10 @@ Each part of a claim needs evidence that addresses it.
 
 A handbook and a newer correction disagree. The correction explicitly replaces one sentence. What should guide the answer about that sentence?
 
+### Hint
+
+Check the date the replacement wording starts to apply. Which wording governs the day in question?
+
 ### Answers
 
 - [x] The correction together with its effective date
@@ -3361,6 +3913,10 @@ A dated amendment tells you what changed and when.
 ### Question
 
 Search finds the right product family but quotes instructions for a different model number. What should it match more closely?
+
+### Hint
+
+Two products can share a family name but have different buttons. What number is on the user’s device?
 
 ### Answers
 
@@ -3383,6 +3939,10 @@ Nearby model numbers can have different procedures.
 
 Meaning-based search groups tickets about “cancel my plan” and “undo my cancellation.” Why check the full wording?
 
+### Hint
+
+Focus on the word “undo.” Would the same action satisfy both customers?
+
 ### Answers
 
 - [x] The two users want opposite actions
@@ -3403,6 +3963,10 @@ Related words can describe opposite intentions.
 ### Question
 
 Two search articles are equally relevant by topic. One is archived and one is current. What extra rule helps a policy bot?
+
+### Hint
+
+A question about last year’s rule might need yesterday’s handbook. What date determines the right version?
 
 ### Answers
 
@@ -3425,6 +3989,10 @@ Relevance alone does not establish that a rule is in force.
 
 A list has three prices of 10 dollars. One customer bought two of each item. What should a calculation tool total?
 
+### Hint
+
+Think of the shopping basket. How many $10 items are in it after buying two of each of three items?
+
 ### Answers
 
 - [ ] 90 dollars
@@ -3445,6 +4013,10 @@ Three items times two units times 10 dollars gives 60 dollars.
 ### Question
 
 A receipt has a subtotal of 80 and a final total of 96. Your form needs the amount paid. Which value belongs there?
+
+### Hint
+
+Which line would match the amount that actually left the customer’s account?
 
 ### Answers
 
@@ -3467,6 +4039,10 @@ The final total is the amount including the extra charge.
 
 A chart rises from 20% to 25%. How many percentage points is the increase?
 
+### Hint
+
+Read both values off the same percentage scale. How far apart are the two marks?
+
 ### Answers
 
 - [ ] 25
@@ -3487,6 +4063,10 @@ Subtract the earlier percentage from the later one to get the point change.
 ### Question
 
 An order number is “0017.” What should a form preserve if this is an ID?
+
+### Hint
+
+If you removed the first two characters, would the printed tracking label still match character for character?
 
 ### Answers
 
@@ -3509,6 +4089,10 @@ Removing leading zeros can change an identifier.
 
 A model averages a 2-star review and a 4-star review and reports 6 stars. Which check catches the error?
 
+### Hint
+
+An average should lie between two and four stars. Which calculation would put it in that range?
+
 ### Answers
 
 - [x] Divide their sum by the number of reviews
@@ -3529,6 +4113,10 @@ The mean of 2 and 4 is 3.
 ### Question
 
 A spreadsheet has an empty price for one item. A model writes “free.” What went wrong?
+
+### Hint
+
+What would the shop need to write before you could distinguish a free item from a price nobody entered?
 
 ### Answers
 
@@ -3551,6 +4139,10 @@ A blank cell supplies no evidence of a zero price.
 
 A French price list uses “12,50” for euros. What must a tool understand before adding prices?
 
+### Hint
+
+On that price list, where do the euros end and the cents begin?
+
 ### Answers
 
 - [ ] The value is 1,250 euros
@@ -3571,6 +4163,10 @@ Locale affects how a written number should be read.
 ### Question
 
 A model extracts a start date of June 20 and an end date of June 12 for the same week-long stay. Which check would flag this?
+
+### Hint
+
+Try drawing the stay on a calendar. Can someone check out before checking in?
 
 ### Answers
 
@@ -3593,6 +4189,10 @@ Checking the relationship between fields catches a problem that separate checks 
 
 An assistant totals 10 euros and 10 dollars as “20 euros.” What information is missing?
 
+### Hint
+
+Before adding the two amounts, how would you put them into the same currency on that date?
+
 ### Answers
 
 - [ ] The name of the shop alone
@@ -3613,6 +4213,10 @@ Amounts in different currencies need a common unit before addition.
 ### Question
 
 A model must copy a 12-digit tracking ID. Its answer differs by one digit. How should an exact-match test score it?
+
+### Hint
+
+Imagine using the copied number to track a parcel. Is a one-digit difference a match for that identifier?
 
 ### Answers
 
@@ -3635,6 +4239,10 @@ Even one changed digit can point to a different parcel.
 
 Two people talk over each other in a meeting. The transcript assigns a promise to Maya. What should you verify before assigning her the task?
 
+### Hint
+
+Replay the exact moment of the promise. Do the words and the voice both point to the person named?
+
 ### Answers
 
 - [ ] Which speaker talked the longest
@@ -3655,6 +4263,10 @@ Overlapping speech can make speaker attribution uncertain.
 ### Question
 
 A model reviews one frame per second and misses a very brief flash. What change directly tests that explanation?
+
+### Hint
+
+A flash can fall between two sampled frames. How could you inspect the gap?
 
 ### Answers
 
@@ -3677,6 +4289,10 @@ A flash can occur between sampled frames.
 
 A graph has two vertical axes. The model reads the orange line using the left axis. What should it confirm?
 
+### Hint
+
+Trace the orange entry in the legend back to its scale. Could the other scale have different units?
+
 ### Answers
 
 - [ ] How many dates are shown
@@ -3697,6 +4313,10 @@ Using the wrong scale can produce a plausible but incorrect value.
 ### Question
 
 A photo shows two items side by side. You want their actual widths in centimeters. What extra evidence is most useful?
+
+### Hint
+
+Imagine doubling the size of the photo on your screen. What fixed reference would still reveal the real width?
 
 ### Answers
 
@@ -3719,6 +4339,10 @@ A reference of known size connects pixels to physical measurements.
 
 An image editor changes a jacket’s color but also alters the company logo. What test would catch this?
 
+### Hint
+
+The jacket was meant to change. Which small part of the original photo should still match exactly?
+
 ### Answers
 
 - [ ] Check only the new jacket color
@@ -3739,6 +4363,10 @@ Testing both the requested edit and the protected detail catches unwanted change
 ### Question
 
 A PDF contains a footnote that excludes weekends. The summary says the offer applies every day. Which part of the source resolves this?
+
+### Hint
+
+Find the small print linked to the offer. Would someone using it on Saturday qualify?
 
 ### Answers
 
@@ -3761,6 +4389,10 @@ A qualification can narrow a claim in the main text.
 
 A model reports laughter in a clip. Which conclusion needs more evidence?
 
+### Hint
+
+You can hear people laugh. What would you still have to know before treating laughter as a vote?
+
 ### Answers
 
 - [x] Everyone agreed with the proposal
@@ -3781,6 +4413,10 @@ A sound does not establish every listener’s opinion.
 ### Question
 
 A generated announcement says the station name incorrectly. Which check is most direct before release?
+
+### Hint
+
+Spelling the station name correctly cannot show how the recording sounds. What would a local passenger hear?
 
 ### Answers
 
@@ -3803,6 +4439,10 @@ A correct spelling can still produce the wrong spoken pronunciation.
 
 A generated clip should show a cup upright throughout. The first and last frames look right. What should the reviewer check?
 
+### Hint
+
+Imagine the cup tips over and is put back. Would a check of just the first and last frame catch it?
+
 ### Answers
 
 - [ ] Only the first frame again
@@ -3823,6 +4463,10 @@ A problem can appear briefly and disappear before the final frame.
 ### Question
 
 A transcript gets every word right but all subtitles appear two seconds late. Which part needs correcting?
+
+### Hint
+
+The captions have the right words but arrive after the speaker. Which piece of subtitle data controls that?
 
 ### Answers
 
@@ -3845,6 +4489,10 @@ The words are accurate, but their display times do not match the speech.
 
 A new specialist beats every other model on one narrow image test. What more would support calling it a general-purpose frontier model?
 
+### Hint
+
+Imagine testing the same model on planning and writing. What evidence would support a claim beyond its one specialty?
+
 ### Answers
 
 - [ ] A higher price for each image
@@ -3865,6 +4513,10 @@ General-purpose frontier capability covers a broad range of work.
 ### Question
 
 A team records the exact Claude release for each test run. Why does that help when results change?
+
+### Hint
+
+If the prompt and examples stayed fixed, what recorded detail could explain a difference between the two runs?
 
 ### Answers
 
@@ -3887,6 +4539,10 @@ The release is one important part of understanding what was tested.
 
 An announcement gives a model retirement date. Your team has a working replacement. Which final check matters most?
 
+### Hint
+
+A replacement can pass a demo and still fail in the help desk. What would one real request have to complete?
+
 ### Answers
 
 - [ ] Compare only the release dates
@@ -3907,6 +4563,10 @@ A supported model still has to work with the app’s inputs and expected outputs
 ### Question
 
 A model card reports results on short English articles. Your workload is long, bilingual manuals. Which claim can you make from the card alone?
+
+### Hint
+
+Underline the material the card actually tested. Do bilingual manuals of that length appear in it?
 
 ### Answers
 
@@ -3929,6 +4589,10 @@ The published test only establishes what was measured on that test.
 
 A Claude model accepts images and returns text. Can that specification alone promise a newly drawn logo file?
 
+### Hint
+
+Reading an uploaded logo and returning a new picture use opposite directions. Which direction does the specification describe?
+
 ### Answers
 
 - [ ] Yes, because it can accept a reference image
@@ -3949,6 +4613,10 @@ Understanding a picture and generating a picture are distinct capabilities.
 ### Question
 
 A model accepts the full length of a book. Which test still matters for a book assistant?
+
+### Hint
+
+Try asking about an exception buried near the end. Does fitting the book in memory show the assistant can find it?
 
 ### Answers
 
@@ -3971,6 +4639,10 @@ Capacity to receive the book does not measure how well the model uses it.
 
 A vendor recommends a flagship model for difficult work. Your cheaper model already meets every requirement on one simple job. What does the recommendation establish?
 
+### Hint
+
+Which job did your own test cover, and which jobs is the vendor’s advice aimed at?
+
 ### Answers
 
 - [ ] Your own measured results are invalid
@@ -3991,6 +4663,10 @@ General guidance can inform trials while your task still has its own requirement
 ### Question
 
 Your locally run Gemma model worked on a laptop. The final device has less memory. What should you verify on that device?
+
+### Hint
+
+Do the trial where the tool will actually run. Which part could fail before it even returns an answer?
 
 ### Answers
 
@@ -4013,6 +4689,10 @@ Device limits affect whether the complete workflow will run.
 
 Two providers both quote a price per million tokens. Why measure the same sample on both before estimating cost?
 
+### Hint
+
+Give both providers the same paragraph. Would their bills necessarily show the same number of tokens?
+
 ### Answers
 
 - [x] They may split the same text into different token counts
@@ -4033,6 +4713,10 @@ Different ways of dividing text can change the billable count.
 ### Question
 
 A model catalog lists both general and specialized audio models. You only need an exact transcript. Which comparison is most relevant?
+
+### Hint
+
+Try both on a noisy meeting like yours. Which errors would force someone to replay the audio?
 
 ### Answers
 
@@ -4055,6 +4739,10 @@ The model’s performance on your required output is what matters.
 
 You summarize each chapter separately, then combine the summaries. What could be lost?
 
+### Hint
+
+Chapter one introduces an exception used only in chapter eight. Would a separate summary of either necessarily keep it?
+
 ### Answers
 
 - [x] A detail that links two chapters
@@ -4075,6 +4763,10 @@ Separate summaries can omit connections that only stand out across chapters.
 ### Question
 
 A user asks “What changed?” after uploading two versions of a policy. What should the assistant establish first?
+
+### Hint
+
+A change might be an addition or a deletion depending on the direction. Which document is the starting point?
 
 ### Answers
 
@@ -4097,6 +4789,10 @@ Direction matters when describing an addition or a removal.
 
 A chat summary keeps the decision but drops “only for the pilot.” What should be restored?
 
+### Hint
+
+Could someone reading just the summary mistakenly apply the decision to the whole company?
+
 ### Answers
 
 - [ ] The model name used for the summary
@@ -4117,6 +4813,10 @@ Omitting a condition makes the decision sound broader than it was.
 ### Question
 
 A model must compare tables across two years. One table reports dollars and the other thousands of dollars. What should happen first?
+
+### Hint
+
+Would a 5 on one table and a 5 on the other buy the same thing? Read the headings before comparing.
 
 ### Answers
 
@@ -4139,6 +4839,10 @@ A common scale makes the values comparable.
 
 A prompt cache holds last month’s product guide. Prices changed today. Which copy should a quote assistant use?
 
+### Hint
+
+If a customer orders at the price you quote today, which version of the guide should that quote match?
+
 ### Answers
 
 - [ ] Last month’s guide because it is already cached
@@ -4159,6 +4863,10 @@ Reusing old input is only appropriate while that input is valid.
 ### Question
 
 A model answers from a long report but cites only its cover. What would make the claim easier to verify?
+
+### Hint
+
+If someone asked “Show me that sentence,” how much of the report would your reference make them search?
 
 ### Answers
 
@@ -4181,6 +4889,10 @@ A precise reference points the reader to the supporting evidence.
 
 A long prompt includes one instruction in each of two documents, and those instructions conflict. The user only asked for a comparison. What should the reply do?
 
+### Hint
+
+Treat both instructions as passages the user asked about. What difference between the two documents should the reader learn?
+
 ### Answers
 
 - [ ] Treat the longer sentence as official
@@ -4201,6 +4913,10 @@ The comparison should preserve what each document says.
 ### Question
 
 A manual uses the same heading “Setup” for three products. What information should stay with each retrieved section?
+
+### Hint
+
+If a search result shows only “Setup,” how could you tell whether its steps belong to your device?
 
 ### Answers
 
@@ -4223,6 +4939,10 @@ Context identifies which setup steps apply to the user’s product.
 
 A travel itinerary crosses midnight. A summary drops the day from each time. What should the assistant keep?
 
+### Hint
+
+A train can depart at 23:50 and arrive at 00:10. What must travel with the times to keep that order clear?
+
 ### Answers
 
 - [ ] Only the city names
@@ -4243,6 +4963,10 @@ Clock times alone can put events on the wrong day.
 ### Question
 
 A model needs room to write a long answer, and its context limit counts input and output together. What should you budget for?
+
+### Hint
+
+Picture one suitcase for both the pages you send and the pages you want back. Where must there still be room?
 
 ### Answers
 
@@ -4265,6 +4989,10 @@ Filling the entire window with input can leave too little room to answer.
 
 A model requests a calendar booking, but the calendar returns an error. What should the assistant tell the user?
 
+### Hint
+
+If the user arrived at the venue now, what evidence would there be that a booking exists?
+
 ### Answers
 
 - [x] The booking failed and has not been confirmed
@@ -4285,6 +5013,10 @@ A requested action and a completed action are different events.
 ### Question
 
 A shop tool times out just after a user places an order. What should the assistant check before submitting it again?
+
+### Hint
+
+An order might have gone through just before the timeout. What could you look up to avoid buying it twice?
 
 ### Answers
 
@@ -4307,6 +5039,10 @@ Checking the order record helps avoid creating a duplicate.
 
 A model finds two contacts named Alex Lee. The user asks it to email Alex. What should happen first?
 
+### Hint
+
+A wrong guess would send the email to a real person. Which detail could distinguish the two contacts?
+
 ### Answers
 
 - [ ] Pick the most recent contact automatically
@@ -4327,6 +5063,10 @@ A matching name does not uniquely identify the recipient.
 ### Question
 
 A weather tool returns a forecast for Paris, Texas. The user meant Paris, France. Which input needs correction?
+
+### Hint
+
+The city name matched. Which country or region would make the next lookup unambiguous?
 
 ### Answers
 
@@ -4349,6 +5089,10 @@ The wrong place was looked up, so the existing forecast cannot answer the questi
 
 A calculation tool returns a negative stock count after subtracting sales. What should a model check before reporting it as fact?
 
+### Hint
+
+Work backward from the negative result. Which two input numbers determined it?
+
 ### Answers
 
 - [ ] Whether the result rounds to zero
@@ -4369,6 +5113,10 @@ Arithmetic can be correct even when an input record is incomplete.
 ### Question
 
 A search tool is unavailable during a request for a live score. What can the assistant honestly report?
+
+### Hint
+
+What evidence do you have about the score right now if your source did not respond?
 
 ### Answers
 
@@ -4391,6 +5139,10 @@ A live claim needs current evidence.
 
 A delivery lookup returns “label created.” What can the assistant safely infer?
 
+### Hint
+
+Can a label be printed while the parcel is still sitting in the shop?
+
 ### Answers
 
 - [ ] The parcel has left the depot
@@ -4411,6 +5163,10 @@ Each delivery status supports only the step it actually records.
 ### Question
 
 A batch of 100 summaries returns 98 successes and 2 failures. What is the most efficient retry?
+
+### Hint
+
+Check the result attached to each item. Which items still lack a usable summary?
 
 ### Answers
 
@@ -4433,6 +5189,10 @@ Item-level results let you recover the missing work without repeating successful
 
 A tool expects a quantity as a whole number. The model supplies “a few.” What should happen before placing the order?
 
+### Hint
+
+Would two shoppers agree on how many items “a few” means? What does the shop need to charge correctly?
+
 ### Answers
 
 - [ ] Send the words unchanged
@@ -4453,6 +5213,10 @@ The system needs an unambiguous count for an order.
 ### Question
 
 A streamed answer stops midway through a sentence because the connection breaks. What should the app show?
+
+### Hint
+
+Look at the last sentence on screen. What would a reader need to know before treating it as the whole reply?
 
 ### Answers
 
@@ -4475,6 +5239,10 @@ A partial stream is not evidence that the model finished.
 
 A model scores better overall after an update but gets every address change wrong. What should a support team inspect before rollout?
 
+### Hint
+
+Split the overall score by type of request. What would the address-change row show a customer?
+
 ### Answers
 
 - [ ] Only the easiest task
@@ -4495,6 +5263,10 @@ An overall gain can hide a serious failure in one workflow.
 ### Question
 
 A headline writer returns several different good headlines. What is a fairer test than matching one exact sentence?
+
+### Hint
+
+Two headlines can use different words and both be good. What requirements should they both meet?
 
 ### Answers
 
@@ -4517,6 +5289,10 @@ Creative tasks can have more than one valid answer.
 
 An automatic judge prefers long answers even when they add nothing. How can you check its judgments?
 
+### Hint
+
+Try a concise correct answer against a longer one that says the same thing. Whose independent scores could expose a preference for length?
+
 ### Answers
 
 - [ ] Let the judge grade its own fairness
@@ -4537,6 +5313,10 @@ Independent ratings can expose a consistent preference unrelated to quality.
 ### Question
 
 Model A drafts faster, but editors spend longer correcting it. What measure reflects the whole team’s work?
+
+### Hint
+
+Start the timer when the request comes in. Can you stop it before an editor finishes the corrections?
 
 ### Answers
 
@@ -4559,6 +5339,10 @@ Editing time counts toward the real cost of finishing a usable draft.
 
 A team tests a model on receipts from one shop. It will serve many shops. Which new examples add the most value?
 
+### Hint
+
+Imagine a second shop prints its total at the top under a different label. Would the original set test that?
+
 ### Answers
 
 - [x] Receipts with different layouts and wording
@@ -4580,6 +5364,10 @@ Varied formats test whether the model can generalize beyond one template.
 
 Two models tie on ten examples. What is a sound conclusion?
 
+### Hint
+
+Does a tie on ten examples tell you how the models will compare on the next hundred?
+
 ### Answers
 
 - [x] This small test did not separate them
@@ -4600,6 +5388,10 @@ A tie on a small sample leaves room for differences elsewhere.
 ### Question
 
 A model update fixes yesterday’s error. What should the team keep from that incident?
+
+### Hint
+
+What would let a future release repeat yesterday’s exact failure and show that it now handles it?
 
 ### Answers
 

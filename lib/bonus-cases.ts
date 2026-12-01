@@ -2,6 +2,7 @@ import type { Level } from "./quiz-schema";
 
 export type BonusDecision = {
   prompt: string;
+  hint: string;
   options: readonly [string, string, string];
   correct: 0 | 1 | 2;
   partialCredit?: { option: 0 | 1 | 2; reason: string };
@@ -28,6 +29,7 @@ export const bonusCases: Record<Level, BonusCase> = {
     decisions: [
       {
         prompt: "What can you conclude from these numbers?",
+        hint: "The guide appeared the same number of times each week. Out of each 100 appearances, did more or fewer people click?",
         options: [
           "The guide appeared in fewer searches.",
           "A smaller share of impressions turned into clicks.",
@@ -43,6 +45,7 @@ export const bonusCases: Record<Level, BonusCase> = {
           ["Desktop", "5,000 → 5,000", "250 → 250"],
         ],
         prompt: "What would you check next?",
+        hint: "Read the mobile and desktop rows separately. Which row accounts for the lost clicks, and where could you break it down further?",
         options: [
           "Check which competitors gained visibility on desktop.",
           "Rewrite the title based on the overall click-through rate.",
@@ -54,6 +57,7 @@ export const bonusCases: Record<Level, BonusCase> = {
       {
         clue: "One mobile query accounts for 200 of the 250 lost clicks.",
         prompt: "How much of the drop came from that query?",
+        hint: "Use the lost clicks as your total. What fraction of 250 is 200?",
         options: ["20%", "80%", "100%"],
         correct: 1,
         explanation: "Divide the 200 clicks lost on that query by the 250 clicks lost overall. The query accounts for 80% of the drop.",
@@ -61,6 +65,7 @@ export const bonusCases: Record<Level, BonusCase> = {
       {
         clue: "For that query, impressions and average position stayed about the same.",
         prompt: "What would you check before changing the title?",
+        hint: "If searchers still see the result in roughly the same place, what do they see on their phone when choosing which result to open?",
         options: [
           "Compare how the guide and competing results appear on mobile.",
           "Request reindexing.",
@@ -72,6 +77,7 @@ export const bonusCases: Record<Level, BonusCase> = {
       {
         clue: "After a title edit, the query gets 150 clicks instead of 100, and impressions rise from 2,000 to 3,000.",
         prompt: "What happened to click-through rate?",
+        hint: "Put both weeks on the same scale. For every 100 impressions, how many clicks did each week bring?",
         options: ["It rose.", "It fell.", "It stayed at 5%."],
         correct: 2,
         explanation: "Click-through rate is clicks divided by impressions. Both 100 out of 2,000 and 150 out of 3,000 equal 5%.",
@@ -84,6 +90,7 @@ export const bonusCases: Record<Level, BonusCase> = {
     decisions: [
       {
         prompt: "Where do you start?",
+        hint: "Product pages were redesigned and category pages mostly stayed the same. Where did the missing clicks come from?",
         options: [
           "Group lost clicks by page type, then inspect the hardest-hit pages.",
           "Test page speed on the homepage and the most popular product page.",
@@ -99,6 +106,7 @@ export const bonusCases: Record<Level, BonusCase> = {
       {
         clue: "Product pages account for 85% of the lost clicks. The old URLs redirect to the correct new pages, which load normally in a browser. In URL Inspection’s live test, all five sampled product pages show a noindex directive. The sampled category pages allow indexing.",
         prompt: "What do you ask engineering to do first?",
+        hint: "Compare what all five affected product pages have in common with what the category pages allow.",
         options: [
           "Change the sitemap so Google discovers the new product URLs sooner.",
           "Check the product template and remove unintended noindex instructions.",
@@ -110,6 +118,7 @@ export const bonusCases: Record<Level, BonusCase> = {
       {
         clue: "Engineering removes noindex from the product template.",
         prompt: "What would you check before closing the fix?",
+        hint: "A template edit is in place. What would show you that a crawler visiting an affected product page today receives the new instruction?",
         options: [
           "Resubmit the sitemap and check that it was accepted.",
           "Use live URL Inspection to check indexing permissions on affected product pages.",
@@ -125,6 +134,7 @@ export const bonusCases: Record<Level, BonusCase> = {
       {
         clue: "The live test now allows indexing, but the indexed report still shows the old noindex.",
         prompt: "What should you check next?",
+        hint: "Look at the date of the stored copy. Was that page crawled before or after the fix?",
         options: [
           "Compare crawl and fix dates, then check again after a fresh crawl.",
           "Restore the old redirects.",
@@ -136,6 +146,7 @@ export const bonusCases: Record<Level, BonusCase> = {
       {
         clue: "Two weeks later, indexing is recovering, but clicks still lag.",
         prompt: "How do you narrow down what remains?",
+        hint: "A page can be indexed and still get fewer clicks. Is it being shown less, appearing lower, or being passed over?",
         options: [
           "Compare total store revenue before and after the migration.",
           "Run another sitewide speed audit.",
@@ -152,6 +163,7 @@ export const bonusCases: Record<Level, BonusCase> = {
     decisions: [
       {
         prompt: "What do you tell the content lead?",
+        hint: "One answer gave the guide a link. How often did that same thing happen before the edit?",
         options: [
           "Add answer boxes to similar guides while interest is growing.",
           "Repeat the prompt until another citation appears, then decide.",
@@ -163,6 +175,7 @@ export const bonusCases: Record<Level, BonusCase> = {
       {
         clue: "A teammate finds earlier test logs. The edited guide appeared in 1 of 10 runs before the change and 4 of 10 afterward. Over the same period, a similar guide that nobody edited went from 1 of 10 to 3 of 10. You can edit eight guides next month.",
         prompt: "How do you use those eight edits?",
+        hint: "Even the untouched guide gained citations. How could you use eight similar untouched guides to estimate what might have happened anyway?",
         options: [
           "Pair 16 similar guides and randomly edit one per pair. Compare citation changes using fixed prompts and timing.",
           "Edit the eight most-cited guides to get more citations to measure.",
@@ -174,6 +187,7 @@ export const bonusCases: Record<Level, BonusCase> = {
       {
         clue: "The team is about to start the paired experiment.",
         prompt: "Which outcome should the team define before it starts?",
+        hint: "If citations rise for both guides in a pair, which change would count as an extra gain for the edit?",
         options: [
           "Total brand mentions across all prompts.",
           "Each pair’s difference in citation-rate changes, using fixed prompts.",
@@ -189,6 +203,7 @@ export const bonusCases: Record<Level, BonusCase> = {
       {
         clue: "In one pair, the edited guide goes from 2 to 6 citations per 20 runs. The comparison guide goes from 1 to 4 per 20.",
         prompt: "How much larger was the edited guide’s gain?",
+        hint: "Count the extra citations each guide gained. The difference between those gains is how many citations out of 20?",
         options: ["5 percentage points", "10 percentage points", "20 percentage points"],
         correct: 0,
         explanation: "The edited guide gained 20 percentage points and the comparison guide gained 15. The difference is 5 percentage points.",
@@ -196,6 +211,7 @@ export const bonusCases: Record<Level, BonusCase> = {
       {
         clue: "Across all eight pairs, nearly all the measured gain comes from one pair.",
         prompt: "What would you recommend?",
+        hint: "Cover the strongest pair and look at the seven left. Would those results alone persuade you to roll out the edit?",
         options: [
           "Roll out across all 40 guides based on the average gain.",
           "Investigate that pair and test more similar guides before expanding.",

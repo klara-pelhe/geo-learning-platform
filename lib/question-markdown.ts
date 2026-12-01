@@ -157,6 +157,10 @@ export function validatePublishedBank(
   bank: Question[],
   filename: string,
 ): void {
+  const missingHint = bank.find((question) => !question.hint);
+  if (missingHint)
+    throw new Error(`${filename} (${missingHint.id}): add a hint under ### Hint before publishing.`);
+
   const seo = bank.filter((question) =>
     question.topic.startsWith("SEO"),
   ).length;
