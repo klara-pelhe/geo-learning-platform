@@ -795,6 +795,43 @@ test("setup, sessions, and results fit small and medium screens", async ({
   }
 });
 
+test("learners can reveal a hint before answering and continue to a question without one", async ({ page }) => {
+  const pool = getQuestions("beginner").filter((item) => item.topic.startsWith("SEO"));
+  const first = pool.find((item) => item.hint)!;
+  const second = pool.find((item) => !item.hint)!;
+  const questionIds = [first, second, ...pool.filter((item) => item !== first && item !== second)]
+    .slice(0, 15)
+    .map((item) => item.id);
+  await seed(page, "beginner", {
+    beginner: attempt("beginner", "seo", {
+      quizLength: 15,
+      questionIds,
+      answers: questionIds.map(() => null),
+    }),
+  });
+  await page.goto("/");
+  await page.getByRole("button", { name: "Resume quiz" }).click();
+
+  const dialog = page.getByRole("dialog");
+  const clue = dialog.getByText(first.hint!, { exact: true });
+  const show = dialog.getByRole("button", { name: "Show hint" });
+  const check = dialog.getByRole("button", { name: "Check answer" });
+  await expect(clue).toBeHidden();
+  await show.focus();
+  await page.keyboard.press("Enter");
+  await expect(clue).toBeVisible();
+  await expect(check).toBeDisabled();
+  await dialog.getByRole("radio", { name: first.options[first.correct], exact: true }).click();
+  await dialog.getByRole("button", { name: "Hide hint" }).click();
+  await expect(clue).toBeHidden();
+  await check.click();
+  await expect(dialog.locator(".option-correct")).toContainText(first.options[first.correct]);
+  await expect(show).toHaveCount(0);
+  await dialog.getByRole("button", { name: "Next question" }).click();
+  await expect(dialog.getByRole("heading", { name: second.prompt })).toBeVisible();
+  await expect(show).toHaveCount(0);
+});
+
 test("long quiz text stays readable and fits the dialog on narrow screens", async ({
   page,
 }) => {

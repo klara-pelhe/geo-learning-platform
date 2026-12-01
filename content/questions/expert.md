@@ -2064,6 +2064,10 @@ Imagine you ask five questions about invoicing. The 500 answers may vary, but th
 
 AI mention rate rises in every country you track, but the overall rate falls. What could explain this?
 
+### Hint
+
+Which country had the most tests last week? Was it the same one this week?
+
 ### Answers
 
 - [ ] The calculation must be wrong
@@ -2891,6 +2895,10 @@ Rates can differ, so the shorter response is not automatically the cheaper reque
 ### Question
 
 A smaller model is cheaper per call but often needs three tries. Which comparison best captures the real cost?
+
+### Hint
+
+At 2¢ a try, what would you pay if the third try worked?
 
 ### Answers
 

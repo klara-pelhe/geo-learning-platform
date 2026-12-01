@@ -1006,6 +1006,20 @@ button:not(:disabled),
   outline: none;
   text-wrap: pretty;
 }
+.question-guidance {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 12px;
+}
+.quiz-hint-text {
+  flex-basis: 100%;
+  border-inline-start: 2px solid var(--primary);
+  padding: 6px 12px;
+  font-size: var(--type-body);
+  line-height: var(--leading-body);
+}
 .question-hint {
   font-size: var(--type-label);
   color: var(--muted-foreground);

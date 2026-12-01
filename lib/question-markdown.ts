@@ -1,7 +1,7 @@
 import { topics, type Level, type Question } from "./quiz-schema.ts";
 
 type Entry = { id: string; line: number; lines: string[] };
-type QuestionContent = Omit<Question, "revision" | "learnMore">;
+type QuestionContent = Omit<Question, "revision" | "learnMore" | "hint">;
 
 export function questionRevision(question: QuestionContent): string {
   const text = JSON.stringify(question);
@@ -66,12 +66,12 @@ export function parseQuestionMarkdown(
       if (heading) {
         section = heading[1].toLowerCase();
         if (
-          !["question", "answers", "explanation", "want to learn more"].includes(
+          !["question", "hint", "answers", "explanation", "want to learn more"].includes(
             section,
           )
         )
           fail(
-            `Unknown section "${heading[1]}". Use Question, Answers, Explanation, or Want to learn more.`,
+            `Unknown section "${heading[1]}". Use Question, Hint, Answers, Explanation, or Want to learn more.`,
           );
         if (sections.has(section))
           fail(`The ${heading[1]} section appears twice.`);
@@ -96,6 +96,7 @@ export function parseQuestionMarkdown(
     if (!topics.some((item) => item === topic))
       fail(`Topic must be one of: ${topics.join(", ")}.`);
     const prompt = (sections.get("question") ?? []).join("\n").trim();
+    const hint = sections.get("hint")?.join("\n").trim();
     const explanation = (sections.get("explanation") ?? []).join("\n").trim();
     const learnMore = sections.get("want to learn more")?.join("\n").trim();
     if (!prompt) fail("Add question text under ### Question.");
@@ -141,9 +142,10 @@ export function parseQuestionMarkdown(
       explanation,
       source: { label: reference[1], url: reference[2] },
     };
-    // Supplemental reading can change without invalidating saved answers.
+    // Editing a hint or supplemental reading preserves saved answers.
     published.push({
       ...question,
+      ...(hint ? { hint } : {}),
       ...(learnMore ? { learnMore } : {}),
       revision: questionRevision(question),
     });
