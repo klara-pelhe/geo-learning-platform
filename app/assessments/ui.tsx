@@ -1,8 +1,7 @@
-import Link from "next/link";
-import { retryNotification, signOut } from "./actions";
+import { retryAdminNotification, retryNotification, signOut, signOutAdmin } from "./actions";
 
 const messages: Record<string, string> = {
-  "check-email": "Check your email for a sign-in code. Enter it below.",
+  "check-email": "Check your email for a one-time code. Enter it below.",
   "invalid-email": "Enter a valid email address.",
   "invalid-invite": "This invitation is unavailable for that email address.",
   "sign-in-failed": "We couldn’t send your sign-in code. Wait a moment and try again.",
@@ -26,12 +25,11 @@ const messages: Record<string, string> = {
   "question-approved": "Proposal approved and published.",
   "question-rejected": "Proposal declined.",
   "proposal-reviewed": "This proposal has already been reviewed.",
-  "invalid-invitation": "Select an assessment and enter a valid candidate email address.",
+  "invalid-invitation": "Select an assessment, check the candidate’s email, and use up to 100 characters for their name.",
   "invitation-sent": "Invitation emailed to the candidate.",
   "invitation-created": "Invitation saved. You can copy the link below or retry email delivery.",
   "invitation-revoked": "Invitation revoked.",
   "invitation-unavailable": "This invitation is unavailable or has already been accepted.",
-  "invalid-name": "Enter a name of up to 100 characters.",
   accepted: "Your assessment is ready.",
   "invalid-response": "Answer every question before submitting.",
   "save-failed": "We couldn’t save your changes. Please try again.",
@@ -52,8 +50,7 @@ export function AccountHeader({ title, email, admin }: { title: string; email: s
         <p>Signed in as {email}</p>
       </div>
       <div className="assessment-row">
-        {admin ? <Link className="assessment-button secondary" href="/assessments/admin">Admin dashboard</Link> : null}
-        <form action={signOut}><button className="assessment-button secondary">Sign out</button></form>
+        <form action={admin ? signOutAdmin : signOut}><button className="assessment-button secondary">Sign out</button></form>
       </div>
     </div>
   );
@@ -70,9 +67,8 @@ export function PendingMail({ messages, admin }: {
       {messages.map((message) => (
         <div className="assessment-list-row" key={message.id}>
           <div><strong>{message.subject}</strong><p>{message.recipient}</p></div>
-          <form action={retryNotification}>
+          <form action={admin ? retryAdminNotification : retryNotification}>
             <input type="hidden" name="id" value={message.id} />
-            {admin ? <input type="hidden" name="admin" value="true" /> : null}
             <button className="assessment-button secondary">Retry email</button>
           </form>
         </div>

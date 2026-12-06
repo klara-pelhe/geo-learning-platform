@@ -31,6 +31,7 @@ export type Invitation = {
   assessment_id: string;
   mentor_email: string;
   candidate_email: string;
+  candidate_name: string | null;
   candidate_id: string | null;
   expires_at: string;
   revoked_at: string | null;
@@ -39,7 +40,7 @@ export type Invitation = {
   score: number | null;
 };
 
-export const inviteSummary = "id,assessment_id,mentor_email,candidate_email,candidate_id,expires_at,revoked_at,submitted_at";
+export const inviteSummary = "id,assessment_id,mentor_email,candidate_email,candidate_name,candidate_id,expires_at,revoked_at,submitted_at";
 export type InvitationSummary = Omit<Invitation, "answers" | "score">;
 
 export async function mentorStatus(email: string) {

@@ -1,14 +1,19 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
-import { authConfig } from "@/lib/assessments/config";
+import { assessmentConfig, authConfig, authCookieOptions } from "@/lib/assessments/config";
 
 export async function proxy(request: NextRequest) {
   const config = authConfig();
   const pathname = request.nextUrl.pathname;
+  const admin = pathname === "/admin" || pathname.startsWith("/admin/");
+  const adminOrigin = admin && process.env.ASSESSMENT_ADMIN_URL ? assessmentConfig()?.adminOrigin : undefined;
+  if (adminOrigin && request.headers.get("host") !== new URL(adminOrigin).host) {
+    return NextResponse.redirect(adminOrigin + pathname + request.nextUrl.search);
+  }
   let response = NextResponse.next({ request });
   if (config && !pathname.startsWith("/assessments/auth/")) {
     const client = createServerClient(config.url, config.key, {
-      cookieOptions: { httpOnly: true },
+      cookieOptions: authCookieOptions(admin),
       cookies: {
         getAll: () => request.cookies.getAll(),
         setAll(values) {
@@ -25,4 +30,4 @@ export async function proxy(request: NextRequest) {
   return response;
 }
 
-export const config = { matcher: ["/", "/assessments/:path*"] };
+export const config = { matcher: ["/", "/admin/:path*", "/assessments/:path*"] };

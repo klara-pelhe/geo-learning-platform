@@ -1,30 +1,29 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { requireAccount } from "@/lib/assessments/auth";
+import { requireAdmin } from "@/lib/assessments/auth";
 import { assessmentConfig } from "@/lib/assessments/config";
 import { database } from "@/lib/assessments/data";
 import type { QuestionProposal } from "@/lib/assessments/question-bank";
 import { getQuestionBank, questionGroup } from "@/lib/assessments/question-data";
-import { decideQuestion, saveQuestion, setQuestionArchived } from "../../actions";
-import { QuestionForm } from "../../question-form";
-import { AccountHeader, StatusMessage } from "../../ui";
+import { decideQuestion, saveQuestion, setQuestionArchived } from "../../assessments/actions";
+import { QuestionForm } from "../../assessments/question-form";
+import { AccountHeader, StatusMessage } from "../../assessments/ui";
 
-const path = "/assessments/admin/questions";
+const path = "/admin/questions";
 const pageSize = 20;
 
 export default async function AdminQuestionsPage({ searchParams }: {
   searchParams: Promise<{ status?: string; view?: string; kind?: string; q?: string; group?: string; archived?: string; page?: string; edit?: string; add?: string }>;
 }) {
   if (!assessmentConfig()) notFound();
-  const [account, params] = await Promise.all([requireAccount(path), searchParams]);
-  if (!account.admin) notFound();
+  const [account, params] = await Promise.all([requireAdmin(path), searchParams]);
   const reviewing = params.view === "review";
   const page = /^\d{1,5}$/.test(params.page ?? "") ? Math.max(1, Number(params.page)) : 1;
 
   return (
     <div className="assessment-stack">
-      <Link href="/assessments/admin">Back to Admin dashboard</Link>
-      <AccountHeader title="Question bank" email={account.email} />
+      <Link href="/admin">Back to Super admin dashboard</Link>
+      <AccountHeader title="Question bank" email={account.email} admin />
       <nav aria-label="Question bank" className="assessment-row assessment-wrap">
         <Link href={path} aria-current={!reviewing ? "page" : undefined} className="assessment-button secondary">Published bank</Link>
         <Link href={path + "?view=review"} aria-current={reviewing ? "page" : undefined} className="assessment-button secondary">Mentor proposals</Link>

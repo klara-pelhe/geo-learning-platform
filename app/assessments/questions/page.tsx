@@ -15,9 +15,10 @@ const pageSize = 20;
 export default async function ProposeQuestionPage({ searchParams }: {
   searchParams: Promise<{ kind?: string; status?: string; page?: string }>;
 }) {
-  if (!assessmentConfig()) notFound();
+  const settings = assessmentConfig();
+  if (!settings) notFound();
   const [account, params] = await Promise.all([requireAccount(path), searchParams]);
-  if (await mentorStatus(account.email) !== "approved") notFound();
+  if (account.email === settings.admin || await mentorStatus(account.email) !== "approved") notFound();
   const kind = params.kind === "interview" ? "interview" : "quiz";
   const page = /^\d{1,5}$/.test(params.page ?? "") ? Math.max(1, Number(params.page)) : 1;
   const { data, error } = await database().from("assessment_question_proposals").select("id,entry,status")
@@ -29,7 +30,7 @@ export default async function ProposeQuestionPage({ searchParams }: {
   return (
     <div className="assessment-stack">
       <Link href="/assessments">Back to Mentor dashboard</Link>
-      <AccountHeader title="Propose a question" email={account.email} admin={account.admin} />
+      <AccountHeader title="Propose a question" email={account.email} />
       <StatusMessage status={params.status} />
       <section className="assessment-card assessment-stack">
         <nav className="assessment-row assessment-wrap" aria-label="Question type">

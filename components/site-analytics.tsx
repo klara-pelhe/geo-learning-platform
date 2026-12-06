@@ -5,6 +5,7 @@ import { Analytics } from "@vercel/analytics/next";
 export function SiteAnalytics() {
   return <Analytics beforeSend={(event) => {
     const path = new URL(event.url, window.location.origin).pathname;
-    return path === "/assessments" || path.startsWith("/assessments/") ? null : event;
+    const workspace = ["/assessments", "/admin"].some((prefix) => path === prefix || path.startsWith(prefix + "/"));
+    return workspace ? null : event;
   }} />;
 }
