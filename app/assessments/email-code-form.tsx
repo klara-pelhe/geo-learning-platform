@@ -1,7 +1,7 @@
 import { StatusMessage } from "./ui";
 
 export function EmailCodeForm({ mode, next, status, pendingEmail, send, verify }: {
-  mode: "admin" | "mentor" | "candidate";
+  mode: "mentor" | "candidate";
   next: string;
   status?: string;
   pendingEmail?: string;
@@ -9,7 +9,6 @@ export function EmailCodeForm({ mode, next, status, pendingEmail, send, verify }
   verify: (form: FormData) => Promise<void>;
 }) {
   const copy = {
-    admin: ["Super admin sign-in", "Use the email address configured for the platform owner."],
     mentor: ["Mentor access", "Verify your email to apply or return to your mentor dashboard."],
     candidate: ["Verify your email", "Use the email address that received the invitation. We’ll send you a one-time code."],
   };

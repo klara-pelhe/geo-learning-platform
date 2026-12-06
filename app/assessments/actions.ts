@@ -6,8 +6,7 @@ import { revalidatePath } from "next/cache";
 import { interviews } from "@/lib/interviews";
 import { levels, topics } from "@/lib/quiz-schema";
 import {
-  adminEmailCookie, adminReturnCookie, adminReturnPath, assessmentEmailCookie, assessmentReturnCookie,
-  authClient, localReturnPath, requireAccount, requireAdmin, requireAdminHost,
+  assessmentEmailCookie, assessmentReturnCookie, authClient, localReturnPath, requireAccount, requireAdmin, requireAdminHost,
 } from "@/lib/assessments/auth";
 import { assessmentConfig } from "@/lib/assessments/config";
 import { database, getAssessment, getInvite, mentorStatus } from "@/lib/assessments/data";
@@ -32,8 +31,8 @@ async function requireMentor(next?: string) {
   return account;
 }
 
-function signInPath(admin: boolean, next: string) {
-  return (admin ? "/admin/sign-in" : "/assessments/sign-in") + "?next=" + encodeURIComponent(next);
+function signInPath(next: string) {
+  return "/assessments/sign-in?next=" + encodeURIComponent(next);
 }
 
 async function canVerifyInvitation(path: string, email: string) {
@@ -44,7 +43,7 @@ async function canVerifyInvitation(path: string, email: string) {
 
 export async function sendSignIn(form: FormData) {
   const next = localReturnPath(form.get("next"));
-  const path = signInPath(false, next);
+  const path = signInPath(next);
   const email = readEmail(form.get("email"));
   if (!email) finish(path, "invalid-email");
   if (next.startsWith("/assessments/invite/")) {
@@ -52,71 +51,46 @@ export async function sendSignIn(form: FormData) {
   } else if (email === config().admin) {
     finish(path, "sign-in-failed");
   }
-  await emailCode(email, next, false);
-}
-
-export async function sendAdminCode(form: FormData) {
-  const settings = await requireAdminHost();
-  const next = adminReturnPath(form.get("next"));
-  const email = readEmail(form.get("email"));
-  if (email !== settings.admin) finish(signInPath(true, next), "sign-in-failed");
-  await emailCode(email, next, true);
-}
-
-async function emailCode(email: string, next: string, admin: boolean) {
-  const { origin, adminOrigin } = config();
-  const path = signInPath(admin, next);
-  const client = await authClient(admin);
+  const { origin } = config();
+  const client = await authClient();
   const { error } = await client.auth.signInWithOtp({
     email,
-    options: admin ? { shouldCreateUser: false } : { emailRedirectTo: origin + "/assessments/auth/callback" },
+    options: { emailRedirectTo: origin + "/assessments/auth/callback" },
   });
   if (error) finish(path, "sign-in-failed");
   const store = await cookies();
   const options = {
-    path: admin ? "/admin" : "/assessments",
+    path: "/assessments",
     httpOnly: true,
     sameSite: "lax" as const,
-    secure: (admin ? adminOrigin : origin).startsWith("https:"),
+    secure: origin.startsWith("https:"),
     maxAge: 60 * 60,
   };
-  store.set(admin ? adminReturnCookie : assessmentReturnCookie, next, options);
-  store.set(admin ? adminEmailCookie : assessmentEmailCookie, email, options);
+  store.set(assessmentReturnCookie, next, options);
+  store.set(assessmentEmailCookie, email, options);
   finish(path, "check-email");
 }
 
 export async function verifySignInCode(form: FormData) {
-  await verifyCode(form, false);
-}
-
-export async function verifyAdminCode(form: FormData) {
-  await requireAdminHost();
-  await verifyCode(form, true);
-}
-
-async function verifyCode(form: FormData, admin: boolean) {
   const store = await cookies();
-  const returnCookie = admin ? adminReturnCookie : assessmentReturnCookie;
-  const emailCookie = admin ? adminEmailCookie : assessmentEmailCookie;
-  const pending = store.get(returnCookie)?.value;
-  const next = admin ? adminReturnPath(pending) : localReturnPath(pending);
-  const path = signInPath(admin, next);
-  const email = readEmail(store.get(emailCookie)?.value ?? null);
-  if (!email || (admin && email !== config().admin)) finish(path, "request-code");
-  if (!admin && next.startsWith("/assessments/invite/")) {
+  const next = localReturnPath(store.get(assessmentReturnCookie)?.value);
+  const path = signInPath(next);
+  const email = readEmail(store.get(assessmentEmailCookie)?.value ?? null);
+  if (!email) finish(path, "request-code");
+  if (next.startsWith("/assessments/invite/")) {
     if (!await canVerifyInvitation(next, email)) finish(path, "invalid-invite");
-  } else if (!admin && email === config().admin) {
+  } else if (email === config().admin) {
     finish(path, "request-code");
   }
   const token = textField(form, "code", 10);
   if (!token || !/^\d{6,10}$/.test(token)) finish(path, "invalid-code");
 
-  const client = await authClient(admin);
+  const client = await authClient();
   const { error } = await client.auth.verifyOtp({ email, token, type: "email" });
   if (error) finish(path, "invalid-code");
-  const expired = { path: admin ? "/admin" : "/assessments", maxAge: 0 };
-  store.set(returnCookie, "", expired);
-  store.set(emailCookie, "", expired);
+  const expired = { path: "/assessments", maxAge: 0 };
+  store.set(assessmentReturnCookie, "", expired);
+  store.set(assessmentEmailCookie, "", expired);
   redirect(next);
 }
 

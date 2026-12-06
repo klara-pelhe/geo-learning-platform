@@ -11,7 +11,7 @@ export async function proxy(request: NextRequest) {
     return NextResponse.redirect(adminOrigin + pathname + request.nextUrl.search);
   }
   let response = NextResponse.next({ request });
-  if (config && !pathname.startsWith("/assessments/auth/")) {
+  if (config && pathname !== "/admin/auth/callback" && !pathname.startsWith("/assessments/auth/")) {
     const client = createServerClient(config.url, config.key, {
       cookieOptions: authCookieOptions(admin),
       cookies: {
