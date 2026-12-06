@@ -2,11 +2,13 @@ import Link from "next/link";
 import { retryNotification, signOut } from "./actions";
 
 const messages: Record<string, string> = {
-  "check-email": "Check your email for a sign-in link. Open it in this browser.",
+  "check-email": "Check your email for a sign-in code. Enter it below.",
   "invalid-email": "Enter a valid email address.",
   "invalid-invite": "This invitation is unavailable for that email address.",
-  "sign-in-failed": "We couldn’t send your sign-in link. Wait a moment and try again.",
-  "expired-link": "That sign-in link has expired or was opened in a different browser. Request a new link.",
+  "sign-in-failed": "We couldn’t send your sign-in code. Wait a moment and try again.",
+  "expired-link": "That sign-in link has expired or was already used. Request a new code.",
+  "invalid-code": "That code is invalid or has expired. Try again or request a new one.",
+  "request-code": "Request a new sign-in code.",
   "invalid-application": "Enter a short application of up to 1,200 characters.",
   "application-sent": "Your mentor application is ready for review.",
   denied: "Your account doesn’t have access to that page.",

@@ -2,7 +2,7 @@
 
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
-import { assessmentReturnCookie, authClient, localReturnPath, requireAccount } from "@/lib/assessments/auth";
+import { assessmentEmailCookie, assessmentReturnCookie, authClient, localReturnPath, requireAccount } from "@/lib/assessments/auth";
 import { assessmentConfig } from "@/lib/assessments/config";
 import { database, getAssessment, getInvite, mentorStatus, snapshotQuestions } from "@/lib/assessments/data";
 import { deliverNotification } from "@/lib/assessments/notifications";
@@ -48,14 +48,35 @@ export async function sendSignIn(form: FormData) {
   const callback = new URL("/assessments/auth/callback", config().origin);
   const { error } = await client.auth.signInWithOtp({ email, options: { emailRedirectTo: callback.toString() } });
   if (error) finish(path, "sign-in-failed");
-  (await cookies()).set(assessmentReturnCookie, next, {
+  const store = await cookies();
+  const options = {
     path: "/assessments",
     httpOnly: true,
-    sameSite: "lax",
+    sameSite: "lax" as const,
     secure: callback.protocol === "https:",
     maxAge: 60 * 60,
-  });
+  };
+  store.set(assessmentReturnCookie, next, options);
+  store.set(assessmentEmailCookie, email, options);
   finish(path, "check-email");
+}
+
+export async function verifySignInCode(form: FormData) {
+  const store = await cookies();
+  const next = localReturnPath(store.get(assessmentReturnCookie)?.value);
+  const path = "/assessments/sign-in?next=" + encodeURIComponent(next);
+  const email = readEmail(store.get(assessmentEmailCookie)?.value ?? null);
+  if (!email) finish(path, "request-code");
+  const token = textField(form, "code", 10);
+  if (!token || !/^\d{6,10}$/.test(token)) finish(path, "invalid-code");
+
+  const client = await authClient();
+  const { error } = await client.auth.verifyOtp({ email, token, type: "email" });
+  if (error) finish(path, "invalid-code");
+  const expired = { path: "/assessments", maxAge: 0 };
+  store.set(assessmentReturnCookie, "", expired);
+  store.set(assessmentEmailCookie, "", expired);
+  redirect(next);
 }
 
 export async function signOut() {

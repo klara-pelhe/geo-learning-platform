@@ -8,6 +8,7 @@ import { assessmentConfig, authConfig } from "./config";
 import { isId } from "./shared";
 
 export const assessmentReturnCookie = "assessment_return";
+export const assessmentEmailCookie = "assessment_email";
 
 export async function authClient() {
   const config = authConfig();

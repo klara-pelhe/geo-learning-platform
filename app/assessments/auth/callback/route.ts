@@ -1,5 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { assessmentReturnCookie, authClient, localReturnPath } from "@/lib/assessments/auth";
+import { assessmentEmailCookie, assessmentReturnCookie, authClient, localReturnPath } from "@/lib/assessments/auth";
 import { assessmentConfig } from "@/lib/assessments/config";
 
 export async function GET(request: NextRequest) {
@@ -14,6 +14,7 @@ export async function GET(request: NextRequest) {
     if (!error) {
       const response = NextResponse.redirect(new URL(next, config.origin));
       response.cookies.set(assessmentReturnCookie, "", { path: "/assessments", maxAge: 0 });
+      response.cookies.set(assessmentEmailCookie, "", { path: "/assessments", maxAge: 0 });
       return response;
     }
   }

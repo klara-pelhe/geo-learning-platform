@@ -52,7 +52,7 @@ The assessment workspace uses Supabase Auth and stores mentor applications, save
 
 1. Run [the assessment migration](supabase/migrations/202612060001_assessments.sql) in the dedicated Supabase project.
 2. Set the server-side variables in [the environment example](.env.example). Use your own verified email for `ASSESSMENT_ADMIN_EMAIL` and the full Vercel or local origin for `ASSESSMENT_APP_URL`.
-3. In Supabase Auth, set the Site URL to the app origin and allow that origin's `/assessments/auth/callback` redirect. Set up custom SMTP with the Resend SMTP credentials to deliver sign-in links using the same verified sender.
+3. In Supabase Auth, set the Site URL to the app origin and allow that origin's `/assessments/auth/callback` redirect for any existing sign-in links. Set up custom SMTP with the Resend SMTP credentials. In both **Confirm sign up** and **Magic link**, include the one-time code using `{{ .Token }}` and remove the single-use confirmation link.
 4. Set `RESEND_API_KEY` and `ASSESSMENT_EMAIL_FROM` for app notifications. When delivery fails, a pending message stays available for retry in the admin or mentor dashboard. Candidate invitation links are also available to copy and share.
 
 For a pilot, sign in as the configured admin, approve a test mentor, and submit an assessment with a test candidate address. Use an encrypted, access-controlled location for database exports that may contain candidate responses.
