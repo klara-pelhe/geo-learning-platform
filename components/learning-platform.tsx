@@ -390,7 +390,7 @@ function QuizSetup({
   );
 }
 
-export function LearningPlatform() {
+export function LearningPlatform({ showAssessments = false }: { showAssessments?: boolean }) {
   const learning = useLearningProgress();
   const [openQuizSessionId, setOpenQuizSessionId] = useState<string | null>(null);
   const { sessionId } = learning.attempts[learning.level];
@@ -400,6 +400,7 @@ export function LearningPlatform() {
       learning={learning}
       quizOpen={sessionId !== null && sessionId === openQuizSessionId}
       setOpenQuizSessionId={setOpenQuizSessionId}
+      showAssessments={showAssessments}
     />
   );
 }
@@ -408,10 +409,12 @@ function LevelWorkspace({
   learning,
   quizOpen,
   setOpenQuizSessionId,
+  showAssessments,
 }: {
   learning: ReturnType<typeof useLearningProgress>;
   quizOpen: boolean;
   setOpenQuizSessionId: (sessionId: string | null) => void;
+  showAssessments: boolean;
 }) {
   const progress = learning.attempts[learning.level];
   const bankQuestions = getQuestions(progress.level);
@@ -683,9 +686,9 @@ function LevelWorkspace({
             <span>{navigation.find((item) => item.id === view)?.label}</span>
           </div>
           <div className="topbar-right">
-            <span className="growth-note">
+            {showAssessments ? <Link href="/assessments" className="assessment-nav-link">Assessments</Link> : <span className="growth-note">
               <span className="live-dot" /> Your growth starts here
-            </span>
+            </span>}
             <ThemeSwitcher />
             <span className="profile-icon">
               <Sprout size={18} />

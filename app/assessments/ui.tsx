@@ -1,0 +1,70 @@
+import Link from "next/link";
+import { retryNotification, signOut } from "./actions";
+
+const messages: Record<string, string> = {
+  "check-email": "Check your email for a sign-in link. Open it in this browser.",
+  "invalid-email": "Enter a valid email address.",
+  "invalid-invite": "This invitation is unavailable for that email address.",
+  "sign-in-failed": "We couldn’t send your sign-in link. Wait a moment and try again.",
+  "expired-link": "That sign-in link has expired or was opened in a different browser. Request a new link.",
+  "invalid-application": "Enter a short application of up to 1,200 characters.",
+  "application-sent": "Your mentor application is ready for review.",
+  denied: "Your account doesn’t have access to that page.",
+  "invalid-mentor": "Check the mentor email address and try again.",
+  "mentor-updated": "Mentor access updated.",
+  "invalid-assessment": "Enter a title and select between 1 and 30 questions from the same assessment type.",
+  "assessment-created": "Assessment saved. You can now invite a candidate.",
+  "invalid-invitation": "Select an assessment and enter a valid candidate email address.",
+  "invitation-sent": "Invitation emailed to the candidate.",
+  "invitation-created": "Invitation saved. You can copy the link below or retry email delivery.",
+  "invitation-revoked": "Invitation revoked.",
+  "invitation-unavailable": "This invitation is unavailable or has already been accepted.",
+  "invalid-name": "Enter a name of up to 100 characters.",
+  accepted: "Your assessment is ready.",
+  "invalid-response": "Answer every question before submitting.",
+  "save-failed": "We couldn’t save your changes. Please try again.",
+  "notification-pending": "The email is still pending. You can retry delivery below.",
+  "notification-sent": "Email sent.",
+};
+
+export function StatusMessage({ status }: { status?: string }) {
+  const message = status && Object.hasOwn(messages, status) ? messages[status] : null;
+  return message ? <p className="assessment-status" role="status">{message}</p> : null;
+}
+
+export function AccountHeader({ title, email, admin }: { title: string; email: string; admin?: boolean }) {
+  return (
+    <div className="assessment-heading">
+      <div>
+        <h1>{title}</h1>
+        <p>Signed in as {email}</p>
+      </div>
+      <div className="assessment-row">
+        {admin ? <Link className="assessment-button secondary" href="/assessments/admin">Admin dashboard</Link> : null}
+        <form action={signOut}><button className="assessment-button secondary">Sign out</button></form>
+      </div>
+    </div>
+  );
+}
+
+export function PendingMail({ messages, admin }: {
+  messages: { id: string; recipient: string; subject: string }[];
+  admin?: boolean;
+}) {
+  if (!messages.length) return null;
+  return (
+    <section className="assessment-card assessment-stack">
+      <h2>Pending emails</h2>
+      {messages.map((message) => (
+        <div className="assessment-list-row" key={message.id}>
+          <div><strong>{message.subject}</strong><p>{message.recipient}</p></div>
+          <form action={retryNotification}>
+            <input type="hidden" name="id" value={message.id} />
+            {admin ? <input type="hidden" name="admin" value="true" /> : null}
+            <button className="assessment-button secondary">Retry email</button>
+          </form>
+        </div>
+      ))}
+    </section>
+  );
+}
