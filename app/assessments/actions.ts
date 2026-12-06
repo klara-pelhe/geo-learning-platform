@@ -1,7 +1,8 @@
 "use server";
 
+import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
-import { authClient, localReturnPath, requireAccount } from "@/lib/assessments/auth";
+import { assessmentReturnCookie, authClient, localReturnPath, requireAccount } from "@/lib/assessments/auth";
 import { assessmentConfig } from "@/lib/assessments/config";
 import { database, getAssessment, getInvite, mentorStatus, snapshotQuestions } from "@/lib/assessments/data";
 import { deliverNotification } from "@/lib/assessments/notifications";
@@ -45,9 +46,15 @@ export async function sendSignIn(form: FormData) {
 
   const client = await authClient();
   const callback = new URL("/assessments/auth/callback", config().origin);
-  callback.searchParams.set("next", next);
   const { error } = await client.auth.signInWithOtp({ email, options: { emailRedirectTo: callback.toString() } });
   if (error) finish(path, "sign-in-failed");
+  (await cookies()).set(assessmentReturnCookie, next, {
+    path: "/assessments",
+    httpOnly: true,
+    sameSite: "lax",
+    secure: callback.protocol === "https:",
+    maxAge: 60 * 60,
+  });
   finish(path, "check-email");
 }
 

@@ -7,6 +7,8 @@ import { cache } from "react";
 import { assessmentConfig, authConfig } from "./config";
 import { isId } from "./shared";
 
+export const assessmentReturnCookie = "assessment_return";
+
 export async function authClient() {
   const config = authConfig();
   if (!config) throw new Error("Supabase Auth is not configured");
