@@ -4,27 +4,28 @@ import { connection } from "next/server";
 import { LearningPlatform } from "@/components/learning-platform";
 import { getAccount } from "@/lib/assessments/auth";
 import { assessmentConfig } from "@/lib/assessments/config";
+import { mentorStatus } from "@/lib/assessments/data";
 import { getQuestionBank } from "@/lib/assessments/question-data";
 
 export default async function Page() {
-  const configured = Boolean(assessmentConfig());
+  const configured = assessmentConfig();
   if (!configured) return <LearningPlatform />;
   await connection();
   const [account, { changed }] = await Promise.all([getAccount(), getQuestionBank()]);
+  const mentor = account && account.email !== configured.admin && await mentorStatus(account.email) === "approved" ? account : null;
 
   return (
     <LearningPlatform
-      showAssessments
       changes={changed.map(({ id, archived, entry }) => ({ id, archived, entry }))}
-      accountControl={account ? (
-        <Link href="/assessments" className="topbar-account topbar-avatar" aria-label="My account">
+      accountControl={mentor ? (
+        <Link href="/assessments" className="topbar-account topbar-avatar" aria-label="Mentor dashboard" title="Mentor dashboard">
           <Avatar.Root aria-hidden="true">
-            {account.avatarUrl && <Avatar.Image src={account.avatarUrl} alt="" referrerPolicy="no-referrer" />}
-            <Avatar.Fallback>{Array.from(account.email)[0].toUpperCase()}</Avatar.Fallback>
+            {mentor.avatarUrl && <Avatar.Image src={mentor.avatarUrl} alt="" referrerPolicy="no-referrer" />}
+            <Avatar.Fallback>{Array.from(mentor.email)[0].toUpperCase()}</Avatar.Fallback>
           </Avatar.Root>
         </Link>
       ) : (
-        <Link href="/assessments/sign-in" className="topbar-account topbar-sign-in">Sign in</Link>
+        <Link href="/assessments" className="topbar-account topbar-mentor">Become a mentor</Link>
       )}
     />
   );

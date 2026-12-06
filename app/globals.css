@@ -2,12 +2,6 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
-.assessment-nav-link {
-  color: var(--foreground);
-  font-weight: 650;
-  text-decoration: underline;
-  text-underline-offset: .25em;
-}
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
@@ -627,7 +621,7 @@ button:not(:disabled),
   outline: 2px solid var(--ring);
   outline-offset: 2px;
 }
-.topbar-sign-in {
+.topbar-mentor {
   padding-inline: 10px;
   white-space: nowrap;
 }

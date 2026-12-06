@@ -403,8 +403,7 @@ function QuizSetup({
 
 const noChanges: PracticeChange[] = [];
 
-export function LearningPlatform({ showAssessments = false, changes = noChanges, accountControl }: {
-  showAssessments?: boolean;
+export function LearningPlatform({ changes = noChanges, accountControl }: {
   changes?: PracticeChange[];
   accountControl?: ReactNode;
 }) {
@@ -420,7 +419,6 @@ export function LearningPlatform({ showAssessments = false, changes = noChanges,
       changes={changes}
       quizOpen={sessionId !== null && sessionId === openQuizSessionId}
       setOpenQuizSessionId={setOpenQuizSessionId}
-      showAssessments={showAssessments}
       accountControl={accountControl}
     />
   );
@@ -432,7 +430,6 @@ function LevelWorkspace({
   changes,
   quizOpen,
   setOpenQuizSessionId,
-  showAssessments,
   accountControl,
 }: {
   learning: ReturnType<typeof useLearningProgress>;
@@ -440,7 +437,6 @@ function LevelWorkspace({
   changes: PracticeChange[];
   quizOpen: boolean;
   setOpenQuizSessionId: (sessionId: string | null) => void;
-  showAssessments: boolean;
   accountControl?: ReactNode;
 }) {
   const progress = learning.attempts[learning.level];
@@ -712,7 +708,7 @@ function LevelWorkspace({
             <span>{navigation.find((item) => item.id === view)?.label}</span>
           </div>
           <div className="topbar-right">
-            {showAssessments ? <Link href="/assessments" className="assessment-nav-link">Assessments</Link> : <span className="growth-note">
+            {!accountControl && <span className="growth-note">
               <span className="live-dot" /> Your growth starts here
             </span>}
             <ThemeSwitcher />

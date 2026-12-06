@@ -12,6 +12,13 @@ export function assessmentConfig() {
   const admin = process.env.ASSESSMENT_ADMIN_EMAIL?.trim().toLowerCase();
   const origin = process.env.ASSESSMENT_APP_URL;
   return auth && secret && admin && origin
-    ? { ...auth, secret, admin, origin: new URL(origin).origin }
+    ? { ...auth, secret, admin, origin: new URL(origin).origin,
+        adminOrigin: new URL(process.env.ASSESSMENT_ADMIN_URL || origin).origin }
     : null;
+}
+
+export function authCookieOptions(admin: boolean) {
+  return admin
+    ? { name: "sb-happy-chameleon-admin-auth", path: "/admin", httpOnly: true }
+    : { httpOnly: true };
 }

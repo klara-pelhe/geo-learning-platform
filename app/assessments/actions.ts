@@ -5,7 +5,10 @@ import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { interviews } from "@/lib/interviews";
 import { levels, topics } from "@/lib/quiz-schema";
-import { assessmentEmailCookie, assessmentReturnCookie, authClient, localReturnPath, requireAccount } from "@/lib/assessments/auth";
+import {
+  adminEmailCookie, adminReturnCookie, adminReturnPath, assessmentEmailCookie, assessmentReturnCookie,
+  authClient, localReturnPath, requireAccount, requireAdmin, requireAdminHost,
+} from "@/lib/assessments/auth";
 import { assessmentConfig } from "@/lib/assessments/config";
 import { database, getAssessment, getInvite, mentorStatus } from "@/lib/assessments/data";
 import { getQuestionBank, snapshotQuestions } from "@/lib/assessments/question-data";
@@ -25,62 +28,95 @@ function finish(path: string, status: string): never {
 
 async function requireMentor(next?: string) {
   const account = await requireAccount(next);
-  if (await mentorStatus(account.email) !== "approved") finish("/assessments", "denied");
+  if (account.email === config().admin || await mentorStatus(account.email) !== "approved") finish("/assessments", "denied");
   return account;
 }
 
-async function requireAdmin(next = "/assessments/admin") {
-  const account = await requireAccount(next);
-  if (!account.admin) finish("/assessments", "denied");
-  return account;
+function signInPath(admin: boolean, next: string) {
+  return (admin ? "/admin/sign-in" : "/assessments/sign-in") + "?next=" + encodeURIComponent(next);
+}
+
+async function canVerifyInvitation(path: string, email: string) {
+  const invite = await getInvite(path.split("/").at(-1)!);
+  return invite && invite.candidate_email === email && !invite.revoked_at &&
+    (invite.candidate_id || !hasExpired(invite.expires_at));
 }
 
 export async function sendSignIn(form: FormData) {
   const next = localReturnPath(form.get("next"));
-  const path = "/assessments/sign-in?next=" + encodeURIComponent(next);
+  const path = signInPath(false, next);
   const email = readEmail(form.get("email"));
   if (!email) finish(path, "invalid-email");
-
   if (next.startsWith("/assessments/invite/")) {
-    const invite = await getInvite(next.split("/").at(-1)!);
-    if (!invite || invite.candidate_email !== email || invite.revoked_at ||
-        (!invite.candidate_id && hasExpired(invite.expires_at))) {
-      finish(path, "invalid-invite");
-    }
+    if (!await canVerifyInvitation(next, email)) finish(path, "invalid-invite");
+  } else if (email === config().admin) {
+    finish(path, "sign-in-failed");
   }
+  await emailCode(email, next, false);
+}
 
-  const client = await authClient();
-  const callback = new URL("/assessments/auth/callback", config().origin);
-  const { error } = await client.auth.signInWithOtp({ email, options: { emailRedirectTo: callback.toString() } });
+export async function sendAdminCode(form: FormData) {
+  const settings = await requireAdminHost();
+  const next = adminReturnPath(form.get("next"));
+  const email = readEmail(form.get("email"));
+  if (email !== settings.admin) finish(signInPath(true, next), "sign-in-failed");
+  await emailCode(email, next, true);
+}
+
+async function emailCode(email: string, next: string, admin: boolean) {
+  const { origin, adminOrigin } = config();
+  const path = signInPath(admin, next);
+  const client = await authClient(admin);
+  const { error } = await client.auth.signInWithOtp({
+    email,
+    options: admin ? { shouldCreateUser: false } : { emailRedirectTo: origin + "/assessments/auth/callback" },
+  });
   if (error) finish(path, "sign-in-failed");
   const store = await cookies();
   const options = {
-    path: "/assessments",
+    path: admin ? "/admin" : "/assessments",
     httpOnly: true,
     sameSite: "lax" as const,
-    secure: callback.protocol === "https:",
+    secure: (admin ? adminOrigin : origin).startsWith("https:"),
     maxAge: 60 * 60,
   };
-  store.set(assessmentReturnCookie, next, options);
-  store.set(assessmentEmailCookie, email, options);
+  store.set(admin ? adminReturnCookie : assessmentReturnCookie, next, options);
+  store.set(admin ? adminEmailCookie : assessmentEmailCookie, email, options);
   finish(path, "check-email");
 }
 
 export async function verifySignInCode(form: FormData) {
+  await verifyCode(form, false);
+}
+
+export async function verifyAdminCode(form: FormData) {
+  await requireAdminHost();
+  await verifyCode(form, true);
+}
+
+async function verifyCode(form: FormData, admin: boolean) {
   const store = await cookies();
-  const next = localReturnPath(store.get(assessmentReturnCookie)?.value);
-  const path = "/assessments/sign-in?next=" + encodeURIComponent(next);
-  const email = readEmail(store.get(assessmentEmailCookie)?.value ?? null);
-  if (!email) finish(path, "request-code");
+  const returnCookie = admin ? adminReturnCookie : assessmentReturnCookie;
+  const emailCookie = admin ? adminEmailCookie : assessmentEmailCookie;
+  const pending = store.get(returnCookie)?.value;
+  const next = admin ? adminReturnPath(pending) : localReturnPath(pending);
+  const path = signInPath(admin, next);
+  const email = readEmail(store.get(emailCookie)?.value ?? null);
+  if (!email || (admin && email !== config().admin)) finish(path, "request-code");
+  if (!admin && next.startsWith("/assessments/invite/")) {
+    if (!await canVerifyInvitation(next, email)) finish(path, "invalid-invite");
+  } else if (!admin && email === config().admin) {
+    finish(path, "request-code");
+  }
   const token = textField(form, "code", 10);
   if (!token || !/^\d{6,10}$/.test(token)) finish(path, "invalid-code");
 
-  const client = await authClient();
+  const client = await authClient(admin);
   const { error } = await client.auth.verifyOtp({ email, token, type: "email" });
   if (error) finish(path, "invalid-code");
-  const expired = { path: "/assessments", maxAge: 0 };
-  store.set(assessmentReturnCookie, "", expired);
-  store.set(assessmentEmailCookie, "", expired);
+  const expired = { path: admin ? "/admin" : "/assessments", maxAge: 0 };
+  store.set(returnCookie, "", expired);
+  store.set(emailCookie, "", expired);
   redirect(next);
 }
 
@@ -90,13 +126,28 @@ export async function signOut() {
   redirect("/assessments");
 }
 
+export async function signOutAdmin() {
+  await requireAdminHost();
+  const client = await authClient(true);
+  await client.auth.signOut({ scope: "local" });
+  redirect("/admin/sign-in");
+}
+
+export async function switchCandidateEmail(id: string) {
+  if (!isId(id)) redirect("/assessments");
+  const client = await authClient();
+  await client.auth.signOut({ scope: "local" });
+  redirect("/assessments/invite/" + id);
+}
+
 export async function applyToMentor(form: FormData) {
   const account = await requireAccount();
   const note = textField(form, "application", 1200);
   if (!note) finish("/assessments", "invalid-application");
-  const { admin, origin } = config();
+  const { admin, adminOrigin } = config();
+  if (account.email === admin) finish("/assessments", "denied");
   const { data: mail, error } = await database().rpc("assessment_apply", {
-    p_email: account.email, p_application: note, p_admin: admin, p_url: origin + "/assessments/admin",
+    p_email: account.email, p_application: note, p_admin: admin, p_url: adminOrigin + "/admin",
   });
   if (error) finish("/assessments", "save-failed");
   if (mail) await deliverNotification(mail, admin);
@@ -105,10 +156,11 @@ export async function applyToMentor(form: FormData) {
 
 export async function decideMentor(form: FormData) {
   const admin = await requireAdmin();
-  const path = "/assessments/admin";
+  const path = "/admin";
   const email = readEmail(form.get("email"));
   const decision = form.get("decision");
-  if (!email || typeof decision !== "string" || !["invite", "approved", "rejected", "revoked"].includes(decision)) {
+  if (!email || email === admin.email || typeof decision !== "string" ||
+      !["invite", "approved", "rejected", "revoked"].includes(decision)) {
     finish(path, "invalid-mentor");
   }
   const { data: mail, error } = await database().rpc("assessment_decide_mentor", {
@@ -129,11 +181,13 @@ export async function createAssessment(form: FormData) {
   }
   const questions = await snapshotQuestions(kind, selected);
   if (questions.length !== selected.length) finish("/assessments", "questions-unavailable");
-  const { error } = await database().from("assessments").insert({ mentor_email: mentor.email, kind, title, questions });
-  finish("/assessments", error ? "save-failed" : "assessment-created");
+  const { data, error } = await database().rpc("assessment_create", {
+    p_mentor: mentor.email, p_kind: kind, p_title: title, p_questions: questions,
+  });
+  finish("/assessments", error || !data ? "save-failed" : "assessment-created");
 }
 
-const adminQuestions = "/assessments/admin/questions";
+const adminQuestions = "/admin/questions";
 const mentorQuestions = "/assessments/questions";
 
 function optionalText(form: FormData, name: string, max: number) {
@@ -249,9 +303,10 @@ export async function inviteCandidate(form: FormData) {
   const mentor = await requireMentor();
   const id = form.get("assessment");
   const email = readEmail(form.get("email"));
-  if (!isId(id) || !email) finish("/assessments", "invalid-invitation");
+  const name = optionalText(form, "name", 100);
+  if (!isId(id) || !email || name === null) finish("/assessments", "invalid-invitation");
   const { data: invite, error } = await database().rpc("assessment_create_invite", {
-    p_assessment: id, p_mentor: mentor.email, p_email: email, p_url: config().origin,
+    p_assessment: id, p_mentor: mentor.email, p_email: email, p_url: config().origin, p_name: name ?? null,
   });
   if (error || !invite) finish("/assessments", "save-failed");
   const sent = await deliverNotification("candidate-invite/" + invite, mentor.email);
@@ -273,10 +328,8 @@ export async function acceptInvite(form: FormData) {
   if (!isId(id)) redirect("/assessments");
   const path = "/assessments/invite/" + id;
   const account = await requireAccount(path);
-  const name = textField(form, "name", 100);
-  if (!name) finish(path, "invalid-name");
   const { data, error } = await database().rpc("assessment_accept_invite", {
-    p_id: id, p_user: account.id, p_email: account.email, p_name: name,
+    p_id: id, p_user: account.id, p_email: account.email,
   });
   finish(path, error || !data ? "invitation-unavailable" : "accepted");
 }
@@ -287,7 +340,9 @@ export async function submitAssessment(form: FormData) {
   const path = "/assessments/invite/" + id;
   const account = await requireAccount(path);
   const invite = await getInvite(id);
-  if (!invite || invite.candidate_id !== account.id || invite.revoked_at) finish(path, "invitation-unavailable");
+  if (!invite || invite.candidate_id !== account.id || invite.candidate_email !== account.email || invite.revoked_at) {
+    finish(path, "invitation-unavailable");
+  }
   if (invite.submitted_at) finish(path, "submitted");
   const assessment = await getAssessment(invite.assessment_id);
   const answers: Record<string, string> = {};
@@ -305,17 +360,16 @@ export async function submitAssessment(form: FormData) {
   const settings = config();
   const { data: recipient, error } = await database().rpc("assessment_submit", {
     p_id: id, p_user: account.id, p_answers: answers, p_score: assessment.kind === "quiz" ? score : null,
-    p_admin: settings.admin, p_url: settings.origin,
+    p_email: account.email, p_admin: settings.admin, p_url: settings.origin, p_admin_url: settings.adminOrigin,
   });
   if (error) finish(path, "save-failed");
   if (recipient) await deliverNotification("assessment-completed/" + id, recipient);
-  finish(path, "submitted");
+  finish(path, recipient ? "submitted" : "invitation-unavailable");
 }
 
 export async function retryNotification(form: FormData) {
-  const account = await requireAccount();
-  const path = account.admin && form.get("admin") === "true" ? "/assessments/admin" : "/assessments";
-  if (!account.admin && await mentorStatus(account.email) !== "approved") finish(path, "denied");
+  const account = await requireMentor();
+  const path = "/assessments";
   const id = textField(form, "id", 150);
   if (!id) finish(path, "notification-pending");
   if (id.startsWith("candidate-invite/")) {
@@ -328,4 +382,11 @@ export async function retryNotification(form: FormData) {
   }
   const sent = await deliverNotification(id, account.email);
   finish(path, sent ? "notification-sent" : "notification-pending");
+}
+
+export async function retryAdminNotification(form: FormData) {
+  const account = await requireAdmin();
+  const id = textField(form, "id", 150);
+  const sent = id && await deliverNotification(id, account.email);
+  finish("/admin", sent ? "notification-sent" : "notification-pending");
 }

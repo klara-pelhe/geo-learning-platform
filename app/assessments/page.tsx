@@ -30,20 +30,14 @@ export default async function AssessmentsPage({ searchParams }: { searchParams: 
   if (!account) {
     return (
       <section className="assessment-card assessment-stack">
-        <h1>Candidate assessments</h1>
-        <p>Sign in to apply as a mentor, manage assessments, or return to an invitation you accepted.</p>
-        <Link href="/assessments/sign-in" className="assessment-button">Sign in</Link>
+        <h1>Become a mentor</h1>
+        <p>Apply to build assessments from the question bank, propose new questions, and invite candidates.</p>
+        <Link href="/assessments/sign-in" className="assessment-button">Continue with email</Link>
       </section>
     );
   }
   const db = database();
-  const [status, candidate] = await Promise.all([
-    mentorStatus(account.email),
-    db.from("assessment_invites").select(inviteSummary + ",assessments(title)")
-      .eq("candidate_id", account.id).order("created_at", { ascending: false })
-      .returns<(InvitationSummary & { assessments: { title: string } | null })[]>(),
-  ]);
-  if (candidate.error) throw new Error("Could not load your candidate assessments");
+  const status = account.email === config.admin ? null : await mentorStatus(account.email);
   const [workspace, catalog] = status === "approved" ? await Promise.all([Promise.all([
     db.from("assessments").select("id,title,kind").eq("mentor_email", account.email).order("created_at", { ascending: false }),
     db.from("assessment_invites").select(inviteSummary).eq("mentor_email", account.email)
@@ -58,19 +52,8 @@ export default async function AssessmentsPage({ searchParams }: { searchParams: 
 
   return (
     <div className="assessment-stack">
-      <AccountHeader title={workspace ? "Mentor dashboard" : "Candidate assessments"} email={account.email} admin={account.admin} />
+      <AccountHeader title={workspace ? "Mentor dashboard" : "Become a mentor"} email={account.email} />
       <StatusMessage status={params.status} />
-      {candidate.data?.length ? (
-        <section className="assessment-card assessment-stack">
-          <h2>Your assessments</h2>
-          {candidate.data.map((invite) => (
-            <div key={invite.id} className="assessment-list-row">
-              <div><strong>{invite.assessments?.title || "Assessment"}</strong><p>{invitationStatus(invite)}</p></div>
-              <Link href={"/assessments/invite/" + invite.id}>{invite.submitted_at ? "View confirmation" : "Open assessment"}</Link>
-            </div>
-          ))}
-        </section>
-      ) : null}
       {workspace && catalog ? (
         <>
           <AssessmentBuilder catalog={catalog} />
@@ -85,6 +68,7 @@ export default async function AssessmentsPage({ searchParams }: { searchParams: 
                   </select>
                 </div>
                 <label>Candidate email<input name="email" type="email" required maxLength={254} /></label>
+                <label>Candidate name (optional)<input name="name" maxLength={100} /></label>
                 <button className="assessment-button">Create and email invitation</button>
               </form>
             ) : <p>Save an assessment first.</p>}
@@ -93,7 +77,8 @@ export default async function AssessmentsPage({ searchParams }: { searchParams: 
               return (
                 <div className="assessment-list-row assessment-wrap" key={invite.id}>
                   <div>
-                    <strong>{invite.candidate_email}</strong>
+                    <strong>{invite.candidate_name ?? invite.candidate_email}</strong>
+                    {invite.candidate_name ? <p>{invite.candidate_email}</p> : null}
                     <p>{assessments.find((item) => item.id === invite.assessment_id)?.title} · {state}</p>
                   </div>
                   {state === "Awaiting candidate" ? (
@@ -112,9 +97,8 @@ export default async function AssessmentsPage({ searchParams }: { searchParams: 
           </section>
           <PendingMail messages={(workspace[2].data ?? []).filter(({ id }) => !id.startsWith("candidate-invite/") || available.has(id))} />
         </>
-      ) : account.admin ? null : (
+      ) : account.email === config.admin ? null : (
         <section className="assessment-card assessment-stack">
-          <h2>Become a mentor</h2>
           {status ? <p>{labels[status]}</p> : (
             <form action={applyToMentor} className="assessment-stack">
               <label>Tell us why you’d like to be a mentor<textarea name="application" maxLength={1200} rows={4} required /></label>

@@ -1,22 +1,20 @@
 import Link from "next/link";
-import { notFound } from "next/navigation";
-import { requireAccount } from "@/lib/assessments/auth";
+import { requireAdmin } from "@/lib/assessments/auth";
 import { assessmentConfig } from "@/lib/assessments/config";
 import { database, type Mentor } from "@/lib/assessments/data";
-import { decideMentor } from "../actions";
-import { AccountHeader, PendingMail, StatusMessage } from "../ui";
+import { decideMentor } from "../assessments/actions";
+import { AccountHeader, PendingMail, StatusMessage } from "../assessments/ui";
 
 export default async function AdminPage({ searchParams }: { searchParams: Promise<{ status?: string }> }) {
   if (!assessmentConfig()) return null;
-  const [account, params] = await Promise.all([requireAccount("/assessments/admin"), searchParams]);
-  if (!account.admin) notFound();
+  const [account, params] = await Promise.all([requireAdmin(), searchParams]);
   const db = database();
   const [mentors, submissions, mail, proposals] = await Promise.all([
     db.from("assessment_mentors").select("email,status,application")
       .order("created_at", { ascending: false }).returns<Mentor[]>(),
-    db.from("assessment_invites").select("id,candidate_email,mentor_email,assessments(title)")
+    db.from("assessment_invites").select("id,candidate_email,candidate_name,mentor_email,assessments(title)")
       .not("submitted_at", "is", null).order("submitted_at", { ascending: false })
-      .returns<{ id: string; candidate_email: string; mentor_email: string; assessments: { title: string } | null }[]>(),
+      .returns<{ id: string; candidate_email: string; candidate_name: string | null; mentor_email: string; assessments: { title: string } | null }[]>(),
     db.from("assessment_mail").select("id,recipient,subject").eq("owner_email", account.email).is("sent_at", null)
       .order("created_at", { ascending: false }),
     db.from("assessment_question_proposals").select("id", { count: "exact", head: true }).eq("status", "pending"),
@@ -28,13 +26,13 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
 
   return (
     <div className="assessment-stack">
-      <AccountHeader title="Admin dashboard" email={account.email} />
+      <AccountHeader title="Super admin dashboard" email={account.email} admin />
       <StatusMessage status={params.status} />
       <section className="assessment-card assessment-stack">
         <h2>Question bank</h2>
         <div className="assessment-row assessment-wrap">
-          <Link className="assessment-button" href="/assessments/admin/questions">Manage questions</Link>
-          <Link className="assessment-button secondary" href="/assessments/admin/questions?view=review">
+          <Link className="assessment-button" href="/admin/questions">Manage questions</Link>
+          <Link className="assessment-button secondary" href="/admin/questions?view=review">
             Mentor proposals ({proposals.count ?? 0} pending)
           </Link>
         </div>
@@ -75,8 +73,10 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
         <h2>Submissions</h2>
         {submissions.data?.length ? submissions.data.map((invite) => (
           <div className="assessment-list-row" key={invite.id}>
-            <div><strong>{invite.assessments?.title || "Assessment"}</strong><p>{invite.candidate_email} · Mentor {invite.mentor_email}</p></div>
-            <Link href={"/assessments/results/" + invite.id}>View results</Link>
+            <div><strong>{invite.assessments?.title || "Assessment"}</strong>
+              <p>{invite.candidate_name ? invite.candidate_name + " · " : ""}{invite.candidate_email} · Mentor {invite.mentor_email}</p>
+            </div>
+            <Link href={"/admin/results/" + invite.id}>View results</Link>
           </div>
         )) : <p>No candidate submissions yet.</p>}
       </section>
