@@ -8,7 +8,7 @@ export type InterviewRound = {
   rubric: KeyPoint[];
 };
 
-type RoleInterview = {
+export type RoleInterview = {
   id: "seo" | "geo" | "technical-seo";
   role: string;
   title: string;

@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useSyncExternalStore } from "react";
-import { getQuestions, levels, type Level } from "@/lib/quiz";
+import { getQuestions, levels, type Level, type QuestionSets } from "@/lib/quiz";
 import { bonusCases } from "@/lib/bonus-cases";
 import {
   chooseQuestionIds,
@@ -42,7 +42,7 @@ const key = "signal:quiz:v4";
 let memory: string | null = null;
 let storageUnavailable = false;
 
-export function freshProgress(level: Level = "beginner"): QuizProgress {
+export function freshProgress(level: Level = "beginner", bank?: QuestionSets): QuizProgress {
   return {
     version: 4,
     level,
@@ -52,26 +52,26 @@ export function freshProgress(level: Level = "beginner"): QuizProgress {
     questionIds: [],
     answers: [],
     seen: {},
-    questionRevisions: currentRevisions(level),
+    questionRevisions: currentRevisions(level, bank),
     cursor: 0,
     complete: false,
     timeLimit: null,
     deadline: null,
   };
 }
-function currentRevisions(level: Level): Record<string, string> {
+function currentRevisions(level: Level, bank?: QuestionSets): Record<string, string> {
   return Object.fromEntries(
-    getQuestions(level).map((question) => [question.id, question.revision]),
+    getQuestions(level, bank).map((question) => [question.id, question.revision]),
   );
 }
-function freshLearning(): LearningProgress {
+function freshLearning(bank?: QuestionSets): LearningProgress {
   return {
     version: 4,
     level: "beginner",
     attempts: {
-      beginner: freshProgress("beginner"),
-      intermediate: freshProgress("intermediate"),
-      expert: freshProgress("expert"),
+      beginner: freshProgress("beginner", bank),
+      intermediate: freshProgress("intermediate", bank),
+      expert: freshProgress("expert", bank),
     },
   };
 }
@@ -102,22 +102,23 @@ function validAnswer(value: unknown): value is number {
 function recoverSeen(
   value: unknown,
   level: Level,
-  revisions?: Record<string, string>,
+  revisions: Record<string, string>,
+  bank?: QuestionSets,
 ): Record<string, number> {
   if (!value || typeof value !== "object" || Array.isArray(value)) return {};
-  const bank = new Map(
-    getQuestions(level).map((question) => [question.id, question]),
+  const byId = new Map(
+    getQuestions(level, bank).map((question) => [question.id, question]),
   );
   return Object.fromEntries(
     Object.entries(value).filter(
       ([id, answer]) =>
-        bank.has(id) &&
+        byId.has(id) &&
         validAnswer(answer) &&
-        (!revisions || revisions[id] === bank.get(id)!.revision),
+        revisions[id] === byId.get(id)!.revision,
     ),
   );
 }
-function validAttempt(value: unknown, level: Level): value is QuizProgress {
+function validAttempt(value: unknown, level: Level, savedRevisions: Record<string, string>, bank?: QuestionSets): value is QuizProgress {
   if (!value || typeof value !== "object") return false;
   const p = value as QuizProgress;
   if (
@@ -129,11 +130,11 @@ function validAttempt(value: unknown, level: Level): value is QuizProgress {
   if (!Array.isArray(p.questionIds) || !Array.isArray(p.answers)) return false;
   const allowedTopics = getModeTopics(p.mode);
   const allowedIds = new Set(
-    getQuestions(level)
+    getQuestions(level, bank)
       .filter((question) => allowedTopics.includes(question.topic))
       .map((question) => question.id),
   );
-  const revisions = currentRevisions(level);
+  const revisions = currentRevisions(level, bank);
   const idle = p.sessionId === null;
   return (
     (idle ||
@@ -144,10 +145,7 @@ function validAttempt(value: unknown, level: Level): value is QuizProgress {
     p.questionIds.length === (idle ? 0 : p.quizLength) &&
     new Set(p.questionIds).size === p.questionIds.length &&
     p.questionIds.every((id) => allowedIds.has(id)) &&
-    (!p.questionRevisions ||
-      p.questionIds.every(
-        (id) => p.questionRevisions![id] === revisions[id],
-      )) &&
+    p.questionIds.every((id) => savedRevisions[id] === revisions[id]) &&
     p.answers.length === p.questionIds.length &&
     p.answers.every((answer) => answer === null || validAnswer(answer)) &&
     Number.isInteger(p.cursor) &&
@@ -178,8 +176,8 @@ function recoverBonusAnswers(progress: QuizProgress): number[] {
   }
   return answers;
 }
-function readProgress(raw: string | null): LearningProgress {
-  const state = freshLearning();
+function readProgress(raw: string | null, bank?: QuestionSets): LearningProgress {
+  const state = freshLearning(bank);
   if (!raw) return state;
   try {
     const parsed = JSON.parse(raw);
@@ -207,7 +205,7 @@ function readProgress(raw: string | null): LearningProgress {
           getQuestions(id)
             .slice(0, 100)
             .forEach((question, index) => {
-              if (validAnswer(saved.answers[index]))
+              if (validAnswer(saved.answers[index]) && state.attempts[id].questionRevisions?.[question.id] === question.revision)
                 state.attempts[id].seen[question.id] = saved.answers[index];
             });
         }
@@ -219,8 +217,9 @@ function readProgress(raw: string | null): LearningProgress {
             quizLength: saved.sessionId === null ? DEFAULT_QUIZ_LENGTH : 30,
           };
         }
-        const seen = recoverSeen(saved?.seen, id, saved?.questionRevisions);
-        state.attempts[id] = validAttempt(saved, id)
+        const revisions = saved?.questionRevisions ?? currentRevisions(id);
+        const seen = recoverSeen(saved?.seen, id, revisions, bank);
+        state.attempts[id] = validAttempt(saved, id, revisions, bank)
           ? {
               ...saved,
               seen,
@@ -232,7 +231,7 @@ function readProgress(raw: string | null): LearningProgress {
               certificateName:
                 typeof saved.certificateName === "string" ? saved.certificateName.trim() : undefined,
             }
-          : { ...freshProgress(id), seen };
+          : { ...freshProgress(id, bank), seen };
       }
     }
   } catch {
@@ -249,8 +248,8 @@ function writeProgress(state: LearningProgress) {
   }
   window.dispatchEvent(new Event("signal-progress"));
 }
-export function saveProgress(progress: QuizProgress) {
-  const state = readProgress(snapshot());
+export function saveProgress(progress: QuizProgress, bank?: QuestionSets) {
+  const state = readProgress(snapshot(), bank);
   const seen = { ...progress.seen };
   progress.answers.forEach((answer, index) => {
     if (answer !== null) seen[progress.questionIds[index]] = answer;
@@ -258,12 +257,12 @@ export function saveProgress(progress: QuizProgress) {
   state.attempts[progress.level] = {
     ...progress,
     seen,
-    questionRevisions: currentRevisions(progress.level),
+    questionRevisions: currentRevisions(progress.level, bank),
   };
   writeProgress(state);
 }
-export function setCertificateName(level: Level, sessionId: string, name: string) {
-  const state = readProgress(snapshot());
+export function setCertificateName(level: Level, sessionId: string, name: string, bank?: QuestionSets) {
+  const state = readProgress(snapshot(), bank);
   const attempt = state.attempts[level];
   if (attempt.sessionId !== sessionId || !attempt.complete) return;
   state.attempts[level] = { ...attempt, certificateName: name.trim() };
@@ -274,8 +273,9 @@ export function beginSession(
   mode: QuizMode,
   quizLength: QuizLength,
   timeLimit: number | null = null,
+  bank?: QuestionSets,
 ) {
-  const state = readProgress(snapshot());
+  const state = readProgress(snapshot(), bank);
   const previous = state.attempts[level];
   if (
     state.level !== level ||
@@ -284,10 +284,11 @@ export function beginSession(
     (timeLimit !== null && !TIMER_LIMITS.some((limit) => limit === timeLimit))
   )
     return;
+  const questionIds = chooseQuestionIds(level, mode, previous.seen, quizLength, bank);
+  if (questionIds.length !== quizLength) return;
   const sessionId = crypto.randomUUID();
-  const questionIds = chooseQuestionIds(level, mode, previous.seen, quizLength);
   state.attempts[level] = {
-    ...freshProgress(level),
+    ...freshProgress(level, bank),
     sessionId,
     mode,
     quizLength,
@@ -300,12 +301,12 @@ export function beginSession(
   writeProgress(state);
   return sessionId;
 }
-export function clearSession(level: Level) {
-  const state = readProgress(snapshot());
+export function clearSession(level: Level, bank?: QuestionSets) {
+  const state = readProgress(snapshot(), bank);
   const previous = state.attempts[level];
   if (previous.deadline !== null) return;
   state.attempts[level] = {
-    ...freshProgress(level),
+    ...freshProgress(level, bank),
     seen: previous.seen,
     timeLimit: previous.timeLimit,
     mode: previous.mode,
@@ -318,8 +319,9 @@ export function submitBonusAnswer(
   sessionId: string,
   decisionIndex: number,
   answer: number,
+  bank?: QuestionSets,
 ) {
-  const state = readProgress(snapshot());
+  const state = readProgress(snapshot(), bank);
   const progress = state.attempts[level];
   const answers = progress.bonusAnswers ?? [];
   const decision = bonusCases[level].decisions[decisionIndex];
@@ -335,8 +337,8 @@ export function submitBonusAnswer(
   state.attempts[level] = { ...progress, bonusAnswers: [...answers, answer] };
   writeProgress(state);
 }
-export function startTimedQuestion(level: Level) {
-  const state = readProgress(snapshot());
+export function startTimedQuestion(level: Level, bank?: QuestionSets) {
+  const state = readProgress(snapshot(), bank);
   const progress = state.attempts[level];
   if (
     state.level !== level ||
@@ -353,14 +355,14 @@ export function startTimedQuestion(level: Level) {
   };
   writeProgress(state);
 }
-export function selectLevel(level: Level) {
-  const state = readProgress(snapshot());
+export function selectLevel(level: Level, bank?: QuestionSets) {
+  const state = readProgress(snapshot(), bank);
   if (state.attempts[state.level].deadline !== null) return;
   state.level = level;
   writeProgress(state);
 }
-export function moveToQuestion(level: Level, index: number) {
-  const state = readProgress(snapshot());
+export function moveToQuestion(level: Level, index: number, bank?: QuestionSets) {
+  const state = readProgress(snapshot(), bank);
   const progress = state.attempts[level];
   if (
     state.level !== level ||
@@ -382,7 +384,7 @@ export function moveToQuestion(level: Level, index: number) {
   };
   writeProgress(state);
 }
-export function useLearningProgress() {
+export function useLearningProgress(bank?: QuestionSets) {
   const raw = useSyncExternalStore(subscribe, snapshot, () => null);
-  return useMemo(() => readProgress(raw), [raw]);
+  return useMemo(() => readProgress(raw, bank), [raw, bank]);
 }

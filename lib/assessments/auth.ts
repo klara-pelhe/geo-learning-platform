@@ -45,7 +45,8 @@ export async function requireAccount(next = "/assessments") {
 
 export function localReturnPath(value: unknown) {
   if (typeof value !== "string") return "/assessments";
-  if (value === "/assessments" || value === "/assessments/admin") return value;
+  if (value === "/assessments" || value === "/assessments/admin" ||
+      value === "/assessments/admin/questions" || value === "/assessments/questions") return value;
   const parts = value.split("/");
   const section = parts[2];
   if (parts.length === 4 && parts[1] === "assessments" &&

@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { assessmentConfig } from "@/lib/assessments/config";
 import { getAccount } from "@/lib/assessments/auth";
-import { assessmentCatalog, database, inviteSummary, mentorStatus, type InvitationSummary } from "@/lib/assessments/data";
+import { database, inviteSummary, mentorStatus, type InvitationSummary } from "@/lib/assessments/data";
+import { assessmentCatalog } from "@/lib/assessments/question-data";
 import { hasExpired } from "@/lib/assessments/shared";
 import { applyToMentor, inviteCandidate, revokeInvitation } from "./actions";
 import { AssessmentBuilder } from "./builder";
@@ -43,13 +44,13 @@ export default async function AssessmentsPage({ searchParams }: { searchParams: 
       .returns<(InvitationSummary & { assessments: { title: string } | null })[]>(),
   ]);
   if (candidate.error) throw new Error("Could not load your candidate assessments");
-  const workspace = status === "approved" ? await Promise.all([
+  const [workspace, catalog] = status === "approved" ? await Promise.all([Promise.all([
     db.from("assessments").select("id,title,kind").eq("mentor_email", account.email).order("created_at", { ascending: false }),
     db.from("assessment_invites").select(inviteSummary).eq("mentor_email", account.email)
       .order("created_at", { ascending: false }).returns<InvitationSummary[]>(),
     db.from("assessment_mail").select("id,recipient,subject").eq("owner_email", account.email).is("sent_at", null)
       .order("created_at", { ascending: false }),
-  ]) : null;
+  ]), assessmentCatalog()]) : [null, null];
   if (workspace?.some((result) => result.error)) throw new Error("Could not load the mentor dashboard");
   const assessments = workspace?.[0].data ?? [];
   const invites = workspace?.[1].data ?? [];
@@ -70,9 +71,9 @@ export default async function AssessmentsPage({ searchParams }: { searchParams: 
           ))}
         </section>
       ) : null}
-      {workspace ? (
+      {workspace && catalog ? (
         <>
-          <AssessmentBuilder catalog={{ quiz: assessmentCatalog("quiz"), interview: assessmentCatalog("interview") }} />
+          <AssessmentBuilder catalog={catalog} />
           <section className="assessment-card assessment-stack" id="invites">
             <h2>Invite a candidate</h2>
             {assessments.length ? (

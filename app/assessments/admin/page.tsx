@@ -11,7 +11,7 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
   const [account, params] = await Promise.all([requireAccount("/assessments/admin"), searchParams]);
   if (!account.admin) notFound();
   const db = database();
-  const [mentors, submissions, mail] = await Promise.all([
+  const [mentors, submissions, mail, proposals] = await Promise.all([
     db.from("assessment_mentors").select("email,status,application")
       .order("created_at", { ascending: false }).returns<Mentor[]>(),
     db.from("assessment_invites").select("id,candidate_email,mentor_email,assessments(title)")
@@ -19,8 +19,9 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
       .returns<{ id: string; candidate_email: string; mentor_email: string; assessments: { title: string } | null }[]>(),
     db.from("assessment_mail").select("id,recipient,subject").eq("owner_email", account.email).is("sent_at", null)
       .order("created_at", { ascending: false }),
+    db.from("assessment_question_proposals").select("id", { count: "exact", head: true }).eq("status", "pending"),
   ]);
-  if (mentors.error || submissions.error || mail.error) throw new Error("Could not load the admin dashboard");
+  if (mentors.error || submissions.error || mail.error || proposals.error) throw new Error("Could not load the admin dashboard");
   const people = mentors.data ?? [];
   const pending = people.filter((mentor) => mentor.status === "pending");
   const reviewed = people.filter((mentor) => mentor.status !== "pending");
@@ -29,6 +30,15 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
     <div className="assessment-stack">
       <AccountHeader title="Admin dashboard" email={account.email} />
       <StatusMessage status={params.status} />
+      <section className="assessment-card assessment-stack">
+        <h2>Question bank</h2>
+        <div className="assessment-row assessment-wrap">
+          <Link className="assessment-button" href="/assessments/admin/questions">Manage questions</Link>
+          <Link className="assessment-button secondary" href="/assessments/admin/questions?view=review">
+            Mentor proposals ({proposals.count ?? 0} pending)
+          </Link>
+        </div>
+      </section>
       <section className="assessment-card assessment-stack">
         <h2>Mentor applications</h2>
         {pending.length ? pending.map((person) => (

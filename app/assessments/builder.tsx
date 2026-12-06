@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useDeferredValue, useState } from "react";
 import { useFormStatus } from "react-dom";
 import { createAssessment } from "./actions";
@@ -39,7 +40,10 @@ export function AssessmentBuilder({ catalog }: { catalog: Record<AssessmentKind,
 
   return (
     <section className="assessment-card assessment-stack">
-      <h2>Create an assessment</h2>
+      <div className="assessment-heading">
+        <h2>Create an assessment</h2>
+        <Link href="/assessments/questions">Propose a question</Link>
+      </div>
       <form action={createAssessment} className="assessment-stack">
         <div className="assessment-grid">
           <label>Assessment title<input name="title" maxLength={120} required /></label>
@@ -59,7 +63,7 @@ export function AssessmentBuilder({ catalog }: { catalog: Record<AssessmentKind,
           </div>
         </div>
         <div className="assessment-heading">
-          <p role="status">{selected.length} of {questionLimit} questions selected</p>
+          <p role="status">{selected.length} of {questionLimit} questions selected · {items.length} of {entries.length} available shown</p>
           <label className="assessment-option">
             <input type="checkbox" checked={selectedOnly} onChange={(event) => setSelectedOnly(event.target.checked)} />
             Show selected only

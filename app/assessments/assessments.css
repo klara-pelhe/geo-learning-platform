@@ -106,6 +106,11 @@
 }
 
 .assessment-button:disabled { opacity: .55; cursor: default; }
+.assessment-button[aria-current="page"] { border-color: var(--primary); }
+.assessment-proposal { border-top: 1px solid var(--border); padding-top: .9rem; }
+.assessment-proposal summary { cursor: pointer; font-weight: 650; }
+.assessment-proposal[open] > :not(summary) { margin-top: .75rem; }
+.assessment-proposal ol { list-style: upper-alpha; padding-inline-start: 1.5rem; }
 .assessment-status { padding: .75rem 1rem; background: var(--muted); border-radius: .55rem; }
 .assessment-question-picker { max-height: 24rem; overflow: auto; border: 1px solid var(--border); border-radius: .6rem; }
 .assessment-question-picker > p { padding: .65rem .8rem; }

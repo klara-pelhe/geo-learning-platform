@@ -1,8 +1,6 @@
 import "server-only";
 
 import { createClient } from "@supabase/supabase-js";
-import { interviews } from "@/lib/interviews";
-import { questions } from "@/lib/quiz";
 import { assessmentConfig } from "./config";
 import type { AssessmentKind, AssessmentQuestion } from "./shared";
 
@@ -62,25 +60,4 @@ export async function getAssessment(id: string) {
     .select("id,mentor_email,kind,title,questions").eq("id", id).single();
   if (error) throw new Error("Could not load assessment");
   return data as Assessment;
-}
-
-const catalog = {
-  quiz: questions.map(({ id, level, topic, prompt, options, correct, explanation }) => ({
-    group: level[0].toUpperCase() + level.slice(1), question: { id, topic, prompt, options, correct, explanation },
-  })),
-  interview: interviews.flatMap(({ id, role, rounds }) => rounds.map(({ topic, prompt, notes }, index) => ({
-    group: role, question: { id: id + "/" + (index + 1), topic, prompt, notes },
-  }))),
-};
-
-export function assessmentCatalog(kind: AssessmentKind) {
-  return catalog[kind].map(({ group, question: { id, topic, prompt } }) => ({ id, group, topic, prompt }));
-}
-
-export function snapshotQuestions(kind: AssessmentKind, selected: string[]): AssessmentQuestion[] {
-  const items = new Map<string, AssessmentQuestion>(catalog[kind].map(({ question }) => [question.id, question]));
-  return selected.flatMap((id) => {
-    const question = items.get(id);
-    return question ? [question] : [];
-  });
 }

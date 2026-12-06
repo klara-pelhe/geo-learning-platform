@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import {
   ArrowLeft,
   ArrowRight,
@@ -12,8 +12,9 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { QuestionHint } from "@/components/question-hint";
-import { interviews, type InterviewRound } from "@/lib/interviews";
+import type { InterviewRound } from "@/lib/interviews";
 import { scoreResponse } from "@/lib/interview-scoring";
+import { practiceInterviews, type PracticeChange } from "@/lib/practice-bank";
 
 type Attempt = { round: number; answers: string[] };
 
@@ -29,7 +30,7 @@ function ResponseFeedback({ score, notes }: {
 }) {
   return (
     <div className="interview-feedback">
-      <h4>Key points matched · {score.earned} of {score.possible}</h4>
+      {score.possible > 0 && <><h4>Key points matched · {score.earned} of {score.possible}</h4>
       <ul>
         {score.points.map(({ label, matched }) => {
           const Icon = matched ? Check : Lightbulb;
@@ -40,7 +41,7 @@ function ResponseFeedback({ score, notes }: {
             </li>
           );
         })}
-      </ul>
+      </ul></>}
       <h4>Suggested response</h4>
       <p>{notes}</p>
     </div>
@@ -66,7 +67,7 @@ function ResponseCheck({ answer, round }: {
       </Button>
       {expanded && (
         <section className="interview-score" aria-label="Response feedback">
-          <p>Each key point earns one point. This wording-based estimate can miss other valid approaches.</p>
+          {round.rubric.length > 0 ? <p>Each key point earns one point. This wording-based estimate can miss other valid approaches.</p> : null}
           <ResponseFeedback score={scoreResponse(answer, round.rubric)} notes={round.notes} />
         </section>
       )}
@@ -74,7 +75,8 @@ function ResponseCheck({ answer, round }: {
   );
 }
 
-export function InterviewSimulations() {
+export function InterviewSimulations({ changes }: { changes: PracticeChange[] }) {
+  const interviews = useMemo(() => practiceInterviews(changes), [changes]);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [attempts, setAttempts] = useState<Record<string, Attempt>>({});
   const titleHeading = useRef<HTMLHeadingElement>(null);
@@ -99,8 +101,9 @@ export function InterviewSimulations() {
         </h1>
         <p>
           Choose a role and talk through what you’d do in everyday situations
-          on the job. Check a response as you go or see your score in the debrief.
+          on the job. Compare your answers with the suggested responses.
         </p>
+        {!interviews.length ? <p>No interview questions are published yet.</p> : null}
         <div className="interview-cases">
           {interviews.map((item) => {
             const Icon = roleIcons[item.id];
@@ -179,9 +182,9 @@ export function InterviewSimulations() {
             {round.topic}
           </h2>
           <p id="interviewer-prompt">{round.prompt}</p>
-          <div className="question-guidance">
+          {round.hint && <div className="question-guidance">
             <QuestionHint key={round.prompt} text={round.hint} />
-          </div>
+          </div>}
           <label htmlFor="interview-answer">Your response</label>
           <textarea
             id="interview-answer"
@@ -222,12 +225,12 @@ export function InterviewSimulations() {
           <h2 ref={heading} tabIndex={-1}>
             Interview debrief
           </h2>
-          <div className="interview-score">
+          {possible > 0 && <div className="interview-score">
             <strong>Estimated score · {earned}/{possible}</strong>
             <p>Each key point matched in your responses earns one point. Compare your reasoning below, especially where different wording may have affected the score.</p>
-          </div>
+          </div>}
           {rounds.map((item, index) => (
-            <article className="interview-panel" key={item.topic}>
+            <article className="interview-panel" key={index}>
               <h3>{item.topic}</h3>
               <p>{item.prompt}</p>
               <h4>Your response</h4>

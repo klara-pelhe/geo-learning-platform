@@ -1,6 +1,6 @@
 "use client";
 
-import { Activity, useEffect, useRef, useState, type ReactNode } from "react";
+import { Activity, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import {
@@ -64,7 +64,9 @@ import {
   levels,
   topics,
   type Level,
+  type QuestionSets,
 } from "@/lib/quiz";
+import { practiceQuizBank, type PracticeChange } from "@/lib/practice-bank";
 import {
   beginSession,
   clearSession,
@@ -78,6 +80,7 @@ import {
 } from "@/lib/progress";
 import {
   getSessionQuestions,
+  getModeTopics,
   getQuizLengths,
   quizModes,
   TIMER_LIMITS,
@@ -175,14 +178,16 @@ function DiscoveryArt() {
 
 function TopicBreakdown({
   progress,
+  questionSets,
   bank = false,
 }: {
   progress: QuizProgress;
+  questionSets: QuestionSets;
   bank?: boolean;
 }) {
   const questions = bank
-    ? getQuestions(progress.level)
-    : getSessionQuestions(progress);
+    ? getQuestions(progress.level, questionSets)
+    : getSessionQuestions(progress, questionSets);
   const answers = bank
     ? questions.map((question) => progress.seen[question.id] ?? null)
     : progress.answers;
@@ -250,6 +255,7 @@ function QuestionCountdown({
 
 function QuizSetup({
   level,
+  questionSets,
   initialMode,
   initialQuizLength,
   initialTimeLimit,
@@ -257,6 +263,7 @@ function QuizSetup({
   onStart,
 }: {
   level: Level;
+  questionSets: QuestionSets;
   initialMode: QuizMode;
   initialQuizLength: QuizLength;
   initialTimeLimit: number | null;
@@ -265,8 +272,10 @@ function QuizSetup({
 }) {
   const [mode, setMode] = useState<QuizMode>(initialMode);
   const [preferredLength, setPreferredLength] = useState(initialQuizLength);
-  const lengths = getQuizLengths(mode);
-  const quizLength = lengths.includes(preferredLength) ? preferredLength : lengths[0];
+  const modeTopics = getModeTopics(mode);
+  const available = questionSets[level].filter(({ topic }) => modeTopics.includes(topic)).length;
+  const lengths = getQuizLengths(mode, available);
+  const quizLength = lengths.includes(preferredLength) ? preferredLength : lengths.at(0);
   const [timeLimit, setTimeLimit] = useState<number | null>(initialTimeLimit);
   const levelLabel = levels.find((item) => item.id === level)!.label;
   const modeLabel = quizModes.find((item) => item.id === mode)!.label;
@@ -374,30 +383,40 @@ function QuizSetup({
       <div className="quiz-setup-footer">
         <Button
           className="primary-action quiz-action-pulse"
+          disabled={quizLength === undefined}
           onClick={() => {
-            const sessionId = beginSession(level, mode, quizLength, timeLimit);
+            if (quizLength === undefined) return;
+            const sessionId = beginSession(level, mode, quizLength, timeLimit, questionSets);
             if (sessionId) onStart(sessionId);
           }}
         >
           Start quiz
         </Button>
         <p role="status">
-          {levelLabel} · {modeLabel} · {quizLength} questions ·{" "}
-          {timeLimit === null ? "Untimed" : `Timed (${timeLimit}s per answer)`}
+          {quizLength === undefined ? "No questions are published for this topic and level yet." :
+            `${levelLabel} · ${modeLabel} · ${quizLength} questions · ${timeLimit === null ? "Untimed" : `Timed (${timeLimit}s per answer)`}`}
         </p>
       </div>
     </div>
   );
 }
 
-export function LearningPlatform({ showAssessments = false }: { showAssessments?: boolean }) {
-  const learning = useLearningProgress();
+const noChanges: PracticeChange[] = [];
+
+export function LearningPlatform({ showAssessments = false, changes = noChanges }: {
+  showAssessments?: boolean;
+  changes?: PracticeChange[];
+}) {
+  const questionSets = useMemo(() => practiceQuizBank(changes), [changes]);
+  const learning = useLearningProgress(questionSets);
   const [openQuizSessionId, setOpenQuizSessionId] = useState<string | null>(null);
   const { sessionId } = learning.attempts[learning.level];
   return (
     <LevelWorkspace
       key={`${learning.level}:${sessionId ?? "setup"}`}
       learning={learning}
+      questionSets={questionSets}
+      changes={changes}
       quizOpen={sessionId !== null && sessionId === openQuizSessionId}
       setOpenQuizSessionId={setOpenQuizSessionId}
       showAssessments={showAssessments}
@@ -407,21 +426,25 @@ export function LearningPlatform({ showAssessments = false }: { showAssessments?
 
 function LevelWorkspace({
   learning,
+  questionSets,
+  changes,
   quizOpen,
   setOpenQuizSessionId,
   showAssessments,
 }: {
   learning: ReturnType<typeof useLearningProgress>;
+  questionSets: QuestionSets;
+  changes: PracticeChange[];
   quizOpen: boolean;
   setOpenQuizSessionId: (sessionId: string | null) => void;
   showAssessments: boolean;
 }) {
   const progress = learning.attempts[learning.level];
-  const bankQuestions = getQuestions(progress.level);
-  const questions = getSessionQuestions(progress);
+  const bankQuestions = getQuestions(progress.level, questionSets);
+  const questions = getSessionQuestions(progress, questionSets);
   const bankAnswered = Object.keys(progress.seen).length;
   const bankPercentage = Math.round(
-    (bankAnswered / bankQuestions.length) * 100,
+    (bankAnswered / (bankQuestions.length || 1)) * 100,
   );
   const modeLabel = quizModes.find((mode) => mode.id === progress.mode)!.label;
   const level = levels.find((item) => item.id === progress.level)!;
@@ -446,13 +469,12 @@ function LevelWorkspace({
   const percentage = Math.round(
     (answeredCount / (questions.length || 1)) * 100,
   );
-  const question = questions[progress.cursor] ?? bankQuestions[0];
+  const question = questions[progress.cursor];
   const recorded = progress.answers[progress.cursor] ?? null;
   const submitted = recorded !== null;
   const answer = submitted ? String(recorded) : selected;
-  const isCorrect = recorded === question.correct;
+  const isCorrect = recorded === question?.correct;
   const timedOut = recorded === TIMED_OUT;
-  const source = question.source;
 
   useEffect(() => {
     // Start legacy paused timers when the learner resumes their quiz.
@@ -463,8 +485,8 @@ function LevelWorkspace({
       progress.deadline === null &&
       !submitted
     )
-      startTimedQuestion(progress.level);
-  }, [progress, quizOpen, submitted]);
+      startTimedQuestion(progress.level, questionSets);
+  }, [progress, quizOpen, submitted, questionSets]);
 
   useEffect(() => {
     if (progress.deadline === null) return;
@@ -472,7 +494,7 @@ function LevelWorkspace({
       if (Date.now() < progress.deadline!) return;
       const answers = [...progress.answers];
       answers[progress.cursor] = TIMED_OUT;
-      saveProgress({ ...progress, answers, deadline: null });
+      saveProgress({ ...progress, answers, deadline: null }, questionSets);
     }
     const timeout = window.setTimeout(
       expire,
@@ -486,7 +508,7 @@ function LevelWorkspace({
       document.removeEventListener("visibilitychange", expire);
       window.removeEventListener("focus", expire);
     };
-  }, [progress]);
+  }, [progress, questionSets]);
 
   function changeView(next: View) {
     setView(next);
@@ -498,11 +520,11 @@ function LevelWorkspace({
   function changeLevel(next: Level) {
     if (next === progress.level || progress.deadline !== null) return;
     setOpenQuizSessionId(null);
-    selectLevel(next);
+    selectLevel(next, questionSets);
   }
   function moveTo(index: number) {
     if (progress.deadline !== null) return;
-    moveToQuestion(progress.level, index);
+    moveToQuestion(progress.level, index, questionSets);
     setSelected(null);
     requestAnimationFrame(() => {
       questionContent.current?.scrollTo(0, 0);
@@ -516,7 +538,7 @@ function LevelWorkspace({
       progress.deadline !== null && Date.now() >= progress.deadline
         ? TIMED_OUT
         : Number(selected);
-    saveProgress({ ...progress, answers, deadline: null });
+    saveProgress({ ...progress, answers, deadline: null }, questionSets);
     requestAnimationFrame(() => {
       answerFeedback.current?.focus({ preventScroll: true });
       answerFeedback.current?.scrollIntoView({ block: "start" });
@@ -524,13 +546,13 @@ function LevelWorkspace({
   }
   function nextQuestion() {
     if (answeredCount === questions.length)
-      saveProgress({ ...progress, complete: true, completedAt: progress.completedAt ?? Date.now() });
+      saveProgress({ ...progress, complete: true, completedAt: progress.completedAt ?? Date.now() }, questionSets);
     else if (progress.cursor === questions.length - 1)
       moveTo(progress.answers.findIndex((answer) => answer === null));
     else moveTo(progress.cursor + 1);
   }
   function restart() {
-    clearSession(progress.level);
+    clearSession(progress.level, questionSets);
     setSelected(null);
     setView("learn");
     setRestartOpen(false);
@@ -552,7 +574,7 @@ function LevelWorkspace({
       <div className="level-options">
         {levels.map((item) => {
           const count = Object.keys(learning.attempts[item.id].seen).length;
-          const bankSize = getQuestions(item.id).length;
+          const bankSize = getQuestions(item.id, questionSets).length;
           const selected = item.id === level.id;
           const SelectionIcon = selected ? CircleDot : Circle;
           return (
@@ -586,7 +608,7 @@ function LevelWorkspace({
                 {count} / {bankSize} explored
               </span>
               <Progress
-                value={(count / bankSize) * 100}
+                value={(count / (bankSize || 1)) * 100}
                 aria-hidden="true"
               />
             </button>
@@ -697,11 +719,11 @@ function LevelWorkspace({
         </header>
         <main id="main-content" className="main-content">
           <Activity mode={view === "interviews" ? "visible" : "hidden"}>
-            <InterviewSimulations />
+            <InterviewSimulations changes={changes} />
           </Activity>
           {showingResults && (
             <QuizResults key={progress.sessionId} progress={progress} questions={questions}
-              correct={correctCount} level={level.label} mode={modeLabel} headingRef={resultsHeading} />
+              questionSets={questionSets} correct={correctCount} level={level.label} mode={modeLabel} headingRef={resultsHeading} />
           )}
           {view !== "interviews" && !showingResults && <section className="hero">
             <div className="hero-copy">
@@ -774,6 +796,7 @@ function LevelWorkspace({
           {view === "learn" && progress.sessionId === null ? (
             <QuizSetup
               level={progress.level}
+              questionSets={questionSets}
               initialMode={progress.mode}
               initialQuizLength={progress.quizLength}
               initialTimeLimit={progress.timeLimit}
@@ -831,8 +854,8 @@ function LevelWorkspace({
                     <Card className="quiz-card results-details">
                       <CardContent>
                         <h2>Your results by topic</h2>
-                        <TopicBreakdown progress={progress} />
-                        {progress.mode !== "ai-practice" && <BonusRound progress={progress} />}
+                        <TopicBreakdown progress={progress} questionSets={questionSets} />
+                        {progress.mode !== "ai-practice" && <BonusRound progress={progress} questionSets={questionSets} />}
                         <Button
                           variant="ghost"
                           onClick={() => setRestartOpen(true)}
@@ -842,7 +865,7 @@ function LevelWorkspace({
                       </CardContent>
                     </Card>
                   )}
-                  <Dialog
+                  {question && <Dialog
                     open={hasUnfinishedQuiz && quizOpen}
                     onOpenChange={setQuizOpen}
                     disablePointerDismissal
@@ -997,11 +1020,11 @@ function LevelWorkspace({
                               )}
                               <a
                                 className="explanation-source"
-                                href={source.url}
+                                href={question.source.url}
                                 target="_blank"
                                 rel="noreferrer"
                               >
-                                <span>{source.label}</span>
+                                <span>{question.source.label}</span>
                                 <ExternalLink size={14} aria-hidden="true" />
                               </a>
                             </div>
@@ -1041,7 +1064,7 @@ function LevelWorkspace({
                         </div>
                       </div>
                     </DialogContent>
-                  </Dialog>
+                  </Dialog>}
                   <div className="encouragement">
                     <span>
                       <Lightbulb size={19} strokeWidth={1.6} />
@@ -1086,7 +1109,7 @@ function LevelWorkspace({
                           const active =
                             progress.sessionId !== null &&
                             !progress.complete &&
-                            question.topic === topic;
+                            question?.topic === topic;
                           const Icon = [
                             Search,
                             Settings2,
@@ -1378,7 +1401,7 @@ function LevelWorkspace({
                           ? "Pick up your quiz right where you left off."
                           : "Choose a focus and length for your next quiz."}
                   </p>
-                  <TopicBreakdown progress={progress} bank />
+                  <TopicBreakdown progress={progress} questionSets={questionSets} bank />
                   <Button
                     className="primary-action"
                     onClick={() => {
