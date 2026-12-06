@@ -5,6 +5,8 @@ const messages: Record<string, string> = {
   "invalid-email": "Enter a valid email address.",
   "invalid-invite": "This invitation is unavailable for that email address.",
   "sign-in-failed": "We couldn’t send your sign-in code. Wait a moment and try again.",
+  "admin-access-denied": "Your email was rejected because you don’t have admin access.",
+  "google-sign-in-failed": "Google sign-in couldn’t be completed. Please try again.",
   "expired-link": "That sign-in link has expired or was already used. Request a new code.",
   "invalid-code": "That code is invalid or has expired. Try again or request a new one.",
   "request-code": "Request a new sign-in code.",

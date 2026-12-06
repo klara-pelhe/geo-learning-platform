@@ -19,6 +19,6 @@ export function assessmentConfig() {
 
 export function authCookieOptions(admin: boolean) {
   return admin
-    ? { name: "sb-happy-chameleon-admin-auth", path: "/admin", httpOnly: true }
+    ? { name: "sb-happy-chameleon-admin-google-auth", path: "/admin", httpOnly: true }
     : { httpOnly: true };
 }
