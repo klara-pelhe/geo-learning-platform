@@ -1,16 +1,18 @@
-import { getQuestions, topics, type Level, type Topic } from "./quiz";
+import { getQuestions, topics, type Level, type QuestionSets, type Topic } from "./quiz";
 
 export const QUIZ_LENGTHS = [15, 20, 30] as const;
 const PRACTICE_LENGTHS = [3, ...QUIZ_LENGTHS] as const;
-export type QuizLength = (typeof PRACTICE_LENGTHS)[number];
+export type QuizLength = number;
 export const DEFAULT_QUIZ_LENGTH = QUIZ_LENGTHS[0];
 
-export function getQuizLengths(mode: QuizMode): readonly QuizLength[] {
-  return mode === "ai-practice" ? PRACTICE_LENGTHS : QUIZ_LENGTHS;
+export function getQuizLengths(mode: QuizMode, available = 30): readonly QuizLength[] {
+  const lengths = mode === "ai-practice" ? PRACTICE_LENGTHS : QUIZ_LENGTHS;
+  return available > 0 && available < lengths[0] ? [available] : lengths.filter((length) => length <= available);
 }
 
 export function isQuizLength(value: unknown, mode: QuizMode): value is QuizLength {
-  return getQuizLengths(mode).some((length) => length === value);
+  return typeof value === "number" && Number.isInteger(value) &&
+    getQuizLengths(mode, value).includes(value);
 }
 
 export const TIMER_LIMITS = [15, 20, 30] as const;
@@ -47,11 +49,11 @@ export function getModeTopics(mode: QuizMode): Topic[] {
 export function getSessionQuestions(session: {
   level: Level;
   questionIds: string[];
-}) {
-  const bank = new Map(
-    getQuestions(session.level).map((question) => [question.id, question]),
+}, bank?: QuestionSets) {
+  const byId = new Map(
+    getQuestions(session.level, bank).map((question) => [question.id, question]),
   );
-  return session.questionIds.map((id) => bank.get(id)!);
+  return session.questionIds.map((id) => byId.get(id)!);
 }
 function shuffle<T>(items: T[]): T[] {
   const result = [...items];
@@ -66,10 +68,11 @@ export function chooseQuestionIds(
   mode: QuizMode,
   seen: Record<string, number>,
   length: QuizLength,
+  bank?: QuestionSets,
 ) {
-  const bank = getQuestions(level);
+  const questions = getQuestions(level, bank);
   const groups = shuffle(getModeTopics(mode)).map((topic) => {
-    const group = bank.filter((question) => question.topic === topic);
+    const group = questions.filter((question) => question.topic === topic);
     return [
       ...shuffle(group.filter((question) => seen[question.id] === undefined)),
       ...shuffle(group.filter((question) => seen[question.id] !== undefined)),

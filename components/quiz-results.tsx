@@ -9,17 +9,19 @@ import { Input } from "@/components/ui/input";
 import { certificateArtwork, certificateHeight, certificateWidth, drawCertificateLettering } from "@/lib/certificate";
 import { setCertificateName, type QuizProgress } from "@/lib/progress";
 import type { Question } from "@/lib/quiz-schema";
+import type { QuestionSets } from "@/lib/quiz";
 
 type Props = {
   progress: QuizProgress;
   questions: Question[];
+  questionSets: QuestionSets;
   correct: number;
   level: string;
   mode: string;
   headingRef: Ref<HTMLHeadingElement>;
 };
 
-export function QuizResults({ progress, questions, correct, level, mode, headingRef }: Props) {
+export function QuizResults({ progress, questions, questionSets, correct, level, mode, headingRef }: Props) {
   const quiz = `${level} ${mode} quiz`;
   const date = progress.completedAt
     ? new Intl.DateTimeFormat("en-GB", { dateStyle: "long" }).format(progress.completedAt)
@@ -100,7 +102,7 @@ export function QuizResults({ progress, questions, correct, level, mode, heading
           </DialogHeader>
           <form className="certificate-form" onSubmit={(event) => {
             event.preventDefault();
-            if (progress.sessionId) setCertificateName(progress.level, progress.sessionId, draft);
+            if (progress.sessionId) setCertificateName(progress.level, progress.sessionId, draft, questionSets);
             setEditing(false);
           }}>
             <label htmlFor="certificate-name">Name on certificate (optional)</label>

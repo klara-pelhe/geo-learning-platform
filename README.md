@@ -44,9 +44,22 @@ Beginner questions build vocabulary and foundations; intermediate questions appl
 - Choose an untimed quiz or 15, 20, or 30 seconds per answer in quiz setup. Starting the quiz starts the first timer; clicking Next question starts the next unanswered question immediately, without a readiness prompt; explanations have no time limit. Active deadlines survive reloads and glossary navigation. Level and quiz changes are blocked while a question is running. Timeouts count as incorrect and appear in review.
 - Search a glossary covering major terms used in the published quiz questions, answers, and explanations, use light or dark mode, and navigate with keyboard controls on responsive layouts.
 
-Progress is local to the browser without accounts or backend storage. Version 4 uses `signal:quiz:v4`. Existing version 3 answers migrate to bank coverage using the original 100 questions' stable IDs; the old oversized attempt is replaced by quiz setup. Invalid sessions recover to setup while valid coverage and other levels survive. In-memory fallback supports the current session when storage writes are blocked.
+Practice progress is local to the browser without accounts or backend storage. Version 4 uses `signal:quiz:v4`. Existing version 3 answers migrate to bank coverage using the original 100 questions' stable IDs; the old oversized attempt is replaced by quiz setup. Invalid sessions recover to setup while valid coverage and other levels survive. In-memory fallback supports the current session when storage writes are blocked.
 
-Content revisions prevent old choices being graded against edited answers. A quiz containing an edited, removed, or unpublished question returns to setup; coverage for unchanged questions remains. The dev preview updates when an active Markdown file is saved; production content changes require rebuilding.
+### Candidate assessments
+
+The assessment workspace uses Supabase Auth and stores mentor applications, saved assessments, candidate invitations, and submissions in Supabase. Approved mentors choose existing quiz questions or interview rounds. A candidate link expires after seven days if unused and requires sign-in with the email address it was sent to. Candidates can return to an accepted assessment from their dashboard. The quiz is graded on the server. Mentors review written interview responses alongside the suggested answers.
+
+1. Run [the assessment migration](supabase/migrations/202612060001_assessments.sql), then [the question bank migration](supabase/migrations/202612060002_question_bank.sql), in the dedicated Supabase project.
+2. Set the server-side variables in [the environment example](.env.example). Use your own verified email for `ASSESSMENT_ADMIN_EMAIL` and the full Vercel or local origin for `ASSESSMENT_APP_URL`.
+3. In Supabase Auth, set the Site URL to the app origin and allow that origin's `/assessments/auth/callback` redirect for any existing sign-in links. Set up custom SMTP with the Resend SMTP credentials. In both **Confirm sign up** and **Magic link**, include the one-time code using `{{ .Token }}` and remove the single-use confirmation link.
+4. Set `RESEND_API_KEY` and `ASSESSMENT_EMAIL_FROM` for app notifications. When delivery fails, a pending message stays available for retry in the admin or mentor dashboard. Candidate invitation links are also available to copy and share.
+
+For a pilot, sign in as the configured admin, approve a test mentor, and submit an assessment with a test candidate address. Use an encrypted, access-controlled location for database exports that may contain candidate responses.
+
+In **Admin dashboard → Manage questions**, add, edit, remove, or restore quiz and interview questions. Approved mentors can select from the published bank and use **Propose a question** to submit additions. Review them in **Admin dashboard → Mentor proposals**. Dashboard changes apply to practice and the mentor picker as soon as the page is refreshed. Saved candidate assessments keep the versions of the questions they were created with.
+
+Content revisions prevent old practice choices being graded against edited answers. A quiz containing an edited, removed, or unpublished question returns to setup. Coverage for unchanged questions remains. A change to the baseline Markdown files requires a production rebuild.
 
 ## Extending the quiz
 

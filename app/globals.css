@@ -2,6 +2,12 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
+.assessment-nav-link {
+  color: var(--foreground);
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: .25em;
+}
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
@@ -569,11 +575,13 @@ button:not(:disabled),
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 8px;
   border-bottom: 1px solid var(--border);
 }
 .breadcrumb {
   display: flex;
   align-items: center;
+  min-width: 0;
   gap: 13px;
   font-size: var(--type-caption);
 }
@@ -583,10 +591,14 @@ button:not(:disabled),
 }
 .breadcrumb > span:last-child {
   color: var(--secondary-foreground);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 .topbar-right {
   display: flex;
   align-items: center;
+  flex-shrink: 0;
   gap: 8px;
   font-size: var(--type-caption);
   color: var(--text-body);
@@ -597,16 +609,36 @@ button:not(:disabled),
   border-radius: 50%;
   background: var(--progress-fill);
 }
-.profile-icon {
-  height: 31px;
-  width: 31px;
-  border-radius: 50%;
+.topbar-account {
+  height: 36px;
+  border-radius: 999px;
   display: grid;
   place-items: center;
   background: var(--secondary);
-  color: var(--text-accent);
+  color: var(--secondary-foreground);
   border: 1px solid var(--border);
+  font-weight: 650;
   margin-left: 16px;
+}
+.topbar-account:hover {
+  border-color: var(--ring);
+}
+.topbar-account:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+.topbar-sign-in {
+  padding-inline: 10px;
+  white-space: nowrap;
+}
+.topbar-avatar {
+  width: 36px;
+  overflow: hidden;
+}
+.topbar-avatar img {
+  width: 34px;
+  height: 34px;
+  object-fit: cover;
 }
 .main-content {
   max-width: 1280px;
@@ -2121,8 +2153,8 @@ button:not(:disabled),
   .topbar-right {
     gap: 6px;
   }
-  .profile-icon {
-    display: none;
+  .topbar-account {
+    margin-left: 2px;
   }
   .main-content {
     padding: 0 24px;

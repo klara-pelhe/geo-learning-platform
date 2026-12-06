@@ -15,6 +15,7 @@ import { Progress } from "@/components/ui/progress";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { bonusCases, bonusPoints, type BonusDecision } from "@/lib/bonus-cases";
 import { submitBonusAnswer, type QuizProgress } from "@/lib/progress";
+import type { QuestionSets } from "@/lib/quiz";
 import { cn } from "@/lib/utils";
 
 function DecisionFeedback({ decision, choice, number, compact = false }: {
@@ -52,7 +53,7 @@ function DecisionFeedback({ decision, choice, number, compact = false }: {
   );
 }
 
-export function BonusRound({ progress }: { progress: QuizProgress }) {
+export function BonusRound({ progress, questionSets }: { progress: QuizProgress; questionSets: QuestionSets }) {
   const { title, setup, decisions } = bonusCases[progress.level];
   const answers = progress.bonusAnswers ?? [];
   const index = answers.length;
@@ -69,7 +70,7 @@ export function BonusRound({ progress }: { progress: QuizProgress }) {
 
   function lockAnswer() {
     if (selected === "" || progress.sessionId === null) return;
-    submitBonusAnswer(progress.level, progress.sessionId, index, Number(selected));
+    submitBonusAnswer(progress.level, progress.sessionId, index, Number(selected), questionSets);
     requestAnimationFrame(() => {
       body.current?.scrollTo(0, 0);
       heading.current?.focus({ preventScroll: true });

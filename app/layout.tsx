@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
-import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import { Geist, Lora } from "next/font/google";
 import { cn } from "@/lib/utils";
 import { ThemeProvider } from "@/components/theme-provider";
+import { SiteAnalytics } from "@/components/site-analytics";
 
 const geist = Geist({ subsets: ["latin"], variable: "--font-geist" });
 const lora = Lora({
@@ -31,7 +31,7 @@ export default function RootLayout({
     >
       <body>
         <ThemeProvider>{children}</ThemeProvider>
-        <Analytics />
+        <SiteAnalytics />
       </body>
     </html>
   );
