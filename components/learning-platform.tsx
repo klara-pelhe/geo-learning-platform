@@ -403,9 +403,10 @@ function QuizSetup({
 
 const noChanges: PracticeChange[] = [];
 
-export function LearningPlatform({ showAssessments = false, changes = noChanges }: {
+export function LearningPlatform({ showAssessments = false, changes = noChanges, accountControl }: {
   showAssessments?: boolean;
   changes?: PracticeChange[];
+  accountControl?: ReactNode;
 }) {
   const questionSets = useMemo(() => practiceQuizBank(changes), [changes]);
   const learning = useLearningProgress(questionSets);
@@ -420,6 +421,7 @@ export function LearningPlatform({ showAssessments = false, changes = noChanges 
       quizOpen={sessionId !== null && sessionId === openQuizSessionId}
       setOpenQuizSessionId={setOpenQuizSessionId}
       showAssessments={showAssessments}
+      accountControl={accountControl}
     />
   );
 }
@@ -431,6 +433,7 @@ function LevelWorkspace({
   quizOpen,
   setOpenQuizSessionId,
   showAssessments,
+  accountControl,
 }: {
   learning: ReturnType<typeof useLearningProgress>;
   questionSets: QuestionSets;
@@ -438,6 +441,7 @@ function LevelWorkspace({
   quizOpen: boolean;
   setOpenQuizSessionId: (sessionId: string | null) => void;
   showAssessments: boolean;
+  accountControl?: ReactNode;
 }) {
   const progress = learning.attempts[learning.level];
   const bankQuestions = getQuestions(progress.level, questionSets);
@@ -712,9 +716,7 @@ function LevelWorkspace({
               <span className="live-dot" /> Your growth starts here
             </span>}
             <ThemeSwitcher />
-            <span className="profile-icon">
-              <Sprout size={18} />
-            </span>
+            {accountControl}
           </div>
         </header>
         <main id="main-content" className="main-content">

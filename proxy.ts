@@ -4,8 +4,9 @@ import { authConfig } from "@/lib/assessments/config";
 
 export async function proxy(request: NextRequest) {
   const config = authConfig();
+  const pathname = request.nextUrl.pathname;
   let response = NextResponse.next({ request });
-  if (config && !request.nextUrl.pathname.startsWith("/assessments/auth/")) {
+  if (config && !pathname.startsWith("/assessments/auth/")) {
     const client = createServerClient(config.url, config.key, {
       cookieOptions: { httpOnly: true },
       cookies: {
@@ -19,9 +20,9 @@ export async function proxy(request: NextRequest) {
     });
     await client.auth.getUser();
   }
-  response.headers.set("Referrer-Policy", "no-referrer");
-  response.headers.set("Cache-Control", "private, no-store");
+  if (pathname !== "/") response.headers.set("Referrer-Policy", "no-referrer");
+  if (config || pathname !== "/") response.headers.set("Cache-Control", "private, no-store");
   return response;
 }
 
-export const config = { matcher: "/assessments/:path*" };
+export const config = { matcher: ["/", "/assessments/:path*"] };

@@ -34,7 +34,14 @@ export const getAccount = cache(async () => {
   const { data: { user } } = await client.auth.getUser();
   if (!user?.email || !user.email_confirmed_at) return null;
   const email = user.email.toLowerCase();
-  return { id: user.id, email, admin: email === assessmentConfig()?.admin };
+  const avatarUrl: unknown = user.user_metadata.avatar_url;
+  const avatar = typeof avatarUrl === "string" ? URL.parse(avatarUrl) : null;
+  return {
+    id: user.id,
+    email,
+    admin: email === assessmentConfig()?.admin,
+    avatarUrl: avatar?.protocol === "https:" ? avatar.href : undefined,
+  };
 });
 
 export async function requireAccount(next = "/assessments") {
