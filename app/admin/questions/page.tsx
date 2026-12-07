@@ -21,7 +21,7 @@ export default async function AdminQuestionsPage({ searchParams }: {
   const page = /^\d{1,5}$/.test(params.page ?? "") ? Math.max(1, Number(params.page)) : 1;
 
   return (
-    <div className="assessment-stack assessment-question-bank">
+    <div className="assessment-stack assessment-page-with-aligned-header">
       <Link href="/admin">Back to Super admin dashboard</Link>
       <AccountHeader title="Question bank" email={account.email} admin />
       <nav aria-label="Question bank" className="assessment-row assessment-wrap">
