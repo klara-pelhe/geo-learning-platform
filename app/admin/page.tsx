@@ -25,7 +25,7 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
   const reviewed = people.filter((mentor) => mentor.status !== "pending");
 
   return (
-    <div className="assessment-stack">
+    <div className="assessment-stack assessment-page-with-aligned-header">
       <AccountHeader title="Super admin dashboard" email={account.email} admin />
       <StatusMessage status={params.status} />
       <section className="assessment-card assessment-stack">
