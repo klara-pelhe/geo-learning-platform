@@ -130,9 +130,9 @@ export async function applyToMentor(form: FormData) {
 
 export async function decideMentor(form: FormData) {
   const admin = await requireAdmin();
-  const path = "/admin";
   const email = readEmail(form.get("email"));
   const decision = form.get("decision");
+  const path = decision === "invite" || decision === "revoked" ? "/admin?view=mentors" : "/admin";
   if (!email || email === admin.email || typeof decision !== "string" ||
       !["invite", "approved", "rejected", "revoked"].includes(decision)) {
     finish(path, "invalid-mentor");
