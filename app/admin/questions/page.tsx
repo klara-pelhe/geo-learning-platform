@@ -108,7 +108,7 @@ async function ManageBank({ params, page }: {
         {visible.map((question) => (
           <div className="assessment-list-row assessment-wrap" key={question.id}>
             <div><strong>{question.entry.prompt}</strong><p>{questionGroup(question.entry)} · {question.entry.topic}</p></div>
-            <div className="assessment-row assessment-wrap">
+            <div className="assessment-row">
               {!archived ? <Link href={listUrl + "&edit=" + encodeURIComponent(question.id)}>Edit</Link> : null}
               <form action={setQuestionArchived.bind(null, question.id, question.version, !archived)}>
                 <button className="assessment-button secondary">{archived ? "Restore" : "Remove"}</button>
