@@ -58,6 +58,8 @@ The public **Become a mentor** link opens the mentor application. After the supe
 
 For a pilot, open `/admin` as the configured owner, approve a test mentor, and submit an assessment with a test candidate address. Use an encrypted, access-controlled location for database exports that may contain candidate responses.
 
+The super admin dashboard shows pending reviews, recent submissions, published question coverage, and activity from mentor-created assessments, candidate invitations, and question proposals. Use the **Mentors** directory to see a mentor’s latest action and open their activity timeline. Start an assessment title with `[Test]` to send its submissions to the **Test** tab and exclude them from live submission counts.
+
 In **Admin dashboard → Manage questions**, add, edit, remove, or restore quiz and interview questions. Approved mentors can select from the published bank and use **Propose a question** to submit additions. Review them in **Admin dashboard → Mentor proposals**. Dashboard changes apply to practice and the mentor picker as soon as the page is refreshed. Saved candidate assessments keep the versions of the questions they were created with.
 
 Content revisions prevent old practice choices being graded against edited answers. A quiz containing an edited, removed, or unpublished question returns to setup. Coverage for unchanged questions remains. A change to the baseline Markdown files requires a production rebuild.
