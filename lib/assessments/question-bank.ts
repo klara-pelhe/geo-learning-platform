@@ -1,5 +1,6 @@
 import type { RoleInterview } from "@/lib/interviews";
 import type { Question } from "@/lib/quiz-schema";
+import type { AssessmentKind } from "./shared";
 
 export type QuestionDraft =
   | (Omit<Question, "id" | "revision"> & { kind: "quiz" })
@@ -14,7 +15,11 @@ export type BankQuestion = {
 
 export type QuestionProposal = {
   id: string;
-  entry: QuestionDraft;
+  entry: QuestionDraft | { kind: AssessmentKind; prompt: string; request: true };
   mentor_email: string;
   status: "pending" | "approved" | "rejected";
 };
+
+export const proposalLabels = { pending: "Awaiting review", approved: "Approved", rejected: "Declined" };
+
+export type QuestionRequestSummary = Pick<QuestionProposal, "id" | "status"> & { prompt: string };

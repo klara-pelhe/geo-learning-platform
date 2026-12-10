@@ -3,10 +3,11 @@ import { levels, topics } from "@/lib/quiz-schema";
 import type { QuestionDraft } from "@/lib/assessments/question-bank";
 import type { AssessmentKind } from "@/lib/assessments/shared";
 
-export function QuestionForm({ action, entry, kind, submit }: {
+export function QuestionForm({ action, entry, kind, prompt, submit }: {
   action: (form: FormData) => Promise<void>;
   entry?: QuestionDraft;
   kind: AssessmentKind;
+  prompt?: string;
   submit: string;
 }) {
   const quiz = entry?.kind === "quiz" ? entry : undefined;
@@ -44,7 +45,7 @@ export function QuestionForm({ action, entry, kind, submit }: {
       </div>
       <div className="assessment-field">
         <label htmlFor="question-prompt">Question</label>
-        <textarea name="prompt" id="question-prompt" defaultValue={entry?.prompt} maxLength={2000} rows={3} required />
+        <textarea name="prompt" id="question-prompt" defaultValue={entry?.prompt ?? prompt} maxLength={2000} rows={3} required />
       </div>
       <div className="assessment-field">
         <label htmlFor="question-hint">Hint for practice (optional)</label>

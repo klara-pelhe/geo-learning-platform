@@ -5,7 +5,7 @@ import { interviews } from "@/lib/interviews";
 import { levels, questions } from "@/lib/quiz";
 import { database } from "./data";
 import type { BankQuestion, QuestionDraft } from "./question-bank";
-import type { AssessmentKind, AssessmentQuestion } from "./shared";
+import type { AssessmentKind, AssessmentQuestion, QuestionChoice } from "./shared";
 
 const base = new Map<string, BankQuestion>();
 for (const { id, ...entry } of questions) {
@@ -43,7 +43,7 @@ export function questionGroup(entry: QuestionDraft) {
 
 export async function assessmentCatalog() {
   const { bank } = await getQuestionBank();
-  const catalog: Record<AssessmentKind, { id: string; group: string; topic: string; prompt: string }[]> = {
+  const catalog: Record<AssessmentKind, QuestionChoice[]> = {
     quiz: [], interview: [],
   };
   for (const item of bank.values()) {
@@ -54,9 +54,12 @@ export async function assessmentCatalog() {
   return catalog;
 }
 
-export async function snapshotQuestions(kind: AssessmentKind, selected: string[]): Promise<AssessmentQuestion[]> {
+export async function snapshotQuestions(kind: AssessmentKind, selected: string[], saved: AssessmentQuestion[] = []): Promise<AssessmentQuestion[]> {
+  const existing = new Map(saved.map((item) => [item.id, item]));
   const { bank } = await getQuestionBank();
   return selected.flatMap<AssessmentQuestion>((id) => {
+    const previous = existing.get(id);
+    if (previous) return [previous];
     const item = bank.get(id);
     if (!item || item.archived || item.entry.kind !== kind) return [];
     const { entry } = item;

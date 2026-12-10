@@ -3,13 +3,12 @@ import { notFound } from "next/navigation";
 import { requireAccount } from "@/lib/assessments/auth";
 import { assessmentConfig } from "@/lib/assessments/config";
 import { database, mentorStatus } from "@/lib/assessments/data";
-import type { QuestionProposal } from "@/lib/assessments/question-bank";
+import { proposalLabels, type QuestionProposal } from "@/lib/assessments/question-bank";
 import { proposeQuestion } from "../actions";
 import { QuestionForm } from "../question-form";
 import { AccountHeader, StatusMessage } from "../ui";
 
 const path = "/assessments/questions";
-const proposalLabels = { pending: "Awaiting review", approved: "Approved", rejected: "Declined" };
 const pageSize = 20;
 
 export default async function ProposeQuestionPage({ searchParams }: {
