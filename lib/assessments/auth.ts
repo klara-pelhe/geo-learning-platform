@@ -6,7 +6,7 @@ import { cookies, headers } from "next/headers";
 import { notFound, redirect } from "next/navigation";
 import { cache } from "react";
 import { assessmentConfig, authConfig, authCookieOptions } from "./config";
-import { isId } from "./shared";
+import { assessmentEditPath, isId } from "./shared";
 
 export const assessmentReturnCookie = "assessment_return";
 export const assessmentEmailCookie = "assessment_email";
@@ -93,6 +93,8 @@ export function adminReturnPath(value: unknown) {
 export function localReturnPath(value: unknown) {
   if (typeof value !== "string") return "/assessments";
   if (value === "/assessments" || value === "/assessments/questions") return value;
+  const editPrefix = assessmentEditPath("");
+  if (value.startsWith(editPrefix) && isId(value.slice(editPrefix.length))) return value;
   const parts = value.split("/");
   const section = parts[2];
   if (parts.length === 4 && parts[1] === "assessments" &&

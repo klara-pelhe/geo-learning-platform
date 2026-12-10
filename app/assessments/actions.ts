@@ -9,11 +9,11 @@ import {
   assessmentEmailCookie, assessmentReturnCookie, authClient, localReturnPath, requireAccount, requireAdmin, requireAdminHost,
 } from "@/lib/assessments/auth";
 import { assessmentConfig } from "@/lib/assessments/config";
-import { database, getAssessment, getInvite, mentorStatus } from "@/lib/assessments/data";
+import { database, getMentorAssessment, getInvite, mentorStatus } from "@/lib/assessments/data";
 import { getQuestionBank, snapshotQuestions } from "@/lib/assessments/question-data";
 import type { QuestionDraft } from "@/lib/assessments/question-bank";
 import { deliverNotification } from "@/lib/assessments/notifications";
-import { hasExpired, isId, questionLimit, readEmail, responseLimit, textField } from "@/lib/assessments/shared";
+import { assessmentEditPath, hasExpired, isId, questionLimit, questionRequestLimit, readEmail, responseLimit, textField } from "@/lib/assessments/shared";
 
 function config() {
   const settings = assessmentConfig();
@@ -145,20 +145,38 @@ export async function decideMentor(form: FormData) {
   finish(path, sent ? "mentor-updated" : "notification-pending");
 }
 
-export async function createAssessment(form: FormData) {
-  const mentor = await requireMentor();
+export async function saveAssessment(id: string | null, version: number, _status: string, form: FormData) {
+  const mentor = await requireMentor(isId(id) ? assessmentEditPath(id) : undefined);
   const kind = form.get("kind");
   const title = textField(form, "title", 120);
   const selected = [...new Set(form.getAll("question"))].filter((id): id is string => typeof id === "string");
   if ((kind !== "quiz" && kind !== "interview") || !title || !selected.length || selected.length > questionLimit) {
-    finish("/assessments", "invalid-assessment");
+    return "invalid-assessment";
   }
-  const questions = await snapshotQuestions(kind, selected);
-  if (questions.length !== selected.length) finish("/assessments", "questions-unavailable");
-  const { data, error } = await database().rpc("assessment_create", {
-    p_mentor: mentor.email, p_kind: kind, p_title: title, p_questions: questions,
+  const requestFields = form.getAll("request");
+  if (requestFields.some((value) => typeof value !== "string" || value.trim().length > 2000)) return "invalid-request";
+  const requests = requestFields.filter((value): value is string => typeof value === "string")
+    .map((prompt) => prompt.trim()).filter(Boolean).map((prompt) => ({ kind, prompt, request: true }));
+  if (requests.length > questionRequestLimit) return "request-limit";
+  const saved = isId(id) ? await getMentorAssessment(id, mentor.email) : null;
+  if (id !== null) {
+    if (!saved || saved.kind !== kind) return "assessment-unavailable";
+    if (saved.version !== version) return "assessment-stale";
+  }
+  const questions = await snapshotQuestions(kind, selected, saved?.questions);
+  if (questions.length !== selected.length) return "questions-unavailable";
+  const { data, error } = await database().rpc("assessment_save", {
+    p_mentor: mentor.email, p_title: title, p_questions: questions, p_kind: kind,
+    p_id: saved?.id ?? null, p_version: saved?.version ?? 0, p_requests: requests,
   });
-  finish("/assessments", error || !data ? "save-failed" : "assessment-created");
+  if (error) return "save-failed";
+  if (data !== "saved") return typeof data === "string" ? data : "save-failed";
+  if (requests.length) {
+    revalidatePath(adminQuestions);
+    revalidatePath(mentorQuestions);
+    finish("/assessments", "assessment-saved-with-requests");
+  }
+  finish("/assessments", saved ? "assessment-updated" : "assessment-created");
 }
 
 const adminQuestions = "/admin/questions";
@@ -265,12 +283,28 @@ export async function decideQuestion(id: string, form: FormData) {
   if (!isId(id) || (decision !== "approved" && decision !== "rejected")) finish(path, "invalid-question");
   const { data, error } = await database().rpc("assessment_decide_question", { p_id: id, p_decision: decision });
   if (error || !data) finish(path, error ? "save-failed" : "proposal-reviewed");
-  if (decision === "approved") {
-    revalidatePath("/");
-    revalidatePath("/assessments");
-  }
-  revalidatePath(mentorQuestions);
+  refreshQuestionProposals(decision === "approved");
   finish(path, decision === "approved" ? "question-approved" : "question-rejected");
+}
+
+function refreshQuestionProposals(published: boolean) {
+  if (published) revalidatePath("/");
+  revalidatePath("/assessments");
+  revalidatePath(mentorQuestions);
+}
+
+export async function approveQuestionRequest(id: string, form: FormData) {
+  await requireAdmin(adminQuestions);
+  const path = adminQuestions + "?view=review";
+  if (!isId(id)) finish(path, "invalid-question");
+  const entry = readQuestion(form);
+  const editor = path + "&complete=" + id;
+  if (!entry) finish(editor, "invalid-question");
+  const { data, error } = await database().rpc("assessment_approve_question_request", { p_id: id, p_entry: entry });
+  if (error) finish(editor, "save-failed");
+  if (!data) finish(path, "proposal-reviewed");
+  refreshQuestionProposals(true);
+  finish(path, "question-approved");
 }
 
 export async function inviteCandidate(form: FormData) {
@@ -318,7 +352,7 @@ export async function submitAssessment(form: FormData) {
     finish(path, "invitation-unavailable");
   }
   if (invite.submitted_at) finish(path, "submitted");
-  const assessment = await getAssessment(invite.assessment_id);
+  const assessment = invite.assessment_snapshot;
   const answers: Record<string, string> = {};
   let score = 0;
   for (const question of assessment.questions) {

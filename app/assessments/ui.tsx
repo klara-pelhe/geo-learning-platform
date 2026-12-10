@@ -1,4 +1,5 @@
 import { retryAdminNotification, retryNotification, signOut, signOutAdmin } from "./actions";
+import { questionRequestLimit } from "@/lib/assessments/shared";
 
 const messages: Record<string, string> = {
   "check-email": "Check your email for a one-time code. Enter it below.",
@@ -17,6 +18,12 @@ const messages: Record<string, string> = {
   "mentor-updated": "Mentor access updated.",
   "invalid-assessment": "Enter a title and select between 1 and 30 questions from the same assessment type.",
   "assessment-created": "Assessment saved. You can now invite a candidate.",
+  "assessment-updated": "Assessment updated. Future invitations will use your changes.",
+  "assessment-saved-with-requests": "Assessment saved and question requests sent for super-admin review.",
+  "assessment-unavailable": "This assessment is unavailable.",
+  "assessment-stale": "This assessment has changed. Reopen it from Saved assessments to load the latest version.",
+  "invalid-request": "Use up to 2,000 characters for each question request.",
+  "request-limit": `Each assessment can have up to ${questionRequestLimit} question requests.`,
   "questions-unavailable": "One or more selected questions are no longer available. Choose from the current question bank.",
   "invalid-question": "Check the required fields. Quiz answers must be distinct, and the source must use an HTTP or HTTPS URL.",
   "question-stale": "This question changed while you were viewing it. Check the latest version and try again.",

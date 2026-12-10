@@ -1,10 +1,10 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getAssessment, type Invitation } from "@/lib/assessments/data";
+import type { Invitation } from "@/lib/assessments/data";
 
-export async function AssessmentResult({ invite, back }: { invite: Invitation | null; back: string }) {
+export function AssessmentResult({ invite, back }: { invite: Invitation | null; back: string }) {
   if (!invite?.submitted_at || !invite.answers) notFound();
-  const assessment = await getAssessment(invite.assessment_id);
+  const assessment = invite.assessment_snapshot;
   const answers = invite.answers;
   return (
     <div className="assessment-stack">

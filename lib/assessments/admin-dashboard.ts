@@ -11,14 +11,14 @@ type QueryResult<T> = { data: T | null; error: unknown };
 type CountResult = { count: number | null; error: unknown };
 type Dated = { id: string; mentor_email: string; created_at: string };
 type AssessmentEvent = Dated & { title: string };
-type InvitationEvent = Dated & { assessments: { title: string } | null };
-type Proposal = Pick<QuestionProposal, "id" | "mentor_email" | "status"> & { topic: string; created_at: string };
+type InvitationEvent = Dated & { title: string };
+type Proposal = Pick<QuestionProposal, "id" | "mentor_email" | "status"> & { topic: string | null; created_at: string };
 
 export type DashboardMentor = Mentor & { created_at: string; decided_at: string | null };
 export type DashboardActivity = { id: string; email: string; date: string; action: string; context: string; href?: string };
 type Submission = {
   id: string; candidate_email: string; candidate_name: string | null; mentor_email: string; submitted_at: string;
-  score: number | null; assessments: { title: string; kind: AssessmentKind; questions: AssessmentQuestion[] };
+  score: number | null; assessment_snapshot: { title: string; kind: AssessmentKind; questions: AssessmentQuestion[] };
 };
 
 export const submissionsPerPage = 20;
@@ -48,11 +48,10 @@ async function collect<T>(page: (from: number, to: number) => PromiseLike<QueryR
 }
 
 function submissionsQuery(db: Database, test: boolean, head = false) {
-  const fields = head ? "id,assessments!inner(title)"
-    : "id,candidate_email,candidate_name,mentor_email,submitted_at,score,assessments!inner(title,kind,questions)";
+  const fields = head ? "id" : "id,candidate_email,candidate_name,mentor_email,submitted_at,score,assessment_snapshot";
   const query = db.from("assessment_invites").select(fields, { count: head ? "exact" : undefined, head })
     .not("submitted_at", "is", null);
-  return test ? query.ilike("assessments.title", testTitle) : query.not("assessments.title", "ilike", testTitle);
+  return test ? query.ilike("assessment_snapshot->>title", testTitle) : query.not("assessment_snapshot->>title", "ilike", testTitle);
 }
 
 export async function dashboardSubmissions(db: Database, test: boolean, page: number, limit = submissionsPerPage) {
@@ -69,17 +68,17 @@ export async function dashboardActivity(db: Database, limit: number, email?: str
   };
   const [assessments, invites, proposals] = await Promise.all([
     list("assessments", "id,mentor_email,title,created_at").returns<AssessmentEvent[]>(),
-    list("assessment_invites", "id,mentor_email,assessments(title),created_at").returns<InvitationEvent[]>(),
+    list("assessment_invites", "id,mentor_email,title:assessment_snapshot->>title,created_at").returns<InvitationEvent[]>(),
     list("assessment_question_proposals", proposalFields).returns<Proposal[]>(),
   ]);
   const events: DashboardActivity[] = [
     ...rows(assessments).map((item) => ({ id: "assessment/" + item.id, email: item.mentor_email,
       date: item.created_at, action: "Created an assessment", context: item.title })),
     ...rows(invites).map((item) => ({ id: "invitation/" + item.id, email: item.mentor_email,
-      date: item.created_at, action: "Invited a candidate", context: item.assessments?.title ?? "Assessment" })),
+      date: item.created_at, action: "Invited a candidate", context: item.title })),
     ...rows(proposals).map((item) => ({ id: "proposal/" + item.id, email: item.mentor_email,
       date: item.created_at, action: "Submitted a question proposal",
-      context: item.topic + " · " + proposalStatus[item.status],
+      context: (item.topic ?? "Question request") + " · " + proposalStatus[item.status],
       href: item.status === "pending" ? "/admin/questions?view=review&proposal=" + item.id : undefined })),
   ];
   return events.sort((a, b) => Date.parse(b.date) - Date.parse(a.date) || a.id.localeCompare(b.id)).slice(0, limit);
@@ -123,7 +122,7 @@ export async function dashboardOverview(db: Database, now: Date) {
 }
 
 type MentorActivityRow = Pick<Dated, "mentor_email" | "created_at">;
-type MentorInvitationRow = MentorActivityRow & { submitted_at: string | null; assessments: { title: string } | null };
+type MentorInvitationRow = MentorActivityRow & { submitted_at: string | null; title: string };
 
 export async function dashboardMentors(db: Database, page: number, email: string | null) {
   const start = (page - 1) * mentorsPerPage;
@@ -137,7 +136,7 @@ export async function dashboardMentors(db: Database, page: number, email: string
   const filter = { emails: visible.map((mentor) => mentor.email) };
   const [assessments, invites, proposals, timeline] = await Promise.all([
     visible.length ? activityRows<MentorActivityRow>(db, "assessments", "mentor_email,created_at", filter) : [],
-    visible.length ? activityRows<MentorInvitationRow>(db, "assessment_invites", "mentor_email,created_at,submitted_at,assessments(title)", filter) : [],
+    visible.length ? activityRows<MentorInvitationRow>(db, "assessment_invites", "mentor_email,created_at,submitted_at,title:assessment_snapshot->>title", filter) : [],
     visible.length ? activityRows<MentorActivityRow>(db, "assessment_question_proposals", "mentor_email,created_at", filter) : [],
     selected?.data ? dashboardActivity(db, 20, selected.data.email) : [],
   ]);
@@ -150,7 +149,7 @@ export async function dashboardMentors(db: Database, page: number, email: string
       ...authored.map((item) => ({ date: item.created_at, action: "Submitted a question proposal" })),
     ].reduce<{ date: string; action: string } | null>((last, event) => !last || Date.parse(event.date) > Date.parse(last.date) ? event : last, null);
     return { ...mentor, latest, proposals: authored.length,
-      submissions: assigned.filter((item) => item.submitted_at && !/^\[test\]/i.test(item.assessments?.title ?? "")).length };
+      submissions: assigned.filter((item) => item.submitted_at && !/^\[test\]/i.test(item.title)).length };
   });
   return { people, more: result.length > mentorsPerPage, selected: selected?.data, timeline };
 }

@@ -1,9 +1,9 @@
 import Link from "next/link";
 import { assessmentConfig } from "@/lib/assessments/config";
 import { getAccount } from "@/lib/assessments/auth";
-import { database, inviteSummary, mentorStatus, type InvitationSummary } from "@/lib/assessments/data";
+import { database, getAssessmentRequests, getMentorAssessment, inviteSummary, mentorStatus, type InvitationSummary } from "@/lib/assessments/data";
 import { assessmentCatalog } from "@/lib/assessments/question-data";
-import { hasExpired } from "@/lib/assessments/shared";
+import { assessmentEditPath, hasExpired, isId } from "@/lib/assessments/shared";
 import { applyToMentor, inviteCandidate, revokeInvitation } from "./actions";
 import { AssessmentBuilder } from "./builder";
 import { AccountHeader, PendingMail, StatusMessage } from "./ui";
@@ -23,28 +23,31 @@ function invitationStatus(invite: InvitationSummary) {
   return "Awaiting candidate";
 }
 
-export default async function AssessmentsPage({ searchParams }: { searchParams: Promise<{ status?: string }> }) {
+export default async function AssessmentsPage({ searchParams }: { searchParams: Promise<{ edit?: string; status?: string }> }) {
   const config = assessmentConfig();
   if (!config) return null;
   const [account, params] = await Promise.all([getAccount(), searchParams]);
+  const editId = isId(params.edit) ? params.edit : null;
   if (!account) {
+    const signIn = editId ? "/assessments/sign-in?next=" + encodeURIComponent(assessmentEditPath(editId)) : "/assessments/sign-in";
     return (
       <section className="assessment-card assessment-stack">
         <h1>Become a mentor</h1>
         <p>Apply to build assessments from the question bank, propose new questions, and invite candidates.</p>
-        <Link href="/assessments/sign-in" className="assessment-button">Continue with email</Link>
+        <Link href={signIn} className="assessment-button">Continue with email</Link>
       </section>
     );
   }
   const db = database();
   const status = account.email === config.admin ? null : await mentorStatus(account.email);
-  const [workspace, catalog] = status === "approved" ? await Promise.all([Promise.all([
+  const [workspace, catalog, editing, requests] = status === "approved" ? await Promise.all([Promise.all([
     db.from("assessments").select("id,title,kind").eq("mentor_email", account.email).order("created_at", { ascending: false }),
     db.from("assessment_invites").select(inviteSummary).eq("mentor_email", account.email)
       .order("created_at", { ascending: false }).returns<InvitationSummary[]>(),
     db.from("assessment_mail").select("id,recipient,subject").eq("owner_email", account.email).is("sent_at", null)
       .order("created_at", { ascending: false }),
-  ]), assessmentCatalog()]) : [null, null];
+  ]), assessmentCatalog(), editId ? getMentorAssessment(editId, account.email) : null,
+  editId ? getAssessmentRequests(editId, account.email) : []]) : [null, null, null, []];
   if (workspace?.some((result) => result.error)) throw new Error("Could not load the mentor dashboard");
   const assessments = workspace?.[0].data ?? [];
   const invites = workspace?.[1].data ?? [];
@@ -56,7 +59,27 @@ export default async function AssessmentsPage({ searchParams }: { searchParams: 
       <StatusMessage status={params.status} />
       {workspace && catalog ? (
         <>
-          <AssessmentBuilder catalog={catalog} />
+          {assessments.length ? (
+            <section className="assessment-card assessment-stack" id="saved-assessments">
+              <div className="assessment-heading">
+                <h2>Saved assessments</h2>
+                <Link href="/assessments#assessment-builder">Create assessment</Link>
+              </div>
+              {assessments.map(({ id, title, kind }) => (
+                <div className="assessment-list-row assessment-wrap" key={id}>
+                  <div><strong>{title}</strong><p>{kind === "quiz" ? "Quiz" : "Interview simulation"}</p></div>
+                  {editing?.id === id ? <span>Editing</span> : (
+                    <Link href={assessmentEditPath(id) + "#assessment-builder"} className="assessment-button secondary" aria-label={"Edit " + title}>Edit</Link>
+                  )}
+                </div>
+              ))}
+            </section>
+          ) : null}
+          <StatusMessage status={params.edit !== undefined && !editing ? "assessment-unavailable" : undefined} />
+          <AssessmentBuilder key={editing ? `${editing.id}:${editing.version}` : assessments[0]?.id ?? "new"}
+            catalog={catalog} requests={requests} saved={editing ? {
+              ...editing, questions: editing.questions.map(({ id, topic, prompt }) => ({ id, topic, prompt })),
+            } : undefined} />
           <section className="assessment-card assessment-stack" id="invites">
             <h2>Invite a candidate</h2>
             {assessments.length ? (
@@ -79,7 +102,7 @@ export default async function AssessmentsPage({ searchParams }: { searchParams: 
                   <div>
                     <strong>{invite.candidate_name ?? invite.candidate_email}</strong>
                     {invite.candidate_name ? <p>{invite.candidate_email}</p> : null}
-                    <p>{assessments.find((item) => item.id === invite.assessment_id)?.title} · {state}</p>
+                    <p>{invite.title} · {state}</p>
                   </div>
                   {state === "Awaiting candidate" ? (
                     <div className="assessment-row assessment-wrap">

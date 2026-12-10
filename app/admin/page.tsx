@@ -150,7 +150,7 @@ async function Overview({ db, now, email, test }: { db: Database; now: Date; ema
               {overview.proposals.map((proposal) => (
                 <li className="dashboard-list-row" key={proposal.id}>
                   <span className="dashboard-row-icon"><FileText size={17} aria-hidden="true" /></span>
-                  <div className="dashboard-row-copy"><strong>{proposal.topic}</strong><span>Question proposal · {proposal.mentor_email}</span></div>
+                  <div className="dashboard-row-copy"><strong>{proposal.topic ?? "Question request"}</strong><span>Question proposal · {proposal.mentor_email}</span></div>
                   <Link className="dashboard-review-button" href={"/admin/questions?view=review&proposal=" + proposal.id}>Review <ChevronRight size={14} aria-hidden="true" /></Link>
                 </li>
               ))}
@@ -206,12 +206,12 @@ async function Submissions({ db, test, page, overview = false }: { db: Database;
               <thead><tr><th scope="col">Candidate</th><th scope="col">Mentor</th><th scope="col">Submitted</th><th scope="col">Score</th><th scope="col"><span className="sr-only">Result details</span></th></tr></thead>
               <tbody>{items.map((item) => {
                 const name = item.candidate_name || item.candidate_email;
-                const total = item.assessments.questions.length;
-                const percentage = item.assessments.kind === "quiz" && item.score !== null && total > 0
+                const total = item.assessment_snapshot.questions.length;
+                const percentage = item.assessment_snapshot.kind === "quiz" && item.score !== null && total > 0
                   ? Math.round(item.score / total * 100) : null;
                 return (
                   <tr key={item.id}>
-                    <th scope="row">{name}<span>{item.assessments.title}</span></th>
+                    <th scope="row">{name}<span>{item.assessment_snapshot.title}</span></th>
                     <td>{item.mentor_email}</td><td><DateLabel date={item.submitted_at} /></td>
                     <td>{percentage !== null ? <span className="dashboard-score">{percentage}%</span> : "—"}</td>
                     <td><Link className="dashboard-icon-button" href={"/admin/results/" + item.id} aria-label={"View results for " + name}><ArrowRight size={16} aria-hidden="true" /></Link></td>

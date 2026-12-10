@@ -4,6 +4,12 @@ export type AssessmentQuestion =
   | { id: string; topic: string; prompt: string; options: string[]; correct: number; explanation: string }
   | { id: string; topic: string; prompt: string; notes: string };
 
+export type QuestionChoice = Pick<AssessmentQuestion, "id" | "topic" | "prompt"> & { group: string };
+
+export function assessmentEditPath(id: string) {
+  return "/assessments?edit=" + id;
+}
+
 export function isId(value: unknown): value is string {
   return typeof value === "string" && /^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/i.test(value);
 }
@@ -26,4 +32,5 @@ export function hasExpired(expiresAt: string) {
 }
 
 export const questionLimit = 30;
+export const questionRequestLimit = 10;
 export const responseLimit = 4000;

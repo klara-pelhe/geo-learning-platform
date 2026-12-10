@@ -2,7 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getAccount } from "@/lib/assessments/auth";
 import { assessmentConfig } from "@/lib/assessments/config";
-import { getAssessment, getInvite } from "@/lib/assessments/data";
+import { getInvite } from "@/lib/assessments/data";
 import { hasExpired, isId, responseLimit } from "@/lib/assessments/shared";
 import { acceptInvite, submitAssessment, switchCandidateEmail } from "../../actions";
 import { StatusMessage } from "../../ui";
@@ -41,7 +41,7 @@ export default async function InvitationPage({ params, searchParams }: {
     );
   }
 
-  const assessment = await getAssessment(invite.assessment_id);
+  const assessment = invite.assessment_snapshot;
   if (invite.submitted_at) {
     return (
       <section className="assessment-card assessment-stack assessment-narrow">

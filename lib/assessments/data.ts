@@ -2,6 +2,7 @@ import "server-only";
 
 import { createClient } from "@supabase/supabase-js";
 import { assessmentConfig } from "./config";
+import type { QuestionRequestSummary } from "./question-bank";
 import type { AssessmentKind, AssessmentQuestion } from "./shared";
 
 export function database() {
@@ -18,17 +19,16 @@ export type Mentor = {
   application: string | null;
 };
 
-export type Assessment = {
-  id: string;
-  mentor_email: string;
+type AssessmentSnapshot = {
   kind: AssessmentKind;
   title: string;
   questions: AssessmentQuestion[];
 };
 
+type Assessment = AssessmentSnapshot & { id: string; version: number };
+
 export type Invitation = {
   id: string;
-  assessment_id: string;
   mentor_email: string;
   candidate_email: string;
   candidate_name: string | null;
@@ -38,10 +38,12 @@ export type Invitation = {
   submitted_at: string | null;
   answers: Record<string, string> | null;
   score: number | null;
+  assessment_snapshot: AssessmentSnapshot;
 };
 
-export const inviteSummary = "id,assessment_id,mentor_email,candidate_email,candidate_name,candidate_id,expires_at,revoked_at,submitted_at";
-export type InvitationSummary = Omit<Invitation, "answers" | "score">;
+const inviteFields = "id,mentor_email,candidate_email,candidate_name,candidate_id,expires_at,revoked_at,submitted_at";
+export const inviteSummary = inviteFields + ",title:assessment_snapshot->>title";
+export type InvitationSummary = Omit<Invitation, "answers" | "score" | "assessment_snapshot"> & { title: string };
 
 export async function mentorStatus(email: string) {
   const { data, error } = await database().from("assessment_mentors").select("status").eq("email", email).maybeSingle();
@@ -51,14 +53,22 @@ export async function mentorStatus(email: string) {
 
 export async function getInvite(id: string) {
   const { data, error } = await database().from("assessment_invites")
-    .select(inviteSummary + ",answers,score").eq("id", id).maybeSingle();
+    .select(inviteFields + ",answers,score,assessment_snapshot").eq("id", id).maybeSingle();
   if (error) throw new Error("Could not load invitation");
   return data as Invitation | null;
 }
 
-export async function getAssessment(id: string) {
+export async function getMentorAssessment(id: string, email: string) {
   const { data, error } = await database().from("assessments")
-    .select("id,mentor_email,kind,title,questions").eq("id", id).single();
+    .select("id,kind,title,questions,version").eq("id", id).eq("mentor_email", email).maybeSingle();
   if (error) throw new Error("Could not load assessment");
-  return data as Assessment;
+  return data as Assessment | null;
+}
+
+export async function getAssessmentRequests(id: string, email: string) {
+  const { data, error } = await database().from("assessment_question_proposals")
+    .select("id,status,prompt:entry->>prompt").eq("assessment_id", id).eq("mentor_email", email)
+    .order("created_at").order("id").returns<QuestionRequestSummary[]>();
+  if (error) throw new Error("Could not load assessment requests", { cause: error });
+  return data;
 }

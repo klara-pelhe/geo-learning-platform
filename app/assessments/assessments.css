@@ -118,7 +118,7 @@
 }
 
 .assessment-button:disabled { opacity: .55; cursor: default; }
-.assessment-button[aria-current="page"] { border-color: var(--primary); }
+.assessment-button:is([aria-current="page"], [aria-pressed="true"]) { border-color: var(--primary); }
 .assessment-proposal { border-top: 1px solid var(--border); padding-top: .9rem; }
 .assessment-proposal summary { cursor: pointer; font-weight: 650; }
 .assessment-proposal[open] > :not(summary) { margin-top: .75rem; }

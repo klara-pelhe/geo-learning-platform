@@ -6,7 +6,7 @@ import { database } from "@/lib/assessments/data";
 import type { QuestionProposal } from "@/lib/assessments/question-bank";
 import { getQuestionBank, questionGroup } from "@/lib/assessments/question-data";
 import { isId } from "@/lib/assessments/shared";
-import { decideQuestion, saveQuestion, setQuestionArchived } from "../../assessments/actions";
+import { approveQuestionRequest, decideQuestion, saveQuestion, setQuestionArchived } from "../../assessments/actions";
 import { QuestionForm } from "../../assessments/question-form";
 import { AccountHeader, StatusMessage } from "../../assessments/ui";
 
@@ -14,7 +14,7 @@ const path = "/admin/questions";
 const pageSize = 20;
 
 export default async function AdminQuestionsPage({ searchParams }: {
-  searchParams: Promise<{ status?: string; view?: string; kind?: string; q?: string; group?: string; archived?: string; page?: string; edit?: string; add?: string; proposal?: string }>;
+  searchParams: Promise<{ status?: string; view?: string; kind?: string; q?: string; group?: string; archived?: string; page?: string; edit?: string; add?: string; complete?: string; proposal?: string }>;
 }) {
   if (!assessmentConfig()) notFound();
   const [account, params] = await Promise.all([requireAdmin(path), searchParams]);
@@ -30,7 +30,8 @@ export default async function AdminQuestionsPage({ searchParams }: {
         <Link href={path + "?view=review"} aria-current={reviewing ? "page" : undefined} className="assessment-button secondary">Mentor proposals</Link>
       </nav>
       <StatusMessage status={params.status} />
-      {reviewing ? <ProposalReview page={page} proposal={isId(params.proposal) ? params.proposal : undefined} /> : <ManageBank params={params} page={page} />}
+      {reviewing ? <ProposalReview page={page} complete={params.complete} proposal={isId(params.proposal) ? params.proposal : undefined} />
+        : <ManageBank params={params} page={page} />}
     </div>
   );
 }
@@ -123,17 +124,47 @@ async function ManageBank({ params, page }: {
   );
 }
 
-async function ProposalReview({ page, proposal }: { page: number; proposal?: string }) {
-  const query = database().from("assessment_question_proposals").select("id,entry,mentor_email,status").eq("status", "pending");
-  const { data, error } = await (proposal ? query.eq("id", proposal) : query.order("created_at", { ascending: false })
-    .order("id").range((page - 1) * pageSize, page * pageSize)).returns<QuestionProposal[]>();
-  if (error) throw new Error("Could not load question proposals", { cause: error });
+async function ProposalReview({ page, complete, proposal }: { page: number; complete?: string; proposal?: string }) {
+  const db = database();
+  const fields = "id,entry,mentor_email,status";
+  const pending = db.from("assessment_question_proposals").select(fields).eq("status", "pending");
+  const [proposals, selected] = await Promise.all([
+    (proposal ? pending.eq("id", proposal) : pending.order("created_at", { ascending: false }).order("id")
+      .range((page - 1) * pageSize, page * pageSize)).returns<QuestionProposal[]>(),
+    isId(complete) ? db.from("assessment_question_proposals").select(fields)
+      .eq("id", complete).eq("status", "pending").not("assessment_id", "is", null).maybeSingle<QuestionProposal>() : null,
+  ]);
+  if (proposals.error || selected?.error) throw new Error("Could not load question proposals", { cause: proposals.error ?? selected?.error });
+  const data = proposals.data ?? [];
+  const request = selected?.data;
+  const reviewUrl = path + "?view=review";
+  const pageUrl = reviewUrl + (proposal ? "&proposal=" + proposal : page > 1 ? "&page=" + page : "");
   return (
     <section className="assessment-card assessment-stack">
       <h2>Pending review</h2>
-      {proposal && <Link href={path + "?view=review"}>View all pending proposals</Link>}
+      {proposal ? <Link href={reviewUrl}>View all pending proposals</Link> : null}
+      {request && "request" in request.entry ? (
+        <section className="assessment-card assessment-stack" id="complete-request">
+          <div className="assessment-heading">
+            <h2>Complete question request</h2>
+            <Link href={pageUrl}>Close editor</Link>
+          </div>
+          <QuestionForm key={request.id} kind={request.entry.kind} prompt={request.entry.prompt}
+            action={approveQuestionRequest.bind(null, request.id)} submit="Approve and publish" />
+        </section>
+      ) : complete !== undefined ? <StatusMessage status="proposal-reviewed" /> : null}
       {!data.length ? <p>{proposal ? "This proposal is no longer pending." : "No pending proposals on this page."}</p> : null}
-      {data.slice(0, pageSize).map(({ id, entry, mentor_email }) => (
+      {data.slice(0, pageSize).map(({ id, entry, mentor_email }) => "request" in entry ? (
+        <div className="assessment-list-row assessment-wrap" key={id}>
+          <div><strong>{entry.prompt}</strong><p>{mentor_email} · {entry.kind === "quiz" ? "Quiz request" : "Interview request"}</p></div>
+          <div className="assessment-row assessment-wrap">
+            <Link className="assessment-button" href={pageUrl + "&complete=" + id + "#complete-request"}>Complete question</Link>
+            <form action={decideQuestion.bind(null, id)}>
+              <button name="decision" value="rejected" className="assessment-button secondary">Decline</button>
+            </form>
+          </div>
+        </div>
+      ) : (
         <details className="assessment-proposal" key={id} open={proposal === id || undefined}>
           <summary>{entry.prompt}</summary>
           <p>{mentor_email} · {questionGroup(entry)} · {entry.topic}</p>
@@ -154,7 +185,7 @@ async function ProposalReview({ page, proposal }: { page: number; proposal?: str
           </form>
         </details>
       ))}
-      {!proposal && <QuestionPages url={path + "?view=review"} current={page} more={data.length > pageSize} />}
+      {!proposal ? <QuestionPages url={reviewUrl} current={page} more={data.length > pageSize} /> : null}
     </section>
   );
 }
