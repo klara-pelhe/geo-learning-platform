@@ -8,7 +8,8 @@ import { getQuestionBank, questionGroup } from "@/lib/assessments/question-data"
 import { isId } from "@/lib/assessments/shared";
 import { approveQuestionRequest, decideQuestion, saveQuestion, setQuestionArchived } from "../../assessments/actions";
 import { QuestionForm } from "../../assessments/question-form";
-import { AccountHeader, StatusMessage } from "../../assessments/ui";
+import { AdminDashboard } from "../admin-dashboard";
+import { StatusMessage } from "../../assessments/ui";
 
 const path = "/admin/questions";
 const pageSize = 20;
@@ -16,23 +17,24 @@ const pageSize = 20;
 export default async function AdminQuestionsPage({ searchParams }: {
   searchParams: Promise<{ status?: string; view?: string; kind?: string; q?: string; group?: string; archived?: string; page?: string; edit?: string; add?: string; complete?: string; proposal?: string }>;
 }) {
-  if (!assessmentConfig()) notFound();
+  const settings = assessmentConfig();
+  if (!settings) notFound();
   const [account, params] = await Promise.all([requireAdmin(path), searchParams]);
   const reviewing = params.view === "review";
   const page = /^\d{1,5}$/.test(params.page ?? "") ? Math.max(1, Number(params.page)) : 1;
 
   return (
-    <div className="assessment-stack assessment-page-with-aligned-header">
-      <Link href="/admin">Back to Super admin dashboard</Link>
-      <AccountHeader title="Question bank" email={account.email} admin />
-      <nav aria-label="Question bank" className="assessment-row assessment-wrap">
-        <Link href={path} aria-current={!reviewing ? "page" : undefined} className="assessment-button secondary">Published bank</Link>
-        <Link href={path + "?view=review"} aria-current={reviewing ? "page" : undefined} className="assessment-button secondary">Mentor proposals</Link>
-      </nav>
-      <StatusMessage status={params.status} />
-      {reviewing ? <ProposalReview page={page} complete={params.complete} proposal={isId(params.proposal) ? params.proposal : undefined} />
-        : <ManageBank params={params} page={page} />}
-    </div>
+    <AdminDashboard view="Question bank" home={settings.origin} email={account.email}>
+      <div className="assessment-stack">
+        <nav aria-label="Question bank" className="assessment-row assessment-wrap">
+          <Link href={path} aria-current={!reviewing ? "page" : undefined} className="assessment-button secondary">Published bank</Link>
+          <Link href={path + "?view=review"} aria-current={reviewing ? "page" : undefined} className="assessment-button secondary">Mentor proposals</Link>
+        </nav>
+        <StatusMessage status={params.status} />
+        {reviewing ? <ProposalReview page={page} complete={params.complete} proposal={isId(params.proposal) ? params.proposal : undefined} />
+          : <ManageBank params={params} page={page} />}
+      </div>
+    </AdminDashboard>
   );
 }
 

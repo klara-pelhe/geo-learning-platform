@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { DashboardPreview } from "./dashboard-preview";
-import "../admin/dashboard.css";
 
 export const metadata: Metadata = {
   title: "Admin dashboard preview | Happy Chameleon",
