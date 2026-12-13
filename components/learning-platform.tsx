@@ -821,7 +821,10 @@ function LevelWorkspace({
                           </DialogClose>
                         </div>
                       </div>
-                      <div ref={questionContent} className="question-content">
+                      <div
+                        ref={questionContent}
+                        className={cn("question-content", paused && "motion-paused")}
+                      >
                         {progress.deadline !== null &&
                           progress.timeLimit !== null && (
                             <QuestionCountdown
@@ -842,7 +845,7 @@ function LevelWorkspace({
                           )}
                           {question.topic}
                         </Badge>
-                        <h3 ref={questionHeading} tabIndex={-1}>
+                        <h3 key={question.id} ref={questionHeading} tabIndex={-1}>
                           {question.prompt}
                         </h3>
                         <div className="question-guidance">
