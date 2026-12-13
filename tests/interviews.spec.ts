@@ -39,9 +39,22 @@ test("a paraphrased interview point counts once and identifies what to add", () 
   ).earned).toBe(3);
 });
 
+test("the content writer interview credits a specific rewrite over a vague claim", () => {
+  const writer = interviews.find(({ id }) => id === "content-writer")!;
+  expect(writer.rounds).toHaveLength(20);
+  const rewrite = writer.rounds.find(({ topic }) => topic === "Writing clear, self-contained answers")!;
+  expect(scoreResponse("Email marketing is very effective.", rewrite.rubric).earned).toBe(0);
+  expect(scoreResponse(
+    "A personalized welcome email can encourage new subscribers to make their first purchase.",
+    rewrite.rubric,
+  ).earned).toBe(3);
+});
+
 test("interview practice keeps each role's answers separate from quiz progress", async ({
   page,
 }) => {
+  // Exercise all 50 rounds in one session to verify progress across roles.
+  test.setTimeout(180_000);
   await page.goto("/");
   await page.getByRole("button", { name: "Start quiz", exact: true }).click();
   await page.getByRole("button", { name: "Close quiz" }).click();
@@ -110,7 +123,8 @@ test("interview practice keeps each role's answers separate from quiz progress",
     await expect(
       page.getByRole("heading", { name: "Interview debrief" }),
     ).toBeFocused();
-    await expect(page.getByText("Estimated score · 3/30")).toBeVisible();
+    const possible = item.id === "content-writer" ? 60 : 30;
+    await expect(page.getByText(`Estimated score · 3/${possible}`)).toBeVisible();
     for (const [index, round] of item.rounds.entries()) {
       const review = page.getByRole("article").filter({ has: page.getByRole("heading", { name: round.topic }) });
       await expect(review.getByText(round.prompt, { exact: true })).toBeVisible();

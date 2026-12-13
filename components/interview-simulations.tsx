@@ -8,6 +8,7 @@ import {
   Check,
   Lightbulb,
   MessagesSquare,
+  PenLine,
   Wrench,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -22,6 +23,7 @@ const roleIcons = {
   seo: ChartNoAxesColumnIncreasing,
   geo: MessagesSquare,
   "technical-seo": Wrench,
+  "content-writer": PenLine,
 };
 
 function ResponseFeedback({ score, notes }: {
