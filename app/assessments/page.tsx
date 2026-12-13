@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { MentorContent } from "./workspace";
 import { assessmentConfig } from "@/lib/assessments/config";
 import { getAccount } from "@/lib/assessments/auth";
 import { database, getAssessmentRequests, getMentorAssessment, inviteSummary, mentorStatus, type InvitationSummary } from "@/lib/assessments/data";
@@ -31,11 +32,12 @@ export default async function AssessmentsPage({ searchParams }: { searchParams: 
   if (!account) {
     const signIn = editId ? "/assessments/sign-in?next=" + encodeURIComponent(assessmentEditPath(editId)) : "/assessments/sign-in";
     return (
-      <section className="assessment-card assessment-stack">
-        <h1>Become a mentor</h1>
+      <MentorContent>
         <p>Apply to build assessments from the question bank, propose new questions, and invite candidates.</p>
-        <Link href={signIn} className="assessment-button">Continue with email</Link>
-      </section>
+        <Link href={signIn} className="assessment-button">
+          Request to become a mentor
+        </Link>
+      </MentorContent>
     );
   }
   const db = database();
@@ -54,7 +56,7 @@ export default async function AssessmentsPage({ searchParams }: { searchParams: 
   const available = new Set(invites.filter((invite) => invitationStatus(invite) === "Awaiting candidate").map((invite) => "candidate-invite/" + invite.id));
 
   return (
-    <div className="assessment-stack">
+    <div className={workspace ? "assessment-stack" : "assessment-stack assessment-narrow mentor-application"}>
       <AccountHeader title={workspace ? "Mentor dashboard" : "Become a mentor"} email={account.email} />
       <StatusMessage status={params.status} />
       {workspace && catalog ? (
@@ -121,7 +123,7 @@ export default async function AssessmentsPage({ searchParams }: { searchParams: 
           <PendingMail messages={(workspace[2].data ?? []).filter(({ id }) => !id.startsWith("candidate-invite/") || available.has(id))} />
         </>
       ) : account.email === config.admin ? null : (
-        <section className="assessment-card assessment-stack">
+        <section className="assessment-stack">
           {status ? <p>{labels[status]}</p> : (
             <form action={applyToMentor} className="assessment-stack">
               <label>Tell us why you’d like to be a mentor<textarea name="application" maxLength={1200} rows={4} required /></label>

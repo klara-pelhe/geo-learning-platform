@@ -1,3 +1,4 @@
+import { MentorContent } from "./workspace";
 import { StatusMessage } from "./ui";
 
 export function EmailCodeForm({ mode, next, status, pendingEmail, send, verify }: {
@@ -8,16 +9,9 @@ export function EmailCodeForm({ mode, next, status, pendingEmail, send, verify }
   send: (form: FormData) => Promise<void>;
   verify: (form: FormData) => Promise<void>;
 }) {
-  const copy = {
-    mentor: ["Mentor access", "Verify your email to apply or return to your mentor dashboard."],
-    candidate: ["Verify your email", "Use the email address that received the invitation. We’ll send you a one-time code."],
-  };
-  const [title, instructions] = copy[mode];
   const showCode = pendingEmail && (status === "check-email" || status === "invalid-code" || status === "expired-link");
-  return (
-    <section className="assessment-card assessment-stack assessment-narrow">
-      <h1>{title}</h1>
-      <p>{instructions}</p>
+  const fields = (
+    <>
       <StatusMessage status={status} />
       {showCode ? (
         <form action={verify} className="assessment-stack">
@@ -34,6 +28,21 @@ export function EmailCodeForm({ mode, next, status, pendingEmail, send, verify }
           {showCode ? "Send a new code" : "Email me a code"}
         </button>
       </form>
+    </>
+  );
+  if (mode === "mentor") {
+    return (
+      <MentorContent>
+        <p>Verify your email to apply or return to your mentor dashboard.</p>
+        {fields}
+      </MentorContent>
+    );
+  }
+  return (
+    <section className="assessment-card assessment-stack assessment-narrow">
+      <h1>Verify your email</h1>
+      <p>Use the email address that received the invitation. We’ll send you a one-time code.</p>
+      {fields}
     </section>
   );
 }
