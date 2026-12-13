@@ -1,5 +1,38 @@
 import { expect, test } from "@playwright/test";
 
+test("question text fades on navigation only when motion is enabled", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "no-preference", colorScheme: "dark" });
+  await page.goto("/");
+  await page.getByRole("button", { name: "Start quiz", exact: true }).click();
+  const dialog = page.getByRole("dialog");
+  const heading = dialog.getByRole("heading", { level: 3 });
+  const answer = dialog.locator(".answer-text").first();
+  await expect(heading).toHaveCSS("transition-duration", "0.2s");
+  await expect(answer).toHaveCSS("transition-duration", "0.2s");
+  await dialog.getByRole("radio").first().check();
+  await dialog.getByRole("button", { name: "Check answer" }).click();
+  await dialog.evaluate((element) => {
+    element.addEventListener("transitionrun", (event) => {
+      if (
+        event instanceof TransitionEvent &&
+        event.target instanceof HTMLHeadingElement &&
+        event.propertyName === "opacity"
+      )
+        element.setAttribute("data-heading-faded", "true");
+    });
+  });
+  await dialog.getByRole("button", { name: "Next question" }).click();
+  await expect(dialog).toHaveAttribute("data-heading-faded", "true");
+  await expect(heading).toBeFocused();
+  await expect(heading).toHaveCSS("opacity", "1");
+  await dialog.getByRole("button", { name: "Pause motion" }).click();
+  await expect(heading).toHaveCSS("transition-duration", "0s");
+  await expect(answer).toHaveCSS("transition-duration", "0s");
+  await dialog.getByRole("button", { name: "Play motion" }).click();
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await expect(heading).not.toHaveCSS("transition-duration", "0.2s");
+});
+
 test("quiz and sidebar share a centered desktop layout", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
