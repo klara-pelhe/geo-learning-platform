@@ -1,11 +1,10 @@
-import Image from "next/image";
+import { AdminDashboard } from "./admin-dashboard";
 import Link from "next/link";
 import {
-  Activity, ArrowDownRight, ArrowRight, BookOpen, CalendarDays, ChevronRight, ClipboardCheck,
-  FileText, Inbox, LayoutGrid, Plus, UserRoundPlus, Users,
+  Activity, ArrowDownRight, ArrowRight, ChevronRight, ClipboardCheck,
+  FileText, Inbox, UserRoundPlus, Users,
 } from "lucide-react";
 import type { ReactNode } from "react";
-import { ThemeSwitcher } from "@/components/theme-switcher";
 import { requireAdmin } from "@/lib/assessments/auth";
 import { assessmentConfig } from "@/lib/assessments/config";
 import { database } from "@/lib/assessments/data";
@@ -13,16 +12,8 @@ import {
   dashboardMail, dashboardMentors, dashboardOverview, dashboardSubmissions, type DashboardMentor,
 } from "@/lib/assessments/admin-dashboard";
 import { readEmail } from "@/lib/assessments/shared";
-import { decideMentor, signOutAdmin } from "../assessments/actions";
+import { decideMentor } from "../assessments/actions";
 import { PendingMail, StatusMessage } from "../assessments/ui";
-import "./dashboard.css";
-
-const navigation = [
-  { label: "Overview", icon: LayoutGrid, href: "/admin" },
-  { label: "Mentors", icon: Users, href: "/admin?view=mentors" },
-  { label: "Submissions", icon: ClipboardCheck, href: "/admin?view=submissions" },
-  { label: "Question bank", icon: BookOpen, href: "/admin/questions" },
-] as const;
 
 const mentorStatus = { pending: "Pending", approved: "Active", rejected: "Declined", revoked: "Revoked" };
 const shortDate = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
@@ -71,37 +62,13 @@ export default async function AdminPage({ searchParams }: {
   const now = new Date();
 
   return (
-    <div className="admin-dashboard admin-dashboard-live">
-      <aside className="dashboard-sidebar">
-        <Link className="dashboard-brand" href={settings.origin}>
-          <Image src="/happy-chameleon-green-pointed.png" width={28} height={36} alt="" />
-          <div><strong>Happy Chameleon</strong><span>Admin workspace</span></div>
-        </Link>
-        <nav aria-label="Admin workspace" className="dashboard-nav">
-          {navigation.map(({ label, icon: Icon, href }) => (
-            <Link key={label} href={href} aria-current={view === label ? "page" : undefined}>
-              <Icon size={18} aria-hidden="true" />{label}
-            </Link>
-          ))}
-        </nav>
-      </aside>
-      <div className="dashboard-main">
-        <div className="dashboard-topbar">
-          <span className="dashboard-account">{account.email}</span>
-          <div className="dashboard-account-actions"><form action={signOutAdmin}><button className="dashboard-review-button">Sign out</button></form><ThemeSwitcher /></div>
-        </div>
-        <header className="dashboard-page-heading">
-          <div><h1>{view === "Overview" ? "Super admin dashboard" : view}</h1>
-            {view === "Overview" && <p><CalendarDays size={15} aria-hidden="true" /><time dateTime={now.toISOString()}>{longDate.format(now)}</time></p>}
-          </div>
-          {view !== "Submissions" && <Link className="dashboard-primary" href="/admin?view=mentors#invite-mentor"><Plus size={18} aria-hidden="true" />Invite mentor</Link>}
-        </header>
-        <StatusMessage status={params.status} />
-        {view === "Overview" && <Overview db={db} now={now} email={account.email} test={test} />}
-        {view === "Mentors" && <MentorDirectory db={db} page={page} selected={typeof params.mentor === "string" ? readEmail(params.mentor) : null} />}
-        {view === "Submissions" && <Submissions db={db} test={test} page={page} />}
-      </div>
-    </div>
+    <AdminDashboard view={view} home={settings.origin} email={account.email}
+      date={view === "Overview" && <time dateTime={now.toISOString()}>{longDate.format(now)}</time>}>
+      <StatusMessage status={params.status} />
+      {view === "Overview" && <Overview db={db} now={now} email={account.email} test={test} />}
+      {view === "Mentors" && <MentorDirectory db={db} page={page} selected={typeof params.mentor === "string" ? readEmail(params.mentor) : null} />}
+      {view === "Submissions" && <Submissions db={db} test={test} page={page} />}
+    </AdminDashboard>
   );
 }
 

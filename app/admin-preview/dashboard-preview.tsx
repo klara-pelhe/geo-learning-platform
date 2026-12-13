@@ -1,26 +1,17 @@
 "use client";
 
-import Image from "next/image";
+import { DashboardFrame, type View } from "../admin/dashboard-frame";
 import {
-  Activity, ArrowDownRight, ArrowRight, BookOpen, CalendarDays, ChevronRight,
-  ClipboardCheck, FileText, Inbox, LayoutGrid, Plus, UserRoundPlus, Users,
+  Activity, ArrowDownRight, ArrowRight, ChevronRight,
+  ClipboardCheck, FileText, Inbox, UserRoundPlus, Users,
 } from "lucide-react";
 import { useState, type FormEvent, type ReactNode } from "react";
-import { ThemeSwitcher } from "@/components/theme-switcher";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import {
   previewDate, sampleCoverage, sampleMentors, sampleReviews, sampleSubmissions,
   type Review, type Submission,
 } from "./sample-data";
 
-const navigation = [
-  { label: "Overview", icon: LayoutGrid },
-  { label: "Mentors", icon: Users },
-  { label: "Submissions", icon: ClipboardCheck },
-  { label: "Question bank", icon: BookOpen },
-] as const;
-
-type View = typeof navigation[number]["label"];
 type DialogState = { kind: "invite" } | { kind: "mentor"; email: string } |
   { kind: "review"; review: Review } | { kind: "submission"; submission: Submission };
 
@@ -183,101 +174,76 @@ export function DashboardPreview() {
   );
 
   return (
-    <div className="admin-dashboard">
-      <aside className="dashboard-sidebar">
-        <div className="dashboard-brand">
-          <Image src="/happy-chameleon-green-pointed.png" width={28} height={36} alt="" />
-          <div><strong>Happy Chameleon</strong><span>Admin workspace</span></div>
-        </div>
-        <nav aria-label="Admin workspace" className="dashboard-nav">
-          {navigation.map(({ label, icon: Icon }) => (
-            <button key={label} aria-current={view === label ? "page" : undefined} onClick={() => showView(label)}>
-              <Icon size={18} aria-hidden="true" />{label}
-            </button>
-          ))}
-        </nav>
-      </aside>
+    <DashboardFrame preview view={view} showView={showView}
+      invite={() => { setInviteError(""); setDialog({ kind: "invite" }); }}
+      date={view === "Overview" && <time dateTime={previewDate}>7 December 2026</time>}>
+      <p role="status" className={notice ? "dashboard-notice" : "sr-only"}>{notice}</p>
 
-      <main className="dashboard-main">
-        <div className="dashboard-topbar"><span className="dashboard-demo"><span aria-hidden="true" />Preview · Sample data</span><ThemeSwitcher /></div>
-        <header className="dashboard-page-heading">
-          <div><h1>{view === "Overview" ? "Super admin dashboard" : view}</h1>
-            {view === "Overview" && <p><CalendarDays size={15} aria-hidden="true" /><time dateTime={previewDate}>7 December 2026</time></p>}
+      {view === "Overview" && (
+        <>
+          <div className="dashboard-metrics" aria-label="Dashboard totals">
+            {[
+              { label: "Pending reviews", value: reviews.length, caption: "Applications and question proposals", icon: Inbox, section: "review-queue" },
+              { label: "Contributing mentors", value: recentContributors.size, caption: "Active in the past 30 days", icon: Users, target: "Mentors" as const },
+              { label: "Candidate submissions", value: recentSubmissions, caption: "Submitted in the past 7 days", icon: ClipboardCheck, target: "Submissions" as const },
+            ].map(({ label, value, caption, icon: Icon, section, target }) => (
+              <button className="dashboard-metric" key={label} onClick={() => {
+                if (target) { if (target === "Submissions") setFilter("Live"); showView(target); }
+                else document.getElementById(section ?? "")?.focus();
+              }}>
+                <span className="dashboard-metric-label"><Icon size={17} aria-hidden="true" />{label}</span>
+                <strong>{value}</strong><span className="dashboard-metric-caption">{caption}</span>
+                <ArrowDownRight className="dashboard-metric-arrow" size={18} aria-hidden="true" />
+              </button>
+            ))}
           </div>
-          {(view === "Overview" || view === "Mentors") && (
-            <button className="dashboard-primary" onClick={() => { setInviteError(""); setDialog({ kind: "invite" }); }}>
-              <Plus size={18} aria-hidden="true" />Invite mentor
-            </button>
-          )}
-        </header>
-        <p role="status" className={notice ? "dashboard-notice" : "sr-only"}>{notice}</p>
-
-        {view === "Overview" && (
-          <>
-            <div className="dashboard-metrics" aria-label="Dashboard totals">
-              {[
-                { label: "Pending reviews", value: reviews.length, caption: "Applications and question proposals", icon: Inbox, section: "review-queue" },
-                { label: "Contributing mentors", value: recentContributors.size, caption: "Active in the past 30 days", icon: Users, target: "Mentors" as const },
-                { label: "Candidate submissions", value: recentSubmissions, caption: "Submitted in the past 7 days", icon: ClipboardCheck, target: "Submissions" as const },
-              ].map(({ label, value, caption, icon: Icon, section, target }) => (
-                <button className="dashboard-metric" key={label} onClick={() => {
-                  if (target) { if (target === "Submissions") setFilter("Live"); showView(target); }
-                  else document.getElementById(section ?? "")?.focus();
-                }}>
-                  <span className="dashboard-metric-label"><Icon size={17} aria-hidden="true" />{label}</span>
-                  <strong>{value}</strong><span className="dashboard-metric-caption">{caption}</span>
-                  <ArrowDownRight className="dashboard-metric-arrow" size={18} aria-hidden="true" />
-                </button>
-              ))}
-            </div>
-            <div className="dashboard-grid">
-              <div id="review-queue" tabIndex={-1} className="dashboard-queue">
-                <Panel title="Needs attention" action={<span className="dashboard-pill warning">{reviews.length} pending</span>}>
-                  {reviewList(reviews)}
-                </Panel>
-              </div>
-              <Panel title="Mentor activity" action={<Activity className="dashboard-heading-icon" size={20} aria-hidden="true" />}>
-                {activityList}
-                <div className="dashboard-panel-footer">
-                  <span>{openInvitations} open {openInvitations === 1 ? "invitation" : "invitations"}</span>
-                  <button className="dashboard-text-button" onClick={() => showView("Mentors")}>View mentors <ArrowRight size={15} aria-hidden="true" /></button>
-                </div>
+          <div className="dashboard-grid">
+            <div id="review-queue" tabIndex={-1} className="dashboard-queue">
+              <Panel title="Needs attention" action={<span className="dashboard-pill warning">{reviews.length} pending</span>}>
+                {reviewList(reviews)}
               </Panel>
-              {submissionsPanel}
-              {coveragePanel}
             </div>
-          </>
-        )}
+            <Panel title="Mentor activity" action={<Activity className="dashboard-heading-icon" size={20} aria-hidden="true" />}>
+              {activityList}
+              <div className="dashboard-panel-footer">
+                <span>{openInvitations} open {openInvitations === 1 ? "invitation" : "invitations"}</span>
+                <button className="dashboard-text-button" onClick={() => showView("Mentors")}>View mentors <ArrowRight size={15} aria-hidden="true" /></button>
+              </div>
+            </Panel>
+            {submissionsPanel}
+            {coveragePanel}
+          </div>
+        </>
+      )}
 
-        {view === "Mentors" && (
-          <Panel title="Mentor directory" action={<span className="dashboard-pill">{openInvitations} invited</span>}>
-            <div className="dashboard-table-wrap" tabIndex={0} role="region" aria-label="Mentor directory">
-              <table className="dashboard-table dashboard-mentor-table">
-                <thead><tr><th scope="col">Mentor</th><th scope="col">Account</th><th scope="col">Last activity</th><th scope="col">Latest action</th><th scope="col">Proposals</th><th scope="col">Submissions</th></tr></thead>
-                <tbody>{mentors.map((mentor) => {
-                  const latest = activity.find((event) => event.mentor.email === mentor.email);
-                  return (
-                    <tr key={mentor.email}>
-                      <th scope="row"><button className="dashboard-mentor-link" onClick={() => setDialog({ kind: "mentor", email: mentor.email })}>
-                        <Avatar name={mentor.name} /><div>{mentor.name}<span>{mentor.email}</span></div><ChevronRight size={15} aria-hidden="true" />
-                      </button></th>
-                      <td><span className={`dashboard-pill${mentor.status === "Invited" ? " warning" : ""}`}>{mentor.status}</span></td>
-                      <td>{latest ? <time dateTime={latest.date}>{dateLabel(latest.date)}</time> : "—"}</td>
-                      <td>{latest?.action ?? "No activity yet"}</td>
-                      <td>{mentor.events.filter(({ action }) => action === "Submitted a question proposal").length}</td>
-                      <td>{liveSubmissions.filter(({ mentor: email }) => email === mentor.email).length}</td>
-                    </tr>
-                  );
-                })}</tbody>
-              </table>
-            </div>
-          </Panel>
-        )}
-        {view === "Submissions" && submissionsPanel}
-        {view === "Question bank" && <div className="dashboard-grid">{coveragePanel}
-          <Panel title="Mentor proposals">{reviewList(reviews.filter(({ kind }) => kind === "Question proposal"))}</Panel>
-        </div>}
-      </main>
+      {view === "Mentors" && (
+        <Panel title="Mentor directory" action={<span className="dashboard-pill">{openInvitations} invited</span>}>
+          <div className="dashboard-table-wrap" tabIndex={0} role="region" aria-label="Mentor directory">
+            <table className="dashboard-table dashboard-mentor-table">
+              <thead><tr><th scope="col">Mentor</th><th scope="col">Account</th><th scope="col">Last activity</th><th scope="col">Latest action</th><th scope="col">Proposals</th><th scope="col">Submissions</th></tr></thead>
+              <tbody>{mentors.map((mentor) => {
+                const latest = activity.find((event) => event.mentor.email === mentor.email);
+                return (
+                  <tr key={mentor.email}>
+                    <th scope="row"><button className="dashboard-mentor-link" onClick={() => setDialog({ kind: "mentor", email: mentor.email })}>
+                      <Avatar name={mentor.name} /><div>{mentor.name}<span>{mentor.email}</span></div><ChevronRight size={15} aria-hidden="true" />
+                    </button></th>
+                    <td><span className={`dashboard-pill${mentor.status === "Invited" ? " warning" : ""}`}>{mentor.status}</span></td>
+                    <td>{latest ? <time dateTime={latest.date}>{dateLabel(latest.date)}</time> : "—"}</td>
+                    <td>{latest?.action ?? "No activity yet"}</td>
+                    <td>{mentor.events.filter(({ action }) => action === "Submitted a question proposal").length}</td>
+                    <td>{liveSubmissions.filter(({ mentor: email }) => email === mentor.email).length}</td>
+                  </tr>
+                );
+              })}</tbody>
+            </table>
+          </div>
+        </Panel>
+      )}
+      {view === "Submissions" && submissionsPanel}
+      {view === "Question bank" && <div className="dashboard-grid">{coveragePanel}
+        <Panel title="Mentor proposals">{reviewList(reviews.filter(({ kind }) => kind === "Question proposal"))}</Panel>
+      </div>}
 
       <Dialog open={dialog !== null} onOpenChange={(open) => { if (!open) setDialog(null); }}>
         <DialogContent className="dashboard-dialog">
@@ -331,6 +297,6 @@ export function DashboardPreview() {
           )}
         </DialogContent>
       </Dialog>
-    </div>
+    </DashboardFrame>
   );
 }
