@@ -1,3 +1,4 @@
+import { contentWriterInterview } from "./content-writer-interview";
 import { keyPoint, type KeyPoint } from "./interview-scoring";
 
 export type InterviewRound = {
@@ -9,7 +10,7 @@ export type InterviewRound = {
 };
 
 export type RoleInterview = {
-  id: "seo" | "geo" | "technical-seo";
+  id: "seo" | "geo" | "technical-seo" | "content-writer";
   role: string;
   title: string;
   brief: string;
@@ -796,4 +797,5 @@ export const interviews: RoleInterview[] = [
       },
     ],
   },
+  contentWriterInterview,
 ];
