@@ -509,12 +509,10 @@ body:has(.app-shell) {
 .learning-dialog .question-content {
   padding: clamp(16px, 4vh, 64px) max(5%, (100% - 840px)/2) 32px;
   flex: 1;
-}
-.dark .learning-dialog .question-content {
   position: relative;
   isolation: isolate;
 }
-.dark .learning-dialog .question-content::before {
+.learning-dialog .question-content::before {
   content: "";
   position: absolute;
   z-index: -1;
@@ -806,7 +804,7 @@ body:has(.app-shell) {
   .learning-dialog .question-content {
     padding: 16px 4% 24px;
   }
-  .dark .learning-dialog .question-content::before {
+  .learning-dialog .question-content::before {
     height: 52px;
   }
   .learning-dialog .answer-options {
