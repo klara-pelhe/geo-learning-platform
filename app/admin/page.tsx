@@ -1,4 +1,3 @@
-import { AdminDashboard } from "./admin-dashboard";
 import Link from "next/link";
 import {
   Activity, ArrowDownRight, ArrowRight, ChevronRight, ClipboardCheck,
@@ -17,7 +16,6 @@ import { PendingMail, StatusMessage } from "../assessments/ui";
 
 const mentorStatus = { pending: "Pending", approved: "Active", rejected: "Declined", revoked: "Revoked" };
 const shortDate = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
-const longDate = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 
 function DateLabel({ date }: { date: string }) {
   return <time dateTime={date}>{shortDate.format(new Date(date))}</time>;
@@ -52,8 +50,7 @@ function Pages({ href, page, more }: { href: string; page: number; more: boolean
 export default async function AdminPage({ searchParams }: {
   searchParams: Promise<{ status?: string; view?: string; page?: string; type?: string; mentor?: string }>;
 }) {
-  const settings = assessmentConfig();
-  if (!settings) return null;
+  if (!assessmentConfig()) return null;
   const [account, params] = await Promise.all([requireAdmin(), searchParams]);
   const view = params.view === "mentors" ? "Mentors" : params.view === "submissions" ? "Submissions" : "Overview";
   const page = /^[1-9]\d{0,4}$/.test(params.page ?? "") ? Number(params.page) : 1;
@@ -62,13 +59,12 @@ export default async function AdminPage({ searchParams }: {
   const now = new Date();
 
   return (
-    <AdminDashboard view={view} home={settings.origin} email={account.email}
-      date={view === "Overview" && <time dateTime={now.toISOString()}>{longDate.format(now)}</time>}>
+    <>
       <StatusMessage status={params.status} />
       {view === "Overview" && <Overview db={db} now={now} email={account.email} test={test} />}
       {view === "Mentors" && <MentorDirectory db={db} page={page} selected={typeof params.mentor === "string" ? readEmail(params.mentor) : null} />}
       {view === "Submissions" && <Submissions db={db} test={test} page={page} />}
-    </AdminDashboard>
+    </>
   );
 }
 

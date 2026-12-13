@@ -1,22 +1,22 @@
 import type { ReactNode } from "react";
 import { signOutAdmin } from "../assessments/actions";
-import { DashboardFrame, type View } from "./dashboard-frame";
+import { LiveDashboardFrame } from "./dashboard-frame";
 
-export function AdminDashboard({ view, home, email, date, children }: {
-  view: View;
+export function AdminDashboard({ home, email, children }: {
   home: string;
   email: string;
-  date?: ReactNode;
   children: ReactNode;
 }) {
+  const now = new Date();
+  const date = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
   return (
-    <DashboardFrame view={view} home={home} date={date} account={
+    <LiveDashboardFrame home={home} date={<time dateTime={now.toISOString()}>{date.format(now)}</time>} account={
       <>
         <span title={email}>{email}</span>
         <form action={signOutAdmin}><button>Sign out</button></form>
       </>
     }>
       {children}
-    </DashboardFrame>
+    </LiveDashboardFrame>
   );
 }
