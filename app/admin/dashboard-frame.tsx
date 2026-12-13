@@ -7,7 +7,8 @@ import "./dashboard.css";
 import Image from "next/image";
 import Link from "next/link";
 import { BookOpen, CalendarDays, ClipboardCheck, LayoutGrid, Pause, Play, Plus, Users } from "lucide-react";
-import type { ReactNode } from "react";
+import { usePathname, useSearchParams } from "next/navigation";
+import { memo, type ReactNode } from "react";
 import { Canopy, ScaleBanner, useQuizMotion } from "@/components/quiz-art";
 import { ThemeSwitcher } from "@/components/theme-switcher";
 import { Button } from "@/components/ui/button";
@@ -21,14 +22,47 @@ const navigation = [
 
 export type View = typeof navigation[number]["label"];
 
-type Props = {
-  view: View;
+type FrameContent = {
   date?: ReactNode;
   children: ReactNode;
-} & (
-  | { preview: true; showView: (view: View) => void; invite: () => void }
-  | { preview?: false; home: string; account: ReactNode }
+};
+
+type LiveProps = FrameContent & { home: string; account: ReactNode };
+type Props = { view: View } & (
+  | (FrameContent & { preview: true; showView: (view: View) => void; invite: () => void })
+  | (LiveProps & { preview?: false })
 );
+
+export function LiveDashboardFrame(props: LiveProps) {
+  const path = usePathname();
+  const search = useSearchParams();
+  const tab = search.get("view");
+  const view = path === "/admin/questions" ? "Question bank"
+    : path.startsWith("/admin/results/") || tab === "submissions" ? "Submissions"
+    : tab === "mentors" ? "Mentors" : "Overview";
+
+  return <DashboardFrame {...props} view={view} />;
+}
+
+const DashboardSidebar = memo(function DashboardSidebar({ home, paused, account }: {
+  home: string;
+  paused: boolean;
+  account?: ReactNode;
+}) {
+  return (
+    <aside className="sidebar">
+      <Canopy paused={paused} question={false} />
+      <Link className="brand" href={home} aria-label="Happy Chameleon home">
+        <Image src="/happy-chameleon-green-pointed.png" alt="" width={48} height={58} />
+        <span>Happy<br />Chameleon</span>
+      </Link>
+      <div className="dashboard-account">
+        <strong>Admin workspace</strong>
+        {account ?? <span>Preview · Sample data</span>}
+      </div>
+    </aside>
+  );
+});
 
 export function DashboardFrame(props: Props) {
   const { view, date, children } = props;
@@ -40,17 +74,7 @@ export function DashboardFrame(props: Props) {
   return (
     <div className={["app-shell admin-dashboard", !props.preview && "admin-dashboard-live", paused && "motion-paused"].filter(Boolean).join(" ")}>
       <a href="#dashboard-content" className="skip-link">Skip to content</a>
-      <aside className="sidebar">
-        <Canopy paused={paused} question={false} />
-        <Link className="brand" href={props.preview ? "/" : props.home} aria-label="Happy Chameleon home">
-          <Image src="/happy-chameleon-green-pointed.png" alt="" width={48} height={58} />
-          <span>Happy<br />Chameleon</span>
-        </Link>
-        <div className="dashboard-account">
-          <strong>Admin workspace</strong>
-          {props.preview ? <span>Preview · Sample data</span> : props.account}
-        </div>
-      </aside>
+      <DashboardSidebar home={props.preview ? "/" : props.home} paused={paused} account={props.preview ? undefined : props.account} />
       <div className="workspace">
         <header className="topbar">
           <nav aria-label="Admin workspace">
@@ -80,7 +104,7 @@ export function DashboardFrame(props: Props) {
             <ScaleBanner paused={paused} />
             <div className="hero-copy">
               <h1>{view === "Overview" ? <>Super admin <em>dashboard</em></> : view}</h1>
-              {date && <p><CalendarDays size={15} aria-hidden="true" />{date}</p>}
+              {view === "Overview" && date && <p><CalendarDays size={15} aria-hidden="true" />{date}</p>}
             </div>
             {(view === "Overview" || view === "Mentors") && (props.preview
               ? <button className="dashboard-primary" onClick={props.invite}>{invite}</button>
