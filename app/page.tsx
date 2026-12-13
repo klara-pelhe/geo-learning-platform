@@ -1,3 +1,6 @@
+import "@fontsource-variable/figtree";
+import "@fontsource-variable/plus-jakarta-sans";
+import "./learning.css";
 import { Avatar } from "@base-ui/react/avatar";
 import Link from "next/link";
 import { connection } from "next/server";
