@@ -132,3 +132,87 @@
 .assessment-option input { flex: none; margin-top: .26rem; accent-color: var(--primary); }
 .assessment-option small { display: block; font-weight: 400; }
 .assessment-question legend { max-width: 100%; padding: 0 .3rem; font-weight: 650; }
+
+/* The public assessment area uses the learning workspace. */
+.practice-link {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  color: var(--primary);
+  font-weight: 650;
+}
+.practice-link:hover { text-decoration: underline; }
+
+.workspace:has(> .assessment-main) {
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+}
+.workspace:has(> .assessment-main) > :is(.topbar, .assessment-main) {
+  width: 92%;
+  margin-inline: auto;
+}
+.main-content.assessment-main {
+  flex: 1;
+  min-height: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  padding-block: 1.5rem;
+}
+@media (max-width: 699px) {
+  .workspace:has(> .assessment-main) { min-height: calc(100svh - 195px); }
+}
+.main-content.assessment-main:has(> .assessment-narrow) {
+  align-content: center;
+}
+.main-content.assessment-main > .assessment-narrow {
+  width: min(100%, 36rem);
+  max-width: none;
+  justify-self: center;
+}
+.main-content.assessment-main h1 {
+  font: 750 clamp(1.6rem, 5cqi, 2.25rem)/1.2 var(--display);
+  letter-spacing: -.04em;
+}
+.main-content.assessment-main h2 { font-family: var(--display); }
+.main-content .assessment-button {
+  gap: .55rem;
+  justify-content: center;
+  min-height: 2.75rem;
+  padding-inline: 1.15rem;
+}
+.main-content .assessment-button:not(.secondary):enabled:hover,
+.main-content a.assessment-button:hover { background: var(--primary-hover); }
+.app-shell:has(.mentor-content, .mentor-application) {
+  .sidebar, .topbar-right > button { display: none; }
+  .workspace {
+    margin-left: 0;
+    min-height: 100svh;
+  }
+}
+.mentor-content {
+  text-align: center;
+  gap: 1.25rem;
+}
+.mentor-content > p {
+  max-width: 42ch;
+  margin-inline: auto;
+  font-size: 1.1rem;
+  text-wrap: balance;
+}
+.mentor-content form {
+  width: min(100%, 24rem);
+  justify-self: center;
+}
+.mentor-content .assessment-button,
+.mentor-application .assessment-button {
+  justify-self: center;
+  max-width: 100%;
+}
+.mentor-application { text-align: center; }
+.mentor-application .assessment-heading {
+  flex-direction: column;
+  align-items: center;
+}
+.mentor-application textarea { text-align: start; }

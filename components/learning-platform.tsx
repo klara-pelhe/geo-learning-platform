@@ -1,15 +1,12 @@
 "use client";
 
 import { Activity, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import Link from "next/link";
-import Image from "next/image";
+import { LearningShell, MotionButton } from "@/components/learning-shell";
 import {
   ArrowLeft,
   ArrowRight,
   Bot,
   Layers,
-  Pause,
-  Play,
   BookOpen,
   BriefcaseBusiness,
   ChartNoAxesColumnIncreasing,
@@ -47,8 +44,7 @@ import {
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Separator } from "@/components/ui/separator";
-import { Canopy, ScaleBanner, useQuizMotion } from "@/components/quiz-art";
-import { ThemeSwitcher } from "@/components/theme-switcher";
+import { ScaleBanner, useQuizMotion } from "@/components/quiz-art";
 import { BonusRound } from "@/components/bonus-round";
 import { QuestionHint } from "@/components/question-hint";
 import { InterviewSimulations } from "@/components/interview-simulations";
@@ -435,13 +431,7 @@ function LevelWorkspace({
   ).length;
   const inQuestion = quizOpen && hasUnfinishedQuiz;
   const counter = `Question ${String(progress.cursor + 1).padStart(2, "0")} / ${questions.length}`;
-  const motionButton = (
-    <Button variant="ghost" size="icon" onClick={toggleMotion}
-      title={paused ? "Play motion" : "Pause motion"}
-      aria-label={paused ? "Play motion" : "Pause motion"}>
-      {paused ? <Play /> : <Pause />}
-    </Button>
-  );
+  const motionButton = <MotionButton paused={paused} toggleMotion={toggleMotion} />;
   const question = questions[progress.cursor];
   const recorded = progress.answers[progress.cursor] ?? null;
   const submitted = recorded !== null;
@@ -597,17 +587,11 @@ function LevelWorkspace({
   );
 
   return (
-    <div className={cn("app-shell", paused && "motion-paused", inQuestion && "in-question")}>
-      <a href="#main-content" className="skip-link">
-        Skip to content
-      </a>
-      <aside className="sidebar">
-        <Canopy paused={paused} question={inQuestion} />
-        <Link className="brand" href="/" aria-label="Happy Chameleon home">
-          <Image src="/happy-chameleon-green-pointed.png" alt="" width={48} height={58} />
-          <span>Happy<br />Chameleon</span>
-        </Link>
-        {progress.sessionId && (
+    <>
+      <LearningShell
+        paused={paused}
+        inQuestion={inQuestion}
+        sidebar={progress.sessionId && (
           <div className="course-status">
             <strong>{level.label} {modeLabel} quiz</strong>
             <p>{inQuestion ? counter : showingResults ? `${correctCount} / ${questions.length} correct` :
@@ -616,10 +600,7 @@ function LevelWorkspace({
               value={100 * (inQuestion ? progress.cursor + 1 : answeredCount) / questions.length} />
           </div>
         )}
-      </aside>
-
-      <div className="workspace">
-        <header className="topbar">
+        navigation={
           <nav aria-label="Main navigation">
             {navigation.map(({ id, label, icon: Icon }) => (
               <Button
@@ -635,16 +616,17 @@ function LevelWorkspace({
               </Button>
             ))}
           </nav>
-          <div className="topbar-right">
+        }
+        controls={
+          <>
             <Button variant="ghost" size="icon" title="A little guidance" aria-label="A little guidance" onClick={() => setHelpOpen(true)}>
               <CircleHelp />
             </Button>
             {motionButton}
-            <ThemeSwitcher />
-            {accountControl}
-          </div>
-        </header>
-        <main id="main-content" className="main-content">
+          </>
+        }
+        account={accountControl}
+      >
           <Activity mode={view === "interviews" ? "visible" : "hidden"}>
             <InterviewSimulations changes={changes} />
           </Activity>
@@ -1360,8 +1342,7 @@ function LevelWorkspace({
               <Sparkles size={12} />
             </span>
           </footer>
-        </main>
-      </div>
+      </LearningShell>
 
       <Dialog open={helpOpen} onOpenChange={setHelpOpen}>
         <DialogContent className="guidance-dialog">
@@ -1418,6 +1399,6 @@ function LevelWorkspace({
           </div>
         </DialogContent>
       </Dialog>
-    </div>
+    </>
   );
 }
