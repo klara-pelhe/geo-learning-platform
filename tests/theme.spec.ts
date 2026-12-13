@@ -40,6 +40,7 @@ test("theme follows the system, supports the keyboard, and remembers a choice", 
   });
 
   await page.getByRole("button", { name: "Close quiz" }).click();
+  await expect(page.getByRole("button", { name: "Resume quiz" })).toBeFocused();
   await themeSwitch.focus();
   await page.keyboard.press("Space");
   await expect(themeSwitch).not.toBeChecked();

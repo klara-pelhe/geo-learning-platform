@@ -55,10 +55,6 @@ export function QuizResults({ progress, questions, questionSets, correct, level,
 
   return (
     <section className="completion" aria-labelledby="completion-heading">
-      <div className="completion-brand">
-        <Image src="/happy-chameleon-green-pointed.png" alt="" width={48} height={48} />
-        Happy Chameleon
-      </div>
       <div className="completion-spread">
         <div className="completion-summary">
           <span className="completion-level">{level} · {mode}</span>

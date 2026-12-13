@@ -6,13 +6,15 @@ import Image from "next/image";
 import {
   ArrowLeft,
   ArrowRight,
-  ArrowUpRight,
+  Bot,
+  Layers,
+  Pause,
+  Play,
   BookOpen,
   BriefcaseBusiness,
   ChartNoAxesColumnIncreasing,
   Check,
   CheckCheck,
-  ChevronRight,
   Circle,
   CircleDot,
   CircleHelp,
@@ -45,6 +47,7 @@ import {
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Separator } from "@/components/ui/separator";
+import { Canopy, ScaleBanner, useQuizMotion } from "@/components/quiz-art";
 import { ThemeSwitcher } from "@/components/theme-switcher";
 import { BonusRound } from "@/components/bonus-round";
 import { QuestionHint } from "@/components/question-hint";
@@ -128,53 +131,7 @@ const navigation = [
   },
 ];
 
-function ChameleonLogo({ small = false }: { small?: boolean }) {
-  return (
-    <Image
-      className={cn("chameleon-logo", small && "chameleon-logo-small")}
-      src="/happy-chameleon-green-pointed.png"
-      width={48}
-      height={48}
-      sizes={small ? "28px" : "(max-width: 760px) 38px, 56px"}
-      alt=""
-      aria-hidden="true"
-    />
-  );
-}
-
-function DiscoveryArt() {
-  return (
-    <div className="discovery-art" aria-hidden="true">
-      <div className="orbit orbit-one" />
-      <div className="orbit orbit-two" />
-      <div className="orbit orbit-three" />
-      <span className="art-dot dot-one" />
-      <span className="art-dot dot-two" />
-      <span className="art-plus">+</span>
-      <div className="art-node search-node">
-        <Search size={23} strokeWidth={1.6} />
-      </div>
-      <div className="discovered-card">
-        <span className="mini-brand">
-          <ChameleonLogo small />
-        </span>
-        <div>
-          <span>Your next big idea</span>
-          <small>Ready to be discovered.</small>
-        </div>
-        <span className="art-check">
-          <Check size={13} />
-        </span>
-      </div>
-      <div className="art-node sparkle-node">
-        <Sparkles size={25} strokeWidth={1.5} />
-      </div>
-      <div className="art-caption">
-        <span /> A clearer path to visibility
-      </div>
-    </div>
-  );
-}
+const topicIcons = { seo: Search, geo: Sparkles, mixed: Layers, "ai-practice": Bot };
 
 function TopicBreakdown({
   progress,
@@ -256,7 +213,8 @@ function QuestionCountdown({
 function QuizSetup({
   level,
   questionSets,
-  initialMode,
+  mode,
+  setMode,
   initialQuizLength,
   initialTimeLimit,
   renderLevelPicker,
@@ -264,13 +222,13 @@ function QuizSetup({
 }: {
   level: Level;
   questionSets: QuestionSets;
-  initialMode: QuizMode;
+  mode: QuizMode;
+  setMode: (mode: QuizMode) => void;
   initialQuizLength: QuizLength;
   initialTimeLimit: number | null;
   renderLevelPicker: (mode: QuizMode) => ReactNode;
   onStart: (sessionId: string) => void;
 }) {
-  const [mode, setMode] = useState<QuizMode>(initialMode);
   const [preferredLength, setPreferredLength] = useState(initialQuizLength);
   const modeTopics = getModeTopics(mode);
   const available = questionSets[level].filter(({ topic }) => modeTopics.includes(topic)).length;
@@ -289,7 +247,8 @@ function QuizSetup({
         <div role="group" aria-label="Quiz topic" className="quiz-topic-options">
           {quizModes.map((item) => {
             const selected = mode === item.id;
-            const SelectionIcon = selected ? CircleDot : Circle;
+            const SelectionIcon = selected ? Check : Circle;
+            const TopicIcon = topicIcons[item.id];
             return (
               <button
                 key={item.id}
@@ -300,6 +259,7 @@ function QuizSetup({
                 onClick={() => setMode(item.id)}
                 className="quiz-topic-option"
               >
+                <TopicIcon className="topic-icon" aria-hidden="true" />
                 <SelectionIcon
                   className="quiz-selection-icon"
                   aria-hidden="true"
@@ -315,74 +275,74 @@ function QuizSetup({
             );
           })}
         </div>
-        <div className="quiz-settings">
-          <div className="quiz-mode">
-            <span className="quiz-mode-label" id="setup-length-label">
-              Questions per quiz
-            </span>
-            <div
-              className="quiz-mode-options"
-              role="group"
-              aria-labelledby="setup-length-label"
-            >
-              {lengths.map((length) => (
-                <Button
-                  key={length}
-                  variant="outline"
-                  aria-pressed={quizLength === length}
-                  onClick={() => setPreferredLength(length)}
-                >
-                  {length} questions
-                </Button>
-              ))}
-            </div>
-          </div>
-          <div className="quiz-mode">
-            <span className="quiz-mode-label" id="setup-pace-label">
-              Pace
-            </span>
-            <div
-              className="quiz-mode-options"
-              role="group"
-              aria-labelledby="setup-pace-label"
-            >
+      </section>
+      <div className="quiz-settings">
+        {renderLevelPicker(mode)}
+        <div className="quiz-mode">
+          <span className="quiz-mode-label" id="setup-length-label">
+            Questions per quiz
+          </span>
+          <div
+            className="quiz-mode-options"
+            role="group"
+            aria-labelledby="setup-length-label"
+          >
+            {lengths.map((length) => (
               <Button
+                key={length}
                 variant="outline"
-                aria-pressed={timeLimit === null}
-                onClick={() => setTimeLimit(null)}
+                aria-pressed={quizLength === length}
+                onClick={() => setPreferredLength(length)}
               >
-                Untimed
+                {length}<span className="sr-only"> questions</span>
               </Button>
-              <Button
-                variant="outline"
-                aria-pressed={timeLimit !== null}
-                onClick={() => setTimeLimit(timeLimit ?? 15)}
-              >
-                Timed
-              </Button>
-              {timeLimit !== null && (
-                <label className="timer-limit">
-                  Seconds per answer
-                  <select
-                    value={timeLimit}
-                    onChange={(event) => setTimeLimit(Number(event.target.value))}
-                  >
-                    {TIMER_LIMITS.map((seconds) => (
-                      <option key={seconds} value={seconds}>
-                        {seconds}s
-                      </option>
-                    ))}
-                  </select>
-                </label>
-              )}
-            </div>
+            ))}
           </div>
         </div>
-      </section>
-      {renderLevelPicker(mode)}
+        <div className="quiz-mode">
+          <span className="quiz-mode-label" id="setup-pace-label">
+            Pace
+          </span>
+          <div
+            className="quiz-mode-options"
+            role="group"
+            aria-labelledby="setup-pace-label"
+          >
+            <Button
+              variant="outline"
+              aria-pressed={timeLimit === null}
+              onClick={() => setTimeLimit(null)}
+            >
+              Untimed
+            </Button>
+            <Button
+              variant="outline"
+              aria-pressed={timeLimit !== null}
+              onClick={() => setTimeLimit(timeLimit ?? 15)}
+            >
+              Timed
+            </Button>
+            {timeLimit !== null && (
+              <label className="timer-limit">
+                Seconds per answer
+                <select
+                  value={timeLimit}
+                  onChange={(event) => setTimeLimit(Number(event.target.value))}
+                >
+                  {TIMER_LIMITS.map((seconds) => (
+                    <option key={seconds} value={seconds}>
+                      {seconds}s
+                    </option>
+                  ))}
+                </select>
+              </label>
+            )}
+          </div>
+        </div>
+      </div>
       <div className="quiz-setup-footer">
         <Button
-          className="primary-action quiz-action-pulse"
+          className="primary-action"
           disabled={quizLength === undefined}
           onClick={() => {
             if (quizLength === undefined) return;
@@ -390,7 +350,7 @@ function QuizSetup({
             if (sessionId) onStart(sessionId);
           }}
         >
-          Start quiz
+          Start quiz <ArrowRight aria-hidden="true" />
         </Button>
         <p role="status">
           {quizLength === undefined ? "No questions are published for this topic and level yet." :
@@ -408,12 +368,14 @@ export function LearningPlatform({ changes = noChanges, accountControl }: {
   accountControl?: ReactNode;
 }) {
   const questionSets = useMemo(() => practiceQuizBank(changes), [changes]);
+  const motion = useQuizMotion();
   const learning = useLearningProgress(questionSets);
   const [openQuizSessionId, setOpenQuizSessionId] = useState<string | null>(null);
   const { sessionId } = learning.attempts[learning.level];
   return (
     <LevelWorkspace
       key={`${learning.level}:${sessionId ?? "setup"}`}
+      {...motion}
       learning={learning}
       questionSets={questionSets}
       changes={changes}
@@ -425,6 +387,8 @@ export function LearningPlatform({ changes = noChanges, accountControl }: {
 }
 
 function LevelWorkspace({
+  paused,
+  toggleMotion,
   learning,
   questionSets,
   changes,
@@ -432,6 +396,8 @@ function LevelWorkspace({
   setOpenQuizSessionId,
   accountControl,
 }: {
+  paused: boolean;
+  toggleMotion: () => void;
   learning: ReturnType<typeof useLearningProgress>;
   questionSets: QuestionSets;
   changes: PracticeChange[];
@@ -446,7 +412,8 @@ function LevelWorkspace({
   const bankPercentage = Math.round(
     (bankAnswered / (bankQuestions.length || 1)) * 100,
   );
-  const modeLabel = quizModes.find((mode) => mode.id === progress.mode)!.label;
+  const [setupMode, setSetupMode] = useState(progress.mode);
+  const modeLabel = quizModes.find((mode) => mode.id === (progress.sessionId ? progress.mode : setupMode))!.label;
   const level = levels.find((item) => item.id === progress.level)!;
   const [view, setView] = useState<View>("learn");
   const [selected, setSelected] = useState<string | null>(null);
@@ -466,8 +433,14 @@ function LevelWorkspace({
   const correctCount = progress.answers.filter(
     (answer, index) => answer === questions[index].correct,
   ).length;
-  const percentage = Math.round(
-    (answeredCount / (questions.length || 1)) * 100,
+  const inQuestion = quizOpen && hasUnfinishedQuiz;
+  const counter = `Question ${String(progress.cursor + 1).padStart(2, "0")} / ${questions.length}`;
+  const motionButton = (
+    <Button variant="ghost" size="icon" onClick={toggleMotion}
+      title={paused ? "Play motion" : "Pause motion"}
+      aria-label={paused ? "Play motion" : "Pause motion"}>
+      {paused ? <Play /> : <Pause />}
+    </Button>
   );
   const question = questions[progress.cursor];
   const recorded = progress.answers[progress.cursor] ?? null;
@@ -624,93 +597,49 @@ function LevelWorkspace({
   );
 
   return (
-    <div className="app-shell">
+    <div className={cn("app-shell", paused && "motion-paused", inQuestion && "in-question")}>
       <a href="#main-content" className="skip-link">
         Skip to content
       </a>
       <aside className="sidebar">
+        <Canopy paused={paused} question={inQuestion} />
         <Link className="brand" href="/" aria-label="Happy Chameleon home">
-          <ChameleonLogo />
-          <span className="brand-name">
-            Happy
-            <br />
-            Chameleon
-          </span>
+          <Image src="/happy-chameleon-green-pointed.png" alt="" width={48} height={58} />
+          <span>Happy<br />Chameleon</span>
         </Link>
-        <div className="sidebar-tagline">
-          A little curiosity. A happy learning journey from SEO to GEO.
-        </div>
-        <div className="nav-label">YOUR WORKSPACE</div>
-        <nav aria-label="Main navigation">
-          {navigation.map(({ id, label, icon: Icon }) => (
-            <Button
-              key={id}
-              aria-label={label}
-              variant="ghost"
-              className={cn("nav-button", view === id && "nav-active")}
-              onClick={() => changeView(id)}
-              aria-current={view === id ? "page" : undefined}
-            >
-              <Icon size={19} strokeWidth={1.7} />
-              <span>{label}</span>
-              {id === "interviews" && <span className="interview-beta">Beta</span>}
-              {view === id && <span className="nav-active-dot" />}
-            </Button>
-          ))}
-        </nav>
-        <div className="sidebar-course">
-          <div className="between">
-            <span>YOUR CURRENT LEVEL</span>
-            <Sprout size={15} />
+        {progress.sessionId && (
+          <div className="course-status">
+            <strong>{level.label} {modeLabel} quiz</strong>
+            <p>{inQuestion ? counter : showingResults ? `${correctCount} / ${questions.length} correct` :
+              `${answeredCount} / ${questions.length} answered`}</p>
+            <Progress aria-hidden="true"
+              value={100 * (inQuestion ? progress.cursor + 1 : answeredCount) / questions.length} />
           </div>
-          <div className="level-title">{level.label}</div>
-          <p>{level.description}</p>
-          <Progress
-            value={bankPercentage}
-            aria-label={`${level.label} bank ${bankPercentage}% explored`}
-          />
-          <div className="between level-caption">
-            <span>Bank explored</span>
-            <span>
-              {bankAnswered} / {bankQuestions.length}
-            </span>
-          </div>
-        </div>
-        <div className="sidebar-bottom">
-          <div className="sidebar-note">
-            <span className="note-sparkle">
-              <Sparkles size={18} />
-            </span>
-            <p>
-              The way we search is changing.
-              <br />
-              <strong>Let’s learn what’s next.</strong>
-            </p>
-          </div>
-          <Separator />
-          <Button
-            variant="ghost"
-            className="help-button"
-            onClick={() => setHelpOpen(true)}
-          >
-            <CircleHelp size={17} /> A little guidance{" "}
-            <ArrowUpRight size={15} />
-          </Button>
-          <div className="sidebar-footer">Made for curious minds.</div>
-        </div>
+        )}
       </aside>
 
       <div className="workspace">
         <header className="topbar">
-          <div className="breadcrumb">
-            <span className="desktop-only">Workspace</span>
-            <ChevronRight className="desktop-only" size={13} />
-            <span>{navigation.find((item) => item.id === view)?.label}</span>
-          </div>
+          <nav aria-label="Main navigation">
+            {navigation.map(({ id, label, icon: Icon }) => (
+              <Button
+                key={id}
+                aria-label={label}
+                variant="ghost"
+                className={cn("nav-button", view === id && "nav-active")}
+                onClick={() => changeView(id)}
+                aria-current={view === id ? "page" : undefined}
+              >
+                <Icon size={19} strokeWidth={1.7} />
+                <span>{label}</span>
+              </Button>
+            ))}
+          </nav>
           <div className="topbar-right">
-            {!accountControl && <span className="growth-note">
-              <span className="live-dot" /> Your growth starts here
-            </span>}
+            <Button variant="ghost" size="icon" title="A little guidance" aria-label="A little guidance" onClick={() => setHelpOpen(true)}>
+              <CircleHelp />
+            </Button>
+            {motionButton}
             <ThemeSwitcher />
             {accountControl}
           </div>
@@ -725,9 +654,6 @@ function LevelWorkspace({
           )}
           {view !== "interviews" && !showingResults && <section className="hero">
             <div className="hero-copy">
-              <div className="eyebrow">
-                <span /> THE HAPPY CHAMELEON LEARNING SPACE
-              </div>
               <h1>
                 {view === "glossary" ? (
                   <>
@@ -754,10 +680,10 @@ function LevelWorkspace({
                   ? "A little clarity goes a long way. Get to know the language of search and AI."
                   : view === "progress"
                     ? "Every question is a step forward. Here’s what you’ve learned along the way."
-                    : "A little curiosity. A happy learning journey from SEO to GEO."}
+                    : "Test your knowledge of search and AI discovery."}
               </p>
             </div>
-            <DiscoveryArt />
+            {!inQuestion && <ScaleBanner paused={paused} />}
           </section>}
 
           {view === "learn" && hasUnfinishedQuiz && (
@@ -773,7 +699,7 @@ function LevelWorkspace({
                 <div className="resume-actions">
                   <Button
                     ref={resumeQuizButton}
-                    className="primary-action quiz-action-pulse"
+                    className="primary-action"
                     onClick={() => setQuizOpen(true)}
                   >
                     Resume quiz <ArrowRight size={16} />
@@ -795,7 +721,8 @@ function LevelWorkspace({
             <QuizSetup
               level={progress.level}
               questionSets={questionSets}
-              initialMode={progress.mode}
+              mode={setupMode}
+              setMode={setSetupMode}
               initialQuizLength={progress.quizLength}
               initialTimeLimit={progress.timeLimit}
               renderLevelPicker={renderLevelPicker}
@@ -869,8 +796,9 @@ function LevelWorkspace({
                     disablePointerDismissal
                   >
                     <DialogContent
-                      className="quiz-dialog"
-                      overlayClassName="quiz-dialog-overlay"
+                      centered={false}
+                      className="quiz-dialog learning-dialog"
+                      overlayClassName="quiz-dialog-overlay learning-overlay"
                       aria-modal="true"
                       initialFocus={questionHeading}
                       finalFocus={() =>
@@ -882,25 +810,15 @@ function LevelWorkspace({
                     >
                       <div className="quiz-card-top">
                         <div className="quiz-dialog-heading">
-                          <DialogTitle>
-                            {level.label} {modeLabel} quiz
-                          </DialogTitle>
+                          <DialogTitle className="sr-only">{level.label} {modeLabel} quiz</DialogTitle>
+                          <span className="quiz-location">
+                            <span className="quiz-breadcrumb" aria-hidden="true">Learning path / Quiz</span>
+                            <span className="question-counter">{counter}</span>
+                          </span>
+                          {motionButton}
                           <DialogClose render={<Button variant="ghost" />}>
                             Close quiz <X aria-hidden="true" />
                           </DialogClose>
-                        </div>
-                        <div className="quiz-dialog-progress">
-                          <span className="question-counter">
-                            Question{" "}
-                            <strong>
-                              {String(progress.cursor + 1).padStart(2, "0")}
-                            </strong>{" "}
-                            <span>/ {questions.length}</span>
-                          </span>
-                          <Progress
-                            value={percentage}
-                            aria-label={`${answeredCount} of ${questions.length} questions answered`}
-                          />
                         </div>
                       </div>
                       <div ref={questionContent} className="question-content">
