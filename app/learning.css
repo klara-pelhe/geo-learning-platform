@@ -1,7 +1,8 @@
 /* The portal and the page share the same palette and rail dimensions. */
 body:has(.app-shell) {
-  --layout-width: min(96%, 1440px);
-  --layout-gutter: calc((100% - var(--layout-width)) / 2);
+  --workspace-width: 1360px;
+  --workspace-start: max(var(--rail), (100% - var(--workspace-width)) / 2);
+  --workspace-padding: clamp(20px, 2.5vw, 40px);
   --rail: clamp(244px, min(25vw, 42.5vh), 360px);
   --display: "Plus Jakarta Sans Variable", sans-serif;
   --font-lora: var(--display);
@@ -46,13 +47,11 @@ body:has(.app-shell) {
   --success: #9ce9a3;
 }
 .app-shell {
-  max-width: var(--layout-width);
-  margin-inline: auto;
   font-weight: 500;
 }
 .sidebar {
   position: fixed;
-  inset: 0 auto 0 var(--layout-gutter);
+  inset: 0 auto 0 min(32px, calc(var(--workspace-start) - var(--rail)));
   width: var(--rail);
   overflow: hidden;
   color: white;
@@ -231,11 +230,12 @@ body:has(.app-shell) {
   background: #b5f7a6;
 }
 .workspace {
-  margin-left: var(--rail);
+  max-width: var(--workspace-width);
+  margin-left: var(--workspace-start);
 }
 .topbar,
 .main-content {
-  margin-left: 5%;
+  margin-inline: var(--workspace-padding);
   container-type: inline-size;
 }
 .topbar {
@@ -485,9 +485,10 @@ body:has(.app-shell) {
   backdrop-filter: none;
 }
 .quiz-dialog.learning-dialog {
-  inset: 0 var(--layout-gutter) 0 calc(var(--layout-gutter) + var(--rail));
+  inset: 0 0 0 var(--workspace-start);
   max-height: none;
-  max-width: none;
+  max-width: var(--workspace-width);
+  margin-inline: 0;
   width: auto;
   height: 100dvh;
   border-radius: 0;
@@ -496,7 +497,7 @@ body:has(.app-shell) {
 }
 .learning-dialog .quiz-card-top {
   padding: 8px 0;
-  margin-left: 5%;
+  margin-inline: var(--workspace-padding);
 }
 .learning-dialog .quiz-dialog-heading {
   margin: 0;
@@ -737,9 +738,6 @@ body:has(.app-shell) {
   }
 }
 @media (max-width: 699px) {
-  body:has(.app-shell) {
-    --layout-width: 100%;
-  }
   .sidebar {
     position: relative;
     width: 100%;
