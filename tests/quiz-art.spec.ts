@@ -33,27 +33,30 @@ test("question text fades on navigation only when motion is enabled", async ({ p
   await expect(heading).not.toHaveCSS("transition-duration", "0.2s");
 });
 
-test("quiz and sidebar share a centered desktop layout", async ({ page }) => {
+test("sidebar stays near the left edge while the learning area centers on wide screens", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
-  for (const width of [800, 1280, 1440, 1920]) {
+  for (const width of [800, 1280, 1440, 1920, 2440, 3440]) {
     await page.setViewportSize({ width, height: 960 });
-    const shell = await page.locator(".app-shell").boundingBox();
     const sidebar = await page.locator(".sidebar").boundingBox();
-    expect(shell!.width).toBeCloseTo(Math.min(width * 0.96, 1440), 1);
-    expect(shell!.x).toBeCloseTo((width - shell!.width) / 2, 1);
-    expect(sidebar!.x).toBeCloseTo(shell!.x, 1);
+    expect(sidebar!.x).toBe(width >= 2440 ? 32 : 0);
     for (const selector of [".topbar", ".hero", ".quiz-topic-options"]) {
       const box = await page.locator(selector).boundingBox();
-      expect(width - box!.x - box!.width).toBeCloseTo(sidebar!.x, 1);
+      const gap = box!.x - sidebar!.x - sidebar!.width;
+      expect(gap).toBeGreaterThanOrEqual(20);
+      expect(box!.x + box!.width).toBeLessThan(width);
+      if (width >= 2440) {
+        expect(box!.x + box!.width / 2).toBeCloseTo(width / 2, 1);
+        expect(box!.width).toBeGreaterThan(1200);
+      }
     }
     expect(sidebar!.width).toBeLessThanOrEqual(360);
   }
   await page.getByRole("button", { name: "Start quiz", exact: true }).click();
   const dialog = await page.getByRole("dialog").boundingBox();
-  const sidebar = await page.locator(".sidebar").boundingBox();
-  expect(dialog!.x).toBe(sidebar!.x + sidebar!.width);
-  expect(dialog!.x + dialog!.width).toBe(1920 - sidebar!.x);
+  const workspace = await page.locator(".workspace").boundingBox();
+  expect(dialog!.x).toBe(workspace!.x);
+  expect(dialog!.width).toBe(workspace!.width);
 });
 
 test("motion respects the device preference and stays paused across quiz screens", async ({
