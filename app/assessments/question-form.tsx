@@ -1,3 +1,5 @@
+import { isCompound } from "@/lib/quiz-format";
+import { QuestionDetails } from "@/components/quiz-input";
 import { interviews } from "@/lib/interviews";
 import { levels, topics } from "@/lib/quiz-schema";
 import type { QuestionDraft } from "@/lib/assessments/question-bank";
@@ -11,6 +13,8 @@ export function QuestionForm({ action, entry, kind, prompt, submit }: {
   submit: string;
 }) {
   const quiz = entry?.kind === "quiz" ? entry : undefined;
+  const compound = isCompound(quiz?.interaction);
+  const letters = "ABCDE".slice(0, quiz?.options.length ?? 4).split("");
   const interview = entry?.kind === "interview" ? entry : undefined;
   return (
     <form action={action} className="assessment-stack">
@@ -53,20 +57,28 @@ export function QuestionForm({ action, entry, kind, prompt, submit }: {
       </div>
       {kind === "quiz" ? (
         <>
+          {quiz?.context && <label className="assessment-field">Context
+            <textarea name="context" defaultValue={quiz.context} maxLength={2000} />
+          </label>}
+          {quiz?.interaction?.type === "data" && <QuestionDetails item={{options: quiz.options, interaction: quiz.interaction}} />}
+          {quiz?.interaction?.type === "match" && <p>Terms in order · {quiz.interaction.labels.join(" / ")}</p>}
           <div className="assessment-grid">
-            {["A", "B", "C", "D"].map((letter, index) => (
+            {letters.map((letter, index) => (
               <div key={letter} className="assessment-field">
-                <label htmlFor={"question-option-" + index}>Answer {letter}</label>
-                <textarea name={"option" + index} id={"question-option-" + index} defaultValue={quiz?.options[index]} maxLength={1000} rows={2} required />
+                <label htmlFor={"question-option-" + index}>Answer {compound ? index + 1 : letter}</label>
+                <textarea name={"option" + index} id={"question-option-" + index} readOnly={quiz?.interaction?.type === "boolean"} defaultValue={quiz?.options[index]} maxLength={1000} rows={2} required />
               </div>
             ))}
           </div>
           <div className="assessment-field">
             <label htmlFor="question-correct">Correct answer</label>
-            <select name="correct" id="question-correct" defaultValue={quiz?.correct ?? ""} required>
+            {compound ? <>
+              <small>{quiz?.interaction?.type === "multiple" ? "Enter the correct answer numbers in ascending order, with no spaces." : "Enter answer numbers in the correct sequence, with no spaces."}</small>
+              <input name="correct" id="question-correct" defaultValue={quiz?.correct} pattern="[1-5]{2,5}" required />
+            </> : <select name="correct" id="question-correct" defaultValue={quiz?.correct ?? ""} required>
               <option value="">Choose an answer</option>
-              {["A", "B", "C", "D"].map((letter, index) => <option key={letter} value={index}>{letter}</option>)}
-            </select>
+              {letters.map((letter, index) => <option key={letter} value={index}>{letter}</option>)}
+            </select>}
           </div>
           <div className="assessment-field">
             <label htmlFor="question-explanation">Answer explanation</label>

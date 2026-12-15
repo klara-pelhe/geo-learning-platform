@@ -125,25 +125,26 @@ Readers scan headings to decide where to start. A heading that names the task te
 - Status: published
 - Topic: SEO · Content
 - Source: [Google: Helpful, reliable content](https://developers.google.com/search/docs/fundamentals/creating-helpful-content)
+- Format: multiple
 
 ### Question
 
-What makes a statistic in a GEO article easier to verify?
+Which details help readers verify a statistic?
 
 ### Hint
 
-Imagine a reader asks, “Where did that number come from?” What would let them check it themselves?
+Consider where the number came from and when.
 
 ### Answers
 
-- [x] A link to its original study and date
-- [ ] Repeating it in the conclusion
-- [ ] Presenting it in bold text
-- [ ] Calling it an industry fact
+- [ ] The article’s word count
+- [x] The original study
+- [x] The publication date
+- [ ] The author’s follower count
 
 ### Explanation
 
-Evidence should be traceable. A study link and date help readers assess scope and freshness.
+The original study lets readers check the data. Its date helps them judge whether it is still relevant.
 
 ### Want to learn more
 
@@ -154,29 +155,31 @@ Link to the original study so readers can check how the figure was produced. Giv
 - Status: published
 - Topic: SEO · Content
 - Source: [Google: Helpful, reliable content](https://developers.google.com/search/docs/fundamentals/creating-helpful-content)
+- Format: match
+- Labels: Author | Date | Source
+- Key: 3 1 2
 
 ### Question
 
-Why should an AI search article say who wrote it?
+Match each article detail to what it tells you.
 
 ### Hint
 
-If someone gives you advice on fixing a bike, what would you want to know about that person?
+What would you look for to check a claim?
 
 ### Answers
 
-- [ ] To guarantee the article appears first in AI answers
-- [x] To help readers check the writer’s experience with the topic
-- [ ] To avoid linking to sources
-- [ ] To make the article longer
+- [ ] When it was published
+- [ ] Evidence for a claim
+- [ ] Who wrote it
 
 ### Explanation
 
-Naming the writer and explaining their experience helps readers decide how much to trust the article.
+The author wrote the article. The date tells you when it appeared. The source helps you check the facts.
 
 ### Want to learn more
 
-A byline tells readers who is responsible for a claim. A short author bio can show experience relevant to the topic, such as running the audit the article describes. Link to a fuller profile when readers would benefit from more context. Give the underlying evidence alongside the byline so readers can judge the claim itself.
+Check the original publication date as well as any update date. A fresh date alone tells you little about the evidence.
 
 ## beginner-freshness
 
@@ -705,25 +708,24 @@ A noindex directive tells Google to keep a page out of its search index. Google 
 - Status: published
 - Topic: SEO · Technical
 - Source: [Google: Sitemaps](https://developers.google.com/search/docs/crawling-indexing/sitemaps/overview)
+- Format: boolean
 
 ### Question
 
-How can an XML sitemap help search engines find a new page?
+A sitemap guarantees that Google will index every listed page.
 
 ### Hint
 
-Imagine a new page has an address but few links yet. What could you give the search engine to help it find the address?
+Discovering a page and indexing it are separate steps.
 
 ### Answers
 
-- [x] List its URL for search engines to discover
-- [ ] Guarantee its use in AI Overviews
-- [ ] Replace all links to the research
-- [ ] Override a noindex directive
+- [ ] True
+- [x] False
 
 ### Explanation
 
-Sitemaps help discovery but do not guarantee crawling, indexing, or citations.
+A sitemap helps Google find pages. Google decides which ones to index.
 
 ### Want to learn more
 
@@ -734,25 +736,27 @@ An XML sitemap gives search engines a list of URLs you want them to discover. Ad
 - Status: published
 - Topic: SEO · Technical
 - Source: [Google: Canonical URLs](https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls)
+- Format: match
+- Labels: Canonical | Robots.txt | Noindex
+- Key: 3 1 2
 
 ### Question
 
-A report has several similar copies. Why choose a canonical URL?
+Match each term to its purpose.
 
 ### Hint
 
-Three addresses show the same report. Which address would you want readers to land on?
+Each term controls a different part of search.
 
 ### Answers
 
-- [ ] To make AI cite every copy
-- [x] To tell search systems which copy you prefer
-- [ ] To redirect readers automatically
-- [ ] To block access to the preferred page
+- [ ] Controls crawling
+- [ ] Prevents indexing
+- [ ] Identifies the preferred URL
 
 ### Explanation
 
-A canonical URL names the preferred copy. It is a signal, not a redirect or a guarantee of citation.
+Canonical identifies the preferred URL. Robots.txt controls crawling. Noindex tells search engines to exclude a page from their index.
 
 ### Want to learn more
 
@@ -1285,58 +1289,61 @@ Put the steps in the order someone will perform them. For a citation audit, choo
 - Status: published
 - Topic: AEO
 - Source: [Google: Generative AI search guidance](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide)
+- Format: match
+- Labels: Numbered steps | Table | Definition
+- Key: 3 1 2
 
 ### Question
 
-When does a table make an answer easier to understand?
+Match each format to its best use.
 
 ### Hint
 
-Picture checking the weight and price of three laptops. What would you put in the rows and columns?
+Think about what the reader wants to do.
 
 ### Answers
 
-- [x] When it compares the same features across several options
-- [ ] When it replaces all the explanation, even where more detail is needed
-- [ ] When it lists keywords without saying what they mean
-- [ ] When it uses vague labels for the rows and columns
+- [ ] Compare products
+- [ ] Explain a term
+- [ ] Complete a task
 
 ### Explanation
 
-A table helps readers compare options side by side, such as checking the price and storage for each plan.
+Steps show a sequence. Tables help readers compare. Definitions explain terms.
 
 ### Want to learn more
 
-A table helps when readers need to compare the same attributes across options. Label each column clearly and use the same units throughout. Put one option on each row so readers can scan a single criterion down the table. The [semantic HTML guide](https://klarapelhe.rs/en/semantic-html-for-ai-search) explains how table headers make those relationships clearer.
+Choose a format that makes the answer easy to use. For example, use a table when readers need to compare plans side by side.
 
 ## beginner-units
 
 - Status: published
 - Topic: AEO
 - Source: [Google: Generative AI search guidance](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide)
+- Format: multiple
 
 ### Question
 
-Which answer about an AI visibility audit is most precise?
+Which two details make a subscription price clear?
 
 ### Hint
 
-Could another person tell exactly what was tested, in which language, and when?
+Think about the amount and how often you pay.
 
 ### Answers
 
-- [ ] The audit covered many prompts recently
-- [x] The audit covered 50 prompts in English in October
-- [ ] The audit achieved a big number
-- [ ] The audit was better than everything
+- [x] Currency
+- [ ] Payment provider
+- [x] Billing period
+- [ ] Invoice number
 
 ### Explanation
 
-Units, dates, and scope help readers understand what a claim actually measures.
+The currency and billing period tell readers what they pay and how often.
 
 ### Want to learn more
 
-Include the number of prompts, their language, and when you ran them. Name the platform when you are describing a real audit. These details tell readers what the result covers. They also give you a starting point for repeating the test under similar conditions.
+For example, “US$12 per month” is clearer than “12”. If the price is per user, include that too.
 
 ## beginner-conditional
 
@@ -1481,7 +1488,7 @@ An example helps readers follow the calculation and check that they understand w
 
 ### Want to learn more
 
-A worked example shows exactly what goes into the calculation. Suppose 8 of 40 valid answers link to your site. Divide 8 by 40 and multiply by 100 to get a citation rate of 20%. State that each answer counts once, even if it contains multiple links to your site.
+A worked example shows exactly what goes into the calculation. For example, one AI answer might include three links to your site. State that each answer counts once, even if it contains multiple links to your site.
 
 ## beginner-question-heading
 
@@ -1781,22 +1788,22 @@ GEO stands for Generative Engine Optimization. It covers work that helps a brand
 
 ### Question
 
-Which is a citation in an AI-generated answer?
+What is an AI citation?
 
 ### Hint
 
-Imagine asking “Where did that fact come from?” Which part of the answer could you follow?
+Think about where the information came from.
 
 ### Answers
 
-- [ ] An unlinked brand name alone
-- [x] A reference linking to a supporting source
-- [ ] A website visitor's password
-- [ ] The number of words in a prompt
+- [ ] A search query
+- [x] A source reference
+- [ ] A brand recommendation
+- [ ] A generated summary
 
 ### Explanation
 
-A linked source citation is distinct from a brand mention with no source link.
+A citation identifies a source that supports an answer.
 
 ### Want to learn more
 
@@ -1807,29 +1814,28 @@ In this quiz, a citation is a link to a source that supports an AI answer. Follo
 - Status: published
 - Topic: GEO
 - Source: [Google: Generative AI search guidance](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide)
+- Format: boolean
 
 ### Question
 
-An AI answer names your brand without a link. What have you observed?
+A brand mention can appear without a link.
 
 ### Hint
 
-You could count the brand’s name on the screen. Could you also follow it to a source?
+Can a reader see the name without clicking?
 
 ### Answers
 
-- [ ] A confirmed website visit
-- [ ] A direct conversion
-- [x] A brand mention
-- [ ] An indexed sitemap submission
+- [x] True
+- [ ] False
 
 ### Explanation
 
-A mention is a form of visibility, but it does not establish a visit or sale.
+An AI answer can name a brand without linking to it.
 
 ### Want to learn more
 
-A brand mention is an appearance of the brand’s name in the answer. Record what the answer said and whether it included a source link. This shows how the brand was presented to the person who asked. A site visit requires separate evidence from analytics.
+Track brand names and source links separately. A brand can appear in an answer even if the AI links to another site.
 
 ## beginner-seo-relation
 
@@ -1894,25 +1900,26 @@ Retrieval is the step where a search-backed system looks for relevant informatio
 - Status: published
 - Topic: GEO
 - Source: [Google: Generative AI search guidance](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide)
+- Format: order
+- Key: 2 3 1
 
 ### Question
 
-In AI search, what does “generation” mean?
+How does an AI search tool typically answer a question?
 
 ### Hint
 
-The tool has already found relevant passages. What does it do to turn them into a reply?
+What information does the tool need before writing?
 
 ### Answers
 
-- [ ] Copying every source page in full
-- [x] Writing an answer using the information available
-- [ ] Letting a website owner write the AI’s reply
-- [ ] Searching every website on the web
+- [ ] Generate an answer.
+- [ ] Receive a question.
+- [ ] Retrieve relevant information.
 
 ### Explanation
 
-During generation, the AI puts together the reply you see. It may summarize information from several sources.
+In a basic search-based workflow, the tool finds relevant information and uses it to generate an answer.
 
 ### Want to learn more
 
@@ -1923,29 +1930,28 @@ Generation is the step where the system produces the response. Its available con
 - Status: published
 - Topic: GEO
 - Source: [Google: AI features and your website](https://developers.google.com/search/docs/appearance/ai-features)
+- Format: boolean
 
 ### Question
 
-What is the difference between qualifying for AI search and being chosen?
+Every indexed page appears in AI answers.
 
 ### Hint
 
-Having a ticket gets you into a raffle. Does it tell you whose ticket will be drawn?
+Think about how many pages cover the same topic.
 
 ### Answers
 
-- [ ] They always mean the same thing
-- [ ] A sitemap guarantees selection
-- [x] A page can meet the rules without being selected
-- [ ] Every qualifying page gets a link in every answer
+- [ ] True
+- [x] False
 
 ### Explanation
 
-Meeting the requirements lets a page be considered. The system can still choose other sources.
+An indexed page may qualify without being selected.
 
 ### Want to learn more
 
-Eligibility means the page meets the conditions to be considered. For a Google AI supporting link, the page needs to be indexed and eligible for a snippet. Selection also depends on the question and the other sources the system can use. The article on [Google rankings and AI visibility](https://klarapelhe.rs/en/why-your-google-rankings-dont-predict-your-ai-visibility) shows how search and citation outcomes can differ.
+For Google Search, check whether the page is indexed and can show a snippet. Eligibility does not guarantee a citation.
 
 ## beginner-platforms
 
@@ -2357,88 +2363,89 @@ Save each answer in the sample and mark whether it names the brand. Record the p
 
 - Status: published
 - Topic: AI visibility
-- Source: [NIST: Confidence intervals for proportions](https://www.itl.nist.gov/div898/handbook/prc/section2/prc241.htm)
+- Source: [Ahrefs: Brand Radar](https://ahrefs.com/brand-radar)
+- Format: boolean
 
 ### Question
 
-Your brand appears in 12 of 40 AI answers. What is the sample mention rate?
+Two mentions in one answer still count as one answer.
 
 ### Hint
 
-10 out of 40 is 25%. With 12 mentions, go a little higher.
+What are you counting?
 
 ### Answers
 
-- [ ] 12%
-- [x] 30%
-- [ ] 40%
-- [ ] 52%
+- [x] True
+- [ ] False
 
 ### Explanation
 
-Divide 12 by 40 and multiply by 100. This sample rate is not a universal market share.
+One answer can mention the same brand several times.
 
 ### Want to learn more
 
-Count the 12 answers that mention your brand. Divide by the 40 answers you checked to get 0.3. Multiply by 100 to express that as 30%. Report it as the mention rate for those sampled answers.
+Keep separate counts for answers and mentions. If a single answer names a brand twice, record one answer and two mentions.
 
 ## beginner-denominator
 
 - Status: published
 - Topic: AI visibility
-- Source: [NIST: Confidence intervals for proportions](https://www.itl.nist.gov/div898/handbook/prc/section2/prc241.htm)
+- Source: [NIST: Design of experiments](https://www.itl.nist.gov/div898/handbook/pri/section1/pri11.htm)
+- Format: multiple
 
 ### Question
 
-A report says the AI citation rate was 50%. What do you need to know to understand that number?
+What should a citation report explain?
 
 ### Hint
 
-One out of two and 500 out of 1,000 both equal half. What details would help a reader interpret “50%”?
+Could someone else repeat the check?
 
 ### Answers
 
-- [ ] Which logo the brand uses
-- [ ] What percentage the team hoped to reach
-- [x] What counted as a citation and how many answers were checked
-- [ ] What colors the website uses
+- [x] What counts as a citation
+- [ ] Who designed the dashboard
+- [x] Which answers were checked
+- [ ] Who published the AI tool
 
 ### Explanation
 
-For example, 50% could mean 10 of 20 answers linked to the site. The report should explain what it counted and the total it checked.
+Readers need the counting rule and the set of answers you checked.
 
 ### Want to learn more
 
-State what qualifies as a citation before you count. For example, count an answer once when it links to the measured domain. Report both the number that qualified and the number of valid answers checked. Writing “10 of 20 answers” makes the 50% result interpretable.
+Say whether you count all links or only links to a specific site. Include the AI service and the questions you tested.
 
 ## beginner-repeat
 
 - Status: published
 - Topic: AI visibility
 - Source: [NIST: Design of experiments](https://www.itl.nist.gov/div898/handbook/pri/section1/pri11.htm)
+- Format: multiple
 
 ### Question
 
-Why run the same AI visibility prompt several times?
+Which two details help you repeat an AI search test?
 
 ### Hint
 
-If you ask again tomorrow, must the tool give the same wording and links?
+Think about what you used to get the answer.
 
 ### Answers
 
-- [ ] Repetition guarantees the desired answer
-- [ ] The first answer is always false
-- [ ] Repeated prompts automatically retrain the model
-- [x] Answers and citations can vary between runs
+- [ ] Browser colour scheme
+- [x] Exact prompt
+- [x] AI tool
+- [ ] Report filename
 
 ### Explanation
 
-Repeated observations reveal variability that a single answer cannot describe.
+Use the same prompt and AI tool to repeat the test.
 
 ### Want to learn more
 
-Run the same prompt several times under similar conditions. Record which brands and sources appear on each run. One answer might cite your site while the next cites a competitor. The repeated observations show how consistently each source appears in that test.
+Also record the date, language and location. Even with the same settings, answers may vary.
 
 ## beginner-baseline
 
@@ -2676,30 +2683,31 @@ List the five prompts and the platform where you ran them. Explain why you chose
 
 - Status: published
 - Topic: AI visibility
-- Source: [NIST: Design of experiments](https://www.itl.nist.gov/div898/handbook/pri/section1/pri11.htm)
+- Source: [Google: Helpful, reliable content](https://developers.google.com/search/docs/fundamentals/creating-helpful-content)
+- Format: order
+- Key: 2 3 1
 
 ### Question
 
-You’re counting AI answers that link to your site as a source. What counts?
+Put the steps for checking an AI citation in order.
 
 ### Hint
 
-Imagine clicking the reference. Which website would it need to open for your count?
+Start in the AI answer.
 
 ### Answers
 
-- [x] A source link in the answer that leads to your site
-- [ ] Your brand name in the answer without a link
-- [ ] A bookmark to your site in your browser
-- [ ] A guess that the AI read your site
+- [ ] Check the claim against the source.
+- [ ] Find the citation link.
+- [ ] Open the link.
 
 ### Explanation
 
-Check where the source link leads before counting it. A link to your page meets the rule in this report.
+Follow the link and check whether the source supports the claim.
 
 ### Want to learn more
 
-Open the source link and confirm it leads to the domain you are measuring. Decide whether subdomains count and use that rule throughout the audit. For an answer-level rate, count each qualifying answer once. Save the source URL so the observation can be checked later.
+Look for the exact claim. A real link can still lead to a page about a different topic.
 
 ## beginner-sentiment
 
@@ -2850,30 +2858,29 @@ A coverage map lists the customer topics represented in your prompt set. It migh
 
 - Status: published
 - Topic: AI visibility
-- Source: [NIST: Confidence intervals for proportions](https://www.itl.nist.gov/div898/handbook/prc/section2/prc241.htm)
+- Source: [Ahrefs: Brand Radar](https://ahrefs.com/brand-radar)
+- Format: boolean
 
 ### Question
 
-Your brand appeared in 18 of the 60 AI answers you checked. Which dashboard label reports that accurately?
+A brand mention counts as a website visit.
 
 ### Hint
 
-Can someone reading the label tell both how many answers named you and how many you checked?
+What must someone do to visit the site?
 
 ### Answers
 
-- [ ] Brand appeared in 30% of all AI answers
-- [ ] Brand earned 30% of all sales
-- [x] Brand mentioned in 18 of 60 answers checked
-- [ ] Brand will appear in 30% of future answers
+- [ ] True
+- [x] False
 
 ### Explanation
 
-Give both counts so readers know how often the brand appeared and how many answers you checked.
+Seeing a brand name does not mean someone visited the website.
 
 ### Want to learn more
 
-Include the observed count and the number of answers checked. A label such as “18 of 60” gives readers the base for the result. Add the platform and date range nearby so they can compare it with later measurements. Use the same counting rule each time you update the dashboard.
+Use saved AI answers to check mentions. Use website analytics to check visits.
 
 ## beginner-next-step
 

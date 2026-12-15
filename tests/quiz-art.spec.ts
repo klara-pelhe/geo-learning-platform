@@ -3,6 +3,7 @@ import { expect, test } from "@playwright/test";
 test("question text fades on navigation only when motion is enabled", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "no-preference", colorScheme: "dark" });
   await page.goto("/");
+  await page.getByRole("button", { name: "AI in Practice", exact: true }).click();
   await page.getByRole("button", { name: "Start quiz", exact: true }).click();
   const dialog = page.getByRole("dialog");
   const heading = dialog.getByRole("heading", { level: 3 });

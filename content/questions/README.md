@@ -12,7 +12,19 @@ There are 200 published questions per level, including 100 in AI in Practice. Th
 
 Find its `##` heading. Edit the text under `### Question`, `### Answers`, or `### Explanation`. Keep its ID unchanged if it is still the same question.
 
-There must be four answer choices, with exactly one marked `[x]`. The other three use `[ ]`. You can change the checked answer or reorder the choices directly in the Markdown file.
+By default, use four answer choices with one marked `[x]` and the other three marked `[ ]`. The app shuffles choices per session. Refer to an option by its content instead of its position.
+
+Use optional `- Context:` metadata for a short scenario. For another format, add a `- Format:` line before the question.
+
+| Format | Answer rules |
+| --- | --- |
+| `boolean` | Use True then False, marking one correct. |
+| `multiple` | Mark two or three of four choices. The instructions show the required count. |
+| `order` | Provide 3–5 unmarked choices. Set `- Key: 2 3 1` for the correct sequence of one-based option numbers. |
+| `match` | Use the same key format as ordering. Add `- Labels: First term \| Second term \| Third term` with one term per choice. Key numbers map each term to its definition in label order. |
+| `data` | Use four choices with one correct. Add a `### Table` section with pipe-separated cells, headers first, and no Markdown divider row. |
+
+When moving a choice in a matching or ordering question, update its key too. The key must use each number once.
 
 Sources are normal Markdown links. You can edit both the label and URL or use a new source without changing code.
 

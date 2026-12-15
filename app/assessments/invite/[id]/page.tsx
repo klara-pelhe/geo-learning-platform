@@ -1,3 +1,5 @@
+import { AssessmentInput, QuestionDetails } from "@/components/quiz-input";
+import { displayOrder, isCompound } from "@/lib/quiz-format";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getAccount } from "@/lib/assessments/auth";
@@ -75,10 +77,14 @@ export default async function InvitationPage({ params, searchParams }: {
         {assessment.questions.map((question, index) => "options" in question ? (
           <fieldset className="assessment-card assessment-question" key={question.id}>
             <legend>{index + 1}. {question.prompt}</legend>
-            {question.options.map((option, choice) => (
+            <QuestionDetails item={{options: question.options, interaction: question.interaction, context: question.context}} />
+            {isCompound(question.interaction) ? (
+              <AssessmentInput name={"answer/" + question.id} seed={id + question.id}
+                item={{ options: question.options, interaction: question.interaction }} />
+            ) : displayOrder(question, id + question.id).map(choice => (
               <label className="assessment-option" key={choice}>
                 <input type="radio" name={"answer/" + question.id} value={choice} required />
-                <span>{option}</span>
+                <span>{question.options[choice]}</span>
               </label>
             ))}
           </fieldset>

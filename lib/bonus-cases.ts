@@ -29,14 +29,14 @@ export const bonusCases: Record<Level, BonusCase> = {
     decisions: [
       {
         prompt: "What can you conclude from these numbers?",
-        hint: "The guide appeared the same number of times each week. Out of each 100 appearances, did more or fewer people click?",
+        hint: "The guide appeared the same number of times each week. Did more or fewer people click?",
         options: [
           "The guide appeared in fewer searches.",
           "A smaller share of impressions turned into clicks.",
           "The guide dropped in the rankings.",
         ],
         correct: 1,
-        explanation: "Overall click-through rate fell from 6% to 3.5%.",
+        explanation: "The guide appeared just as often, but fewer people clicked.",
       },
       {
         clue: "Search performance by device, from week 1 to week 2",
@@ -55,12 +55,12 @@ export const bonusCases: Record<Level, BonusCase> = {
         explanation: "The device breakdown narrows the investigation to mobile. Looking at individual queries can tell you whether the decline is broad or concentrated in a few searches.",
       },
       {
-        clue: "One mobile query accounts for 200 of the 250 lost clicks.",
-        prompt: "How much of the drop came from that query?",
-        hint: "Use the lost clicks as your total. What fraction of 250 is 200?",
-        options: ["20%", "80%", "100%"],
+        clue: "On mobile, ‘monstera care’ lost 200 clicks. ‘Monstera soil’ lost 50. ‘Monstera pots’ stayed steady.",
+        prompt: "Which query deserves attention first?",
+        hint: "Look for the biggest drop in clicks.",
+        options: ["Monstera soil", "Monstera care", "Monstera pots"],
         correct: 1,
-        explanation: "Divide the 200 clicks lost on that query by the 250 clicks lost overall. The query accounts for 80% of the drop.",
+        explanation: "Monstera care lost the most clicks. Start there.",
       },
       {
         clue: "For that query, impressions and average position stayed about the same.",
@@ -75,18 +75,18 @@ export const bonusCases: Record<Level, BonusCase> = {
         explanation: "Looking at the mobile results can show what searchers see before they click, including how the guide’s title and snippet compare with nearby results.",
       },
       {
-        clue: "After a title edit, the query gets 150 clicks instead of 100, and impressions rise from 2,000 to 3,000.",
-        prompt: "What happened to click-through rate?",
-        hint: "Put both weeks on the same scale. For every 100 impressions, how many clicks did each week bring?",
-        options: ["It rose.", "It fell.", "It stayed at 5%."],
+        clue: "After the title changed, both impressions and clicks went up.",
+        prompt: "Do more clicks prove the title worked?",
+        hint: "What else changed at the same time?",
+        options: ["Yes, clicks rose.", "Yes, impressions rose.", "No, more people saw it too."],
         correct: 2,
-        explanation: "Click-through rate is clicks divided by impressions. Both 100 out of 2,000 and 150 out of 3,000 equal 5%.",
+        explanation: "More people saw the result. The extra clicks could come from that wider exposure.",
       },
     ],
   },
   intermediate: {
     title: "The migration mystery",
-    setup: "A furniture retailer moved to a new site. A week later, Google Search clicks were down 30%. The new site has redesigned product pages and mostly unchanged category pages. You have time for one initial investigation before the engineering stand-up.",
+    setup: "A furniture retailer moved to a new site. A week later, Google Search clicks fell sharply. The new site has redesigned product pages and mostly unchanged category pages. You have time for one initial investigation before the engineering stand-up.",
     decisions: [
       {
         prompt: "Where do you start?",
@@ -104,7 +104,7 @@ export const bonusCases: Record<Level, BonusCase> = {
         explanation: "The landing-page breakdown identifies where to look.",
       },
       {
-        clue: "Product pages account for 85% of the lost clicks. The old URLs redirect to the correct new pages, which load normally in a browser. In URL Inspection’s live test, all five sampled product pages show a noindex directive. The sampled category pages allow indexing.",
+        clue: "Product pages account for most of the lost clicks. The old URLs redirect to the correct new pages, which load normally in a browser. In URL Inspection’s live test, all five sampled product pages show a noindex directive. The sampled category pages allow indexing.",
         prompt: "What do you ask engineering to do first?",
         hint: "Compare what all five affected product pages have in common with what the category pages allow.",
         options: [
@@ -201,12 +201,12 @@ export const bonusCases: Record<Level, BonusCase> = {
         explanation: "A fixed prompt set makes before and after runs comparable. Comparing changes within a pair helps account for shifts that also affect the unedited guide.",
       },
       {
-        clue: "In one pair, the edited guide goes from 2 to 6 citations per 20 runs. The comparison guide goes from 1 to 4 per 20.",
-        prompt: "How much larger was the edited guide’s gain?",
-        hint: "Count the extra citations each guide gained. The difference between those gains is how many citations out of 20?",
-        options: ["5 percentage points", "10 percentage points", "20 percentage points"],
+        clue: "The edited guide gained four citations. The comparison guide gained three.",
+        prompt: "Which guide gained more citations?",
+        hint: "Compare the gains for this pair.",
+        options: ["The edited guide", "The comparison guide", "Both gained the same"],
         correct: 0,
-        explanation: "The edited guide gained 20 percentage points and the comparison guide gained 15. The difference is 5 percentage points.",
+        explanation: "The edited guide gained one more citation. Check the other pairs before deciding.",
       },
       {
         clue: "Across all eight pairs, nearly all the measured gain comes from one pair.",

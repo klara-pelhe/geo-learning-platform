@@ -1,5 +1,7 @@
 "use server";
 
+import { validResponse } from "@/lib/quiz-format";
+
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
@@ -189,7 +191,7 @@ function optionalText(form: FormData, name: string, max: number) {
   return text !== null && text.length <= max ? text || undefined : null;
 }
 
-function readQuestion(form: FormData): QuestionDraft | null {
+function readQuestion(form: FormData, previous?: QuestionDraft): QuestionDraft | null {
   const kind = form.get("kind");
   const prompt = textField(form, "prompt", 2000);
   const hint = optionalText(form, "hint", 2000);
@@ -202,18 +204,25 @@ function readQuestion(form: FormData): QuestionDraft | null {
   }
   const level = levels.find(({ id }) => id === form.get("level"));
   const quizTopic = topics.find((value) => value === topic);
-  const options = ["option0", "option1", "option2", "option3"].map((key) => textField(form, key, 1000));
-  const [a, b, c, d] = options;
-  const correct = ["0", "1", "2", "3"].findIndex((value) => value === form.get("correct"));
+  const quiz = previous?.kind === "quiz" ? previous : undefined;
+  const interaction = quiz?.interaction;
+  const context = optionalText(form, "context", 2000);
+  const count = quiz?.options.length ?? 4;
+  const options = Array.from({ length: count }, (_, i) => textField(form, "option" + i, 1000) ?? "");
+  const raw = textField(form, "correct", 5);
+  if (!raw || context === null || options.includes("")) return null;
+  const correct = Number(raw);
+  if (!validResponse({ options, interaction }, correct) || String(correct) !== raw) return null;
+  if (interaction?.type === "boolean" && options.join("|") !== "True|False") return null;
   const explanation = textField(form, "explanation", 8000);
   const learnMore = optionalText(form, "learnMore", 8000);
   const label = textField(form, "sourceLabel", 250);
   const url = textField(form, "sourceUrl", 2000);
-  if (kind !== "quiz" || !level || !quizTopic || !a || !b || !c || !d || correct < 0 || !explanation ||
-      learnMore === null || !label || !url || new Set(options.map((value) => value?.toLowerCase())).size !== 4) return null;
+  if (kind !== "quiz" || !level || !quizTopic || !explanation ||
+      learnMore === null || !label || !url || new Set(options.map(value => value.toLowerCase())).size !== count) return null;
   const sourceUrl = URL.parse(url);
   if (!sourceUrl || !["http:", "https:"].includes(sourceUrl.protocol)) return null;
-  return { kind, level: level.id, topic: quizTopic, prompt, hint, options: [a, b, c, d], correct, explanation, learnMore, source: { label, url } };
+  return { kind, level: level.id, topic: quizTopic, prompt, hint, options, correct, interaction, context, explanation, learnMore, source: { label, url } };
 }
 
 export async function proposeQuestion(form: FormData) {
@@ -231,12 +240,11 @@ export async function saveQuestion(id: string | null, version: number, form: For
   const kind = form.get("kind") === "interview" ? "interview" : "quiz";
   const path = adminQuestions + "?kind=" + kind;
   const editPath = path + (id ? "&edit=" + encodeURIComponent(id) : "&add=1");
-  const entry = readQuestion(form);
+  const item = id ? (await getQuestionBank()).bank.get(id) : undefined;
+  const entry = readQuestion(form, item?.entry);
   if (!entry) finish(editPath, "invalid-question");
   const db = database();
   if (id) {
-    const { bank } = await getQuestionBank();
-    const item = bank.get(id);
     if (!item || item.version !== version || item.archived || item.entry.kind !== entry.kind) finish(path, "question-stale");
     if (version > 0) {
       const { data, error } = await db.from("assessment_question_bank").update({ entry, version: version + 1 })
@@ -359,7 +367,7 @@ export async function submitAssessment(form: FormData) {
     const answer = textField(form, "answer/" + question.id, responseLimit);
     if (!answer) finish(path, "invalid-response");
     if ("options" in question) {
-      if (!question.options.some((_, index) => String(index) === answer)) finish(path, "invalid-response");
+      if (String(Number(answer)) !== answer || !validResponse(question, Number(answer))) finish(path, "invalid-response");
       if (Number(answer) === question.correct) score++;
     }
     answers[question.id] = answer;

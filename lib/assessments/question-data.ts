@@ -65,7 +65,7 @@ export async function snapshotQuestions(kind: AssessmentKind, selected: string[]
     const { entry } = item;
     const { topic, prompt } = entry;
     return entry.kind === "quiz"
-      ? [{ id, topic, prompt, options: entry.options, correct: entry.correct, explanation: entry.explanation }]
+      ? [{ id, topic, prompt, options: entry.options, interaction: entry.interaction, context: entry.context, correct: entry.correct, explanation: entry.explanation }]
       : [{ id, topic, prompt, notes: entry.notes }];
   });
 }

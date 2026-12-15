@@ -1,7 +1,9 @@
+import type { QuizItem } from "../quiz-format";
+
 export type AssessmentKind = "quiz" | "interview";
 
 export type AssessmentQuestion =
-  | { id: string; topic: string; prompt: string; options: string[]; correct: number; explanation: string }
+  | (QuizItem & { id: string; topic: string; prompt: string; correct: number; explanation: string })
   | { id: string; topic: string; prompt: string; notes: string };
 
 export type QuestionChoice = Pick<AssessmentQuestion, "id" | "topic" | "prompt"> & { group: string };

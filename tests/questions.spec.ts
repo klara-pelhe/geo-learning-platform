@@ -1,3 +1,4 @@
+import { answerText, displayOrder, validResponse } from "../lib/quiz-format";
 import { readFileSync } from "node:fs";
 import { expect, test } from "@playwright/test";
 import {
@@ -195,4 +196,28 @@ test("a focus must have 30 published questions to support a complete quiz", () =
       "beginner.md",
     ),
   ).toThrow(/at least 30 SEO/);
+});
+
+test("compound answers require complete, distinct choices and preserve order", () => {
+  const beginner = getQuestions("beginner");
+  const match = beginner.find(q => q.id === "beginner-canonical")!;
+  const multi = beginner.find(q => q.id === "beginner-evidence")!;
+  const order = beginner.find(q => q.id === "beginner-generation")!;
+  expect(answerText(match, match.correct)).toBe("Canonical - Identifies the preferred URL / Robots.txt - Controls crawling / Noindex - Prevents indexing");
+  expect(answerText(multi, multi.correct)).toBe("The original study / The publication date");
+  expect(answerText(order, order.correct)).toBe("1. Receive a question. / 2. Retrieve relevant information. / 3. Generate an answer.");
+  for (const invalid of [0, 12, 113, 234, 1234, -1, NaN]) expect(validResponse(order, invalid)).toBe(false);
+  for (const invalid of [1, 22, 32, 35, 234]) expect(validResponse(multi, invalid)).toBe(false);
+  expect(validResponse(match, 123)).toBe(true);
+  expect(match.correct).not.toBe(123);
+  expect(displayOrder(match, "attempt")).toEqual(displayOrder(match, "attempt"));
+  expect(displayOrder(match, "attempt").sort()).toEqual([0, 1, 2]);
+});
+
+test("invalid formatting cannot silently change the answer key", () => {
+  const text = readFileSync("content/questions/beginner.md", "utf8");
+  for (const invalid of ["1 1 3", "1 2", "0 2 3", "3 1 4"]) {
+    expect(() => parseQuestionMarkdown(text.replace("Key: 3 1 2", "Key: " + invalid), "beginner")).toThrow(/Key/);
+  }
+  expect(() => parseQuestionMarkdown(example.replace("- Topic:", "- Format: data\n- Topic:"), "beginner")).toThrow(/table/);
 });
