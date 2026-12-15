@@ -38,25 +38,26 @@ Find the exact question the cited guides answer. Check whether your report gives
 - Status: published
 - Topic: SEO · Content
 - Source: [Google: Helpful, reliable content](https://developers.google.com/search/docs/fundamentals/creating-helpful-content)
+- Format: multiple
 
 ### Question
 
-Two GEO guides answer the same question differently. What should you do?
+Which two signs suggest two guides could be combined?
 
 ### Hint
 
-Imagine a reader follows both guides on the same day. Which instruction would they trust, and why?
+Compare the reader’s goal on each page.
 
 ### Answers
 
-- [ ] Publish a third guide with both answers
-- [x] Fix the disagreement and clarify or combine the guides
-- [ ] Keep both to increase the page count
-- [ ] Hide the date on the older guide
+- [x] They answer the same question
+- [ ] They use the same font
+- [ ] They have the same author
+- [x] They repeat the same advice
 
 ### Explanation
 
-Readers need consistent, accurate advice. Fix conflicting information before adding more pages.
+Combining duplicate advice can help readers find a complete answer in one place.
 
 ### Want to learn more
 
@@ -128,25 +129,27 @@ Check the plan name, currency and billing period too. Make sure the updated pric
 - Status: published
 - Topic: SEO · Content
 - Source: [Google: Helpful, reliable content](https://developers.google.com/search/docs/fundamentals/creating-helpful-content)
+- Format: match
+- Labels: Home user | IT team | Developer
+- Key: 3 1 2
 
 ### Question
 
-A setup guide is for home users and companies with strict security rules. How should it present the setup steps?
+Match each reader to the right setup guide.
 
 ### Hint
 
-A company user reaches a step that needs IT approval. How could they tell whether that step also applies at home?
+Think about the reader’s task.
 
 ### Answers
 
-- [x] Give each group its own steps and explain when they differ.
-- [ ] Use the home setup for both groups.
-- [ ] Use the company setup for both groups.
-- [ ] List the steps together and let readers decide which ones apply.
+- [ ] Deploy across a company
+- [ ] Connect through an API
+- [ ] Set up one device
 
 ### Explanation
 
-Different users have different needs. Show which advice fits each group.
+Separate paths keep instructions clear when setup requirements differ.
 
 ### Want to learn more
 
@@ -157,25 +160,26 @@ Name each audience in a separate heading. Explain which constraints change the r
 - Status: published
 - Topic: SEO · Content
 - Source: [Google: Helpful, reliable content](https://developers.google.com/search/docs/fundamentals/creating-helpful-content)
+- Format: order
+- Key: 2 3 1
 
 ### Question
 
-You want to reuse a survey statistic you found in a blog post. What should you check first?
+Put the steps for citing a study in order.
 
 ### Hint
 
-Suppose the blog says “half of all shoppers.” Did the survey actually ask all kinds of shoppers?
+Start with the evidence.
 
 ### Answers
 
-- [ ] When the blog post was last updated.
-- [x] Who took the survey, when it ran, and what it found.
-- [ ] How many other sites quote the same number.
-- [ ] Whether the blog covers surveys regularly.
+- [ ] Cite the verified finding
+- [ ] Find the original study
+- [ ] Check what it measured
 
 ### Explanation
 
-Check the original evidence. Repeating a number across websites does not prove it is correct.
+Check that the original study supports your wording before you cite it.
 
 ### Want to learn more
 
@@ -216,25 +220,24 @@ A good case study explains what the team tried, what they measured and what rema
 - Status: published
 - Topic: SEO · Content
 - Source: [Google: Helpful, reliable content](https://developers.google.com/search/docs/fundamentals/creating-helpful-content)
+- Format: boolean
 
 ### Question
 
-You tested a product with small teams. What should replace “best for all teams”?
+Testing a tool with small teams proves it works for every company.
 
 ### Hint
 
-Who actually took part in your test? Would a team of 500 recognize its own situation in that group?
+Which teams took part?
 
 ### Answers
 
-- [ ] Keep “best for all teams” and add a link to the test.
-- [ ] Say “best for most teams.”
-- [ ] Say “best for small teams.”
-- [x] Describe how the product performed for the small teams you tested.
+- [ ] True
+- [x] False
 
 ### Explanation
 
-Testing with small teams does not show how the product works for every team.
+Keep the claim within the scope of the test.
 
 ### Want to learn more
 
@@ -245,83 +248,87 @@ Replace the broad claim with the result you actually observed in small teams. St
 - Status: published
 - Topic: SEO · Content
 - Source: [Google: Helpful, reliable content](https://developers.google.com/search/docs/fundamentals/creating-helpful-content)
+- Format: match
+- Labels: Fact check | Copy edit | Expert review
+- Key: 3 1 2
 
 ### Question
 
-An AI-written GEO guide is accurate but repeats existing advice. How could you improve it?
+Match each editorial task to its purpose.
 
 ### Hint
 
-If a reader has already seen the usual advice, what could this author show them for the first time?
+What kind of mistake could each check catch?
 
 ### Answers
 
-- [x] Add your own tests, experience, or useful analysis
-- [ ] Generate ten more versions of it
-- [ ] Remove sources to make it seem original
-- [ ] Add filler to make it longer
+- [ ] Improve wording
+- [ ] Check technical accuracy
+- [ ] Verify claims
 
 ### Explanation
 
-Correct facts matter, but readers also need a reason to choose your guide over existing ones.
+Different reviews address different risks in a draft.
 
 ### Want to learn more
 
-Find a point in the guide where existing articles leave a practical question unanswered. Add a test, annotated example, or comparison drawn from your own work. Explain how you reached the finding and where it applies. A reader should leave with something they can verify or use.
+A copy editor can make a claim easier to read. A fact checker should trace it to the source. A specialist can spot missing conditions that change its meaning.
 
 ## intermediate-corrections
 
 - Status: published
 - Topic: SEO · Content
 - Source: [Google: Helpful, reliable content](https://developers.google.com/search/docs/fundamentals/creating-helpful-content)
+- Format: order
+- Key: 2 3 1
 
 ### Question
 
-You find an error in research that AI answers cite. What should you do?
+A guide names the wrong product. Put the correction in order.
 
 ### Hint
 
-Imagine someone saved a quote with the old number. How would they learn what changed and why?
+What fact needs checking first?
 
 ### Answers
 
-- [ ] Keep it because AI has already quoted it
-- [x] Correct the number and explain any important changes
-- [ ] Remove the method to hide the error
-- [ ] Change only the chart color
+- [ ] Check the published correction
+- [ ] Confirm the correct name
+- [ ] Fix the guide
 
 ### Explanation
 
-An open correction helps readers understand the current result and why earlier references may differ.
+Confirm the error before editing, then verify the public version.
 
 ### Want to learn more
 
-Update the number on the report and in any tables that use it. Add a dated correction if the error changed a material result. Say what was corrected and whether it affected the conclusion. Update copies you control so readers can find the corrected version.
+Check the product name against the original listing. Look for the same mistake in headings, captions and tables. After publishing, check the page as a reader would see it.
 
 ## intermediate-local
 
 - Status: published
 - Topic: SEO · Content
 - Source: [Google: Helpful, reliable content](https://developers.google.com/search/docs/fundamentals/creating-helpful-content)
+- Format: multiple
 
 ### Question
 
-A local business wants AI answers to describe it accurately. Which details should it keep up to date?
+Which two details help customers visit a local shop?
 
 ### Hint
 
-Someone is choosing a shop to visit this afternoon. Which inaccurate facts could waste them a trip?
+Think about planning a trip.
 
 ### Answers
 
-- [ ] Pages for cities it does not serve
-- [ ] Addresses for offices that do not exist
-- [x] Its service areas, opening hours, and services
-- [ ] Copied descriptions from competitors
+- [x] Street address
+- [ ] Company history
+- [x] Opening hours
+- [ ] Supplier list
 
 ### Explanation
 
-Accurate business details help users judge whether the service fits their needs.
+People need to know where to go and when the shop is open.
 
 ### Want to learn more
 
@@ -332,25 +339,24 @@ Check service areas, opening hours, and available services on the site and manag
 - Status: published
 - Topic: SEO · Content
 - Source: [Google: Helpful, reliable content](https://developers.google.com/search/docs/fundamentals/creating-helpful-content)
+- Format: boolean
 
 ### Question
 
-An article uses a survey of US respondents to say what people worldwide prefer. What should change?
+A study’s location can affect where its findings apply.
 
 ### Hint
 
-Imagine someone in Japan asks whether they were represented in the data. What could the author honestly say?
+Would a different market have the same conditions?
 
 ### Answers
 
-- [ ] Keep the worldwide claim and add the survey date.
-- [ ] Keep the worldwide claim and add a chart.
-- [ ] Say the results describe everyone in the US.
-- [x] Say what the US respondents reported.
+- [x] True
+- [ ] False
 
 ### Explanation
 
-Keep the survey's country and audience clear. Results from one group may not apply to everyone.
+Explain where the research took place before applying it to another market.
 
 ### Want to learn more
 
@@ -361,25 +367,26 @@ A survey describes the people it sampled under its stated method. Put the countr
 - Status: published
 - Topic: SEO · Content
 - Source: [Google: Crawlable links](https://developers.google.com/search/docs/crawling-indexing/links-crawlable)
+- Format: multiple
 
 ### Question
 
-A resource page discusses a study. What’s the clearest way to link to it?
+Which two link labels clearly identify a survey report?
 
 ### Hint
 
-If a reader wants to check one study, which words would they naturally try clicking?
+Imagine reading the link by itself.
 
 ### Answers
 
-- [x] Link the study’s name where you discuss it.
-- [ ] Put a “Click here” link below the paragraph.
-- [ ] Link to the publisher’s homepage.
-- [ ] Put the raw URL at the bottom of the page.
+- [ ] Read more
+- [x] Read the buyer survey
+- [x] See survey findings
+- [ ] Visit this page
 
 ### Explanation
 
-Useful links help readers find more detail and help crawlers discover the research.
+A specific label makes the destination clear without relying on nearby text.
 
 ### Want to learn more
 
@@ -419,25 +426,24 @@ Choose someone with practical or research experience in the subject. Ask them to
 - Status: published
 - Topic: SEO · Content
 - Source: [Google: Helpful, reliable content](https://developers.google.com/search/docs/fundamentals/creating-helpful-content)
+- Format: boolean
 
 ### Question
 
-How can a comparison with affiliate links remain a useful source?
+A reviewer should disclose a commission on purchases through their links.
 
 ### Hint
 
-Think like a buyer. What would you want to know about both the reviewer’s incentive and the test behind the rating?
+What might affect a reader’s trust?
 
 ### Answers
 
-- [ ] Always rank the highest-paying product first
-- [ ] Hide all product drawbacks
-- [x] Disclose commissions, test methods, and product pros and cons
-- [ ] Call sales claims independent test results
+- [x] True
+- [ ] False
 
 ### Explanation
 
-Readers should understand how products were judged and any paid relationships behind the comparison.
+A clear disclosure helps readers judge the reviewer’s incentives.
 
 ### Want to learn more
 
@@ -448,25 +454,27 @@ Tell readers how affiliate links are used in the comparison. Describe the test c
 - Status: published
 - Topic: SEO · Content
 - Source: [Google: Helpful, reliable content](https://developers.google.com/search/docs/fundamentals/creating-helpful-content)
+- Format: match
+- Labels: Current price | Supported devices | Change date
+- Key: 3 1 2
 
 ### Question
 
-Software features can change. What should a guide include so readers know whether the advice applies to them?
+Match each product detail to its reference.
 
 ### Hint
 
-You follow the same steps on an older release and a button is missing. What information would explain the difference?
+Where would you verify each fact?
 
 ### Answers
 
-- [ ] The guide’s original publication date.
-- [ ] The date the software first launched.
-- [ ] A screenshot of the feature.
-- [x] The software version and the date you checked the feature.
+- [ ] Compatibility list
+- [ ] Release notes
+- [ ] Pricing page
 
 ### Explanation
 
-Version numbers and dates show which product the claims describe and when they were checked.
+Use a source that matches the detail and product version.
 
 ### Want to learn more
 
@@ -621,25 +629,26 @@ If robots.txt blocks crawling, Google may never see the tag. For private materia
 - Status: published
 - Topic: SEO · Technical
 - Source: [Google: Canonical URLs](https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls)
+- Format: multiple
 
 ### Question
 
-A report's canonical tag points to a different article. What should you check?
+A page points to the wrong canonical URL. What should you check?
 
 ### Hint
 
-Follow the address in the tag. Is that really the page someone searching for this report should find?
+Compare the two pages.
 
 ### Answers
 
-- [ ] Whether the title appears often enough
-- [x] Whether it points to the URL you want Google to prefer
-- [ ] Whether the main image is large enough
-- [ ] Whether all pages redirect to the homepage
+- [x] The declared URL
+- [ ] The site logo
+- [x] Whether the pages match
+- [ ] The author biography
 
 ### Explanation
 
-A canonical tag names the preferred copy of similar content. A wrong URL can send a misleading signal.
+Check the actual destination and whether it represents the same content.
 
 ### Want to learn more
 
@@ -650,25 +659,26 @@ Inspect the canonical on the report and confirm that its destination is the pref
 - Status: published
 - Topic: SEO · Technical
 - Source: [Google: JavaScript SEO](https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics)
+- Format: order
+- Key: 2 3 1
 
 ### Question
 
-Google's page test cannot see text that appears in your browser. What should you check?
+Put the steps for checking missing JavaScript content in order.
 
 ### Hint
 
-What did you have to do in your browser before the text appeared? Would the page test do that too?
+Which tool produces the HTML you need?
 
 ### Answers
 
-- [ ] The number of author links
-- [ ] The color of the answer box
-- [x] Broken scripts or text that loads only after a click
-- [ ] The newsletter schedule
+- [ ] Look for the missing text
+- [ ] Run a live URL test
+- [ ] Open the rendered HTML
 
 ### Explanation
 
-Check what Google can actually see, not just what appears after you use the page.
+The rendered HTML shows what appeared after the page scripts ran.
 
 ### Want to learn more
 
@@ -679,25 +689,24 @@ Compare the initial HTML with the rendered output from Google’s test. Check fa
 - Status: published
 - Topic: SEO · Technical
 - Source: [Google: AI features and your website](https://developers.google.com/search/docs/appearance/ai-features)
+- Format: boolean
 
 ### Question
 
-What happens if a page uses `nosnippet` and you want Google to link to it in AI Overviews?
+A page with nosnippet can still show a normal Google text preview.
 
 ### Hint
 
-Start with the permission Google needs to show a supporting link. What permission does this setting take away?
+What does the directive restrict?
 
 ### Answers
 
-- [ ] Google can show it as a source link if it appears in the sitemap.
-- [ ] Google can show it as a source link if the page has a short title.
-- [ ] Google can show it as a source link if another page links to it.
-- [x] The page can’t appear as a supporting link because Google requires it to allow a search snippet.
+- [ ] True
+- [x] False
 
 ### Explanation
 
-Google's AI source links require a page to allow a search snippet. Review whether your preview setting matches your goal.
+Nosnippet prevents Google from displaying a text snippet for the page.
 
 ### Want to learn more
 
@@ -738,25 +747,27 @@ List the preferred URL for each page in the sitemap. Tracking parameters commonl
 - Status: published
 - Topic: SEO · Technical
 - Source: [Google: Redirects](https://developers.google.com/search/docs/crawling-indexing/301-redirects)
+- Format: match
+- Labels: A → B | A → B → C | A → B → A
+- Key: 3 1 2
 
 ### Question
 
-An old report link goes through three redirects. How should you shorten the route?
+Match each redirect path to its name.
 
 ### Hint
 
-Imagine forwarding mail through three old addresses. Where could each address forward it in one step?
+Follow each route to its end.
 
 ### Answers
 
-- [ ] Add a redirect from the old URL to the homepage.
-- [x] Send each old URL directly to the current report.
-- [ ] Send readers to a page that lists all reports.
-- [ ] Keep the redirects and shorten the final URL.
+- [ ] Redirect chain
+- [ ] Redirect loop
+- [ ] Direct redirect
 
 ### Explanation
 
-A direct redirect helps readers and crawlers reach the right source with fewer steps.
+A direct route has one hop. A chain adds hops. A loop returns to the start.
 
 ### Want to learn more
 
@@ -767,25 +778,24 @@ Map each old URL directly to the current version of its report. Check that the f
 - Status: published
 - Topic: SEO · Technical
 - Source: [Google: HTTP status codes](https://developers.google.com/crawling/docs/troubleshooting/http-status-codes)
+- Format: boolean
 
 ### Question
 
-A deleted GEO report shows 'not found,' but the server returns 200 OK. Why is that a problem?
+A page that says “not found” can return 200 and be a soft 404.
 
 ### Hint
 
-The visitor reads “not found.” What does the number 200 tell software about that same request?
+Compare the message with the HTTP response.
 
 ### Answers
 
-- [ ] It is guaranteed to improve AI visibility
-- [ ] A canonical tag changed the status
-- [x] It reports success even though the page is missing
-- [ ] Only the sitemap has an error
+- [x] True
+- [ ] False
 
 ### Explanation
 
-This is often called a soft 404. Use 404 or 410 if the page is gone and has no suitable replacement.
+Google can treat an error page as missing even when the server reports success.
 
 ### Want to learn more
 
@@ -796,25 +806,26 @@ A success status on a missing page sends conflicting signals about whether the r
 - Status: published
 - Topic: SEO · Technical
 - Source: [Google: Mobile-first indexing](https://developers.google.com/search/docs/crawling-indexing/mobile/mobile-sites-mobile-first-indexing)
+- Format: multiple
 
 ### Question
 
-A study shows its findings on desktop. On mobile, visitors see only a signup message. What might Google index?
+Which two items should mobile and desktop product pages share?
 
 ### Hint
 
-Open the page on a phone and try to read the result. Which version is Google likely to see?
+Which differences change what the buyer learns?
 
 ### Answers
 
-- [ ] The full findings from the desktop page.
-- [ ] A combination of both versions.
-- [ ] The findings mentioned in the page title.
-- [x] The mobile version, which leaves out the findings.
+- [x] Product details
+- [ ] Menu position
+- [x] Product price
+- [ ] Number of columns
 
 ### Explanation
 
-Google uses mobile content for indexing. Keep the important information available there too.
+Keep the key facts consistent even if the page layouts differ.
 
 ### Want to learn more
 
@@ -856,54 +867,55 @@ The indexed view reflects information from a previous crawl and indexing decisio
 - Status: published
 - Topic: SEO · Technical
 - Source: [Google: robots.txt](https://developers.google.com/search/docs/crawling-indexing/robots/intro)
+- Format: boolean
 
 ### Question
 
-You use `robots.txt` to block one crawler. How can you tell which AI features this affects?
+A robots.txt file on the main domain also controls every subdomain.
 
 ### Hint
 
-Find the exact crawler name in the rule. Does the provider use it for search, training, or another job?
+Which host served the file?
 
 ### Answers
 
-- [ ] Assume the rule applies to every crawler from the same company.
-- [x] Check what that crawler does in the provider’s documentation.
-- [ ] Check whether your sitemap still lists the page.
-- [ ] Assume the rule also removes previously collected copies.
+- [ ] True
+- [x] False
 
 ### Explanation
 
-A rule for one crawler is not a rule for all AI services or all kinds of access.
+Check the rules on the exact host that serves the URL.
 
 ### Want to learn more
 
-Read the publisher documentation for the service you want to control. Identify the crawler and activity the rule covers, such as search or model development. Confirm that the rule matches the relevant URLs and crawler token. The [technical SEO checklist](https://klarapelhe.rs/en/technical-seo-for-ai-search) discusses reviewing crawler controls by service.
+Check the robots.txt file on the host that serves the page. For example, a shop on a subdomain can have different rules from the main site.
 
 ## intermediate-pdf
 
 - Status: published
 - Topic: SEO · Technical
 - Source: [Google: Snippet controls](https://developers.google.com/search/docs/crawling-indexing/robots-meta-tag)
+- Format: match
+- Labels: X-Robots-Tag | Meta robots | Disallow
+- Key: 3 1 2
 
 ### Question
 
-How can a server tell Google to keep a PDF report out of its index?
+Match each instruction to its usual location.
 
 ### Hint
 
-A PDF has no HTML head for a meta tag. Where else can the server send indexing instructions?
+Which method can work for a PDF?
 
 ### Answers
 
-- [ ] A meta tag on an unrelated HTML page
-- [ ] A longer PDF file name
-- [x] An X-Robots-Tag header with noindex
-- [ ] A noindex attribute in a sitemap link
+- [ ] HTML head
+- [ ] robots.txt
+- [ ] HTTP response header
 
 ### Explanation
 
-A PDF cannot use an HTML meta tag. Its server can send the noindex instruction in an HTTP header.
+A response header can carry indexing rules for files with no HTML head.
 
 ### Want to learn more
 
@@ -914,25 +926,26 @@ Send an X-Robots-Tag header with noindex on the PDF response. Google must be abl
 - Status: published
 - Topic: SEO · Technical
 - Source: [Google: Structured data guidelines](https://developers.google.com/search/docs/appearance/structured-data/sd-policies)
+- Format: order
+- Key: 2 3 1
 
 ### Question
 
-A product page says “discontinued,” while its structured data says “in stock.” What should you do?
+Search markup shows an old price. Put the fix in order.
 
 ### Hint
 
-What would happen if someone ordered the product based on the machine-readable version?
+Which price should the code show?
 
 ### Answers
 
-- [ ] Update the product title and keep both statuses.
-- [ ] Keep “in stock” in the structured data until the next redesign.
-- [ ] Remove the status from the visible page.
-- [x] Verify the product’s status and show it in both places.
+- [ ] Validate the updated page
+- [ ] Confirm the current price
+- [ ] Update the markup
 
 ### Explanation
 
-Structured data should match the accurate information visitors can see.
+Verify the price before editing the markup, then check the result.
 
 ### Want to learn more
 
@@ -972,25 +985,24 @@ Choose a short label that identifies the study topic or finding. Readers should 
 - Status: published
 - Topic: SEO · Technical
 - Source: [Google: AI features and your website](https://developers.google.com/search/docs/appearance/ai-features)
+- Format: boolean
 
 ### Question
 
-Readers must sign in to see the full report. What does this mean for search and AI discovery?
+A sign-in screen can prevent Google from seeing the article behind it.
 
 ### Hint
 
-Open the report while signed out. How much of the evidence can you actually read?
+Try opening the page while signed out.
 
 ### Answers
 
-- [ ] Every crawler can sign in automatically
-- [x] Public search systems may not be able to read it
-- [ ] A public title exposes the whole report
-- [ ] Structured data unlocks private text
+- [x] True
+- [ ] False
 
 ### Explanation
 
-A login can limit access to the evidence. An approved public summary may help people understand the findings.
+A crawler without access may see just the sign-in screen.
 
 ### Want to learn more
 
@@ -1001,25 +1013,27 @@ A login limits the full report to people and systems with access. A public summa
 - Status: published
 - Topic: SEO · Technical
 - Source: [Google: HTTP status codes](https://developers.google.com/crawling/docs/troubleshooting/http-status-codes)
+- Format: match
+- Labels: 403 | 404 | 503
+- Key: 3 1 2
 
 ### Question
 
-A site is briefly down for repairs. Which HTTP status code should it return?
+Match each server response to its meaning.
 
 ### Hint
 
-The page should return after maintenance. Which response tells a visitor to try again later?
+Which response suggests a temporary outage?
 
 ### Answers
 
-- [ ] 200 OK with made-up research
-- [ ] 301 to an unrelated website
-- [x] 503 Service Unavailable
-- [ ] 410 Gone on every page
+- [ ] Page missing
+- [ ] Temporarily unavailable
+- [ ] Access denied
 
 ### Explanation
 
-A 503 says the server is temporarily unavailable. Fix the problem rather than leaving the error indefinitely.
+These responses distinguish access problems, missing pages and outages.
 
 ### Want to learn more
 
@@ -1146,25 +1160,26 @@ A canonical can express a preferred URL when two copies carry substantially the 
 - Status: published
 - Topic: SEO · Technical
 - Source: [Google: URL Inspection](https://support.google.com/webmasters/answer/9012289)
+- Format: order
+- Key: 2 3 1
 
 ### Question
 
-Your research page isn't in Google's index. What should you check before rewriting it?
+How do you check whether Google picked up a fix?
 
 ### Hint
 
-A rewrite cannot help a crawler that cannot reach the page. How could you establish where the process stopped?
+The two views can update at different times.
 
 ### Answers
 
-- [ ] The logo and backlink count first
-- [ ] Whether 50 copies will solve it
-- [ ] Whether it lacks special AI schema
-- [x] Crawl access, indexing rules, canonical URL, and URL Inspection results
+- [ ] Check the indexed copy after recrawling
+- [ ] Publish the fix
+- [ ] Test the live URL
 
 ### Explanation
 
-Check whether the page can be found and indexed before blaming its wording.
+A live test checks the current page. The indexed view can lag behind it.
 
 ### Want to learn more
 

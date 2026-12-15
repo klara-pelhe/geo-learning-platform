@@ -38,25 +38,27 @@ Search engines need to find a page and understand what it covers before they can
 - Status: published
 - Topic: SEO · Content
 - Source: [Google: Helpful, reliable content](https://developers.google.com/search/docs/fundamentals/creating-helpful-content)
+- Format: match
+- Labels: Buy a bike | Bike A vs Bike B | How to fix a bike
+- Key: 3 1 2
 
 ### Question
 
-What should you focus on when answering a question people search for?
+Match each search to its goal.
 
 ### Hint
 
-Someone searches “return my order.” What would they want to do as soon as they land on the page?
+Look at the action in each search.
 
 ### Answers
 
-- [ ] Using as many keywords as possible
-- [x] What the reader wants to know or do
-- [ ] Matching the longest competing article
-- [ ] How much the site spends on ads
+- [ ] Compare
+- [ ] Learn
+- [ ] Purchase
 
 ### Explanation
 
-Start with what the reader needs. If they ask how to do something, give them instructions they can follow.
+The words people use often reveal what they want to do.
 
 ### Want to learn more
 
@@ -67,25 +69,26 @@ Search intent is what someone wants to accomplish with a query. A person asking 
 - Status: published
 - Topic: SEO · Content
 - Source: [Google: Helpful, reliable content](https://developers.google.com/search/docs/fundamentals/creating-helpful-content)
+- Format: multiple
 
 ### Question
 
-What can you add to a product guide to give readers new information?
+Which two items add original evidence to a review?
 
 ### Hint
 
-If every guide already quotes the specs, what could you learn by actually using the product?
+What did you collect yourself?
 
 ### Answers
 
-- [ ] A competitor’s article with a few words changed
-- [ ] Claims about the product without evidence
-- [x] Results from a product test you ran and explained
-- [ ] A longer introduction that repeats the title
+- [x] Your test results
+- [ ] A retailer’s headline
+- [x] Your own photos
+- [ ] A competitor’s rating
 
 ### Explanation
 
-Testing a product yourself gives readers new evidence. Explain how you ran the test so they can judge the results.
+Your measurements and photos show what you actually tested.
 
 ### Want to learn more
 
@@ -96,25 +99,26 @@ A first-hand test gives readers observations they can use to evaluate a product.
 - Status: published
 - Topic: SEO · Content
 - Source: [Google: Helpful, reliable content](https://developers.google.com/search/docs/fundamentals/creating-helpful-content)
+- Format: order
+- Key: 2 3 1
 
 ### Question
 
-Which heading fits a section about tracking source links in AI answers?
+Put these headings in order, from broadest to most specific.
 
 ### Hint
 
-If you saw only the heading, could you tell what you’d learn to track?
+Start with the whole bike.
 
 ### Answers
 
-- [ ] What you need to know
-- [ ] Getting started with AI
-- [ ] More information
-- [x] How to track AI citations
+- [ ] Replacing brake pads
+- [ ] Bike maintenance
+- [ ] Brake maintenance
 
 ### Explanation
 
-An AI citation is a source reference in an AI answer. A heading that names the task helps readers find the right section.
+Each heading narrows the topic covered by the previous one.
 
 ### Want to learn more
 
@@ -186,25 +190,24 @@ Check the original publication date as well as any update date. A fresh date alo
 - Status: published
 - Topic: SEO · Content
 - Source: [Google: Helpful, reliable content](https://developers.google.com/search/docs/fundamentals/creating-helpful-content)
+- Format: boolean
 
 ### Question
 
-A guide describes an outdated feature. How should you update it?
+Changing the date makes an outdated guide accurate.
 
 ### Hint
 
-Try following the instructions in the current version of the product. Where do the steps stop working?
+What happened to the advice?
 
 ### Answers
 
-- [ ] Change only the displayed publication date
-- [ ] Add the current year to every heading
-- [x] Correct the description and verify its source
-- [ ] Delete all references to dates
+- [ ] True
+- [x] False
 
 ### Explanation
 
-Freshness comes from accurate information, not merely a new date on unchanged content.
+Check the facts and update outdated advice before changing the date.
 
 ### Want to learn more
 
@@ -215,25 +218,24 @@ Find the affected claim and check it against a current source. Update examples, 
 - Status: published
 - Topic: SEO · Content
 - Source: [Google: Spam policies](https://developers.google.com/search/docs/essentials/spam-policies)
+- Format: boolean
 
 ### Question
 
-Which writing habit should a GEO content editor avoid?
+Repeating keywords unnaturally can make a page harder to read.
 
 ### Hint
 
-Read the sentence aloud. Would you use the same search phrase three times when talking to a customer?
+Read the sentence aloud.
 
 ### Answers
 
-- [ ] Explaining unfamiliar terms
-- [ ] Linking supporting evidence
-- [ ] Using descriptive headings
-- [x] Repeating AI visibility keywords unnaturally
+- [x] True
+- [ ] False
 
 ### Explanation
 
-Keyword stuffing harms readability and may violate search spam policies. Write for the reader's actual need.
+Use a term where it helps the reader understand the topic.
 
 ### Want to learn more
 
@@ -244,25 +246,26 @@ Repeating the same phrase makes an explanation harder to read. Use the terms you
 - Status: published
 - Topic: SEO · Content
 - Source: [Google: Helpful, reliable content](https://developers.google.com/search/docs/fundamentals/creating-helpful-content)
+- Format: multiple
 
 ### Question
 
-What makes a product comparison useful?
+Which two details help shoppers compare laptop battery life?
 
 ### Hint
 
-One laptop lasts longer on a charge and another weighs less. What would a buyer want the guide to explain?
+Would the comparison be fair?
 
 ### Answers
 
-- [x] Clear criteria and relevant tradeoffs
-- [ ] Only unsupported praise for the publisher
-- [ ] An identical verdict for every reader
-- [ ] A score with no explanation
+- [x] Hours per charge
+- [ ] Screen colour
+- [x] Test conditions
+- [ ] Warranty length
 
 ### Explanation
 
-Useful comparisons explain how a choice depends on the user's requirements.
+Compare runtime under similar conditions, such as brightness and workload.
 
 ### Want to learn more
 
@@ -273,25 +276,27 @@ Pick criteria that matter to the decision, such as price, setup effort, and supp
 - Status: published
 - Topic: SEO · Content
 - Source: [Google: Helpful, reliable content](https://developers.google.com/search/docs/fundamentals/creating-helpful-content)
+- Format: match
+- Labels: Query | Result | Keyword
+- Key: 3 1 2
 
 ### Question
 
-How should a guide introduce a term readers may be seeing for the first time?
+Match each term to its meaning.
 
 ### Hint
 
-Imagine a reader meets the word in the first paragraph. Where would a short definition help most?
+Start with the person searching.
 
 ### Answers
 
-- [ ] Use only the abbreviation
-- [x] Explain what it means the first time it appears
-- [ ] Explain it using more specialist terms
-- [ ] Put the definition only in an image
+- [ ] What search returns
+- [ ] A term a page targets
+- [ ] What someone searches for
 
 ### Explanation
 
-A short definition beside the first use lets readers keep going without looking up the term.
+Someone enters a query and sees results. A writer may target a related keyword.
 
 ### Want to learn more
 
@@ -302,25 +307,24 @@ Define an unfamiliar term at the point where it first matters. A short example c
 - Status: published
 - Topic: SEO · Content
 - Source: [Google: Helpful, reliable content](https://developers.google.com/search/docs/fundamentals/creating-helpful-content)
+- Format: boolean
 
 ### Question
 
-How long should an answer be?
+Google requires every article to reach a minimum word count.
 
 ### Hint
 
-Could the reader act on the answer if you stopped writing here?
+Think about a simple question.
 
 ### Answers
 
-- [ ] Exactly 2,000 words for every topic
-- [ ] Always longer than every competitor
-- [x] Enough to answer the question accurately
-- [ ] One sentence regardless of complexity
+- [ ] True
+- [x] False
 
 ### Explanation
 
-There is no universal ideal word count. Depth should match the reader's task.
+Use enough words to answer the question clearly.
 
 ### Want to learn more
 
@@ -331,25 +335,26 @@ Let the reader’s task determine how much detail the page needs. A definition m
 - Status: published
 - Topic: SEO · Content
 - Source: [Google: Helpful, reliable content](https://developers.google.com/search/docs/fundamentals/creating-helpful-content)
+- Format: multiple
 
 ### Question
 
-What should a brand's About page explain?
+Which two questions should a brand’s About page answer?
 
 ### Hint
 
-Someone lands on this page for the first time. Could they explain the business to a friend?
+What would a first-time visitor want to know about the brand?
 
 ### Answers
 
-- [ ] A list of unrelated trending searches
-- [ ] A promise of guaranteed AI recommendations
-- [ ] A page made only of keyword variations
-- [x] Who the organization is and what it does
+- [x] Who are we?
+- [ ] What is in your cart?
+- [ ] Where is your order?
+- [x] What do we do?
 
 ### Explanation
 
-Clear organizational context helps people understand who is responsible for the content.
+Introduce the organization and explain what it offers.
 
 ### Want to learn more
 
@@ -389,25 +394,27 @@ A limitation tells readers where the findings apply. If you tested English promp
 - Status: published
 - Topic: SEO · Content
 - Source: [Google: Helpful, reliable content](https://developers.google.com/search/docs/fundamentals/creating-helpful-content)
+- Format: match
+- Labels: Shop owner | Recipe writer | News editor
+- Key: 3 1 2
 
 ### Question
 
-A GEO guide targets local shop owners. Which example is most useful?
+Match each reader to a useful guide.
 
 ### Hint
 
-Which example might a customer actually ask while looking for a shop nearby?
+What does each person publish or manage?
 
 ### Answers
 
-- [ ] An unrelated enterprise database example
-- [x] A local shopping question and a useful answer
-- [ ] A paragraph copied from a competing guide
-- [ ] A list of every marketing acronym
+- [ ] Recipe pages
+- [ ] Article corrections
+- [ ] Local listings
 
 ### Explanation
 
-Examples should help the intended audience apply the information.
+Relevant examples help readers apply the advice to their own work.
 
 ### Want to learn more
 
@@ -418,25 +425,26 @@ Start with a situation the audience faces. A shop owner might want to know wheth
 - Status: published
 - Topic: SEO · Content
 - Source: [Google: Crawlable links](https://developers.google.com/search/docs/crawling-indexing/links-crawlable)
+- Format: order
+- Key: 2 3 1
 
 ### Question
 
-Why link an overview of AI search to a guide on tracking AI citations?
+Put the steps for adding an internal link in order.
 
 ### Hint
 
-A reader finishes the overview and wants to try tracking citations. How would they reach the instructions?
+What must you know before creating a link?
 
 ### Answers
 
-- [ ] To guarantee the guide appears in AI answers
-- [ ] To avoid writing useful content for the guide
-- [x] To help readers and search engines find the detailed guide
-- [ ] To keep readers from opening any other pages
+- [ ] Test the new link
+- [ ] Find the related page
+- [ ] Link to it from the guide
 
 ### Explanation
 
-A link gives readers a clear next step and helps search engines discover the related page.
+Choose a useful destination, add a clear link and verify that it opens the right page.
 
 ### Want to learn more
 
@@ -534,25 +542,24 @@ Keep the chart for readers who want to see the pattern. Put its main finding in 
 - Status: published
 - Topic: SEO · Content
 - Source: [Google: Helpful, reliable content](https://developers.google.com/search/docs/fundamentals/creating-helpful-content)
+- Format: boolean
 
 ### Question
 
-Before publishing AI-assisted GEO content, what is essential?
+A writer should check facts in an AI draft before publishing.
 
 ### Hint
 
-The draft gives a confident-sounding number. What would you check before putting your name on it?
+Who is responsible for the final page?
 
 ### Answers
 
-- [ ] Assume fluent wording proves accuracy
-- [ ] Publish every generated draft unchanged
-- [x] Check factual claims and add useful original value
-- [ ] Remove all source links
+- [x] True
+- [ ] False
 
 ### Explanation
 
-AI assistance does not remove editorial responsibility for accuracy and usefulness.
+AI can produce plausible errors. Verify claims against reliable sources.
 
 ### Want to learn more
 
@@ -592,25 +599,27 @@ Start with the questions your audience asks about your area of expertise. Cover 
 - Status: published
 - Topic: SEO · Technical
 - Source: [Google: AI features and your website](https://developers.google.com/search/docs/appearance/ai-features)
+- Format: match
+- Labels: Crawling | Indexing | Ranking
+- Key: 3 1 2
 
 ### Question
 
-Why does an AI tool that searches the web need to be able to open a source page?
+Match each search step to its job.
 
 ### Hint
 
-Imagine trying to quote a page that never opens. What information can you get from it?
+Think about what happens before a search.
 
 ### Answers
 
-- [x] So it can find and read what the page says
-- [ ] So it has to recommend the page
-- [ ] So it can treat every claim on the page as true
-- [ ] So it can automatically read private pages too
+- [ ] Store page information
+- [ ] Order results
+- [ ] Fetch pages
 
 ### Explanation
 
-Web access lets the search system read the page and consider what it says when choosing sources.
+Search systems need access to content before they can process it for results.
 
 ### Want to learn more
 
@@ -621,25 +630,26 @@ A search-backed AI system may rely on a search index or fetch pages as part of a
 - Status: published
 - Topic: SEO · Technical
 - Source: [Google: AI features and your website](https://developers.google.com/search/docs/appearance/ai-features)
+- Format: order
+- Key: 2 3 1
 
 ### Question
 
-What has to happen before a page can appear as a source link in Google’s AI answers?
+Put these search steps in order for a new page.
 
 ### Hint
 
-Think of a library catalog. What needs to happen before a new book can turn up in a catalog search?
+What does the crawler need first?
 
 ### Answers
 
-- [ ] Google has to rank the page first
-- [x] Google has to add the page to its search index
-- [ ] The publisher has to submit the page to an AI-only directory
-- [ ] The publisher has to pay Google for the link
+- [ ] Index the fetched content
+- [ ] Discover its URL
+- [ ] Fetch the page
 
 ### Explanation
 
-Google’s search index is its list of pages for search. A page also has to be allowed to show a preview in search results to be eligible as an AI source link.
+A search engine must find the URL before it can fetch and process its content.
 
 ### Want to learn more
 
@@ -650,25 +660,24 @@ Google indexes pages it can consider for search results. To be eligible as a sup
 - Status: published
 - Topic: SEO · Technical
 - Source: [Google: robots.txt](https://developers.google.com/search/docs/crawling-indexing/robots/intro)
+- Format: boolean
 
 ### Question
 
-What does robots.txt primarily manage for search crawlers?
+A robots.txt rule keeps a private page safe from visitors.
 
 ### Hint
 
-A crawler is about to visit a URL. What permission is it looking for in this file?
+Who follows crawler rules?
 
 ### Answers
 
-- [ ] Which brand every AI must recommend
-- [ ] Passwords for private customer data
-- [x] Which URLs they may crawl
-- [ ] The accuracy of generated summaries
+- [ ] True
+- [x] False
 
 ### Explanation
 
-robots.txt controls crawling. It is not authentication and does not ensure removal from an index.
+Use access controls for private pages. A crawl rule does not restrict visitors.
 
 ### Want to learn more
 
@@ -679,25 +688,26 @@ A robots.txt file gives crawlers rules about which paths they may request. You c
 - Status: published
 - Topic: SEO · Technical
 - Source: [Google: noindex](https://developers.google.com/search/docs/crawling-indexing/block-indexing)
+- Format: multiple
 
 ### Question
 
-How can you keep a public draft out of Google Search, including its AI results?
+Which two steps let Google read a noindex tag on a public draft?
 
 ### Hint
 
-If Google cannot open the draft, how will it see the instruction about leaving it out of results?
+Where does Google find the tag?
 
 ### Answers
 
-- [ ] Remove the link to the draft from your menu
-- [ ] Change the draft’s title
-- [ ] Add the draft to your sitemap
-- [x] Add a noindex instruction and let Google read the page
+- [x] Allow Google to crawl it
+- [ ] Require a password
+- [x] Add the noindex tag
+- [ ] Block it in robots.txt
 
 ### Explanation
 
-The noindex instruction tells Google to leave the page out of its search results. Google must be able to open the draft to read that instruction.
+Google needs access to the page to see its noindex instruction.
 
 ### Want to learn more
 
@@ -767,25 +777,26 @@ A canonical tag identifies the URL you prefer among duplicate or very similar pa
 - Status: published
 - Topic: SEO · Technical
 - Source: [Google: Redirects](https://developers.google.com/search/docs/crawling-indexing/301-redirects)
+- Format: order
+- Key: 2 3 1
 
 ### Question
 
-A cited research page moves permanently. What should its old URL do?
+Put the steps for moving an article in order.
 
 ### Hint
 
-Someone follows a bookmark saved before the move. Where should it take them now?
+What should exist before visitors are sent there?
 
 ### Answers
 
-- [ ] Serve an empty successful response
-- [ ] Redirect to an unrelated promotion
-- [x] Redirect permanently to the relevant new URL
-- [ ] Block every crawler indefinitely
+- [ ] Test the redirect
+- [ ] Publish the new page
+- [ ] Redirect the old URL
 
 ### Explanation
 
-A relevant permanent redirect helps readers and search systems reach the moved source.
+Make the destination available before sending visitors to it.
 
 ### Want to learn more
 
@@ -796,25 +807,26 @@ A permanent redirect sends visitors from the old URL to the new location. It als
 - Status: published
 - Topic: SEO · Technical
 - Source: [Google: HTTP status codes](https://developers.google.com/crawling/docs/troubleshooting/http-status-codes)
+- Format: multiple
 
 ### Question
 
-A source page disappears without a replacement. Which status fits?
+Which two HTTP codes can indicate a removed page?
 
 ### Hint
 
-A visitor requests an old page. Which response honestly says the page is gone?
+There is no replacement page.
 
 ### Answers
 
-- [ ] 200 with an empty article
-- [ ] 301 to an unrelated homepage section
-- [ ] 503 forever
-- [x] 404 or 410
+- [ ] 200
+- [x] 404
+- [ ] 301
+- [x] 410
 
 ### Explanation
 
-Accurate error statuses tell search systems the resource is gone, avoiding misleading successful responses.
+404 means the page was not found. 410 means it is gone.
 
 ### Want to learn more
 
@@ -825,25 +837,27 @@ A 404 response tells clients that the requested page was not found. A 410 says t
 - Status: published
 - Topic: SEO · Technical
 - Source: [Google: Crawlable links](https://developers.google.com/search/docs/crawling-indexing/links-crawlable)
+- Format: match
+- Labels: See prices | Track parcel | Read setup steps
+- Key: 3 1 2
 
 ### Question
 
-Which link can Google reliably crawl?
+Match each link label to its destination.
 
 ### Hint
 
-Look for a link whose destination is written in the page code.
+What would you expect after clicking?
 
 ### Answers
 
-- [x] An HTML anchor with an href URL
-- [ ] An image of a URL with no link
-- [ ] A styled span without a destination
-- [ ] A click handler with no link markup
+- [ ] Delivery status
+- [ ] Installation guide
+- [ ] Plans page
 
 ### Explanation
 
-Use crawlable links with real destinations so related sources can be discovered.
+A clear link label tells readers what they will find.
 
 ### Want to learn more
 
@@ -854,25 +868,24 @@ An HTML link with an href gives Google a URL it can follow. Descriptive link tex
 - Status: published
 - Topic: SEO · Technical
 - Source: [Google: Mobile-first indexing](https://developers.google.com/search/docs/crawling-indexing/mobile/mobile-sites-mobile-first-indexing)
+- Format: boolean
 
 ### Question
 
-Why should the main answer on a page also appear on phones?
+Google mainly uses the mobile version of a page for indexing.
 
 ### Hint
 
-Imagine opening the page as a phone user. Is the answer in the version Google usually sees?
+Which version does Google normally crawl?
 
 ### Answers
 
-- [ ] Google shows only mobile apps in its AI answers
-- [x] Google reads the mobile version when adding pages to its search index
-- [ ] Every AI tool ignores text on desktop pages
-- [ ] Pages viewed on phones need fewer facts
+- [x] True
+- [ ] False
 
 ### Explanation
 
-Google uses the mobile version to understand the page. If the main answer is missing there, Google may miss it too.
+Keep important information available on mobile.
 
 ### Want to learn more
 
@@ -912,29 +925,31 @@ JavaScript can add important text after the initial HTML loads. Inspect the rend
 - Status: published
 - Topic: SEO · Technical
 - Source: [Google: HTTP status codes](https://developers.google.com/crawling/docs/troubleshooting/http-status-codes)
+- Format: match
+- Labels: 200 | 301 | 503
+- Key: 3 1 2
 
 ### Question
 
-A firewall returns 403 to a search crawler. What does this mean?
+Match each HTTP code to its meaning.
 
 ### Hint
 
-A 403 response means “forbidden.” What did the crawler get to see?
+Which code means the page loaded?
 
 ### Answers
 
-- [ ] The page receives a citation bonus
-- [ ] The research has been fact-checked
-- [ ] The crawler will always bypass the block
-- [x] The crawler cannot read the page
+- [ ] Permanent redirect
+- [ ] Service unavailable
+- [ ] Success
 
 ### Explanation
 
-A 403 response denies access. Check that your security rules allow the legitimate crawler access you intend.
+A response code tells a crawler how the server handled its request.
 
 ### Want to learn more
 
-A 403 response means the server refused the request. The crawler cannot read the research through that response. Check the firewall logs to identify the rule responsible and verify the crawler’s identity. Retest the URL once legitimate requests can reach the public page.
+A 200 response means the request succeeded. A 301 points to a permanent destination. A 503 signals a temporary outage. Check the response code for the exact URL you are testing.
 
 ## beginner-inspection
 
@@ -970,25 +985,24 @@ URL Inspection shows information about the version of a URL Google knows about. 
 - Status: published
 - Topic: SEO · Technical
 - Source: [Google: Structured data guidelines](https://developers.google.com/search/docs/appearance/structured-data/sd-policies)
+- Format: boolean
 
 ### Question
 
-What should a page's structured data describe?
+Structured data should agree with the visible page.
 
 ### Hint
 
-If the markup lists a recipe time, where could a visitor confirm that time?
+Compare what a visitor and a crawler see.
 
 ### Answers
 
-- [ ] Invented awards for better visibility
-- [x] Content visible on the page
-- [ ] Facts hidden from all visitors
-- [ ] Whatever competitors mark up
+- [x] True
+- [ ] False
 
 ### Explanation
 
-Structured data must represent the page accurately and comply with applicable guidelines.
+Mark up information that accurately describes the page.
 
 ### Want to learn more
 
@@ -999,25 +1013,24 @@ Structured data describes the information on a page in a machine-readable format
 - Status: published
 - Topic: SEO · Technical
 - Source: [Google: AI features and your website](https://developers.google.com/search/docs/appearance/ai-features)
+- Format: boolean
 
 ### Question
 
-What special schema does Google require for AI Overviews?
+Google requires special AI markup to appear in AI Overviews.
 
 ### Hint
 
-Think about whether an ordinary page that meets Google’s search requirements can be considered.
+Think about regular Search requirements.
 
 ### Answers
 
-- [ ] A paid GEO schema on every page
-- [ ] An AI-only schema on video pages
-- [x] None; no special AI-only schema is required
-- [ ] An AI score tag for every author
+- [ ] True
+- [x] False
 
 ### Explanation
 
-Google states there is no special schema or additional technical requirement for its AI features.
+Google does not require special AI markup for these results.
 
 ### Want to learn more
 
@@ -1028,25 +1041,26 @@ Google’s AI features use its existing search eligibility requirements. A suppo
 - Status: published
 - Topic: SEO · Technical
 - Source: [Google: Crawlable links](https://developers.google.com/search/docs/crawling-indexing/links-crawlable)
+- Format: multiple
 
 ### Question
 
-A guide has no incoming internal links. How can you help readers find it?
+Which two changes add internal links to an isolated product page?
 
 ### Hint
 
-Imagine you start on a related article. What would give you a path from there to the guide?
+Which changes give visitors a path to the page?
 
 ### Answers
 
-- [ ] Add unrelated keywords to its footer
-- [ ] Remove it from the sitemap
-- [ ] Make its title invisible
-- [x] Link to it from relevant existing pages
+- [x] Link from its category
+- [ ] Add a title tag
+- [x] Link from a buying guide
+- [ ] Update the product photo
 
 ### Explanation
 
-Relevant internal links help readers and crawlers find an otherwise isolated page.
+Links from relevant pages help readers and crawlers find the product.
 
 ### Want to learn more
 
