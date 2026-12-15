@@ -39,25 +39,26 @@ Check whether both studies measured the same outcome. A study of mentions and a 
 - Status: published
 - Topic: SEO · Content
 - Source: [Google: Helpful, reliable content](https://developers.google.com/search/docs/fundamentals/creating-helpful-content)
+- Format: multiple
 
 ### Question
 
-Which project gives your site new evidence of its own?
+Which two details make a benchmark easier to reproduce?
 
 ### Hint
 
-Which project would produce a finding that nobody could have copied from an existing article?
+Could another team repeat the test?
 
 ### Answers
 
-- [ ] Summarize statistics from other sites
-- [x] Run a study, collect new data, and explain how you did it
-- [ ] Add common search terms to your pages
-- [ ] Write reviews without testing the products
+- [x] Test conditions
+- [ ] Publication schedule
+- [ ] Company profile
+- [x] Exact test inputs
 
 ### Explanation
 
-New measurements give readers evidence they can inspect and compare.
+The inputs and conditions let another team run a comparable test.
 
 ### Want to learn more
 
@@ -97,25 +98,26 @@ Try 'A good fit if you can delete records after 30 days.' Then explain who needs
 - Status: published
 - Topic: SEO · Content
 - Source: [Google: Helpful, reliable content](https://developers.google.com/search/docs/fundamentals/creating-helpful-content)
+- Format: multiple
 
 ### Question
 
-A company pays for a study about its own AI visibility tool. How should you judge the results?
+A vendor funded a study. Which two checks help you judge bias?
 
 ### Hint
 
-Would a reader know both how the tests were chosen and who benefited if the tool won?
+Who could influence the findings readers see?
 
 ### Answers
 
-- [ ] Reject the study because of its funding
-- [ ] Trust it because the company knows the tool
-- [ ] Call the study independent if a researcher wrote it
-- [x] Check how the study was run and disclose who paid
+- [x] Who selected the tests
+- [ ] Who designed the cover
+- [x] Who could block publication
+- [ ] Who hosted the report
 
 ### Explanation
 
-The methods show how the result was reached. The funding tells readers who had a stake in it.
+Test selection and publication rights can affect which outcomes are visible.
 
 ### Want to learn more
 
@@ -156,25 +158,24 @@ Check the source date and the group it covers. A new edition might measure somet
 - Status: published
 - Topic: SEO · Content
 - Source: [Google: Helpful, reliable content](https://developers.google.com/search/docs/fundamentals/creating-helpful-content)
+- Format: boolean
 
 ### Question
 
-Five customers say they got more leads from AI referrals. What can you conclude?
+One customer’s success shows what a typical customer can expect.
 
 ### Hint
 
-Imagine 95 other customers never spoke to the researchers. Whose experience can those five stories describe?
+How was that customer selected?
 
 ### Answers
 
-- [ ] Most customers will get more leads
-- [x] Those five customers say they got more leads
-- [ ] The five stories show the average gain across all customers
-- [ ] The five customers were picked at random
+- [ ] True
+- [x] False
 
 ### Explanation
 
-Five success stories tell you what those customers reported. Estimating a typical gain takes a broader sample.
+One experience cannot establish the typical outcome for everyone.
 
 ### Want to learn more
 
@@ -185,25 +186,27 @@ A vendor might publish five success stories from 200 customers. Some of the othe
 - Status: published
 - Topic: SEO · Content
 - Source: [Google: Helpful, reliable content](https://developers.google.com/search/docs/fundamentals/creating-helpful-content)
+- Format: match
+- Labels: Verify the reviewer’s experience | Check a claim | Confirm a correction
+- Key: 3 1 2
 
 ### Question
 
-A site plans 1,000 AI-assisted expert articles each month. What quality check matters most?
+Match each review task to the right evidence.
 
 ### Hint
 
-Pick one of the thousand pages at random. How would you know a reader needed it and could trust it?
+What would you inspect for each task?
 
 ### Answers
 
-- [ ] Only a minimum word count
-- [ ] Fluent writing as the only evidence
-- [x] Each page meets a real need and has proper fact checks
-- [ ] Publish first and check only if someone complains
+- [ ] Original source
+- [ ] Updated public page
+- [ ] Relevant past work
 
 ### Explanation
 
-Publishing more pages does not remove the need for accurate facts, relevant knowledge, and useful original work.
+A biography can establish background, but a claim still needs supporting evidence.
 
 ### Want to learn more
 
@@ -242,25 +245,27 @@ For example, a product launch could raise both searches and sales. The timing al
 - Status: published
 - Topic: SEO · Content
 - Source: [Google: Helpful, reliable content](https://developers.google.com/search/docs/fundamentals/creating-helpful-content)
+- Format: match
+- Labels: Understand a concept | Choose between tools | Resolve an error
+- Key: 3 1 2
 
 ### Question
 
-One answer is split across several thin pages. What should the editor consider?
+Match each search goal to a page type.
 
 ### Hint
 
-Try answering the reader’s question using just one of the pages. Where do they have to click away to finish the task?
+What would help the reader finish the task?
 
 ### Answers
 
-- [x] Combine overlapping pages into useful, complete answers
-- [ ] Add a page for every word variation
-- [ ] Keep every page only to raise the URL count
-- [ ] Remove the answer and keep only links
+- [ ] Comparison page
+- [ ] Troubleshooting guide
+- [ ] Definition page
 
 ### Explanation
 
-Organize content around what readers need to learn, not around producing the most pages.
+Different goals often need different levels of detail and different page structures.
 
 ### Want to learn more
 
@@ -300,25 +305,24 @@ A bad formatting tip may waste a few minutes. A bad tax estimate could leave som
 - Status: published
 - Topic: SEO · Content
 - Source: [Google: Helpful, reliable content](https://developers.google.com/search/docs/fundamentals/creating-helpful-content)
+- Format: boolean
 
 ### Question
 
-Ten articles repeat a statistic from the same press release. Is that ten separate checks of the statistic?
+Three articles repeating one press release count as three independent studies.
 
 ### Hint
 
-Trace the footnotes backward. How many groups actually collected the figure?
+Trace each article to its original evidence.
 
 ### Answers
 
-- [ ] Yes, ten separate studies
-- [ ] Yes, ten randomized tests
-- [x] No; all ten may rely on the same source
-- [ ] Yes, enough checks to ignore the original method
+- [ ] True
+- [x] False
 
 ### Explanation
 
-All ten articles repeat the same source. To check the number, start with the original evidence.
+Multiple reports can all depend on one source.
 
 ### Want to learn more
 
@@ -329,25 +333,26 @@ Trace the statistic in each article back to its origin. If they all quote one pr
 - Status: published
 - Topic: SEO · Content
 - Source: [Google: Helpful, reliable content](https://developers.google.com/search/docs/fundamentals/creating-helpful-content)
+- Format: order
+- Key: 2 3 1
 
 ### Question
 
-A vendor rewrites pages to suit the exact questions in its test. Why might a higher score be misleading?
+Put the steps for an independent content test in order.
 
 ### Hint
 
-Imagine a customer phrases the same problem in a way the vendor never tested. What evidence do you have about that case?
+Keep the final test separate from editing.
 
 ### Answers
 
-- [ ] Public test questions invalidate every result
-- [ ] The score shows only how many pages were edited
-- [ ] The score proves the pages work for every customer
-- [x] The edits may help only on the questions the vendor used
+- [ ] Evaluate with the reserved prompts
+- [ ] Set aside unseen prompts
+- [ ] Edit using the other prompts
 
 ### Explanation
 
-A page can score well on familiar questions while doing poorly on new ones.
+Unseen prompts help reveal whether the improvements carry over to new questions.
 
 ### Want to learn more
 
@@ -358,25 +363,26 @@ Suppose a page is tuned for 'best invoicing app for freelancers.' Test it with a
 - Status: published
 - Topic: SEO · Content
 - Source: [Google: Helpful, reliable content](https://developers.google.com/search/docs/fundamentals/creating-helpful-content)
+- Format: multiple
 
 ### Question
 
-AI combines two product descriptions and invents a feature. What page edit could help?
+AI combines two product models. Which two changes clarify the difference?
 
 ### Hint
 
-Try copying a feature sentence without its heading. Would someone still know which model has that feature?
+Could a reader tell which version has each feature?
 
 ### Answers
 
-- [x] State clearly which features belong to each product
-- [ ] Merge both products into one broad description
-- [ ] Remove every product name
-- [ ] Promise that AI will never make errors again
+- [x] Label each model
+- [ ] Add a longer introduction
+- [x] List features by model
+- [ ] Combine the specifications
 
 ### Explanation
 
-Clear product boundaries reduce confusing source text. They cannot guarantee that an external AI will never make a mistake.
+Connect each feature to its model wherever the claim appears.
 
 ### Want to learn more
 
@@ -445,25 +451,26 @@ An answer can name your brand without linking to it. It can link to your guide w
 - Status: published
 - Topic: SEO · Content
 - Source: [Google: Helpful, reliable content](https://developers.google.com/search/docs/fundamentals/creating-helpful-content)
+- Format: order
+- Key: 2 3 1
 
 ### Question
 
-AI links to the specs for two versions of the same product. How can the pages prevent confusion?
+Two guides disagree about a feature. Put the review in order.
 
 ### Hint
 
-Imagine saving a link to last year’s model. What on the page would tell you that newer specifications exist?
+Could both guides refer to different releases?
 
 ### Answers
 
-- [ ] Replace the old specs with the current ones on every page
-- [ ] Show both sets of specs without version labels
-- [ ] Stamp the current year on both pages
-- [x] Label the version on each page and link to the current specs
+- [ ] Correct the affected guides
+- [ ] Identify the product versions
+- [ ] Check the release notes for each
 
 ### Explanation
 
-Readers need to know which product version a spec describes.
+Resolve the version difference before changing a claim.
 
 ### Want to learn more
 
@@ -474,25 +481,24 @@ Version 1 may hold 50 files while version 2 holds 200. Put the version beside th
 - Status: published
 - Topic: SEO · Content
 - Source: [Google: Helpful, reliable content](https://developers.google.com/search/docs/fundamentals/creating-helpful-content)
+- Format: boolean
 
 ### Question
 
-You translate a GEO report that uses a survey from another country. What should readers know about the survey?
+A translated study may still need local evidence for a new market.
 
 ### Hint
 
-The language changed, but did the people who answered the survey change?
+Which population did the original study cover?
 
 ### Answers
 
-- [x] Who took part in the survey and where they lived
-- [ ] Replace the country name without changing the data
-- [ ] Assume the same behavior in every country
-- [ ] Remove the method from translated pages
+- [x] True
+- [ ] False
 
 ### Explanation
 
-Translation changes the language, not who took part in the study. Keep the survey's actual audience clear.
+Translating a claim does not change where the evidence was collected.
 
 ### Want to learn more
 
@@ -532,25 +538,24 @@ Pair citation counts with checks of how accurately a source was used. Track whet
 - Status: published
 - Topic: SEO · Content
 - Source: [Google: Helpful, reliable content](https://developers.google.com/search/docs/fundamentals/creating-helpful-content)
+- Format: boolean
 
 ### Question
 
-A test measures how fast a tool opens its logo screen. Customers care about how fast it finishes their work. What would make the test more useful?
+A fast startup time proves a tool finishes a user’s task faster.
 
 ### Hint
 
-Start the stopwatch when the customer begins their job. At what point would the customer say “done”?
+What did the timer actually measure?
 
 ### Answers
 
-- [ ] Keep the test because the data is new
-- [ ] Give the test a catchy name
-- [x] Measure how long a task customers actually do takes
-- [ ] Share the result without explaining what it measures
+- [ ] True
+- [x] False
 
 ### Explanation
 
-New data helps when it answers a question readers need to resolve.
+Measure the full task if the claim concerns task completion.
 
 ### Want to learn more
 
@@ -590,25 +595,26 @@ Say a product update moves the export button. The guide owner can check the step
 - Status: published
 - Topic: SEO · Technical
 - Source: [Google: AI features and your website](https://developers.google.com/search/docs/appearance/ai-features)
+- Format: multiple
 
 ### Question
 
-Google has indexed your report, but your settings block all text previews. What must you allow for the report to qualify as a link in Google's AI answers?
+Which two conditions help a page qualify as a Google AI source link?
 
 ### Hint
 
-Indexing gets the page into search. Which separate permission would let Google show some of its text?
+Think about Google Search eligibility.
 
 ### Answers
 
-- [x] A short text preview in Search
-- [ ] More time for indexing
-- [ ] A higher sitemap priority
-- [ ] A more detailed author bio
+- [x] The page is indexed
+- [ ] It has a dedicated AI sitemap
+- [ ] It uses FAQ markup
+- [x] Snippets are allowed
 
 ### Explanation
 
-For this kind of link, Google requires an indexed page that can show a text preview, called a snippet.
+Google requires an indexed page eligible to appear with a snippet. Selection is not guaranteed.
 
 ### Want to learn more
 
@@ -619,25 +625,26 @@ A page can be in Google's index while a nosnippet rule blocks its text preview. 
 - Status: published
 - Topic: SEO · Technical
 - Source: [Google: Canonical URLs](https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls)
+- Format: multiple
 
 ### Question
 
-Redirects, sitemap entries, and canonical tags each point to different versions of the same report. How should you fix this?
+Which two changes align signals for a permanent URL move?
 
 ### Hint
 
-Follow each of the three signals as if it were a signpost. Do they send you to the same destination?
+Should visitors and crawlers end up in the same place?
 
 ### Answers
 
-- [ ] Add another conflicting canonical tag
-- [x] Make them agree on the preferred copy
-- [ ] Remove all links to every copy
-- [ ] Add more keywords to all copies
+- [x] Redirect to the new URL
+- [ ] List both copies in the sitemap
+- [ ] Block the old URL before crawling
+- [x] Link directly to the new URL
 
 ### Explanation
 
-Use consistent signals for the version you want search systems to treat as the main page.
+Use consistent redirects and internal links to reinforce the preferred destination.
 
 ### Want to learn more
 
@@ -648,25 +655,24 @@ Choose a preferred URL that serves the complete report. Point redirects and dupl
 - Status: published
 - Topic: SEO · Technical
 - Source: [Google: robots.txt](https://developers.google.com/search/docs/crawling-indexing/robots/intro)
+- Format: boolean
 
 ### Question
 
-Anyone with the link can open a confidential report, even though it uses noindex. How should you protect it?
+A noindex tag prevents anyone with the URL from reading a private file.
 
 ### Hint
 
-Imagine forwarding the link to someone outside the company. What would actually stop them opening it?
+Who can open a direct link?
 
 ### Answers
 
-- [ ] A robots.txt block as its only protection
-- [ ] Removal from the sitemap only
-- [x] A login and proper access permissions
-- [ ] data-nosnippet around the whole report
+- [ ] True
+- [x] False
 
 ### Explanation
 
-Noindex affects indexing, not who can read a page. Private information needs access controls.
+Indexing controls do not restrict access. Private files need access controls.
 
 ### Want to learn more
 
@@ -677,54 +683,55 @@ Require authentication and grant access only to approved users. Check that the u
 - Status: published
 - Topic: SEO · Technical
 - Source: [Google: JavaScript SEO](https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics)
+- Format: match
+- Labels: Raw HTML | Rendered HTML | Indexed view
+- Key: 3 1 2
 
 ### Question
 
-Your server sends a page saying the product supports 50 users. After JavaScript runs, it says 100. What should you fix?
+Match each view to the evidence it provides.
 
 ### Hint
 
-Open the page before and after its scripts run. What should the buyer be able to trust in both views?
+When was the content captured?
 
 ### Answers
 
-- [ ] Reduce the number of script files
-- [ ] Keep each number if it suits a different visitor
-- [ ] Add a tag that says which number to trust
-- [x] Check the real limit and show it in both versions
+- [ ] Content after scripts run
+- [ ] Google’s stored copy
+- [ ] Initial response
 
 ### Explanation
 
-A reader or crawler may see the page before or after the script runs. Both should get the correct number.
+Compare these views to find where content disappears or becomes outdated.
 
 ### Want to learn more
 
-Find where each version gets the user limit. Use the same verified number in both. Check the server response and the page after it loads. Use [technical SEO guide](https://klarapelhe.rs/en/technical-seo-for-ai-search) for more rendering checks.
+Start with the HTML the server sends. Check what changes after scripts run. Then compare the result with the indexed copy in URL Inspection. An older indexed copy may simply predate the update.
 
 ## expert-googlebot-extended
 
 - Status: published
 - Topic: SEO · Technical
 - Source: [Google: AI features and your website](https://developers.google.com/search/docs/appearance/ai-features)
+- Format: boolean
 
 ### Question
 
-You block Google-Extended and still see your site in Google's AI search answers. Why?
+Blocking Google-Extended removes a page from Google Search.
 
 ### Hint
 
-Look at the name and purpose of the control you changed. Does it govern the service where the link appeared?
+Which product does the control apply to?
 
 ### Answers
 
-- [x] Google Search has separate controls for its AI features
-- [ ] Google-Extended controls Google Search indexing and needs more time
-- [ ] Blocking Google-Extended immediately removes every indexed page
-- [ ] All Google crawler rules do the same thing
+- [ ] True
+- [x] False
 
 ### Explanation
 
-Google-Extended covers other AI uses. Google Search has its own rules.
+Google Search uses its own crawling and indexing controls.
 
 ### Want to learn more
 
@@ -735,25 +742,27 @@ Use Googlebot rules to manage crawling for Google Search. Check the Search contr
 - Status: published
 - Topic: SEO · Technical
 - Source: [Google: Snippet controls](https://developers.google.com/search/docs/crawling-indexing/robots-meta-tag)
+- Format: match
+- Labels: nosnippet | data-nosnippet | max-snippet
+- Key: 3 1 2
 
 ### Question
 
-You want to hide one paragraph from Google text previews on one page and block all text previews for another. Which rules fit?
+Match each text preview rule to its scope.
 
 ### Hint
 
-Think about the size of what you want to protect in each case. A paragraph and a whole page need different scopes.
+Do you need to limit length or exclude text?
 
 ### Answers
 
-- [ ] Transparent text for the paragraph and hidden text for the page
-- [x] data-nosnippet for the paragraph and nosnippet for the page
-- [ ] Sitemap priority for the paragraph and crawl rate for the page
-- [ ] A canonical tag for the paragraph and a redirect for the page
+- [ ] Selected section
+- [ ] Length limit
+- [ ] Whole page
 
 ### Explanation
 
-The data-nosnippet attribute marks a section. The nosnippet rule applies to the page.
+Choose the narrowest control that meets the page’s needs.
 
 ### Want to learn more
 
@@ -764,25 +773,26 @@ For one paragraph, put it in a supported element such as a span with data-nosnip
 - Status: published
 - Topic: SEO · Technical
 - Source: [Google: Redirects](https://developers.google.com/search/docs/crawling-indexing/301-redirects)
+- Format: order
+- Key: 2 3 1
 
 ### Question
 
-After a site move, a link in an AI answer sends readers to a missing report. What should you do first?
+Put a permanent site move in order.
 
 ### Hint
 
-Test the address in the AI answer as if you had saved it in an old email. Where should it take you today?
+What must be decided before redirects go live?
 
 ### Answers
 
-- [ ] Publish another report on a related topic
-- [ ] Send every old report link to the homepage
-- [x] Redirect the old link to the same report at its new address and test it
-- [ ] Wait for the AI answer to update its link
+- [ ] Test the live redirect paths
+- [ ] Map old URLs to new ones
+- [ ] Enable the redirects
 
 ### Explanation
 
-A redirect lets an existing link take readers to the report it cited.
+A URL map defines each destination. Testing confirms that the live redirects follow it.
 
 ### Want to learn more
 
@@ -793,25 +803,26 @@ Say the report moved from /research to /reports. Match its old address to its ne
 - Status: published
 - Topic: SEO · Technical
 - Source: [Google: HTTP status codes](https://developers.google.com/crawling/docs/troubleshooting/http-status-codes)
+- Format: multiple
 
 ### Question
 
-Your browser gets 200 OK, but a verified crawler gets a cached 403. What should you check?
+A crawler gets a cached 403. Which two records help explain it?
 
 ### Hint
 
-The page works for you, so what changes when the requester is a crawler or receives a cached copy?
+What can block a request or replay an old response?
 
 ### Answers
 
-- [ ] Only the title length
-- [ ] Only whether the page opens in your browser
-- [ ] Whether schema can override the network block
-- [x] Security and cache rules that treat the crawler differently
+- [x] Firewall decisions
+- [ ] Keyword rankings
+- [x] Cache logs
+- [ ] Conversion reports
 
 ### Explanation
 
-One successful browser visit does not prove a crawler receives the same response. Check the actual requests and rules.
+Check where access was denied and whether that response was later served from cache.
 
 ### Want to learn more
 
@@ -881,25 +892,24 @@ Check the indexing reason in URL Inspection. For a duplicate, compare your prefe
 - Status: published
 - Topic: SEO · Technical
 - Source: [Google: Snippet controls](https://developers.google.com/search/docs/crawling-indexing/robots-meta-tag)
+- Format: boolean
 
 ### Question
 
-A PDF has an X-Robots-Tag: noindex header; its linking page does not. What does the header apply to?
+A noindex header on a PDF can leave its linking page indexed.
 
 ### Hint
 
-Which file was the server sending when it attached that header?
+Which URL returned the header?
 
 ### Answers
 
-- [ ] Every page on the website
-- [ ] Neither, because the landing page can be indexed
-- [x] The PDF only
-- [ ] All files linked from the landing page
+- [x] True
+- [ ] False
 
 ### Explanation
 
-A response header applies to the resource that sends it. Check the PDF and landing page separately.
+An indexing directive applies to the resource that sends it.
 
 ### Want to learn more
 
@@ -969,25 +979,24 @@ Inspect a few affected URLs in Search Console. If many pages changed at once, ch
 - Status: published
 - Topic: SEO · Technical
 - Source: [Google: Canonical URLs](https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls)
+- Format: boolean
 
 ### Question
 
-One public page names a customer. Its canonical tag points to a copy that removes the name. Can someone still read the original?
+A canonical link makes a duplicate page private.
 
 ### Hint
 
-Try opening the original address directly. What part of the setup would require the visitor to sign in?
+What happens when someone opens its URL?
 
 ### Answers
 
-- [ ] No, the canonical tag blocks the original
-- [x] Yes, anyone with the public address can open it
-- [ ] No, a canonical tag makes AI crawlers delete the original
-- [ ] Yes, but only if the preferred address is shorter
+- [ ] True
+- [x] False
 
 ### Explanation
 
-A canonical tag tells search engines which copy you prefer. It leaves public pages accessible.
+Canonicalization expresses a preference between copies. Access requires separate controls.
 
 ### Want to learn more
 
@@ -998,25 +1007,24 @@ Open the original address directly to check what a visitor sees. Remove the name
 - Status: published
 - Topic: SEO · Technical
 - Source: [Google: Mobile-first indexing](https://developers.google.com/search/docs/crawling-indexing/mobile/mobile-sites-mobile-first-indexing)
+- Format: boolean
 
 ### Question
 
-On a phone, your report loads its findings only after someone taps 'Show results.' What should you test?
+Google can miss mobile content that loads only after a tap.
 
 ### Hint
 
-Put the phone down after the page opens. Are the findings already there before anyone touches the screen?
+Would the text appear without interaction?
 
 ### Answers
 
-- [ ] Whether more taps improve indexing
-- [ ] Whether the desktop version can be found in Search
-- [x] Whether Google's crawler can see the findings without a tap
-- [ ] Whether a clearer button label makes Google tap it
+- [x] True
+- [ ] False
 
 ### Explanation
 
-Load essential text so a crawler can find it without pressing a button.
+Make important text available without requiring a user action.
 
 ### Want to learn more
 
@@ -1056,25 +1064,26 @@ A server can return 200 while displaying an error message. Open the URL and look
 - Status: published
 - Topic: SEO · Technical
 - Source: [Google: Structured data guidelines](https://developers.google.com/search/docs/appearance/structured-data/sd-policies)
+- Format: order
+- Key: 2 3 1
 
 ### Question
 
-Your GEO page's structured data (JSON-LD) passes a syntax check. What else should you check?
+The markup lists an unavailable feature. Put the fix in order.
 
 ### Hint
 
-Well-formed markup can still list the wrong price. What could you compare with the markup to catch that?
+What should the markup describe?
 
 ### Answers
 
-- [x] Accuracy, agreement with visible content, and the feature's rules
-- [ ] Nothing; valid code guarantees an AI citation
-- [ ] Whether hidden claims could raise the score
-- [ ] Whether unsupported fields should stay
+- [ ] Check the published result
+- [ ] Verify the product details
+- [ ] Correct the inaccurate markup
 
 ### Explanation
 
-Valid code is only one check. Structured data must accurately describe content and follow the relevant rules.
+Verify the underlying fact before updating and testing the markup.
 
 ### Want to learn more
 

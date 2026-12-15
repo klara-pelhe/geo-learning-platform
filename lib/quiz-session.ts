@@ -105,7 +105,8 @@ export function chooseQuestionIds(
   while (remaining.length) {
     const last = round.at(-1)?.interaction?.type;
     const different = remaining.filter(q => q.interaction?.type !== last);
-    const handsOn = round.length === 2 && !round.some(q => isCompound(q.interaction))
+    // Show a shuffled hands-on task immediately in SEO when one is available.
+    const handsOn = round.length === (mode === "seo" ? 0 : 2) && !round.some(q => isCompound(q.interaction))
       ? remaining.filter(q => isCompound(q.interaction)) : [];
     const pool = handsOn.length ? handsOn : round.length && different.length ? different : remaining;
     const count = (q: typeof questions[number]) => counts.get(q.interaction?.type ?? "single")!;

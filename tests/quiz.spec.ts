@@ -224,6 +224,36 @@ test("fresh Mixed rounds vary the controls without long single-choice runs", () 
   }
 });
 
+test("each SEO topic keeps 14 varied questions and six standard choices", () => {
+  for (const { id: level } of levels) {
+    for (const topic of getModeTopics("seo")) {
+      const pool = getQuestions(level).filter(q => q.topic === topic);
+      expect(pool.filter(q => q.interaction)).toHaveLength(14);
+      expect(pool.filter(q => !q.interaction)).toHaveLength(6);
+    }
+  }
+});
+
+test("SEO keeps multiple formats through consecutive rounds at every level", () => {
+  for (const { id: level } of levels) {
+    for (const length of [15, 20, 30]) {
+      const seen: Record<string, number> = {};
+      for (let attempt = 0; attempt < 3; attempt++) {
+        const questionIds = chooseQuestionIds(level, "seo", seen, length);
+        const round = getSessionQuestions({ level, questionIds });
+        const remaining = 40 - Object.keys(seen).length;
+        expect(questionIds.filter(id => seen[id] === undefined)).toHaveLength(Math.min(length, remaining));
+        const varied = round.filter(q => q.interaction);
+        if (length === 15 && attempt < 2) expect(varied).toHaveLength(11);
+        else expect(varied.length).toBeGreaterThanOrEqual(Math.floor(length * 2 / 3) - 1);
+        expect(round.filter(q => isCompound(q.interaction)).length).toBeGreaterThanOrEqual(Math.floor(length / 3));
+        expect(isCompound(round[0].interaction)).toBe(true);
+        for (const q of round) seen[q.id] = q.correct;
+      }
+    }
+  }
+});
+
 test("published quizzes and bonus cases avoid percentage exercises", () => {
   for (const q of questions) {
     const text = [q.prompt, q.context, q.options, q.interaction, q.hint, q.explanation, q.learnMore];
