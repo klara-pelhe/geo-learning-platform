@@ -1,3 +1,5 @@
+import { answerText } from "@/lib/quiz-format";
+import { QuestionDetails } from "@/components/quiz-input";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Invitation } from "@/lib/assessments/data";
@@ -21,8 +23,9 @@ export function AssessmentResult({ invite, back }: { invite: Invitation | null; 
           <h2>{index + 1}. {question.prompt}</h2>
           {"options" in question ? (
             <>
-              <p>Candidate answer · {question.options[Number(answers[question.id])] ?? "No answer"}</p>
-              <p>Correct answer · {question.options[question.correct]}</p>
+              <QuestionDetails item={question} />
+              <p>Candidate answer · {answerText(question, Number(answers[question.id]))}</p>
+              <p>Correct answer · {answerText(question, question.correct)}</p>
               <p>{question.explanation}</p>
             </>
           ) : (

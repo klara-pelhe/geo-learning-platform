@@ -1,5 +1,8 @@
 "use client";
 
+import { CompoundInput, QuestionDetails } from "./quiz-input";
+import { answerText, displayOrder, extraTime, instruction, isCompound, validResponse } from "@/lib/quiz-format";
+
 import { Activity, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { LearningShell, MotionButton } from "@/components/learning-shell";
 import {
@@ -350,7 +353,7 @@ function QuizSetup({
         </Button>
         <p role="status">
           {quizLength === undefined ? "No questions are published for this topic and level yet." :
-            `${levelLabel} · ${modeLabel} · ${quizLength} questions · ${timeLimit === null ? "Untimed" : `Timed (${timeLimit}s per answer)`}`}
+            `${levelLabel} · ${modeLabel} · ${quizLength} questions · ${timeLimit === null ? "Untimed" : `Timed (${timeLimit}s per answer)${mode === "ai-practice" ? "" : " · Double time for tables and multi-step questions"}`}`}
         </p>
       </div>
     </div>
@@ -412,7 +415,7 @@ function LevelWorkspace({
   const modeLabel = quizModes.find((mode) => mode.id === (progress.sessionId ? progress.mode : setupMode))!.label;
   const level = levels.find((item) => item.id === progress.level)!;
   const [view, setView] = useState<View>("learn");
-  const [selected, setSelected] = useState<string | null>(null);
+  const [draft, setDraft] = useState<{seed: string; value: string | null} | null>(null);
   const [query, setQuery] = useState("");
   const [helpOpen, setHelpOpen] = useState(false);
   const [restartOpen, setRestartOpen] = useState(false);
@@ -433,6 +436,12 @@ function LevelWorkspace({
   const counter = `Question ${String(progress.cursor + 1).padStart(2, "0")} / ${questions.length}`;
   const motionButton = <MotionButton paused={paused} toggleMotion={toggleMotion} />;
   const question = questions[progress.cursor];
+  const seed = progress.sessionId + ":" + question?.id;
+  const selected = draft?.seed === seed ? draft.value : null;
+  const canCheck = selected !== null && validResponse(question, Number(selected));
+  function setSelected(value: string | null) {
+    setDraft(value === null ? null : { seed, value });
+  }
   const recorded = progress.answers[progress.cursor] ?? null;
   const submitted = recorded !== null;
   const answer = submitted ? String(recorded) : selected;
@@ -495,7 +504,7 @@ function LevelWorkspace({
     });
   }
   function checkAnswer() {
-    if (selected === null || submitted) return;
+    if (!canCheck || submitted) return;
     const answers = [...progress.answers];
     answers[progress.cursor] =
       progress.deadline !== null && Date.now() >= progress.deadline
@@ -812,7 +821,7 @@ function LevelWorkspace({
                             <QuestionCountdown
                               key={progress.deadline}
                               deadline={progress.deadline}
-                              limit={progress.timeLimit}
+                              limit={progress.timeLimit * extraTime(question)}
                             />
                           )}
                         <Badge variant="outline" className="topic-badge">
@@ -830,13 +839,17 @@ function LevelWorkspace({
                         <h3 key={question.id} ref={questionHeading} tabIndex={-1}>
                           {question.prompt}
                         </h3>
+                        <QuestionDetails item={question} />
                         <div className="question-guidance">
-                          <p className="question-hint">Choose one answer.</p>
+                          <p className="question-hint">{instruction(question)}</p>
                           {question.hint && !submitted && (
                             <QuestionHint key={question.id} text={question.hint} />
                           )}
                         </div>
-                        <RadioGroup
+                        {isCompound(question.interaction) ? (
+                          <CompoundInput item={question} seed={seed} value={answer} change={setSelected}
+                            solution={submitted ? question.correct : undefined} />
+                        ) : <RadioGroup
                           aria-label={question.prompt}
                           value={answer ?? ""}
                           onValueChange={(value) =>
@@ -845,7 +858,7 @@ function LevelWorkspace({
                           disabled={submitted}
                           className="answer-options"
                         >
-                          {question.options.map((option, index) => (
+                          {displayOrder(question, seed).map((index, position) => (
                             <label
                               key={`${question.id}-${index}`}
                               className={cn(
@@ -862,9 +875,9 @@ function LevelWorkspace({
                               )}
                             >
                               <span className="answer-letter" aria-hidden="true">
-                                {String.fromCharCode(65 + index)}
+                                {String.fromCharCode(65 + position)}
                               </span>
-                              <span className="answer-text">{option}</span>
+                              <span className="answer-text">{question.options[index]}</span>
                               {submitted && index === question.correct ? (
                                 <>
                                   <span className="sr-only">Correct answer</span>
@@ -886,12 +899,12 @@ function LevelWorkspace({
                               ) : (
                                 <RadioGroupItem
                                   value={String(index)}
-                                  aria-label={option}
+                                  aria-label={question.options[index]}
                                 />
                               )}
                             </label>
                           ))}
-                        </RadioGroup>
+                        </RadioGroup>}
                         {submitted && (
                           <div
                             className={cn(
@@ -911,9 +924,9 @@ function LevelWorkspace({
                               <strong ref={answerFeedback} tabIndex={-1}>
                                 {isCorrect
                                   ? "That’s right. A strong start!"
-                                  : `${timedOut ? "Time’s up. " : ""}Correct answer: ${question.options[question.correct]}`}
+                                  : `${timedOut ? "Time’s up. " : ""}Correct answer: ${answerText(question, question.correct)}`}
                               </strong>
-                              {(!isCorrect || !question.learnMore) && (
+                              {(!isCorrect || !question.learnMore || question.interaction) && (
                                 <p>{question.explanation}</p>
                               )}
                               {question.learnMore && (
@@ -955,7 +968,7 @@ function LevelWorkspace({
                             </Button>
                           ) : (
                             <Button
-                              disabled={selected === null}
+                              disabled={!canCheck}
                               onClick={checkAnswer}
                               className="primary-action"
                             >
@@ -1154,18 +1167,19 @@ function LevelWorkspace({
                           </AccordionTrigger>
                           <AccordionContent>
                             <div className="review-answer">
+                              <QuestionDetails item={item} />
                               <p>
                                 Your answer:{" "}
                                 <strong>
                                   {progress.answers[index] === TIMED_OUT
                                     ? "Time ran out"
-                                    : item.options[progress.answers[index]!]}
+                                    : answerText(item, progress.answers[index]!)}
                                 </strong>
                               </p>
                               {progress.answers[index] !== item.correct && (
                                 <p>
                                   Correct answer:{" "}
-                                  <strong>{item.options[item.correct]}</strong>
+                                  <strong>{answerText(item, item.correct)}</strong>
                                 </p>
                               )}
                               <p>{item.explanation}</p>

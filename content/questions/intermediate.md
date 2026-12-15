@@ -67,58 +67,61 @@ Read both guides as if you needed to follow their advice today. Check whether th
 - Status: published
 - Topic: SEO · Content
 - Source: [Google: Helpful, reliable content](https://developers.google.com/search/docs/fundamentals/creating-helpful-content)
+- Format: match
+- Labels: Survey | Performance test | Changelog
+- Key: 3 1 2
 
 ### Question
 
-What makes a product review easier for readers and AI tools to verify?
+Match each source to what it can show.
 
 ### Hint
 
-If you wanted to repeat the reviewer’s test, would a star rating tell you enough?
+What does each source record?
 
 ### Answers
 
-- [ ] List the product’s main features.
-- [ ] Summarize what other reviewers say.
-- [x] Say how you tested it, what you found, and what you didn’t test.
-- [ ] Give the product an overall score.
+- [ ] How well it performs
+- [ ] What changed
+- [ ] What people think
 
 ### Explanation
 
-A test is easier to trust when readers can see what you did and what you found.
+Surveys capture opinions. Tests measure performance. Changelogs list updates.
 
 ### Want to learn more
 
-Describe the tasks, tools, and conditions you used in the test. Report the results for each task, including any failures. Explain who the results apply to and what you left untested. That gives readers enough detail to decide whether your experience transfers to their situation.
+Use a test to support a speed claim. Use a survey to explain how fast a product feels to customers.
 
 ## intermediate-refresh
 
 - Status: published
 - Topic: SEO · Content
 - Source: [Google: Helpful, reliable content](https://developers.google.com/search/docs/fundamentals/creating-helpful-content)
+- Format: order
+- Key: 2 3 1
 
 ### Question
 
-AI answers cite a buying guide that still shows last year's prices. What should you update?
+Put the steps for correcting a price in order.
 
 ### Hint
 
-Your “best headphones under $100” now cost $120. Is that still a good pick for someone with $100?
+Which fact do you need before editing?
 
 ### Answers
 
-- [ ] Change only the year in the title
-- [ ] Remove prices but keep price-based rankings
-- [ ] Add an introduction without checking products
-- [x] Check prices and availability, then update the advice and review date
+- [ ] Verify the published page.
+- [ ] Check the current price.
+- [ ] Edit the guide.
 
 ### Explanation
 
-Update the facts and any advice based on them. A new date alone does not make an article current.
+Confirm the price, edit the guide, then check the live page.
 
 ### Want to learn more
 
-Verify prices and availability using current product information. Update any recommendations or comparisons that depend on those figures. Put the relevant plan, currency, and date alongside the price. Check that tables and summary boxes reflect the same update.
+Check the plan name, currency and billing period too. Make sure the updated price appears everywhere in the guide.
 
 ## intermediate-audience-split
 
@@ -183,29 +186,30 @@ Find the original survey and read its method and results. Check who answered, ho
 - Status: published
 - Topic: SEO · Content
 - Source: [Google: Helpful, reliable content](https://developers.google.com/search/docs/fundamentals/creating-helpful-content)
+- Format: multiple
 
 ### Question
 
-Which case study would best help someone improve AI visibility?
+Which two details make a case study useful?
 
 ### Hint
 
-Look for a case you could learn from even if the result was smaller than the headline suggests.
+What could another team learn from the test?
 
 ### Answers
 
-- [ ] One showing only a large percentage increase
-- [ ] One with a client quote but no data
-- [x] One showing the change, before-and-after results, and limits
-- [ ] One showing only the best day
+- [x] What changed
+- [ ] The report design
+- [ ] The publishing platform
+- [x] The result
 
 ### Explanation
 
-Readers need to know what changed and how it was measured to judge whether the result applies to them.
+Show what the team changed and what happened afterward.
 
 ### Want to learn more
 
-Describe the change precisely enough that a reader could try it. Show the before and after counts using the same metric and comparable prompts. Report any platform updates or other changes that occurred during the test. Explain which parts of the result are specific to the site or sample.
+A good case study explains what the team tried, what they measured and what remains unclear.
 
 ## intermediate-sales-claim
 
@@ -589,29 +593,28 @@ Record each claim alongside its source, date, and scope. Note the relevant page 
 - Status: published
 - Topic: SEO · Technical
 - Source: [Google: noindex](https://developers.google.com/search/docs/crawling-indexing/block-indexing)
+- Format: boolean
 
 ### Question
 
-A draft uses noindex, but robots.txt blocks Google from crawling it. What can go wrong?
+Google must crawl a page to read its noindex tag.
 
 ### Hint
 
-Imagine hanging a note inside a locked room. Can someone read it if they cannot enter?
+Where is the tag stored?
 
 ### Answers
 
-- [x] Google may not see the noindex instruction
-- [ ] The crawl block makes noindex stronger
-- [ ] A sitemap overrides both instructions
-- [ ] The page is guaranteed to disappear at once
+- [x] True
+- [ ] False
 
 ### Explanation
 
-Google must read a page to see noindex. Use a login to protect private information.
+Google must fetch the page to read its noindex tag.
 
 ### Want to learn more
 
-Google needs to request the page to see its noindex directive. A robots.txt block can prevent that request. Allow crawling while Google needs to process noindex for a public draft. Use authentication when access itself needs to be restricted.
+If robots.txt blocks crawling, Google may never see the tag. For private material, use access controls.
 
 ## intermediate-canonical-mismatch
 
@@ -705,25 +708,26 @@ Google requires a page to be eligible for a search snippet before it can appear 
 - Status: published
 - Topic: SEO · Technical
 - Source: [Google: Sitemaps](https://developers.google.com/search/docs/crawling-indexing/sitemaps/overview)
+- Context: All three URLs show the same product. /shoes is the canonical URL.
 
 ### Question
 
-One page has several URLs with different tracking codes. Which URL belongs in the sitemap?
+Which URL should you include in your sitemap?
 
 ### Hint
 
-Strip off the campaign label. Which address still opens the same page for everyone?
+Which URL should appear in search results?
 
 ### Answers
 
-- [x] The main URL without tracking codes.
-- [ ] Every URL with a tracking code.
-- [ ] The URL that received the most clicks.
-- [ ] The URL from the latest campaign.
+- [x] /shoes
+- [ ] /shoes?source=email
+- [ ] /shoes?source=ads
+- [ ] All three URLs
 
 ### Explanation
 
-A sitemap should support your preferred URLs rather than promote many copies of the same page.
+Include the preferred URL in your sitemap. Tracking parameters can create unnecessary duplicates.
 
 ### Want to learn more
 
@@ -821,25 +825,27 @@ Google primarily uses the mobile version of a page for indexing. If the findings
 - Status: published
 - Topic: SEO · Technical
 - Source: [Google: URL Inspection](https://support.google.com/webmasters/answer/9012289)
+- Format: match
+- Labels: Live test | Indexed version | Google-selected canonical
+- Key: 3 1 2
 
 ### Question
 
-Google’s URL Inspection tool shows your update in the live test and an older page in the indexed view. Why?
+Match each Search Console result to its meaning.
 
 ### Hint
 
-Think of looking out the window now versus looking at a photo taken yesterday.
+Think about when Google collected the information.
 
 ### Answers
 
-- [x] The live test checks the page now. The indexed view shows what Google stored earlier.
-- [ ] The live test already replaced the indexed page.
-- [ ] Google keeps the original version whenever a page changes.
-- [ ] The indexed view copies the version you submitted in your sitemap.
+- [ ] Google’s stored version
+- [ ] Google’s preferred URL
+- [ ] The page as it is now
 
 ### Explanation
 
-The indexed view shows what Google previously stored. The live test checks the page now.
+The live test checks the current page. The indexed version reflects Google’s stored information. The selected canonical identifies Google’s preferred URL.
 
 ### Want to learn more
 
@@ -1169,29 +1175,30 @@ Start with the exact URL and check its status, access rules, and indexing direct
 - Status: published
 - Topic: AEO
 - Source: [Google: Generative AI search guidance](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide)
+- Format: order
+- Key: 2 3 1
 
 ### Question
 
-What should a guide include so readers can calculate a brand’s mention rate?
+Put these parts of a guide to brand mentions in order.
 
 ### Hint
 
-Could two people use the guide on the same ten answers and get the same result?
+Start with the term a reader needs to understand.
 
 ### Answers
 
-- [x] What counts as a mention, the formula, and a worked example.
-- [ ] The number of mentions and a chart of past results.
-- [ ] The final percentage and its change from last month.
-- [ ] A list of brands and the questions used to test them.
+- [ ] Explain the limits of the example.
+- [ ] Define a brand mention.
+- [ ] Show an example.
 
 ### Explanation
 
-Define what counts as a mention. Then show how to divide the number of answers that mention the brand by the total number of answers tested.
+Define the term, show it in use, then explain what the example cannot tell you.
 
 ### Want to learn more
 
-Define a mention as one qualifying brand appearance per answer for this calculation. If 18 of 60 valid answers mention the brand, divide 18 by 60 to get 30%. State how you handle repeated mentions within an answer. Explain whether failed tests are outside the denominator.
+An AI answer can name a product without recommending it. Showing the actual sentence helps readers see the difference.
 
 ## intermediate-table-context
 
@@ -1256,25 +1263,27 @@ Replace vague pronouns with the names of the product and feature. Say which resu
 - Status: published
 - Topic: AEO
 - Source: [Google: Generative AI search guidance](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide)
+- Format: multiple
+- Context: The product costs $12 per user each month.
 
 ### Question
 
-An AI answer mistakes a monthly per-user price for the yearly price for a whole company. How should you write the price?
+A pricing page says “$12.” What information is missing?
 
 ### Hint
 
-Could a buyer use your price line to calculate the bill for two people over two months?
+How often is the customer charged, and for what?
 
 ### Answers
 
-- [ ] “The plan starts at $12.”
-- [ ] “The Pro plan costs US$12.”
-- [ ] “Pricing starts at US$12 per month.”
-- [x] “The Pro plan costs US$12 per user per month.”
+- [x] The billing period
+- [ ] The launch date
+- [x] The pricing unit
+- [ ] The payment method
 
 ### Explanation
 
-Keep price details beside the amount. A short quote should still explain what the customer pays for.
+Write “$12 per user per month.” This makes the price clear even when quoted separately.
 
 ### Want to learn more
 
@@ -1314,29 +1323,28 @@ Start with the job the buyer needs the tool to do. Compare the features that mat
 - Status: published
 - Topic: AEO
 - Source: [Google: Generative AI search guidance](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide)
+- Format: boolean
 
 ### Question
 
-A team copies one FAQ onto every GEO landing page. What would be better?
+One shared FAQ covers every page’s specific questions.
 
 ### Hint
 
-Think of a visitor on the pricing page and another on the setup page. What is each likely to ask?
+Compare what buyers ask about two different products.
 
 ### Answers
 
-- [ ] Add more copies of the FAQ
-- [x] Answer the real questions for each page
-- [ ] Hide duplicates from people but show crawlers
-- [ ] Replace unique information with the shared FAQ
+- [ ] True
+- [x] False
 
 ### Explanation
 
-FAQs help when they answer relevant questions. Repeated filler does not make a page more useful.
+Different pages can raise different questions.
 
 ### Want to learn more
 
-Collect the questions people actually ask when using each page. Keep answers that help readers decide or complete the task at hand. Move broad questions to a shared guide if that is where readers will benefit from them. Check that each FAQ contributes information specific to the page.
+Reuse answers when the same rules apply. Add page-specific details where readers need them.
 
 ## intermediate-qualified-answer
 
@@ -1430,29 +1438,31 @@ Decide which failures qualify for a retry and how many attempts you will make. R
 - Status: published
 - Topic: AEO
 - Source: [Google: Generative AI search guidance](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide)
+- Format: match
+- Labels: Current price | Product feature | Release date
+- Key: 3 1 2
 
 ### Question
 
-Where should you put a source for the main statistic in an AEO answer?
+Match each claim to the best source.
 
 ### Hint
 
-If someone copies the statistic into a note, how easy would it be to take its source along?
+What is each page designed to explain?
 
 ### Answers
 
-- [ ] Only on an unrelated resources page
-- [x] Near the claim so the connection is clear
-- [ ] Nowhere if the wording is confident
-- [ ] In hidden text
+- [ ] Product guide
+- [ ] Launch announcement
+- [ ] Pricing page
 
 ### Explanation
 
-Readers should be able to tell which source supports each important claim.
+Check the price on the pricing page, the feature in the guide and the date in the launch announcement.
 
 ### Want to learn more
 
-Place the link in the sentence with the statistic or immediately after it. Name the original study so readers know where the figure came from. Include its date and sample when those details affect interpretation. If a paragraph has several claims, make clear which source supports each one.
+Link directly to the evidence beside the claim. Check that the source covers the same product version.
 
 ## intermediate-conflicting-answers
 
@@ -1545,30 +1555,29 @@ List the accounts, data, and tools the reader needs before starting. Specify the
 
 - Status: published
 - Topic: AEO
-- Source: [Google: Generative AI search guidance](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide)
+- Source: [NIST: Design of experiments](https://www.itl.nist.gov/div898/handbook/pri/section1/pri11.htm)
+- Format: boolean
 
 ### Question
 
-An AI visibility metric ranged from 10% to 40% across tests. How should you summarize it?
+A test report should include weaker results too.
 
 ### Hint
 
-If you wrote only “40%,” what would a reader miss about the runs that gave 10%?
+Could a reader tell how the other tests went?
 
 ### Answers
 
-- [ ] Report 40% as the typical result.
-- [x] Show the range and say which tests produced higher or lower results.
-- [ ] Report 25% as the average without calculating it.
-- [ ] Report the most recent result as the full picture.
+- [x] True
+- [ ] False
 
 ### Explanation
 
-A short summary should keep important differences between results, not show only the best one.
+One strong result can hide weaker results.
 
 ### Want to learn more
 
-Report the low and high results using the same units. Say whether the difference was across prompts, platforms, or dates. Include counts where small groups could make the range unstable. Readers can then see where the higher and lower results occurred.
+Show the range of results and what changed between tests. Include unexpected outcomes too.
 
 ## intermediate-counterexample
 
@@ -1865,25 +1874,24 @@ Identify the profiles that carry the conflicting facts. Use a current record to 
 - Status: published
 - Topic: GEO
 - Source: [Google: Generative AI search guidance](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide)
+- Format: boolean
 
 ### Question
 
-An AI answer cites your article and recommends a competitor’s product. What does the citation tell you?
+An AI answer cites your article. This means it recommends your product.
 
 ### Hint
 
-Who supplied the information? Whose product got the recommendation?
+A source and a recommendation serve different purposes.
 
 ### Answers
 
-- [x] The answer listed your article as a source.
-- [ ] The answer recommended your product too.
-- [ ] The answer ranked your product above the competitor’s.
-- [ ] A reader clicked through to your article.
+- [ ] True
+- [x] False
 
 ### Explanation
 
-Being cited as a source is different from having your product recommended.
+An AI tool can use your article as a source while recommending another product.
 
 ### Want to learn more
 
@@ -2184,29 +2192,28 @@ Explain the product in terms of the task it helps people accomplish. Identify th
 - Status: published
 - Topic: GEO
 - Source: [Google: Generative AI search guidance](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide)
+- Format: boolean
 
 ### Question
 
-A log confirms that a bot fetched your page. Does that prove AI will cite it?
+A crawler visit proves an AI cited your page.
 
 ### Hint
 
-A delivery receipt says a report arrived. Does it show someone quoted it in their final answer?
+What can a server log show?
 
 ### Answers
 
-- [ ] Every fetch must lead to a citation
-- [ ] A positive recommendation must be hidden
-- [ ] A customer completed a purchase
-- [x] No; a fetch confirms access, not a future citation
+- [ ] True
+- [x] False
 
 ### Explanation
 
-Access is one step. It does not prove indexing, source selection, a citation, or a sale.
+A visit shows that the crawler requested the page. A citation appears in the answer.
 
 ### Want to learn more
 
-A verified request in a server log shows that a crawler fetched a URL. Check the response to learn what the request received. Use indexing or retrieval checks where the platform provides them. The [technical SEO checklist](https://klarapelhe.rs/en/technical-seo-for-ai-search) explains how access fits into the path toward citation.
+Save the answer and its source links when you need evidence of a citation. A crawl log alone cannot tell you which sources were shown.
 
 ## intermediate-reputation
 
@@ -2328,30 +2335,30 @@ Choose one change, such as adding the study method beside its findings. Define t
 
 - Status: published
 - Topic: AI visibility
-- Source: [NIST: Confidence intervals for proportions](https://www.itl.nist.gov/div898/handbook/prc/section2/prc241.htm)
+- Source: [Ahrefs: Brand Radar](https://ahrefs.com/brand-radar)
 
 ### Question
 
-Your brand is mentioned in 45 of 150 AI answers. What percentage of those answers mention it?
+Which tool helps you check whether AI mentions your brand?
 
 ### Hint
 
-Divide both 45 and 150 by 15. What fraction of ten answers is that?
+Which tool checks the text of AI answers?
 
 ### Answers
 
-- [x] 30%
-- [ ] 45%
-- [ ] 15%
-- [ ] 3%
+- [ ] Google keyword rank tracker
+- [x] AI visibility tracker
+- [ ] Website speed tester
+- [ ] Broken link checker
 
 ### Explanation
 
-Divide 45 by 150 to get 0.30, or 30%. This rate describes the tested answers, not all AI answers.
+An AI visibility tracker looks for brand names in AI answers.
 
 ### Want to learn more
 
-Count the 45 valid answers that name the brand. Divide that count by the 150 answers checked. The result is 30% for this sample. Report the count and total together so someone can reproduce the calculation.
+Check which prompts, countries and AI services the tracker covers. Open a few saved answers to verify the matches.
 
 ## intermediate-citation-domain
 
@@ -2386,30 +2393,29 @@ The unit here is an answer that contains at least one qualifying link. Once an a
 
 - Status: published
 - Topic: AI visibility
-- Source: [NIST: Confidence intervals for proportions](https://www.itl.nist.gov/div898/handbook/prc/section2/prc241.htm)
+- Source: [Ahrefs: Brand Radar](https://ahrefs.com/brand-radar)
+- Format: boolean
 
 ### Question
 
-Across all brands you track, AI mentions them 80 times. Your brand gets 20 of those mentions. What share is yours?
+One AI answer can mention two brands.
 
 ### Hint
 
-How many groups of 20 fit into the 80 total mentions?
+Check each brand separately.
 
 ### Answers
 
-- [ ] 20%
-- [ ] 80%
-- [x] 25%
-- [ ] 40%
+- [x] True
+- [ ] False
 
 ### Explanation
 
-Your brand received 20 of 80 mentions. Divide 20 by 80 to get 25%.
+One answer can name several brands. Each can count as a mention.
 
 ### Want to learn more
 
-Add up the 80 mentions of all tracked brands for the denominator. Divide your brand’s 20 mentions by that total. The result is 25% of the tracked mentions. Name the tracked brands and counting rule so later comparisons use the same basis.
+For a comparison, check the same answers for every brand. Use the same rules for spelling variations and product names.
 
 ## intermediate-repeat-design
 
@@ -2473,59 +2479,65 @@ A branded prompt supplies the name to the system. An unbranded prompt can show w
 
 - Status: published
 - Topic: AI visibility
-- Source: [NIST: Confidence intervals for proportions](https://www.itl.nist.gov/div898/handbook/prc/section2/prc241.htm)
+- Source: [NIST: Design of experiments](https://www.itl.nist.gov/div898/handbook/pri/section1/pri11.htm)
+- Format: boolean
 
 ### Question
 
-You run 100 tests. Of the 80 that return an answer, 24 mention your brand. What should you report?
+A timeout should be recorded separately from answers without a mention.
 
 ### Hint
 
-Use 80 as the starting group for mentions. For failures, start with all 100 attempts.
+Did the tool return an answer?
 
 ### Answers
 
-- [ ] A 24% mention rate among returned answers and a 20% failure rate.
-- [x] A 30% mention rate among returned answers and a 20% failure rate.
-- [ ] A 30% mention rate among returned answers and an 80% failure rate.
-- [ ] An 80% mention rate among returned answers and a 24% failure rate.
+- [x] True
+- [ ] False
 
 ### Explanation
 
-24 divided by 80 is 30%. Report the failed tests separately so readers know how the rate was calculated.
+A timeout means no answer was available to check.
 
 ### Want to learn more
 
-Use the 80 returned answers as the denominator for the mention rate. The 24 mentions give a rate of 30% among those answers. Use all 100 attempts as the denominator for the failure rate, which is 20%. Reporting both figures exposes how much of the planned test was observed.
+Record failed tests separately. Otherwise a service outage could look like a drop in brand visibility.
 
 ## intermediate-aggregation
 
 - Status: published
 - Topic: AI visibility
-- Source: [NIST: Design of experiments](https://www.itl.nist.gov/div898/handbook/pri/section1/pri11.htm)
+- Source: [Ahrefs: Brand Radar](https://ahrefs.com/brand-radar)
+- Format: data
 
 ### Question
 
-Your brand appears in 60% of tested answers in the US and 10% in France. What should the report show?
+Where was the brand mentioned more often?
+
+### Table
+
+Country | Answers checked | Mentions
+France | 20 | 12
+Spain | 20 | 7
 
 ### Hint
 
-Imagine one country supplied ten answers and the other supplied a thousand. What would a combined rate hide?
+Look at the mentions column.
 
 ### Answers
 
-- [ ] A single average for both countries.
-- [ ] The US rate because it is higher.
-- [x] Each country’s rate and the number of answers tested there.
-- [ ] The two rates with no country labels or sample sizes.
+- [ ] Spain
+- [x] France
+- [ ] Both equally
+- [ ] Neither country
 
 ### Explanation
 
-An overall number can hide major country differences. Show the groups and how many answers each contains.
+France had 12 mentions. Spain had seven.
 
 ### Want to learn more
 
-Show the count and denominator for the US and France alongside their rates. The results may come from very different sample sizes. If you report a combined rate, explain the weighting behind it. Readers can then see whether a larger group drives the total.
+Both countries had the same number of answers checked. Keep the prompts and testing dates comparable too.
 
 ## intermediate-referral-gap
 
@@ -2560,30 +2572,32 @@ People can see your brand in an answer and continue without visiting the website
 
 - Status: published
 - Topic: AI visibility
-- Source: [NIST: Confidence intervals for proportions](https://www.itl.nist.gov/div898/handbook/prc/section2/prc241.htm)
+- Source: [Google Analytics: Key events](https://support.google.com/analytics/answer/9267568)
+- Format: multiple
+- Context: A shop tracks sales and enquiries.
 
 ### Question
 
-You track 300 visits from AI answers. Fifteen become qualified leads. What percentage became leads?
+Which two actions could count as conversions?
 
 ### Hint
 
-Ten percent of 300 is 30. Fifteen leads is what fraction of that?
+What actions meet the shop’s goals?
 
 ### Answers
 
-- [x] 5%
-- [ ] 15%
-- [ ] 20%
-- [ ] 0.5%
+- [x] Completing a purchase
+- [ ] Loading a page
+- [x] Submitting an enquiry
+- [ ] Viewing a heading
 
 ### Explanation
 
-15 divided by 300 is 5%. The result applies to the visits you could track.
+Purchases and enquiries are the two business goals in this example.
 
 ### Want to learn more
 
-Divide 15 qualified leads by 300 tracked visits. The result is 5% of those visits. Use the same definition of a qualified lead throughout the reporting period. Label the result as a conversion rate for the tracked traffic.
+A conversion depends on the goal. For a shop, a page view can help explain the customer journey even when the goal is a sale.
 
 ## intermediate-confounder
 
@@ -2793,58 +2807,59 @@ Save the response text, source links, prompt, and run conditions together. That 
 - Status: published
 - Topic: AI visibility
 - Source: [NIST: Confidence intervals for proportions](https://www.itl.nist.gov/div898/handbook/prc/section2/prc241.htm)
+- Format: match
+- Labels: More source links | More brand names | More visits
+- Key: 3 1 2
 
 ### Question
 
-Your AI citation rate goes from 20% to 30%. How many percentage points did it rise?
+What changed between the two reports?
 
 ### Hint
 
-Picture the two marks on a scale from 0 to 100. How far apart are 20 and 30?
+Separate the AI answer from activity on the website.
 
 ### Answers
 
-- [x] 10 percentage points
-- [ ] 20 percentage points
-- [ ] 30 percentage points
-- [ ] 50 percentage points
+- [ ] Mentions
+- [ ] Traffic
+- [ ] Citations
 
 ### Explanation
 
-Subtract 20 from 30 to get 10 percentage points. Relative growth is different: 10 divided by 20 equals 50%.
+Links are citations. Brand names are mentions. Visits are traffic.
 
 ### Want to learn more
 
-Subtract 20% from 30% to get a rise of 10 percentage points. The two values are rates measured on a percentage scale. Relative to the starting rate, the increase is 50%. Name which calculation you are reporting so readers can interpret it correctly.
+An answer may name the brand and link to the site. A visit happens only if someone follows through to the website.
 
 ## intermediate-small-n
 
 - Status: published
 - Topic: AI visibility
-- Source: [NIST: Confidence intervals for proportions](https://www.itl.nist.gov/div898/handbook/prc/section2/prc241.htm)
+- Source: [NIST: Design of experiments](https://www.itl.nist.gov/div898/handbook/pri/section1/pri11.htm)
+- Format: boolean
 
 ### Question
 
-Two of four AI answers cite your brand. What should you report with the 50% citation rate?
+Four AI answers represent every customer’s needs.
 
 ### Hint
 
-If one more answer had included a citation, how much would that small sample’s percentage change?
+How many different needs might customers have?
 
 ### Answers
 
-- [ ] The 50% rate applies to every market.
-- [x] The rate comes from just four tested answers.
-- [ ] The next four answers will also have two citations.
-- [ ] The sample is large enough to predict the long-term rate.
+- [ ] True
+- [x] False
 
 ### Explanation
 
-A small sample can vary a lot. Show the count and avoid treating it as a precise market-wide result.
+Four answers can miss important customer needs.
 
 ### Want to learn more
 
-Report the result as two citations in four answers. Changing the outcome of just one answer would move the rate by 25 percentage points. Use the observation to decide what to test next. A larger and well-chosen sample can give a more stable estimate.
+Use real customer questions from several stages of the buying process. Describe which groups you tested.
 
 ## intermediate-control
 
@@ -3712,22 +3727,22 @@ Boxes visible in both photos can appear twice in a combined count. Matching thos
 
 ### Question
 
-A chart model reads 20% as 20 people. Which part of the chart did it miss?
+A model reads dollars as people. What did it miss?
 
 ### Hint
 
-Look next to the scale. What tells you whether a bar measures people, percent, or dollars?
+What do the numbers measure?
 
 ### Answers
 
-- [ ] The chart's date
-- [ ] The page number
-- [x] The axis unit
-- [ ] The bar color
+- [ ] The chart title
+- [ ] The timeline
+- [x] The unit
+- [ ] The data source
 
 ### Explanation
 
-The percent sign means the value is a share of a group. A headcount also requires the group's size.
+The unit tells you whether the numbers describe money, people or something else.
 
 ## intermediate-ai-i034
 

@@ -9,29 +9,30 @@ Mark exactly one answer with `[x]`. See [the editing guide](README.md) for examp
 - Status: published
 - Topic: SEO · Content
 - Source: [Google: Helpful, reliable content](https://developers.google.com/search/docs/fundamentals/creating-helpful-content)
+- Format: multiple
 
 ### Question
 
-Two reliable studies disagree about AI search. What should you compare first?
+Two studies disagree. Which two details should you compare first?
 
 ### Hint
 
-One study might count links and another might count names. Before comparing percentages, could both teams have observed the same event?
+Could the studies be answering different questions?
 
 ### Answers
 
-- [x] Their participants, dates, methods, and conclusions
-- [ ] Only which study reports the bigger result
-- [ ] Only which study is newer
-- [ ] Only the average of their conclusions
+- [x] Who took part
+- [ ] Which journal published it
+- [ ] How many pages it has
+- [x] What was measured
 
 ### Explanation
 
-The studies may ask different questions or use different methods. Check those differences before combining their findings.
+Different groups or measures can lead to different results.
 
 ### Want to learn more
 
-Check that both studies measured the same outcome. Compare the platforms, prompt samples, dates, and counting rules before comparing their conclusions. Results from different conditions can both be credible. If the designs still differ substantially, report each finding with its own scope.
+Check whether both studies measured the same outcome. A study of mentions and a study of links can reach different conclusions about the same brand.
 
 ## expert-evidence-moat
 
@@ -118,36 +119,37 @@ The methods show how the result was reached. The funding tells readers who had a
 
 ### Want to learn more
 
-Suppose a study reports a 30% gain. Check which questions it tested and whether it counted declines too. Find out whether the company chose the questions or controlled publication. Say who paid when you cite the result.
+Suppose a study reports a gain. Check which questions it tested and whether it counted declines too. Find out whether the company chose the questions or controlled publication. Say who paid when you cite the result.
 
 ## expert-source-drift
 
 - Status: published
 - Topic: SEO · Content
 - Source: [Google: Helpful, reliable content](https://developers.google.com/search/docs/fundamentals/creating-helpful-content)
+- Format: order
+- Key: 2 3 1
 
 ### Question
 
-A report you cite changes a key figure from 40% to 25%. What should you check?
+A source changes a key figure. Put the correction steps in order.
 
 ### Hint
 
-Find a sentence in your article that relied on 40%. Would you still write it after seeing 25%?
+Check the source before editing.
 
 ### Answers
 
-- [x] Your claims that use the figure and the report's new date and version
-- [ ] Whether the link still opens
-- [ ] Whether your article has its original publication date
-- [ ] Whether the report kept the same web address
+- [ ] Update the affected claims.
+- [ ] Verify the new figure.
+- [ ] Find claims using the old figure.
 
 ### Explanation
 
-An updated figure can change your conclusion even when the link stays the same.
+Verify the new figure, find where you used the old one, then correct those claims.
 
 ### Want to learn more
 
-Find every page that used the 40% figure. Check whether the new figure covers the same group and period. Update the claims the change affects. Cite the version and date you used.
+Check the source date and the group it covers. A new edition might measure something different.
 
 ## expert-testimonial-scope
 
@@ -211,30 +213,29 @@ Set a review standard that applies to every article. Verify whether each page se
 
 - Status: published
 - Topic: SEO · Content
-- Source: [Google: Helpful, reliable content](https://developers.google.com/search/docs/fundamentals/creating-helpful-content)
+- Source: [NIST: Design of experiments](https://www.itl.nist.gov/div898/handbook/pri/section1/pri11.htm)
+- Format: boolean
 
 ### Question
 
-Citations rose after a table update, but only edited pages were tracked. Which headline fits the evidence?
+When two trends move together, one must have caused the other.
 
 ### Hint
 
-Suppose unedited pages also gained citations that week. Did this test collect anything that would let you find out?
+Could a third change explain both trends?
 
 ### Answers
 
-- [ ] Evidence tables proved to cause a 40% increase
-- [ ] Every AI platform now requires evidence tables
-- [ ] The edit guarantees the same result for other sites
-- [x] Citations rose after the edit; the cause is unclear
+- [ ] True
+- [x] False
 
 ### Explanation
 
-The team saw more citations after the edit. A comparison group could help show whether the tables drove the increase.
+Two trends can move together for different reasons.
 
 ### Want to learn more
 
-The before-and-after pattern establishes when citations changed. Other events during the same period could also explain the increase. Report the observed gain and describe how the pages were selected and measured. A stronger design would track comparable unchanged pages during the same period.
+For example, a product launch could raise both searches and sales. The timing alone cannot tell you how many sales came from search.
 
 ## expert-topic-architecture
 
@@ -408,7 +409,7 @@ Publish results that are approved for public use. Store individual responses pri
 
 ### Want to learn more
 
-You might publish that 60% of 200 customers chose email support. Explain how you found those 200 customers. Check if details about very small groups could identify someone. Limit access to the raw responses.
+You might report that most customers in a survey chose email support. Explain how you found those customers. Check if details about very small groups could identify someone. Limit access to the raw responses.
 
 ## expert-taxonomy
 
@@ -849,30 +850,31 @@ Make the preferred report URL discoverable from related pages and menus. Point d
 
 - Status: published
 - Topic: SEO · Technical
-- Source: [Google: JavaScript SEO](https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics)
+- Source: [Google: URL Inspection](https://support.google.com/webmasters/answer/9012289)
+- Format: multiple
 
 ### Question
 
-You want Google to index a page, but the server sends noindex and JavaScript removes it later. What's the safest fix?
+Google can crawl your page but hasn’t indexed it. What could explain this?
 
 ### Hint
 
-Think about a crawler that acts on the first response. Where must the instruction be correct for that crawler?
+Can Google read a page and still leave it out?
 
 ### Answers
 
-- [ ] Rely on JavaScript to remove it later
-- [x] Remove the unwanted noindex from the server response
-- [ ] Add more canonical tags to outweigh it
-- [ ] Assume Google must run scripts before reading noindex
+- [x] A noindex tag
+- [x] Duplicate content
+- [ ] A missing meta description
+- [ ] A short URL
 
 ### Explanation
 
-Google may stop before running the script. Fix the initial response rather than relying on a later change.
+A noindex tag can exclude a page. Google may also choose another copy.
 
 ### Want to learn more
 
-Remove noindex from the initial response for pages intended to be indexed. Check both HTML and HTTP headers, since either can carry the directive. A crawler may act on the initial rule before client-side code runs. Retest the live URL and monitor the indexed view after recrawling.
+Check the indexing reason in URL Inspection. For a duplicate, compare your preferred URL with the one Google selected.
 
 ## expert-pdf-header
 
@@ -936,30 +938,31 @@ Google applies the more restrictive instruction when applicable preview rules co
 
 - Status: published
 - Topic: SEO · Technical
-- Source: [Google: URL Inspection](https://support.google.com/webmasters/answer/9012289)
+- Source: [Google: Debug traffic drops](https://developers.google.com/search/docs/monitor-debug/debugging-search-traffic-drops)
+- Format: multiple
 
 ### Question
 
-The live URL test shows your fix, but Google still has the old page in its index. What can you report?
+Your website suddenly disappears from Google. What should you check first?
 
 ### Hint
 
-Which view did you check today, and which view records a visit made before the fix?
+Could Google still include these pages in Search?
 
 ### Answers
 
-- [x] The live page is fixed; the indexed copy is still old
-- [ ] Every AI answer is already corrected
-- [ ] The live test guarantees immediate indexing
-- [ ] The old stored page proves the repair did not happen
+- [x] Indexing status
+- [ ] Brand colours
+- [x] Noindex tags
+- [ ] Social media activity
 
 ### Explanation
 
-The live test confirms the fix is visible now. Check the indexed version separately to see when Google picks it up.
+Check which pages are indexed and whether a noindex tag appeared.
 
 ### Want to learn more
 
-State that the live test shows the corrected content or directive. Record that the indexed view still reflects an older observation. Save the check dates so the two findings can be compared later. Confirm adoption after Google processes a fresh crawl.
+Inspect a few affected URLs in Search Console. If many pages changed at once, check shared templates and recent releases.
 
 ## expert-canonical-not-redaction
 
@@ -1227,29 +1230,31 @@ A June discount could lift sales while AI coverage also grows. Report how much e
 - Status: published
 - Topic: AEO
 - Source: [Google: Generative AI search guidance](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide)
+- Format: match
+- Labels: Definition | Method | Limits
+- Key: 3 1 2
 
 ### Question
 
-A page defines citation rate and explains how to judge a result. How should it organize this information?
+Match each report section to its purpose.
 
 ### Hint
 
-One reader asks “How do I calculate it?” and another asks “Is 60% good?” Would they look in the same place?
+Where would you look to repeat the test?
 
 ### Answers
 
-- [ ] Give one percentage as the answer to both
-- [ ] Remove uncertainty and give a universal verdict
-- [x] Separate the definition, calculation, and limits
-- [ ] Repeat the same definition twice
+- [ ] How the test ran
+- [ ] What is uncertain
+- [ ] What a term means
 
 ### Explanation
 
-Understanding a measure and judging the strength of a result are related but different tasks.
+The definition explains the term. The method describes the process. The limits explain what remains uncertain.
 
 ### Want to learn more
 
-Give readers a short definition of citation rate. Put the formula and a worked example in a calculation section. Use a separate reliability section for sample size, coverage, and counting rules. Clear headings let readers find the part they need for their task.
+For a citation report, define a citation, describe how you checked the links and explain which answers you did not test.
 
 ## expert-implied-universal
 
@@ -1284,59 +1289,61 @@ Suppose the tool checks Perplexity answers in Canada. Put that scope next to the
 
 - Status: published
 - Topic: AEO
-- Source: [Google: Generative AI search guidance](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide)
+- Source: [NIST: Design of experiments](https://www.itl.nist.gov/div898/handbook/pri/section1/pri11.htm)
+- Format: boolean
 
 ### Question
 
-In a study, your brand appeared 60% of the time on its best-scoring question. How should you report that?
+A single prompt’s best result represents the whole test.
 
 ### Hint
 
-Was 60% measured on every question, on an average question, or on a question selected for doing well?
+What happened on the other prompts?
 
 ### Answers
 
-- [x] The highest mention rate on a single question was 60%
-- [ ] Every question had a 60% mention rate
-- [ ] The average mention rate was 60%
-- [ ] The brand appeared in 60% of all AI conversations
+- [ ] True
+- [x] False
 
 ### Explanation
 
-The 60% figure describes one question. An average needs results from the others.
+One prompt can perform much better than the rest.
 
 ### Want to learn more
 
-Imagine three questions with rates of 10%, 20%, and 60%. The highest is 60%. If the questions have equal weight, the average is 30%. Say which number you are reporting.
+Label the best result clearly. Show the full set of results so readers can see whether the result was typical.
 
 ## expert-citation-chain
 
 - Status: published
 - Topic: AEO
 - Source: [Google: Generative AI search guidance](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide)
+- Format: order
+- Key: 3 4 1 2
+- Context: An AI answer cites an article. The article cites a blog. The blog cites a survey. Start with the AI answer.
 
 ### Question
 
-An AI answer cites an article that cites a blog that cites a survey. Where should you check the claim?
+Trace this claim back to its original source.
 
 ### Hint
 
-Follow the chain to the people who collected the responses. Then check if the wording changed on its way back.
+Follow each citation to its source.
 
 ### Answers
 
-- [ ] The article with the clearest chart
-- [x] The survey, then how the blog and article describe it
-- [ ] Whichever page was published last
-- [ ] The site with the most links
+- [ ] Blog
+- [ ] Original survey
+- [ ] AI answer
+- [ ] Article
 
 ### Explanation
 
-Follow the citations to the original research and see whether each article kept its meaning.
+Check the original research, then compare how each source described its findings.
 
 ### Want to learn more
 
-A survey might say 40% of small firms use a tool. A blog could shorten that to '40% of firms.' The survey tells you who actually took part. Keep 'small firms' in the claim.
+A survey might say most small firms use a tool. A blog could shorten that to 'most firms.' The survey tells you who actually took part. Keep 'small firms' in the claim.
 
 ## expert-negative-scope
 
@@ -1430,29 +1437,31 @@ Keep the outcome definition, test population, and sample size in the summary. De
 - Status: published
 - Topic: AEO
 - Source: [Google: Generative AI search guidance](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide)
+- Format: match
+- Labels: Clicks | Citations | Mentions
+- Key: 3 1 2
 
 ### Question
 
-A report puts '40%' and '18 links' in the same unlabeled column. How should you show those results?
+Match each report column to what it tracks.
 
 ### Hint
 
-If 40% means a share of answers, could you label that column “number of links” and still be right?
+What happens inside the AI answer, and what takes someone to the site?
 
 ### Answers
 
-- [ ] Combine them into one average
-- [x] Use separate columns and say what the 40% is a share of
-- [ ] Round both numbers to remove the difference
-- [ ] Show only the larger number
+- [ ] Sources listed
+- [ ] Brand names shown
+- [ ] Clicks through to the site
 
 ### Explanation
 
-A link count and a percentage count different things. Give each a clear label.
+Clicks track clicks on links. Citations identify sources. Mentions name brands.
 
 ### Want to learn more
 
-One column might say 'Source links' and show 18. Another might say 'Answers with a citation' and show 40% of 25 answers. Name what went into the percentage. Use [semantic table headers](https://klarapelhe.rs/en/semantic-html-for-ai-search) to keep each label tied to its numbers.
+Keep these measures in separate columns. A click can occur without a completed page load, so check visits separately in analytics.
 
 ## expert-temporal-answer
 
@@ -1894,29 +1903,28 @@ Start at the earliest stage you can verify, such as whether a crawler can access
 - Status: published
 - Topic: GEO
 - Source: [Google: AI features and your website](https://developers.google.com/search/docs/appearance/ai-features)
+- Format: boolean
 
 ### Question
 
-You use a Google rule to control text previews. Should you assume it works for other AI services?
+AI services can have different preview rules.
 
 ### Hint
 
-Who decides which rules a particular crawler reads and honors?
+Who defines each service’s rules?
 
 ### Answers
 
-- [ ] Yes, all AI services use Google Search
-- [x] No, check what each service supports
-- [ ] Yes, every service follows Google's preview rules
-- [ ] Yes, if you test it in Google first
+- [x] True
+- [ ] False
 
 ### Explanation
 
-Rules work within the services and features that support them.
+Each service decides which preview controls it supports.
 
 ### Want to learn more
 
-A preview rule may work in Google Search. For another service, look up its crawler and publisher settings. Test the rule in that service if possible. Record what you could verify.
+Check the documentation for the specific service. Verify the result there before applying the same change elsewhere.
 
 ## expert-feedback-loop
 
@@ -2213,29 +2221,31 @@ A solo invoicing app might appear in answers for large finance teams. Those team
 - Status: published
 - Topic: GEO
 - Source: [Google: Generative AI search guidance](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide)
+- Format: match
+- Labels: Crawler log | Citation | Referral visit
+- Key: 3 1 2
 
 ### Question
 
-A dashboard says a model trained on your website. Which evidence would actually support that?
+Match each record to what it shows.
 
 ### Hint
 
-A crawler visit and a citation can both happen without proving training. What record would connect the pages to that model’s training?
+Which record shows that someone reached the site?
 
 ### Answers
 
-- [x] A record showing that model used your pages in training
-- [ ] A screenshot of the dashboard's score
-- [ ] A count of links on your site
-- [ ] A bot name in the site logs
+- [ ] A source in an answer
+- [ ] A click through to the site
+- [ ] A crawler visit
 
 ### Explanation
 
-A training claim needs evidence that the content was used in training.
+A log records a request. A citation identifies a source. A referral records a visit from another site.
 
 ### Want to learn more
 
-A verified log can show that a crawler visited a page. A citation can show that an answer linked to it. Either can happen separately from training. Ask what evidence ties your content to training that model.
+Look at each record separately. A citation can appear without sending traffic. A crawler can visit without the page being cited.
 
 ## expert-governance
 
@@ -2329,29 +2339,36 @@ Keep basics such as pricing and product limits current. Make the supporting evid
 - Status: published
 - Topic: AI visibility
 - Source: [NIST: Confidence intervals for proportions](https://www.itl.nist.gov/div898/handbook/prc/section2/prc241.htm)
+- Format: data
 
 ### Question
 
-One well-run audit finds a 50% mention rate in 10 answers. Another finds 50% in 1,000 comparable answers. What's usually different?
+Which test gives a steadier estimate of brand visibility?
+
+### Table
+
+Test | Randomly sampled answers
+A | 10
+B | 1,000
 
 ### Hint
 
-Change one answer from a miss to a mention in each audit. Which percentage moves more?
+Both tests sample the same audience in the same way.
 
 ### Answers
 
-- [x] The larger audit gives a more precise estimate
-- [ ] The observed mention rate is higher in the larger audit
-- [ ] The smaller audit is automatically less biased
-- [ ] The larger audit proves what caused the mentions
+- [ ] Test A
+- [x] Test B
+- [ ] Both equally
+- [ ] Neither test
 
 ### Explanation
 
-A well-sampled larger audit usually has less uncertainty from chance.
+Test B uses a larger sample, so a few unusual answers have less influence.
 
 ### Want to learn more
 
-One extra mention changes the rate by 10 percentage points in 10 answers. In 1,000 answers it changes the rate by 0.1 points. The larger sample usually gives a tighter estimate. Check that it represents the questions you care about and that its runs are independent.
+A larger sample reduces random variation. It cannot fix a sample that leaves out an important customer group.
 
 ## expert-pseudoreplication
 
@@ -2361,22 +2378,22 @@ One extra mention changes the rate by 10 percentage points in 10 answers. In 1,0
 
 ### Question
 
-You ask the same five AI questions 100 times each. How many different questions did you test?
+You test five prompts 100 times each. How can you cover more topics?
 
 ### Hint
 
-Cross out every repeat on your list of prompts. How many original wordings are left?
+Consider the difference between variety and repetition.
 
 ### Answers
 
-- [ ] Every question your customers might ask
-- [x] Five different questions
-- [ ] 500 different questions
-- [ ] It depends on how many different answers you got
+- [ ] Repeat each prompt
+- [ ] Extend the test period
+- [x] Add new topics
+- [ ] Collect longer answers
 
 ### Explanation
 
-Repeating questions shows how much the answers vary. Testing more topics takes more questions.
+Repetition helps measure consistency. Testing prompts about different topics expands coverage.
 
 ### Want to learn more
 
@@ -2387,58 +2404,64 @@ Imagine you ask five questions about invoicing. The 500 answers may vary, but th
 - Status: published
 - Topic: AI visibility
 - Source: [NIST: Design of experiments](https://www.itl.nist.gov/div898/handbook/pri/section1/pri11.htm)
+- Format: data
 
 ### Question
 
-AI mention rate rises in every country you track, but the overall rate falls. What could explain this?
+Both countries improved. Why did the overall result fall?
+
+### Table
+
+Country | Mention rate | Share of tests
+Germany | High and rising | Smaller than before
+France | Low and rising | Larger than before
 
 ### Hint
 
-Which country had the most tests last week? Was it the same one this week?
+Which country now has more influence on the total?
 
 ### Answers
 
-- [ ] The calculation must be wrong
-- [ ] Improvement in each country forces overall improvement
-- [x] More tests now come from countries with lower mention rates
-- [ ] The brand disappeared from every country
+- [ ] Germany lost visibility.
+- [x] The country mix changed.
+- [ ] France lost visibility.
+- [ ] The two rates became equal.
 
 ### Explanation
 
-The mix of tests can change an overall rate. Check each country's results and its share of the total.
+More tests now come from France, where the brand appears less often.
 
 ### Want to learn more
 
-The overall rate weights each country by its share of the observations. If more tests come from a country with a lower rate, the combined rate can fall while every country improves. Show the country rates and sample sizes for both periods. Use fixed weights to compare periods when you want to hold the market mix constant.
+Compare each country separately. For a fair overall comparison, keep the mix of countries the same across both periods.
 
 ## expert-did
 
 - Status: published
 - Topic: AI visibility
-- Source: [NIST: Design of experiments](https://www.itl.nist.gov/div898/handbook/pri/section1/pri11.htm)
+- Source: [Ahrefs: Brand Radar](https://ahrefs.com/brand-radar)
+- Format: boolean
 
 ### Question
 
-After an edit, one topic's citation rate goes from 20% to 35%. An unchanged topic goes from 10% to 20%. How much larger is the edited topic's gain?
+AI citations can rise while website visits stay the same.
 
 ### Hint
 
-First work out each topic’s gain in points. Then subtract the smaller gain from the larger one.
+Does seeing a link mean someone clicked it?
 
 ### Answers
 
-- [ ] 15 percentage points
-- [ ] 25 percentage points
-- [ ] 50 percentage points
-- [x] 5 percentage points
+- [x] True
+- [ ] False
 
 ### Explanation
 
-The edited topic gained 15 percentage points. The unchanged topic gained 10. The difference is 5 points.
+An AI answer can cite your site without sending a visitor.
 
 ### Want to learn more
 
-Subtract 20% from 35% to get a 15-point gain. Subtract 10% from 20% for the other topic's 10-point gain. Then subtract 10 from 15. To credit the edit, check that the unchanged topic is a fair comparison.
+Track sources in AI answers separately from visits in analytics. Readers may get the information they need from the answer itself.
 
 ## expert-control-assumption
 
@@ -2477,26 +2500,26 @@ Look at both groups before the edit. They might have started at different rates 
 
 ### Question
 
-A team tries 100 edits and publishes only the biggest gain. Why could that result be misleading?
+A team shares only its best test result. What is missing?
 
 ### Hint
 
-Imagine tossing 100 coins and showing only the longest run of heads. What would the audience miss?
+Would the same change usually work?
 
 ### Answers
 
-- [ ] Running 100 tests proves the highest result is real
-- [x] One result may look unusually good just by chance
-- [ ] The winner must be the best edit for every page
-- [ ] The other results have no bearing on the claim
+- [ ] The author’s biography
+- [x] The other test results
+- [ ] The publication schedule
+- [ ] The dashboard settings
 
 ### Explanation
 
-The more tests you run, the more chances there are for a lucky result.
+The other results show whether the best outcome was typical.
 
 ### Want to learn more
 
-Suppose most edits make little difference. One may look great just because the answers varied that day. Report how many edits you tested. Repeat the promising test on fresh data to see whether it holds.
+Look at every test, including those that found no gain. One strong result can happen by chance.
 
 ## expert-holdout
 
@@ -2506,26 +2529,26 @@ Suppose most edits make little difference. One may look great just because the a
 
 ### Question
 
-You save some test questions without showing them to the people editing the pages. Why use those questions afterward?
+Why test your content with questions you haven’t used before?
 
 ### Hint
 
-A new question cannot have been rehearsed word for word. What could doing well on it tell you?
+Could an edit help only the examples you used?
 
 ### Answers
 
-- [ ] To prove every future question will work
-- [ ] To stop the AI service from changing
-- [x] To see whether the edits help with new questions
-- [ ] To avoid deciding what counts as success
+- [ ] To keep the model unchanged
+- [ ] To avoid repeated testing
+- [x] To see if edits help elsewhere
+- [ ] To compare publishing schedules
 
 ### Explanation
 
-Questions the editors never saw help test whether improvements carry over.
+New questions show whether the edits help beyond the original examples.
 
 ### Want to learn more
 
-Editors might see 'How do refunds work?' during the rewrite. Save a question about returning an opened item for the later test. Choose both to represent real customer needs. Check whether the updated page helps both groups.
+Keep a set of relevant questions aside before editing. Use the same evaluation rules for both sets.
 
 ## expert-nonresponse
 
@@ -2590,29 +2613,28 @@ Say citations jump on the day the model changes. Check if they also jump for pag
 - Status: published
 - Topic: AI visibility
 - Source: [NIST: Design of experiments](https://www.itl.nist.gov/div898/handbook/pri/section1/pri11.htm)
+- Format: boolean
 
 ### Question
 
-Your main questions have a 20% mention rate and count for 80% of the score. The other questions have an 80% mention rate and count for 20%. What's the overall score?
+Giving one topic more weight can change your overall score.
 
 ### Hint
 
-Picture 100 equally weighted slots. Apply the first rate to 80 slots and the other rate to 20, then add the mentions.
+Which topics have the most influence on the total?
 
 ### Answers
 
-- [ ] 50%
-- [x] 32%
-- [ ] 60%
-- [ ] 80%
+- [x] True
+- [ ] False
 
 ### Explanation
 
-Multiply each rate by its share of the score. Each group adds 16 percentage points, for 32% total.
+Giving one topic more weight can change the total even if every topic score stays the same.
 
 ### Want to learn more
 
-The main questions contribute 20% times 0.8, or 16 points. The other questions contribute 80% times 0.2, or another 16 points. Add the two contributions. Use the same weights when comparing later scores.
+Use the same weights when comparing reports. If priorities change, apply the new weights to both periods or explain the change.
 
 ## expert-denominator-drift
 
@@ -2622,51 +2644,52 @@ The main questions contribute 20% times 0.8, or 16 points. The other questions c
 
 ### Question
 
-Your report used to divide by answers with any source link. Now it divides by all valid answers. How can you compare the old and new rates?
+Two reports count mentions differently. How can you compare them?
 
 ### Hint
 
-Take the same saved answers and apply both counting rules. Could the rate change even though the answers did not?
+Would the same answer count in both reports?
 
 ### Answers
 
-- [ ] Compare the percentages as they are
-- [ ] Mention the change only if the rate falls
-- [x] Recalculate with the same rule or mark where the definition changed
-- [ ] Keep the old label and compare only the totals
+- [ ] Average both totals
+- [ ] Use the newest report
+- [x] Apply the same rule
+- [ ] Compare the largest brands
 
 ### Explanation
 
-Changing which answers you divide by can change the rate even when the same number of answers link to you.
+Apply one counting rule to both sets of answers before comparing them.
 
 ### Want to learn more
 
-Say 10 answers link to you, 20 link to any source, and 50 are valid. That gives 10 out of 20 (50%) or 10 out of 50 (20%). Use the same calculation for both periods if you have the raw data. If you cannot, mark where the definition changed.
+If you cannot get the original answers, explain where the counting rule changed. Avoid drawing a trend across that break.
 
 ## expert-classifier
 
 - Status: published
 - Topic: AI visibility
 - Source: [scikit-learn: Precision and recall](https://scikit-learn.org/stable/modules/model_evaluation.html#precision-recall-f-measure-metrics)
+- Format: multiple
 
 ### Question
 
-Your brand is called Mint. A tool counts 'mint leaves' as a brand mention. How should you check its accuracy?
+Your tracking tool mistakes “mint leaves” for the brand Mint. What should you check?
 
 ### Hint
 
-Check “fresh mint” and a real product nickname. Could the tool make an error in either direction?
+A tracking tool can make two types of matching errors.
 
 ### Answers
 
-- [ ] Count every answer that contains the word 'mint'
-- [ ] Check whether the chart looks steady
-- [ ] Review only the matches the tool got right
-- [x] Review a sample for false matches and missed mentions
+- [x] Incorrect matches
+- [ ] Average answer length
+- [x] Missed mentions
+- [ ] Total prompt volume
 
 ### Explanation
 
-Check answers the tool flagged and answers it skipped.
+Check what the tool counted incorrectly and what it failed to count. Both affect the reliability of your results.
 
 ### Want to learn more
 
@@ -2676,30 +2699,31 @@ Check answers the tool flagged and answers it skipped.
 
 - Status: published
 - Topic: AI visibility
-- Source: [scikit-learn: Precision and recall](https://scikit-learn.org/stable/modules/model_evaluation.html#precision-recall-f-measure-metrics)
+- Source: [Google: Helpful, reliable content](https://developers.google.com/search/docs/fundamentals/creating-helpful-content)
+- Format: order
+- Key: 2 3 1
 
 ### Question
 
-A tool says sources back up 40 claims. You check those claims and find that sources back up 30. What percentage did the tool get right?
+How do you check a citation? Put the steps in order.
 
 ### Hint
 
-Out of the 40 claims the tool marked, what fraction survived your check? Simplify 30 out of 40.
+Start with what the AI actually said.
 
 ### Answers
 
-- [x] 75%
-- [ ] 30%
-- [ ] 40%
-- [ ] 25%
+- [ ] Compare the source with the claim.
+- [ ] Read the claim.
+- [ ] Open the source.
 
 ### Explanation
 
-The tool was right about 30 of the 40 claims it flagged. That is 75% precision.
+Read the claim, open the source and check that it supports the wording.
 
 ### Want to learn more
 
-Start with all 40 claims the tool flagged. Of those, 30 were correct and 10 were mistakes. Divide 30 by 40 to get 75%. To see what the tool missed, check the claims it skipped too.
+Check names, dates and limits. The source might support part of the statement while leaving out an important detail.
 
 ## expert-recall
 
@@ -2709,55 +2733,57 @@ Start with all 40 claims the tool flagged. Of those, 30 were correct and 10 were
 
 ### Question
 
-A reviewer finds 50 real brand mentions. Your tool finds 40 of those. What percentage did the tool catch?
+Your tool missed some brand mentions. How can you check its accuracy?
 
 ### Hint
 
-Start with the reviewer’s full list. For every five real mentions, how many does finding 40 out of 50 represent?
+What could you use as an independent check?
 
 ### Answers
 
-- [ ] 40%
-- [x] 80%
-- [ ] 50%
-- [ ] 125%
+- [ ] Count the links it found
+- [x] Check against a manual review
+- [ ] Compare two dashboard exports
+- [ ] Review the total number of tests
 
 ### Explanation
 
-Divide 40 found mentions by the 50 real mentions. The tool caught 80%.
+Compare the tool’s results with answers checked by a person.
 
 ### Want to learn more
 
-Recall tells you how much of the real total your tool finds. Here it found 40 and missed 10. Divide 40 by 50 to get 80%. Review the 10 missed mentions to see what the tool overlooked.
+Review a sample that includes both matches and non-matches. Record missed mentions and incorrect matches separately.
 
 ## expert-share-expansion
 
 - Status: published
 - Topic: AI visibility
-- Source: [NIST: Design of experiments](https://www.itl.nist.gov/div898/handbook/pri/section1/pri11.htm)
+- Source: [Ahrefs: Brand Radar](https://ahrefs.com/brand-radar)
+
+- Context: The score is your share of all tracked mentions.
 
 ### Question
 
-Your share of AI mentions falls after you add more competitors to the report. What should you check first?
+You added competitors to your report. Why might your visibility score drop?
 
 ### Hint
 
-Imagine your brand still has 20 mentions. What happens to its share when you add 50 rival mentions to the total?
+Your own mention count stayed the same.
 
 ### Answers
 
-- [ ] Whether your top competitor added more pages
-- [ ] Whether the chart uses a different color
-- [x] Whether your own count fell or the tracked total grew
-- [ ] Whether to delete the earlier report
+- [ ] Your own mentions doubled
+- [ ] Your site gained new links
+- [x] The comparison group grew
+- [ ] The report uses fewer prompts
 
 ### Explanation
 
-Adding competitors can lower your share even if your own count stays the same.
+More competitors can increase the total mentions your brand is compared with.
 
 ### Want to learn more
 
-Say your brand gets 20 of 100 tracked mentions. After you add competitors, it gets 20 of 200. Its share falls from 20% to 10%, with 20 mentions in both cases. Use the same competitor list to compare the two periods.
+Compare both periods using the same competitor list. Look at your own mention count as well as your share.
 
 ## expert-business-attribution
 
@@ -3234,25 +3260,34 @@ Finding evidence and composing an answer are separate jobs.
 - Status: published
 - Topic: AI in Practice
 - Source: [Choosing a model](https://developers.openai.com/api/docs/guides/model-selection)
+- Format: data
 
 ### Question
 
-Two models score 94% and 96%. The job requires at least 95%. Which one meets the quality rule?
+Which model passes both checks?
+
+### Table
+
+Model | Quality | Speed
+A | Pass | Fail
+B | Pass | Pass
+C | Fail | Pass
+D | Fail | Fail
 
 ### Hint
 
-Draw a line at 95 on a scale. Which score lands on or above that line?
+Read across each row.
 
 ### Answers
 
-- [x] Only the 96% model
-- [ ] Both models
-- [ ] Neither model
-- [ ] Only the 94% model
+- [ ] Model A
+- [x] Model B
+- [ ] Model C
+- [ ] Model D
 
 ### Explanation
 
-Only one score reaches the stated minimum.
+Model B meets both the quality and speed requirements.
 
 ## expert-ai-e015
 
@@ -3634,25 +3669,24 @@ A high score on one language does not test the other.
 - Status: published
 - Topic: AI in Practice
 - Source: [Testing model answers](https://developers.openai.com/api/docs/guides/evaluation-best-practices)
+- Format: boolean
 
 ### Question
 
-A test set contains 90 easy cases and 10 hard ones. A model passes all easy cases and none of the hard ones. What is its score on the hard cases?
+A strong overall score can hide failures on every hard task.
 
 ### Hint
 
-Cover the 90 easy rows. In the ten rows still visible, how many passes can you count?
+What if most tasks are easy?
 
 ### Answers
 
-- [ ] 10%
-- [ ] 100%
-- [x] 0%
-- [ ] 90%
+- [x] True
+- [ ] False
 
 ### Explanation
 
-It passed zero of the ten hard cases, even though its overall score is high.
+An overall score can hide poor results on a small group of hard tasks.
 
 ## expert-ai-e031
 
@@ -4033,26 +4067,25 @@ The final total is the amount including the extra charge.
 
 - Status: published
 - Topic: AI in Practice
-- Source: [Checking calculations](https://ai.google.dev/gemini-api/docs/code-execution)
+- Source: [NIST: Design of experiments](https://www.itl.nist.gov/div898/handbook/pri/section1/pri11.htm)
+- Format: boolean
 
 ### Question
 
-A chart rises from 20% to 25%. How many percentage points is the increase?
+A rising line on a chart proves what caused the rise.
 
 ### Hint
 
-Read both values off the same percentage scale. How far apart are the two marks?
+What else changed during that time?
 
 ### Answers
 
-- [ ] 25
-- [x] 5
-- [ ] 45
-- [ ] 20
+- [ ] True
+- [x] False
 
 ### Explanation
 
-Subtract the earlier percentage from the later one to get the point change.
+The chart shows a change. It takes more evidence to identify the cause.
 
 ## expert-ai-e047
 

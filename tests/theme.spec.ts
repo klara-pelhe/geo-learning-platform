@@ -1,3 +1,4 @@
+import { choose } from "./answer";
 import { expect, test } from "@playwright/test";
 import { getQuestions } from "../lib/quiz";
 
@@ -25,7 +26,7 @@ test("theme follows the system, supports the keyboard, and remembers a choice", 
   const question = getQuestions("beginner").find(
     (question) => question.id === id,
   )!;
-  await page.getByRole("radio").nth(question.correct).check();
+  await choose(page, question);
   await page.getByRole("button", { name: "Check answer" }).click();
   await expect(page.getByRole("status")).toContainText("That’s right");
   await page.evaluate(() => {

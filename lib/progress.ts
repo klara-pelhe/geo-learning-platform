@@ -1,5 +1,7 @@
 "use client";
 
+import { extraTime, validResponse, type QuizItem } from "./quiz-format";
+
 import { useMemo, useSyncExternalStore } from "react";
 import { getQuestions, levels, type Level, type QuestionSets } from "@/lib/quiz";
 import { bonusCases } from "@/lib/bonus-cases";
@@ -94,9 +96,9 @@ function snapshot() {
     return memory;
   }
 }
-function validAnswer(value: unknown): value is number {
+function validAnswer(value: unknown, item: QuizItem): value is number {
   return (
-    Number.isInteger(value) && Number(value) >= TIMED_OUT && Number(value) < 4
+    value === TIMED_OUT || (typeof value === "number" && validResponse(item, value))
   );
 }
 function recoverSeen(
@@ -113,7 +115,7 @@ function recoverSeen(
     Object.entries(value).filter(
       ([id, answer]) =>
         byId.has(id) &&
-        validAnswer(answer) &&
+        validAnswer(answer, byId.get(id)!) &&
         revisions[id] === byId.get(id)!.revision,
     ),
   );
@@ -129,10 +131,10 @@ function validAttempt(value: unknown, level: Level, savedRevisions: Record<strin
     return false;
   if (!Array.isArray(p.questionIds) || !Array.isArray(p.answers)) return false;
   const allowedTopics = getModeTopics(p.mode);
-  const allowedIds = new Set(
+  const allowedIds = new Map(
     getQuestions(level, bank)
       .filter((question) => allowedTopics.includes(question.topic))
-      .map((question) => question.id),
+      .map((question) => [question.id, question]),
   );
   const revisions = currentRevisions(level, bank);
   const idle = p.sessionId === null;
@@ -147,7 +149,7 @@ function validAttempt(value: unknown, level: Level, savedRevisions: Record<strin
     p.questionIds.every((id) => allowedIds.has(id)) &&
     p.questionIds.every((id) => savedRevisions[id] === revisions[id]) &&
     p.answers.length === p.questionIds.length &&
-    p.answers.every((answer) => answer === null || validAnswer(answer)) &&
+    p.answers.every((answer, i) => answer === null || validAnswer(answer, allowedIds.get(p.questionIds[i])!)) &&
     Number.isInteger(p.cursor) &&
     p.cursor >= 0 &&
     p.cursor < Math.max(1, p.answers.length) &&
@@ -205,7 +207,7 @@ function readProgress(raw: string | null, bank?: QuestionSets): LearningProgress
           getQuestions(id)
             .slice(0, 100)
             .forEach((question, index) => {
-              if (validAnswer(saved.answers[index]) && state.attempts[id].questionRevisions?.[question.id] === question.revision)
+              if (!question.interaction && validAnswer(saved.answers[index], question) && state.attempts[id].questionRevisions?.[question.id] === question.revision)
                 state.attempts[id].seen[question.id] = saved.answers[index];
             });
         }
@@ -268,6 +270,11 @@ export function setCertificateName(level: Level, sessionId: string, name: string
   state.attempts[level] = { ...attempt, certificateName: name.trim() };
   writeProgress(state);
 }
+function deadlineFor(level: Level, id: string, seconds: number, bank?: QuestionSets) {
+  const question = getQuestions(level, bank).find(q => q.id === id)!;
+  return Date.now() + seconds * extraTime(question) * 1000;
+}
+
 export function beginSession(
   level: Level,
   mode: QuizMode,
@@ -296,7 +303,7 @@ export function beginSession(
     answers: questionIds.map(() => null),
     seen: previous.seen,
     timeLimit,
-    deadline: timeLimit === null ? null : Date.now() + timeLimit * 1000,
+    deadline: timeLimit === null ? null : deadlineFor(level, questionIds[0], timeLimit, bank),
   };
   writeProgress(state);
   return sessionId;
@@ -351,7 +358,7 @@ export function startTimedQuestion(level: Level, bank?: QuestionSets) {
     return;
   state.attempts[level] = {
     ...progress,
-    deadline: Date.now() + progress.timeLimit * 1000,
+    deadline: deadlineFor(level, progress.questionIds[progress.cursor], progress.timeLimit, bank),
   };
   writeProgress(state);
 }
@@ -379,7 +386,7 @@ export function moveToQuestion(level: Level, index: number, bank?: QuestionSets)
     complete: false,
     deadline:
       progress.timeLimit !== null && progress.answers[index] === null
-        ? Date.now() + progress.timeLimit * 1000
+        ? deadlineFor(level, progress.questionIds[index], progress.timeLimit, bank)
         : null,
   };
   writeProgress(state);

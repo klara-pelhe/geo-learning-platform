@@ -1,3 +1,5 @@
+import type { QuizItem } from "./quiz-format";
+
 export const levels = [
   {
     id: "beginner",
@@ -63,13 +65,12 @@ export const clusters = [
 ] as const;
 export type Topic = (typeof clusters)[number]["id"];
 export const topics: Topic[] = clusters.map((cluster) => cluster.id);
-export type Question = {
+export type Question = QuizItem & {
   id: string;
   level: Level;
   topic: Topic;
   prompt: string;
   hint?: string;
-  options: [string, string, string, string];
   correct: number;
   explanation: string;
   learnMore?: string;

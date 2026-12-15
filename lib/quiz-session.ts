@@ -1,4 +1,5 @@
 import { getQuestions, topics, type Level, type QuestionSets, type Topic } from "./quiz";
+import { isCompound } from "./quiz-format";
 
 export const QUIZ_LENGTHS = [15, 20, 30] as const;
 const PRACTICE_LENGTHS = [3, ...QUIZ_LENGTHS] as const;
@@ -71,24 +72,48 @@ export function chooseQuestionIds(
   bank?: QuestionSets,
 ) {
   const questions = getQuestions(level, bank);
-  const groups = shuffle(getModeTopics(mode)).map((topic) => {
-    const group = questions.filter((question) => question.topic === topic);
-    return [
-      ...shuffle(group.filter((question) => seen[question.id] === undefined)),
-      ...shuffle(group.filter((question) => seen[question.id] !== undefined)),
-    ];
-  });
-  const chosen: string[] = [];
-  // Round-robin keeps the cluster mix balanced while preferring unseen questions.
-  for (let index = 0; chosen.length < length; index++) {
-    let added = false;
+  const groups = shuffle(getModeTopics(mode)).map(topic =>
+    shuffle(questions.filter(q => q.topic === topic))
+  );
+  const chosen: typeof questions = [];
+  const counts = new Map<string, number>();
+  // Take one per topic each pass. Within a topic prefer unseen questions,
+  // aiming for two varied formats and one standard choice per three slots.
+  for (let pass = 0; chosen.length < length; pass++) {
+    const before = chosen.length;
     for (const group of groups) {
-      if (group[index] && chosen.length < length) {
-        chosen.push(group[index].id);
-        added = true;
-      }
+      if (!group.length) continue;
+      const fresh = group.filter(q => seen[q.id] === undefined);
+      const pool = fresh.length ? fresh : group;
+      const varied = pass % 3 !== 2;
+      const preferred = pool.filter(q => Boolean(q.interaction) === varied);
+      const candidates = preferred.length ? preferred : pool;
+      const usage = (q: typeof questions[number]) => counts.get(q.interaction?.type ?? "single") ?? 0;
+      const pick = candidates.reduce((best, q) => usage(q) < usage(best) ? q : best);
+      counts.set(pick.interaction?.type ?? "single", usage(pick) + 1);
+      chosen.push(pick);
+      group.splice(group.indexOf(pick), 1);
+      if (chosen.length === length) break;
     }
-    if (!added) break;
+    if (before === chosen.length) break;
   }
-  return shuffle(chosen);
+
+  // Shuffle within formats, then interleave. Keep enough free slots to
+  // separate the most frequent format when the bank permits it.
+  const remaining = shuffle(chosen);
+  const round: typeof questions = [];
+  while (remaining.length) {
+    const last = round.at(-1)?.interaction?.type;
+    const different = remaining.filter(q => q.interaction?.type !== last);
+    const handsOn = round.length === 2 && !round.some(q => isCompound(q.interaction))
+      ? remaining.filter(q => isCompound(q.interaction)) : [];
+    const pool = handsOn.length ? handsOn : round.length && different.length ? different : remaining;
+    const count = (q: typeof questions[number]) => counts.get(q.interaction?.type ?? "single")!;
+    const frequent = pool.find(q => count(q) > remaining.length / 2);
+    const pick = frequent ?? pool[0];
+    counts.set(pick.interaction?.type ?? "single", count(pick) - 1);
+    round.push(pick);
+    remaining.splice(remaining.indexOf(pick), 1);
+  }
+  return round.map(q => q.id);
 }

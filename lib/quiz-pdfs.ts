@@ -1,3 +1,4 @@
+import { answerText } from "./quiz-format";
 import { jsPDF } from "jspdf";
 import { certificateArtwork } from "./certificate";
 import type { Question } from "./quiz-schema";
@@ -53,13 +54,15 @@ export function downloadResults(
 
   questions.forEach((question, index) => {
     const answer = answers[index];
-    const chosen = answer == null ? undefined : question.options[answer];
+    const chosen = answer == null || answer < 0 ? undefined : answerText(question, answer);
     const status = answer === question.correct ? "Correct" : chosen ? "Incorrect" : "Time ran out";
     const parts = [
       { text: `${index + 1}. ${question.prompt}`, bold: true },
+      ...(question.context ? [{ text: question.context, bold: false }] : []),
+      ...(question.interaction?.type === "data" ? question.interaction.table.map(row => ({ text: row.join("  |  "), bold: false })) : []),
       { text: `${question.topic}  ·  ${status}`, bold: false },
       { text: `Your answer: ${chosen ?? "Time ran out"}`, bold: false },
-      ...(answer !== question.correct ? [{ text: `Correct answer: ${question.options[question.correct]}`, bold: false }] : []),
+      ...(answer !== question.correct ? [{ text: `Correct answer: ${answerText(question, question.correct)}`, bold: false }] : []),
       { text: question.explanation, bold: false },
     ].map((part) => {
       doc.setFont("helvetica", part.bold ? "bold" : "normal").setFontSize(part.bold ? 11 : 10);

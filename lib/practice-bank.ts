@@ -17,7 +17,7 @@ export function practiceQuizBank(changes: PracticeChange[]): QuestionSets {
     }
     const { level, topic, prompt, options, correct, explanation, source, hint, learnMore } = entry;
     // Use the same property order as the Markdown parser to keep revisions stable for hint-only edits.
-    const content = { id, level, topic, prompt, options, correct, explanation, source: { label: source.label, url: source.url } };
+    const content = { id, level, topic, prompt, options, correct, interaction: entry.interaction, context: entry.context, explanation, source: { label: source.label, url: source.url } };
     bank.set(id, { ...content, hint, learnMore, revision: questionRevision(content) });
   }
   const sets: QuestionSets = { beginner: [], intermediate: [], expert: [] };

@@ -1,3 +1,4 @@
+import { encodeChoices, validResponse, type Interaction } from "./quiz-format.ts";
 import { topics, type Level, type Question } from "./quiz-schema.ts";
 
 type Entry = { id: string; line: number; lines: string[] };
@@ -66,22 +67,22 @@ export function parseQuestionMarkdown(
       if (heading) {
         section = heading[1].toLowerCase();
         if (
-          !["question", "hint", "answers", "explanation", "want to learn more"].includes(
+          !["question", "hint", "answers", "table", "explanation", "want to learn more"].includes(
             section,
           )
         )
           fail(
-            `Unknown section "${heading[1]}". Use Question, Hint, Answers, Explanation, or Want to learn more.`,
+            `Unknown section "${heading[1]}". Use Question, Hint, Answers, Table, Explanation, or Want to learn more.`,
           );
         if (sections.has(section))
           fail(`The ${heading[1]} section appears twice.`);
         sections.set(section, []);
       } else if (section) sections.get(section)!.push(line);
       else {
-        const field = /^\s*(?:-\s+)?(Status|Topic|Source):\s*(.*)$/i.exec(line);
+        const field = /^\s*(?:-\s+)?(Status|Topic|Source|Format|Labels|Key|Context):\s*(.*)$/i.exec(line);
         if (!field)
           fail(
-            `Unrecognized line: "${line.trim()}". Metadata uses Status:, Topic:, and Source:.`,
+            `Unrecognized line: "${line.trim()}". Check the metadata field name.`,
           );
         const name = field[1].toLowerCase();
         if (metadata.has(name)) fail(`The ${field[1]} field appears twice.`);
@@ -104,8 +105,7 @@ export function parseQuestionMarkdown(
     const answers = (sections.get("answers") ?? []).filter((line) =>
       line.trim(),
     );
-    if (answers.length !== 4)
-      fail("Provide exactly four answer lines under ### Answers.");
+
     const choices = answers.map((line) => {
       const match = /^\s*-\s+\[([ xX])\]\s+(.+?)\s*$/.exec(line);
       if (!match)
@@ -114,10 +114,47 @@ export function parseQuestionMarkdown(
         );
       return { checked: match[1].toLowerCase() === "x", text: match[2].trim() };
     });
-    if (choices.filter((choice) => choice.checked).length !== 1)
-      fail("Mark exactly one correct answer with [x].");
-    if (new Set(choices.map((choice) => choice.text.toLowerCase())).size !== 4)
-      fail("All four answer choices must be different.");
+    const options = choices.map(choice => choice.text);
+    const marked = choices.flatMap((choice, i) => choice.checked ? [i] : []);
+    const format = metadata.get("format") ?? "single";
+    const context = metadata.get("context");
+    let interaction: Interaction | undefined;
+    let correct = marked[0];
+    if (format !== "data" && sections.has("table")) fail("Tables require data format.");
+    if (format !== "match" && metadata.has("labels")) fail("Labels require match format.");
+    if (format === "match" || format === "order") {
+      if (options.length < 3 || options.length > 5 || marked.length)
+        fail("Use 3–5 unmarked answers with a Key.");
+      const labels = metadata.get("labels")?.split("|").map(label => label.trim()) ?? [];
+      if (format === "match" && (labels.length !== options.length || labels.includes("") || new Set(labels).size !== labels.length))
+        fail("Provide a unique label for each match.");
+      interaction = format === "match" ? { type: format, labels } : { type: format };
+      const key = metadata.get("key") ?? "";
+      if (!/^[1-5]( +[1-5])+$/.test(key)) fail("Provide a numbered Key.");
+      correct = Number(key.replaceAll(" ", ""));
+    } else {
+      if (metadata.has("key")) fail("Only match and order use a Key.");
+      if (format === "boolean") {
+        if (options.join("|") !== "True|False") fail("Use True and False.");
+        interaction = { type: format };
+      } else if (options.length !== 4) fail("Provide exactly four answer lines under ### Answers.");
+      if (format === "multiple") {
+        if (marked.length < 2 || marked.length >= options.length) fail("Mark two or three answers.");
+        interaction = { type: format, count: marked.length };
+        correct = encodeChoices(marked);
+      } else if (marked.length !== 1) fail("Mark exactly one correct answer with [x].");
+      if (format === "data") {
+        const table = (sections.get("table") ?? []).filter(line => line.trim())
+          .map(line => line.split("|").map(cell => cell.trim()));
+        if (table.length < 2 || table[0].length < 2 || table.some(row => row.length !== table[0].length || row.includes("")))
+          fail("Provide a rectangular table with headers and data.");
+        interaction = { type: format, table };
+      }
+      if (!interaction && format !== "single") fail("Unknown question format.");
+    }
+    if (!validResponse({ options, interaction }, correct)) fail("Key must use each choice once.");
+    if (new Set(options.map(option => option.toLowerCase())).size !== options.length)
+      fail(options.length === 4 ? "All four answer choices must be different." : "Answer choices must be different.");
     const reference = /^\[([^\]]+)\]\((https?:\/\/\S+)\)$/.exec(
       metadata.get("source") ?? "",
     );
@@ -137,8 +174,10 @@ export function parseQuestionMarkdown(
       level,
       topic: topic as Question["topic"],
       prompt,
-      options: choices.map((choice) => choice.text) as Question["options"],
-      correct: choices.findIndex((choice) => choice.checked),
+      options,
+      correct,
+      ...(interaction ? { interaction } : {}),
+      ...(context ? { context } : {}),
       explanation,
       source: { label: reference[1], url: reference[2] },
     };
