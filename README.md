@@ -79,6 +79,10 @@ Content revisions prevent old practice choices being graded against edited answe
 - `lib/progress.ts` validates and persists sessions, bank coverage, level selection, and timer actions. Selected questions and cumulative coverage use stable question IDs.
 - `scripts/check-questions.mts` validates content from the command line.
 
+## Scheduled database activity
+
+Vercel Cron requests the production homepage daily during the 20:00 UTC hour. With Supabase configured, the page reads the question bank on each request. It works even when there are no question overrides. If the homepage becomes static or stops loading the bank, update the cron target too. Check runs in Vercel under Cron Jobs and runtime logs. This schedule does not send failure notifications or guarantee that Supabase will keep a free project active.
+
 ## Checks
 
 ```sh
